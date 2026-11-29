@@ -184,9 +184,9 @@ export function Footer() {
               <img
                 src="/images/logo-320.webp"
                 srcSet="/images/logo-160.webp 160w, /images/logo-320.webp 320w"
-                sizes="120px"
-                width={1536}
-                height={1024}
+                sizes="108px"
+                width={108}
+                height={72}
                 loading="lazy"
                 decoding="async"
                 alt="Awakened"

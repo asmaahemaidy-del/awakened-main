@@ -290,8 +290,8 @@ export function Header() {
                 src="/images/logo-160.webp"
                 srcSet="/images/logo-160.webp 160w, /images/logo-320.webp 320w"
                 sizes="72px"
-                width={1536}
-                height={1024}
+                width={72}
+                height={48}
                 decoding="async"
                 alt="Awakened"
                 style={{
@@ -686,9 +686,9 @@ export function Header() {
                   <img
                     src="/images/logo-160.webp"
                     srcSet="/images/logo-160.webp 160w, /images/logo-320.webp 320w"
-                    sizes="72px"
-                    width={1536}
-                    height={1024}
+                    sizes="63px"
+                    width={63}
+                    height={42}
                     decoding="async"
                     alt="Awakened"
                     style={{
@@ -715,9 +715,9 @@ export function Header() {
                   <img
                     src="/images/logo-160.webp"
                     srcSet="/images/logo-160.webp 160w, /images/logo-320.webp 320w"
-                    sizes="72px"
-                    width={1536}
-                    height={1024}
+                    sizes="63px"
+                    width={63}
+                    height={42}
                     decoding="async"
                     alt="Awakened"
                     style={{

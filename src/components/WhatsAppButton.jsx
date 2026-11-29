@@ -133,6 +133,10 @@ export function WhatsAppButton() {
                 >
                   <img
                     src="/images/logo-160.webp"
+                    width={28}
+                    height={28}
+                    loading="lazy"
+                    decoding="async"
                     alt="Awakened"
                     style={{ width: 28, height: 28, objectFit: "contain" }}
                     onError={(e) => {

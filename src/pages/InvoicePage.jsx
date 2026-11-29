@@ -197,7 +197,12 @@ export function InvoicePage() {
             >
               <div className="flex justify-center mb-4">
                 <img
-                  src="/images/awakened-gold-logo.png"
+                  src="/images/logo-320.webp"
+                  srcSet="/images/logo-160.webp 160w, /images/logo-320.webp 320w, /images/logo-640.webp 640w"
+                  sizes="128px"
+                  width={192}
+                  height={128}
+                  decoding="async"
                   alt="Awakened for Consultations | أوايكند للاستشارات"
                   className="h-28 sm:h-32 w-auto object-contain"
                 />

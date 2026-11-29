@@ -678,11 +678,12 @@ export function HomePage() {
             >
               <img
                 src="/images/logo-640.webp"
-                srcSet="/images/logo-640.webp 640w, /images/logo-1200.webp 1200w"
-                sizes="(max-width: 640px) 90vw, 570px"
-                width={1536}
-                height={1024}
+                srcSet="/images/logo-320.webp 320w, /images/logo-640.webp 640w, /images/logo-1200.webp 1200w"
+                sizes="(max-width: 640px) 340px, 570px"
+                width={570}
+                height={380}
                 fetchPriority="high"
+                decoding="async"
                 alt="Awakened"
                 style={{
                   height: 380,
