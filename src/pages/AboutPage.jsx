@@ -4,14 +4,6 @@ import { Link } from "react-router";
 import { about } from "../content/pages";
 import { Seo } from "../components/Seo";
 import { useLanguage } from "../i18n/LanguageContext";
-import { LeafSilhouette } from "../components/LeafSilhouette";
-import {
-  LogoBranch,
-  BranchDivider,
-  BranchCorner,
-  BranchSprig,
-  EarthWave,
-} from "../components/BotanicalAccents";
 
 function Reveal({ children, delay = 0, className }) {
   const ref = useRef(null);
@@ -105,7 +97,7 @@ export function AboutPage() {
         id="top"
         className="relative pt-44 pb-28 overflow-hidden"
         style={{
-          background: "radial-gradient(ellipse 90% 70% at 50% 20%, rgba(201, 168, 76, 0.16) 0%, rgba(143, 184, 150, 0.10) 45%, #F4EFE6 100%)",
+          background: "var(--brand-cream-warm)",
           scrollMarginTop: "80px",
         }}
       >
@@ -131,64 +123,17 @@ export function AboutPage() {
             ease: "easeInOut",
           }}
         />
-        <motion.div
-          className="absolute pointer-events-none opacity-35 hidden md:block"
-          style={{
-            top: "20px",
-            right: isAr ? "auto" : "30px",
-            left: isAr ? "30px" : "auto",
-          }}
-          animate={{
-            y: [0, -20, 0],
-            rotate: [0, 4, 0],
-          }}
-          transition={{
-            duration: 20,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        >
-          <LeafSilhouette variant="ginkgo" size={380} color="var(--brand-gold)" />
-        </motion.div>
-        <motion.div
-          className="absolute pointer-events-none opacity-30 hidden md:block"
-          style={{
-            bottom: "40px",
-            left: isAr ? "auto" : "30px",
-            right: isAr ? "30px" : "auto",
-            transform: isAr ? "none" : "scaleX(-1)",
-          }}
-          animate={{
-            y: [0, 16, 0],
-            rotate: [0, -4, 0],
-          }}
-          transition={{
-            duration: 22,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        >
-          <LeafSilhouette variant="ginkgo" size={320} color="#5C8A62" />
-        </motion.div>
         <div className="relative z-10 max-w-4xl mx-auto px-8 flex flex-col items-center text-center">
           <Reveal>
-            <div className="flex items-center justify-center gap-3 mb-2">
-              <BranchSprig size={20} color="var(--brand-gold)" />
-              <p
-                style={{
-                  fontFamily: fontBody,
-                  fontSize: "0.82rem",
-                  letterSpacing: isAr ? 0 : "0.32em",
-                  textTransform: isAr ? "none" : "uppercase",
-                  color: "var(--brand-gold-dark)",
-                  margin: 0,
-                  fontWeight: isAr ? 600 : 500,
-                }}
-              >
-                {t(about.hero.eyebrow.en, about.hero.eyebrow.ar)}
-              </p>
-              <BranchSprig size={20} color="var(--brand-gold)" style={{ transform: "scaleX(-1)" }} />
-            </div>
+            <p
+              className="text-xs tracking-[0.32em] uppercase mb-1"
+              style={{
+                fontFamily: fontBody,
+                color: "var(--brand-gold-dark)",
+              }}
+            >
+              {t(about.hero.eyebrow.en, about.hero.eyebrow.ar)}
+            </p>
           </Reveal>
           <Reveal delay={0.1}>
             <h1
@@ -226,7 +171,6 @@ export function AboutPage() {
                 </>
               )}
             </h1>
-            <BranchDivider maxWidth={300} />
           </Reveal>
           <Reveal delay={0.2}>
             <p
@@ -288,9 +232,6 @@ export function AboutPage() {
               </Link>
             </div>
           </Reveal>
-        </div>
-        <div className="w-full flex justify-center -mb-2 pointer-events-none">
-          <EarthWave color="var(--brand-gold)" opacity={0.25} maxWidth={600} />
         </div>
       </section>
       <section
@@ -891,7 +832,7 @@ export function AboutPage() {
           </Reveal>
           <Reveal delay={0.08}>
             <h2
-              className="mt-5 mb-4"
+              className="mt-5 mb-16"
               style={{
                 fontFamily: fontHead,
                 fontSize: "clamp(2rem, 4vw, 3.5rem)",
@@ -902,16 +843,14 @@ export function AboutPage() {
             >
               {t(about.values.heading.en, about.values.heading.ar)}
             </h2>
-            <BranchDivider maxWidth={280} />
           </Reveal>
-          <div className="flex flex-col w-full mt-10">
+          <div className="flex flex-col w-full">
             {about.values.items.map((v, i) => (
               <Reveal key={v.id} delay={i * 0.06}>
                 <div>
                   <SageLine />
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 py-12">
-                    <div className="lg:col-span-5 flex items-center justify-center gap-2 text-center">
-                      <BranchSprig size={20} color="var(--brand-gold)" />
+                    <div className="lg:col-span-5 flex flex-col items-center text-center">
                       <h3
                         style={{
                           fontFamily: fontHead,
@@ -919,7 +858,6 @@ export function AboutPage() {
                           color: "var(--brand-forest)",
                           fontWeight: 600,
                           lineHeight: 1.2,
-                          margin: 0,
                         }}
                       >
                         {t(v.en, v.ar)}
@@ -974,7 +912,12 @@ export function AboutPage() {
         />
         <div className="relative z-10 max-w-3xl mx-auto px-8 flex flex-col items-center text-center">
           <Reveal>
-            <BranchDivider maxWidth={280} withGlow />
+            <div
+              className="w-16 h-px mb-12"
+              style={{
+                background: "var(--brand-sage)",
+              }}
+            />
           </Reveal>
           <Reveal delay={0.1}>
             <p
