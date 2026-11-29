@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { useLanguage } from "../i18n/LanguageContext";
+import { BranchDivider } from "./BotanicalAccents";
 
 // Social media URLs
 export const SOCIAL_LINKS = {
@@ -320,7 +321,9 @@ export function Footer() {
         </div>
       </div>
 
-      <hr style={dividerStyle} />
+      <div style={{ padding: "0 24px" }}>
+        <BranchDivider maxWidth={360} withGlow />
+      </div>
 
       {/* ── Disclaimer ──────────────────────────────────────────────────────── */}
       <div

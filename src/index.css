@@ -81,6 +81,14 @@
     --brand-forest-overlay-dark: rgba(26,43,28,0.80);
     --brand-forest-overlay-deep: rgba(26,43,28,0.97);
 
+    /* Earthy Luxury Tokens */
+    --brand-earth-sand: #E6DCB8;
+    --brand-earth-clay: #D4A373;
+    --brand-earth-terracotta: #94533C;
+    --brand-earth-warmth: rgba(212, 163, 115, 0.08);
+    --brand-earth-linen: #FBF8F3;
+    --brand-botanical-glow: radial-gradient(ellipse 65% 55% at 50% 50%, rgba(201,168,76,0.08) 0%, rgba(61,107,68,0.06) 50%, transparent 80%);
+
     /* Semantic Readability Tokens */
     --color-text-primary-dark: #FAF7F2;
     --color-text-secondary-dark: #B8D0BC;
@@ -270,3 +278,50 @@ html {
 [dir="rtl"] .rounded-r-full { border-radius: 9999px 0 0 9999px !important; }
 [dir="rtl"] .ml-auto { margin-left: 0 !important; margin-right: auto !important; }
 [dir="rtl"] .mr-auto { margin-right: 0 !important; margin-left: auto !important; }
+
+/* ── Earthy Luxury Botanical Styling ── */
+.earthy-luxury-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: rgba(201, 168, 76, 0.08);
+  border: 1px solid rgba(201, 168, 76, 0.28);
+  color: var(--brand-gold);
+  backdrop-filter: blur(8px);
+}
+
+.earthy-luxury-card {
+  position: relative;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.85) 0%, rgba(245, 240, 232, 0.95) 100%);
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  box-shadow: 0 10px 30px -10px rgba(20, 31, 21, 0.07), 0 1px 3px rgba(201, 168, 76, 0.06);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.earthy-luxury-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(201, 168, 76, 0.45);
+  box-shadow: 0 16px 36px -12px rgba(20, 31, 21, 0.12), 0 0 20px rgba(201, 168, 76, 0.12);
+}
+
+.earthy-luxury-card-dark {
+  position: relative;
+  background: linear-gradient(160deg, rgba(36, 56, 40, 0.75) 0%, rgba(20, 31, 21, 0.92) 100%);
+  border: 1px solid rgba(201, 168, 76, 0.22);
+  box-shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.4);
+  border-radius: 16px;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.earthy-luxury-card-dark:hover {
+  transform: translateY(-4px);
+  border-color: rgba(201, 168, 76, 0.5);
+  box-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.5), 0 0 24px rgba(201, 168, 76, 0.15);
+}
+

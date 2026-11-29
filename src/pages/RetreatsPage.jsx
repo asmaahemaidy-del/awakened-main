@@ -5,6 +5,13 @@ import { Seo } from "../components/Seo";
 import { useLanguage } from "../i18n/LanguageContext";
 import { LeafSilhouette } from "../components/LeafSilhouette";
 import { PhoneInputWithCountry } from "../components/PhoneInputWithCountry";
+import {
+  LogoBranch,
+  BranchDivider,
+  BranchCorner,
+  BranchSprig,
+  EarthWave,
+} from "../components/BotanicalAccents";
 
 function Reveal({ children, delay = 0, className }) {
   const ref = useRef(null);
@@ -127,11 +134,12 @@ function BiFeature({ en, ar }) {
   const { t, lang } = useLanguage();
   return (
     <div
-      className="flex flex-col items-center gap-0.5 py-2"
+      className="flex items-center justify-center gap-2 py-2"
       style={{
-        borderTop: "1px solid #D6E0D8",
+        borderTop: "1px solid rgba(201, 168, 76, 0.2)",
       }}
     >
+      <BranchSprig size={16} color="var(--brand-gold)" />
       <p
         style={{
           fontFamily: lang === "ar" ? "var(--font-arabic)" : "var(--font-sans)",
@@ -678,32 +686,56 @@ export function RetreatsPage() {
         id="top"
         className="relative pt-44 pb-24 overflow-hidden"
         style={{
-          background: "#F5F1EA",
+          background: "radial-gradient(ellipse 90% 70% at 50% 20%, rgba(201, 168, 76, 0.16) 0%, rgba(143, 184, 150, 0.10) 45%, #F4EFE6 100%)",
           scrollMarginTop: "80px",
         }}
       >
         <motion.div
-          className="absolute pointer-events-none opacity-[0.08]"
+          className="absolute pointer-events-none opacity-35 hidden md:block"
           style={{
-            top: "-60px",
-            right: isAr ? "auto" : "-30px",
-            left: isAr ? "-30px" : "auto",
+            top: "20px",
+            right: isAr ? "auto" : "30px",
+            left: isAr ? "30px" : "auto",
           }}
           animate={{
-            y: [0, -20, 0],
-            rotate: [0, 5, 0],
+            y: [0, -18, 0],
+            rotate: [0, 4, 0],
           }}
           transition={{
-            duration: 18,
+            duration: 16,
             repeat: Infinity,
             ease: "easeInOut",
           }}
         >
-          <LeafSilhouette variant="ginkgo" size={420} color="#6B9970" />
+          <LeafSilhouette variant="ginkgo" size={380} color="var(--brand-gold)" />
+        </motion.div>
+        <motion.div
+          className="absolute pointer-events-none opacity-30 hidden md:block"
+          style={{
+            bottom: "40px",
+            left: isAr ? "auto" : "30px",
+            right: isAr ? "30px" : "auto",
+            transform: isAr ? "none" : "scaleX(-1)",
+          }}
+          animate={{
+            y: [0, 16, 0],
+            rotate: [0, -4, 0],
+          }}
+          transition={{
+            duration: 20,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        >
+          <LeafSilhouette variant="ginkgo" size={340} color="#5C8A62" />
         </motion.div>
         <div className="relative z-10 max-w-7xl mx-auto px-8">
           <Reveal>
-            <BiLabel en="Wellness Retreats" ar="رحلات العافية والرفاهية" />
+            <div className="flex items-center justify-center gap-3">
+              <BranchSprig size={22} color="var(--brand-gold)" />
+              <BiLabel en="Wellness Retreats" ar="رحلات العافية والرفاهية" />
+              <BranchSprig size={22} color="var(--brand-gold)" style={{ transform: "scaleX(-1)" }} />
+            </div>
           </Reveal>
           <Reveal delay={0.1}>
             <div className="flex flex-col items-center text-center gap-3 mt-5 mb-8">
@@ -753,6 +785,7 @@ export function RetreatsPage() {
                   "ابتعد. اغُص في أعماقك. عُد بنية.",
                 )}
               </p>
+              <BranchDivider maxWidth={280} withGlow />
             </div>
           </Reveal>
           <Reveal delay={0.26}>
@@ -763,9 +796,12 @@ export function RetreatsPage() {
               enColor="#2E4A32"
               arColor="#4A6B4E"
               lineHeight={1.85}
-              className="mb-12"
+              className="mb-8"
             />
           </Reveal>
+        </div>
+        <div className="w-full flex justify-center -mb-2 pointer-events-none">
+          <EarthWave color="var(--brand-gold)" opacity={0.3} maxWidth={600} />
         </div>
       </section>
       <section
@@ -793,6 +829,7 @@ export function RetreatsPage() {
               >
                 {t("Choose your retreat", "اختر رحلة العافية المناسبة لك")}
               </h2>
+              <BranchDivider maxWidth={260} />
             </div>
           </Reveal>
           <Reveal delay={0.14}>
@@ -809,30 +846,51 @@ export function RetreatsPage() {
           </Reveal>
           {retreatTypes.map((r, i) => (
             <Reveal key={r.number} delay={i * 0.05}>
-              <div>
-                <SageLine />
-                <div className="py-14 flex flex-col items-center text-center gap-8 max-w-3xl mx-auto">
+              <div
+                className="relative my-10 p-8 sm:p-12 max-w-3xl mx-auto rounded-2xl overflow-hidden transition-all duration-300"
+                style={{
+                  background: "linear-gradient(150deg, #FBF8F3 0%, #F5EFE4 100%)",
+                  border: "1.5px solid rgba(201, 168, 76, 0.38)",
+                  boxShadow: "0 14px 40px -12px rgba(26, 43, 28, 0.08), 0 0 20px rgba(201, 168, 76, 0.12)",
+                }}
+              >
+                {/* Visible corner branch flourishes */}
+                <div className="absolute top-2 left-2 pointer-events-none">
+                  <BranchCorner size={75} position={isAr ? "top-right" : "top-left"} opacity={0.65} color="var(--brand-gold)" />
+                </div>
+                <div className="absolute bottom-2 right-2 pointer-events-none">
+                  <BranchCorner size={75} position={isAr ? "bottom-left" : "bottom-right"} opacity={0.65} color="var(--brand-gold)" />
+                </div>
+
+                <div className="relative z-10 flex flex-col items-center text-center gap-6 max-w-2xl mx-auto">
                   <div className="flex flex-col items-center gap-2">
                     <span
-                      className="text-xs tracking-[0.2em]"
+                      className="text-xs tracking-[0.2em] px-3 py-1 rounded-full"
                       style={{
                         fontFamily: fontBody,
-                        color: "#3D6B44",
+                        color: "var(--brand-gold)",
+                        background: "rgba(201,168,76,0.12)",
+                        border: "1px solid rgba(201,168,76,0.35)",
                       }}
                     >
                       {r.number}
                     </span>
-                    <h2
-                      style={{
-                        fontFamily: fontHead,
-                        fontSize: "clamp(1.5rem, 2.5vw, 2.2rem)",
-                        color: "#1A2B1C",
-                        fontWeight: 600,
-                        lineHeight: 1.2,
-                      }}
-                    >
-                      {t(r.en, r.ar)}
-                    </h2>
+                    <div className="flex items-center justify-center gap-2 mt-1">
+                      <BranchSprig size={22} color="var(--brand-gold)" />
+                      <h2
+                        style={{
+                          fontFamily: fontHead,
+                          fontSize: "clamp(1.5rem, 2.5vw, 2.2rem)",
+                          color: "#1A2B1C",
+                          fontWeight: 600,
+                          lineHeight: 1.2,
+                        }}
+                      >
+                        {t(r.en, r.ar)}
+                      </h2>
+                      <BranchSprig size={22} color="var(--brand-gold)" style={{ transform: "scaleX(-1)" }} />
+                    </div>
+                    <BranchDivider maxWidth={200} />
                   </div>
                   <div className="w-full flex flex-col gap-5">
                     <BiBlock
@@ -968,6 +1026,7 @@ export function RetreatsPage() {
                   <span>أرقى وجهات العافية في العالم.</span>,
                 )}
               </h2>
+              <BranchDivider maxWidth={260} withGlow />
             </div>
           </Reveal>
           <Reveal delay={0.2}>
@@ -981,7 +1040,7 @@ export function RetreatsPage() {
               className="mb-12"
             />
           </Reveal>
-          <div className="w-full flex flex-col gap-4">
+          <div className="w-full flex flex-col gap-5">
             {[
               {
                 region: "Qatar",
@@ -1004,24 +1063,21 @@ export function RetreatsPage() {
               },
             ].map((d, i) => (
               <Reveal key={d.region} delay={i * 0.1}>
-                <div
-                  className="p-6 flex flex-col items-center text-center gap-3"
-                  style={{
-                    borderTop: "1px solid #2E4A32",
-                    background: "rgba(255,255,255,0.04)",
-                  }}
-                >
-                  <h3
-                    style={{
-                      fontFamily: fontHead,
-                      fontSize: "1.3rem",
-                      color: "#F5F1EA",
-                      fontWeight: 600,
-                      fontStyle: lang === "ar" ? "normal" : "italic",
-                    }}
-                  >
-                    {t(d.region, d.regionAr)}
-                  </h3>
+                <div className="relative p-7 flex flex-col items-center text-center gap-3 earthy-luxury-card-dark">
+                  <div className="flex items-center justify-center gap-2">
+                    <BranchSprig size={18} color="var(--brand-gold)" />
+                    <h3
+                      style={{
+                        fontFamily: fontHead,
+                        fontSize: "1.3rem",
+                        color: "#F5F1EA",
+                        fontWeight: 600,
+                        fontStyle: lang === "ar" ? "normal" : "italic",
+                      }}
+                    >
+                      {t(d.region, d.regionAr)}
+                    </h3>
+                  </div>
                   <BiBlock
                     en={d.desc}
                     ar={d.descAr}
@@ -1121,12 +1177,9 @@ export function RetreatsPage() {
       >
         <div className="max-w-4xl mx-auto px-8">
           <Reveal>
-            <div
-              className="w-12 h-px mb-10"
-              style={{
-                background: "#6B9970",
-              }}
-            />
+            <div className="flex justify-start mb-8">
+              <BranchDivider maxWidth={280} withGlow />
+            </div>
           </Reveal>
           <Reveal delay={0.1}>
             <div className="flex flex-col gap-2 mb-12">

@@ -4,6 +4,12 @@ import { useNavigate } from "react-router";
 import { services } from "../content/pages";
 import { Seo } from "../components/Seo";
 import { useLanguage } from "../i18n/LanguageContext";
+import { LeafSilhouette } from "../components/LeafSilhouette";
+import {
+  BranchDivider,
+  BranchSprig,
+  EarthWave,
+} from "../components/BotanicalAccents";
 
 function Reveal({ children, delay = 0, style }) {
   const ref = useRef(null);
@@ -98,6 +104,45 @@ export function ServicesPage() {
             ease: "easeInOut",
           }}
         />
+        <motion.div
+          className="absolute pointer-events-none opacity-30 hidden md:block"
+          style={{
+            top: "10%",
+            right: isAr ? "auto" : "6%",
+            left: isAr ? "6%" : "auto",
+          }}
+          animate={{
+            y: [0, -18, 0],
+            rotate: [0, 5, 0],
+          }}
+          transition={{
+            duration: 18,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        >
+          <LeafSilhouette variant="ginkgo" size={380} color="var(--brand-gold)" />
+        </motion.div>
+        <motion.div
+          className="absolute pointer-events-none opacity-25 hidden md:block"
+          style={{
+            bottom: "10%",
+            left: isAr ? "auto" : "6%",
+            right: isAr ? "6%" : "auto",
+            transform: isAr ? "none" : "scaleX(-1)",
+          }}
+          animate={{
+            y: [0, 16, 0],
+            rotate: [0, -5, 0],
+          }}
+          transition={{
+            duration: 22,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        >
+          <LeafSilhouette variant="ginkgo" size={320} color="var(--brand-sage-light)" />
+        </motion.div>
         <div
           style={{
             position: "relative",
@@ -113,19 +158,23 @@ export function ServicesPage() {
           }}
         >
           <Reveal>
-            <p
-              style={{
-                fontFamily: fontBody,
-                fontSize: isAr ? "0.82rem" : "0.65rem",
-                letterSpacing: isAr ? "0.02em" : "0.28em",
-                textTransform: isAr ? "none" : "uppercase",
-                color: "var(--brand-gold)",
-                fontWeight: isAr ? 600 : 400,
-                marginBottom: "1.5rem",
-              }}
-            >
-              {t("Our Services", "خدماتنا")}
-            </p>
+            <div className="flex items-center justify-center gap-3 mb-6">
+              <BranchSprig size={20} color="var(--brand-gold)" />
+              <p
+                style={{
+                  fontFamily: fontBody,
+                  fontSize: isAr ? "0.82rem" : "0.65rem",
+                  letterSpacing: isAr ? "0.02em" : "0.28em",
+                  textTransform: isAr ? "none" : "uppercase",
+                  color: "var(--brand-gold)",
+                  fontWeight: isAr ? 600 : 400,
+                  margin: 0,
+                }}
+              >
+                {t("Our Services", "خدماتنا")}
+              </p>
+              <BranchSprig size={20} color="var(--brand-gold)" style={{ transform: "scaleX(-1)" }} />
+            </div>
           </Reveal>
           <Reveal delay={0.1}>
             <h1
@@ -144,6 +193,7 @@ export function ServicesPage() {
                 "مصمَّمة بعناية حول الإنسان بأكمله",
               )}
             </h1>
+            <BranchDivider maxWidth={300} withGlow />
           </Reveal>
           <Reveal
             delay={0.2}
@@ -196,6 +246,9 @@ export function ServicesPage() {
               {t("Request a Consultation", "طلب استشارة")}
             </button>
           </Reveal>
+        </div>
+        <div className="absolute bottom-0 left-0 right-0 w-full flex justify-center pointer-events-none z-10 opacity-30">
+          <EarthWave color="var(--brand-gold)" maxWidth={680} />
         </div>
       </section>
       <section
@@ -745,6 +798,9 @@ export function ServicesPage() {
               {t("Get in Touch", "تواصل معنا")}
             </button>
           </Reveal>
+        </div>
+        <div className="absolute bottom-0 left-0 right-0 w-full flex justify-center pointer-events-none z-10 opacity-30">
+          <EarthWave color="var(--brand-gold)" maxWidth={680} />
         </div>
       </section>
     </div>

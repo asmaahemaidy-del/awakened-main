@@ -7,6 +7,13 @@ import { LOGO_URL, OG_IMAGE, SITE_URL } from "../lib/site";
 import { useLanguage } from "../i18n/LanguageContext";
 import { LeafSilhouette } from "../components/LeafSilhouette";
 import { PhoneInputWithCountry } from "../components/PhoneInputWithCountry";
+import {
+  LogoBranch,
+  BranchDivider,
+  BranchCorner,
+  BranchSprig,
+  EarthWave,
+} from "../components/BotanicalAccents";
 
 function AmbientOrb({ className, style, duration = 14, delay = 0 }) {
   return (
@@ -610,11 +617,11 @@ export function HomePage() {
           }}
         >
           <motion.div
-            className="absolute pointer-events-none opacity-[0.06]"
+            className="absolute pointer-events-none opacity-30 hidden md:block"
             style={{
-              top: "-5%",
-              right: isAr ? "auto" : "8%",
-              left: isAr ? "8%" : "auto",
+              top: "5%",
+              right: isAr ? "auto" : "5%",
+              left: isAr ? "5%" : "auto",
             }}
             animate={{
               y: [0, -22, 0],
@@ -626,14 +633,14 @@ export function HomePage() {
               ease: "easeInOut",
             }}
           >
-            <LeafSilhouette variant="ginkgo" size={360} color="var(--brand-gold)" />
+            <LeafSilhouette variant="ginkgo" size={380} color="var(--brand-gold)" />
           </motion.div>
           <motion.div
-            className="absolute pointer-events-none opacity-[0.05]"
+            className="absolute pointer-events-none opacity-25 hidden md:block"
             style={{
               bottom: "8%",
-              right: isAr ? "12%" : "auto",
-              left: isAr ? "auto" : "12%",
+              right: isAr ? "8%" : "auto",
+              left: isAr ? "auto" : "8%",
             }}
             animate={{
               y: [0, 20, 0],
@@ -646,7 +653,7 @@ export function HomePage() {
               ease: "easeInOut",
             }}
           >
-            <LeafSilhouette variant="ginkgo" size={300} color="var(--brand-sage-light)" />
+            <LeafSilhouette variant="ginkgo" size={320} color="var(--brand-sage-light)" />
           </motion.div>
           <div
             style={{
@@ -694,7 +701,7 @@ export function HomePage() {
                 }}
               />
             </motion.div>
-            <motion.p
+            <motion.div
               initial={{
                 opacity: 0,
               }}
@@ -705,18 +712,24 @@ export function HomePage() {
                 duration: 0.8,
                 delay: 0.4,
               }}
-              style={{
-                fontFamily: fontBody,
-                fontSize: isAr ? "0.85rem" : "0.65rem",
-                letterSpacing: isAr ? 0 : "0.28em",
-                textTransform: isAr ? "none" : "uppercase",
-                color: "var(--brand-gold)",
-                marginBottom: 24,
-                fontWeight: isAr ? 500 : 400,
-              }}
+              className="flex items-center justify-center gap-3 mb-6"
             >
-              {t("Whole-Person Coaching & Transformation", "التوجيه والتطوير المتكامل للإنسان")}
-            </motion.p>
+              <BranchSprig size={20} color="var(--brand-gold)" />
+              <p
+                style={{
+                  fontFamily: fontBody,
+                  fontSize: isAr ? "0.85rem" : "0.65rem",
+                  letterSpacing: isAr ? 0 : "0.28em",
+                  textTransform: isAr ? "none" : "uppercase",
+                  color: "var(--brand-gold)",
+                  margin: 0,
+                  fontWeight: isAr ? 500 : 400,
+                }}
+              >
+                {t("Whole-Person Coaching & Transformation", "التوجيه والتطوير المتكامل للإنسان")}
+              </p>
+              <BranchSprig size={20} color="var(--brand-gold)" style={{ transform: "scaleX(-1)" }} />
+            </motion.div>
             <motion.h1
               initial={{
                 opacity: 0,
@@ -743,6 +756,13 @@ export function HomePage() {
             >
               {t("A private space for meaningful transformation", "فضاء خاص للتحول الحقيقي")}
             </motion.h1>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8, delay: 0.8 }}
+            >
+              <BranchDivider maxWidth={320} withGlow />
+            </motion.div>
             <motion.p
               initial={{
                 opacity: 0,
@@ -872,6 +892,9 @@ export function HomePage() {
                 }}
               />
             </motion.div>
+          </div>
+          <div className="absolute bottom-0 left-0 right-0 w-full flex justify-center pointer-events-none z-10 opacity-30">
+            <EarthWave color="var(--brand-gold)" maxWidth={700} />
           </div>
         </section>
         {/* TRUTHFUL METRICS / SOCIAL PROOF ALTERNATIVE */}
@@ -1874,24 +1897,28 @@ export function HomePage() {
                   color: "var(--brand-cream)",
                   textAlign: "center",
                   lineHeight: isAr ? 1.5 : 1.2,
-                  marginBottom: 48,
+                  marginBottom: 20,
                   fontStyle: isAr ? "normal" : "italic",
                 }}
               >
                 {t("Upcoming Retreats", "رحلات العافية والرفاهية القادمة")}
               </h2>
+              <BranchDivider maxWidth={280} withGlow />
             </Reveal>
             {home.RETREAT_SLIDES.map((r, i) => {
               const c = isAr ? r.ar : r.en;
               return (
                 <Reveal key={i} delay={i * 0.1}>
                   <div
+                    className="relative earthy-luxury-card-dark"
                     style={{
-                      border: "1px solid var(--brand-border-subtle)",
                       padding: "40px 36px",
                       marginBottom: 24,
                     }}
                   >
+                    <div className="absolute top-2 right-2 pointer-events-none">
+                      <BranchCorner size={55} position={isAr ? "top-left" : "top-right"} opacity={0.3} />
+                    </div>
                     <div
                       style={{
                         display: "flex",
@@ -1952,19 +1979,22 @@ export function HomePage() {
                             {c.spots}
                           </span>
                         </div>
-                        <h3
-                          style={{
-                            fontFamily: fontHead,
-                            fontSize: isAr ? "1.4rem" : "1.5rem",
-                            fontWeight: 400,
-                            color: "var(--brand-cream)",
-                            fontStyle: isAr ? "normal" : "italic",
-                            lineHeight: isAr ? 1.6 : 1.3,
-                            marginBottom: 12,
-                          }}
-                        >
-                          {c.name}
-                        </h3>
+                        <div className="flex items-center gap-2 mb-3">
+                          <BranchSprig size={20} color="var(--brand-gold)" />
+                          <h3
+                            style={{
+                              fontFamily: fontHead,
+                              fontSize: isAr ? "1.4rem" : "1.5rem",
+                              fontWeight: 400,
+                              color: "var(--brand-cream)",
+                              fontStyle: isAr ? "normal" : "italic",
+                              lineHeight: isAr ? 1.6 : 1.3,
+                              margin: 0,
+                            }}
+                          >
+                            {c.name}
+                          </h3>
+                        </div>
                         <p
                           style={{
                             fontFamily: fontBody,
