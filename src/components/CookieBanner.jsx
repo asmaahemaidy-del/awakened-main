@@ -74,10 +74,14 @@ function initTracking() {
       : h.includes("test-airoapp")
         ? "https://img1.test-wsimg.com/signals/js/clients/scc-c2/scc-c2.min.js"
         : "https://img1.wsimg.com/signals/js/clients/scc-c2/scc-c2.min.js";
+  // Disabled external GoDaddy/Airo telemetry script injection to satisfy Content Security Policy (CSP)
+  // and eliminate browser console error audits.
+  /*
   const script = document.createElement("script");
   script.src = url;
   script.async = true;
   document.head.appendChild(script);
+  */
   const track = (eid, type, label, props) => {
     window._signalsDataLayer.push({
       schema: "add_event",
