@@ -162,7 +162,7 @@ export function InvoicePage() {
                 style={{
                   background: "#141F15",
                   color: "#FAF7F2",
-                  border: "1px solid #9E7E2E",
+                  border: "1px solid #7C5F1E",
                 }}
               >
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -186,7 +186,7 @@ export function InvoicePage() {
             <div
               className="h-2 w-full"
               style={{
-                background: "linear-gradient(90deg, #9E7E2E 0%, #C9A84C 50%, #DFC07A 100%)",
+                background: "linear-gradient(90deg, #7C5F1E 0%, #C9A84C 50%, #DFC07A 100%)",
               }}
             />
 
@@ -222,7 +222,7 @@ export function InvoicePage() {
               </p>
               <div
                 className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs"
-                style={{ color: "#7B857E" }}
+                style={{ color: "#556057" }}
               >
                 <span>CR No. 241070</span>
                 <span>&bull;</span>
@@ -239,7 +239,7 @@ export function InvoicePage() {
               <div>
                 <div
                   className="text-[11px] uppercase tracking-widest font-bold"
-                  style={{ color: "#9E7E2E" }}
+                  style={{ color: "#7C5F1E" }}
                 >
                   {t("OFFICIAL TAX INVOICE & RECEIPT", "فاتورة ضريبية رسمية وإيصال دفع")}
                 </div>
@@ -278,7 +278,7 @@ export function InvoicePage() {
               <div>
                 <div
                   className="text-[11px] uppercase tracking-widest font-bold mb-3"
-                  style={{ color: "#7B857E" }}
+                  style={{ color: "#556057" }}
                 >
                   {t("Billed To &bull; فاتورة إلى", "فاتورة إلى / Billed To")}
                 </div>
@@ -317,26 +317,26 @@ export function InvoicePage() {
               >
                 <div
                   className="text-[11px] uppercase tracking-widest font-bold mb-3"
-                  style={{ color: "#7B857E" }}
+                  style={{ color: "#556057" }}
                 >
                   {t("Payment Metadata &bull; بيانات المعاملة", "بيانات المعاملة / Metadata")}
                 </div>
                 <dl className="space-y-2 text-xs">
                   <div className="flex justify-between">
-                    <dt style={{ color: "#7B857E" }}>{t("Date of Issue:", "تاريخ الإصدار:")}</dt>
+                    <dt style={{ color: "#556057" }}>{t("Date of Issue:", "تاريخ الإصدار:")}</dt>
                     <dd className="font-medium" style={{ color: "#141F15" }}>{invoice.date} ({invoice.time} AST)</dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt style={{ color: "#7B857E" }}>{t("Payment Gateway:", "بوابة الدفع:")}</dt>
+                    <dt style={{ color: "#556057" }}>{t("Payment Gateway:", "بوابة الدفع:")}</dt>
                     <dd className="font-medium" style={{ color: "#141F15" }}>SkipCash Qatar</dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt style={{ color: "#7B857E" }}>{t("Transaction Ref:", "مرجع العملية:")}</dt>
+                    <dt style={{ color: "#556057" }}>{t("Transaction Ref:", "مرجع العملية:")}</dt>
                     <dd className="font-mono font-bold" style={{ color: "#3D6B44" }}>{invoice.transactionId}</dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt style={{ color: "#7B857E" }}>{t("Currency Peg (QCB):", "سعر الصرف الرسمي:")}</dt>
-                    <dd className="font-medium" style={{ color: "#9E7E2E" }}>1 USD = 3.64 QAR</dd>
+                    <dt style={{ color: "#556057" }}>{t("Currency Peg (QCB):", "سعر الصرف الرسمي:")}</dt>
+                    <dd className="font-medium" style={{ color: "#7C5F1E" }}>1 USD = 3.64 QAR</dd>
                   </div>
                 </dl>
               </div>
@@ -389,11 +389,11 @@ export function InvoicePage() {
                         </td>
                         <td className="py-4 px-4 text-sm text-right align-top whitespace-nowrap" style={{ color: "#141F15" }}>
                           <span className="font-semibold">{item.priceQar.toLocaleString()} QAR</span>
-                          <div className="text-[11px]" style={{ color: "#7B857E" }}>${item.priceUsd.toLocaleString()} USD</div>
+                          <div className="text-[11px]" style={{ color: "#556057" }}>${item.priceUsd.toLocaleString()} USD</div>
                         </td>
                         <td className="py-4 px-4 text-sm text-right align-top whitespace-nowrap" style={{ color: "#141F15" }}>
                           <span className="font-bold">{(item.priceQar * item.quantity).toLocaleString()} QAR</span>
-                          <div className="text-[11px]" style={{ color: "#7B857E" }}>${(item.priceUsd * item.quantity).toLocaleString()} USD</div>
+                          <div className="text-[11px]" style={{ color: "#556057" }}>${(item.priceUsd * item.quantity).toLocaleString()} USD</div>
                         </td>
                       </tr>
                     ))}
@@ -429,13 +429,13 @@ export function InvoicePage() {
                   <div className="flex justify-between py-1 border-b border-[#F0EAE1]">
                     <span style={{ color: "#555E57" }}>{t("Subtotal:", "المجموع الفرعي:")}</span>
                     <span className="font-semibold" style={{ color: "#141F15" }}>
-                      {invoice.subtotalQar.toLocaleString()} QAR <span className="text-xs font-normal" style={{ color: "#7B857E" }}>(${invoice.subtotalUsd.toLocaleString()})</span>
+                      {invoice.subtotalQar.toLocaleString()} QAR <span className="text-xs font-normal" style={{ color: "#556057" }}>(${invoice.subtotalUsd.toLocaleString()})</span>
                     </span>
                   </div>
                   <div className="flex justify-between py-1 border-b border-[#F0EAE1]">
                     <span style={{ color: "#555E57" }}>{t("Qatar VAT / Tax (0%):", "ضريبة القيمة المضافة (٠٪):")}</span>
                     <span className="font-semibold" style={{ color: "#3D6B44" }}>
-                      0.00 QAR <span className="text-xs font-normal" style={{ color: "#7B857E" }}>({t("Exempt", "معفى")})</span>
+                      0.00 QAR <span className="text-xs font-normal" style={{ color: "#556057" }}>({t("Exempt", "معفى")})</span>
                     </span>
                   </div>
                   <div
@@ -449,7 +449,7 @@ export function InvoicePage() {
                       <span className="font-serif text-2xl font-bold" style={{ color: "#141F15" }}>
                         {invoice.totalQar.toLocaleString()} QAR
                       </span>
-                      <div className="text-xs font-semibold" style={{ color: "#9E7E2E" }}>
+                      <div className="text-xs font-semibold" style={{ color: "#7C5F1E" }}>
                         {t("Fixed USD:", "المعادل بالدولار:")} ${invoice.totalUsd.toLocaleString()} USD
                       </div>
                     </div>
@@ -499,7 +499,7 @@ export function InvoicePage() {
               className="px-8 py-6 border-t border-[#EAE3D6] text-xs leading-relaxed space-y-2"
               style={{ background: "#FAF7F2", color: "#667068" }}
             >
-              <div className="font-bold uppercase tracking-wider text-[11px] mb-2" style={{ color: "#9E7E2E" }}>
+              <div className="font-bold uppercase tracking-wider text-[11px] mb-2" style={{ color: "#7C5F1E" }}>
                 {invoice.isBooklet
                   ? t("PUBLICATION & INTELLECTUAL PROPERTY RIGHTS &bull; الحقوق الفكرية والتسليم الرقمي", "الحقوق الفكرية والتسليم الرقمي")
                   : t("LEGAL TERMS & REGULATORY COMPLIANCE &bull; الشروط والامتثال القانوني", "الشروط والامتثال القانوني")}

@@ -44,7 +44,7 @@ export function CheckoutPage() {
         <div
           style={{
             height: "5px",
-            background: "linear-gradient(90deg, #9E7E2E 0%, #C9A84C 50%, #DFC07A 100%)",
+            background: "linear-gradient(90deg, #7C5F1E 0%, #C9A84C 50%, #DFC07A 100%)",
           }}
         />
 
@@ -56,7 +56,7 @@ export function CheckoutPage() {
                 fontSize: "11px",
                 letterSpacing: "0.18em",
                 textTransform: "uppercase",
-                color: "#9E7E2E",
+                color: "#7C5F1E",
                 fontWeight: 700,
                 display: "block",
                 marginBottom: "6px",
@@ -99,7 +99,7 @@ export function CheckoutPage() {
                 marginBottom: "10px",
               }}
             >
-              <span style={{ fontSize: "12px", color: "#7B857E", textTransform: "uppercase" }}>
+              <span style={{ fontSize: "12px", color: "#556057", textTransform: "uppercase" }}>
                 Publication / Item:
               </span>
               <span style={{ fontSize: "13px", fontWeight: 600, color: "#141F15", textAlign: "right", maxWidth: "65%" }}>
@@ -114,7 +114,7 @@ export function CheckoutPage() {
                 marginBottom: "8px",
               }}
             >
-              <span style={{ fontSize: "12px", color: "#7B857E", textTransform: "uppercase" }}>
+              <span style={{ fontSize: "12px", color: "#556057", textTransform: "uppercase" }}>
                 Order Reference:
               </span>
               <span style={{ fontFamily: "monospace", fontSize: "13px", fontWeight: 700, color: "#141F15" }}>
@@ -283,7 +283,7 @@ export function CheckoutPage() {
                   boxSizing: "border-box",
                 }}
               />
-              <span style={{ fontSize: "11px", color: "#7B857E", marginTop: "4px", display: "block" }}>
+              <span style={{ fontSize: "11px", color: "#556057", marginTop: "4px", display: "block" }}>
                 Payable amount in Qatari Riyals (QAR).
               </span>
             </div>
@@ -305,13 +305,13 @@ export function CheckoutPage() {
                 textAlign: "center",
                 marginTop: "16px",
                 fontSize: "11px",
-                color: "#7B857E",
+                color: "#556057",
                 lineHeight: "1.5",
               }}
             >
               🔒 Settled securely via SkipCash Qatar under Qatar Central Bank standards.
               <div style={{ marginTop: "6px" }}>
-                <Link to="/book" style={{ color: "#9E7E2E", textDecoration: "none" }}>
+                <Link to="/book" style={{ color: "#7C5F1E", textDecoration: "none" }}>
                   &larr; Return to Consultations & Services
                 </Link>
               </div>

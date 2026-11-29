@@ -13,7 +13,7 @@
     --popover-foreground: 0 0% 4%;
     --primary: 130 20% 30%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 127 18% 51%;
+    --secondary: 130 20% 25%;
     --secondary-foreground: 0 0% 100%;
     --muted: 40 25% 91%;
     --muted-foreground: 128 15% 42%;
@@ -59,7 +59,7 @@
     --brand-sage-pale: #B8D0BC;
     --brand-gold: #C9A84C;
     --brand-gold-light: #DFC07A;
-    --brand-gold-dark: #9E7E2E;
+    --brand-gold-dark: #7C5F1E;
     --brand-cream: #FAF7F2;
     --brand-cream-mid: #F5F0E8;
     --brand-cream-warm: #EAE3D6;
@@ -89,7 +89,7 @@
     --color-text-primary-light: #141F15;
     --color-text-secondary-light: #243828;
     --color-text-muted-light: #3D6B44;
-    --color-text-accent-light: #9E7E2E;
+    --color-text-accent-light: #7C5F1E;
 
     /* Border Radius */
     --radius: 0.5rem;

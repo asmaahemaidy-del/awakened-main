@@ -218,7 +218,7 @@ function RetreatEnquiryModal({ retreatEn, retreatAr, onClose }) {
                   fontSize: "0.65rem",
                   letterSpacing: "0.25em",
                   textTransform: "uppercase",
-                  color: "var(--brand-sage-mid)",
+                  color: "var(--brand-sage)",
                   marginBottom: 4,
                 }}
               >
@@ -237,8 +237,9 @@ function RetreatEnquiryModal({ retreatEn, retreatAr, onClose }) {
             </div>
             <button
               onClick={onClose}
+              aria-label={t("Close", "إغلاق")}
               style={{
-                color: "var(--brand-sage-mid)",
+                color: "var(--brand-sage)",
                 background: "none",
                 border: "none",
                 cursor: "pointer",
@@ -275,7 +276,7 @@ function RetreatEnquiryModal({ retreatEn, retreatAr, onClose }) {
                 style={{
                   fontFamily: fontBody,
                   fontSize: "0.88rem",
-                  color: "var(--brand-sage-mid)",
+                  color: "var(--brand-forest-mid)",
                   lineHeight: 1.7,
                 }}
               >
@@ -1054,14 +1055,15 @@ export function HomePage() {
                   }}
                 >
                   <span
+                    aria-hidden="true"
                     style={{
                       fontFamily: fontHead,
                       fontSize: "3.5rem",
-                      color: "var(--brand-gold)",
+                      color: "var(--brand-gold-dark)",
                       lineHeight: 0.8,
                       fontStyle: "italic",
                       display: "block",
-                      opacity: 0.6,
+                      opacity: 0.8,
                     }}
                   >
                     "
@@ -1118,14 +1120,15 @@ export function HomePage() {
                   }}
                 >
                   <span
+                    aria-hidden="true"
                     style={{
                       fontFamily: fontHead,
                       fontSize: "3.5rem",
-                      color: "var(--brand-gold)",
+                      color: "var(--brand-gold-dark)",
                       lineHeight: 0.8,
                       fontStyle: "italic",
                       display: "block",
-                      opacity: 0.6,
+                      opacity: 0.8,
                     }}
                   >
                     "
@@ -1182,14 +1185,15 @@ export function HomePage() {
                   }}
                 >
                   <span
+                    aria-hidden="true"
                     style={{
                       fontFamily: fontHead,
                       fontSize: "3.5rem",
-                      color: "var(--brand-gold)",
+                      color: "var(--brand-gold-dark)",
                       lineHeight: 0.8,
                       fontStyle: "italic",
                       display: "block",
-                      opacity: 0.6,
+                      opacity: 0.8,
                     }}
                   >
                     "
@@ -2016,7 +2020,7 @@ export function HomePage() {
                             fontSize: isAr ? "0.82rem" : "0.65rem",
                             letterSpacing: isAr ? 0 : "0.15em",
                             textTransform: isAr ? "none" : "uppercase",
-                            color: "var(--brand-sage-mid)",
+                            color: "var(--brand-sage-light)",
                             textDecoration: "none",
                             textAlign: "center",
                           }}
@@ -2142,7 +2146,7 @@ export function HomePage() {
                       fontSize: isAr ? "0.78rem" : "0.65rem",
                       letterSpacing: isAr ? 0 : "0.18em",
                       textTransform: isAr ? "none" : "uppercase",
-                      color: "var(--brand-sage-mid)",
+                      color: "var(--brand-sage)",
                       fontWeight: isAr ? 500 : 400,
                     }}
                   >

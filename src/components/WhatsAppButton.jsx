@@ -354,7 +354,7 @@ export function WhatsAppButton() {
               style={{
                 margin: "10px 0 0 0",
                 fontSize: "0.68rem",
-                color: "#5A6B5C",
+                color: "var(--brand-sage-pale)",
                 textAlign: "center",
               }}
             >

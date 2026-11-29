@@ -148,7 +148,7 @@ export function CheckoutSuccessPage() {
             className="text-xs tracking-[0.25em] uppercase mb-3 font-semibold"
             style={{
               fontFamily: fontBody,
-              color: "#9E7E2E",
+              color: "#7C5F1E",
             }}
           >
             {t("Payment Confirmed & Verified", "تم تأكيد واعتماد الدفع")}
@@ -198,7 +198,7 @@ export function CheckoutSuccessPage() {
                 className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5"
                 style={{ background: "#FAF7F2", border: "1px solid #C9A84C" }}
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9E7E2E" strokeWidth="2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7C5F1E" strokeWidth="2">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                   <polyline points="22,6 12,13 2,6" />
                 </svg>
@@ -259,7 +259,7 @@ export function CheckoutSuccessPage() {
                   fontFamily: fontBody,
                   background: "#141F15",
                   color: "#FAF7F2",
-                  border: "1px solid #9E7E2E",
+                  border: "1px solid #7C5F1E",
                 }}
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

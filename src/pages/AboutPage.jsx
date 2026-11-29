@@ -163,7 +163,7 @@ export function AboutPage() {
                   <span
                     style={{
                       whiteSpace: "pre-line",
-                      color: "var(--brand-sage-mid)",
+                      color: "var(--brand-sage)",
                     }}
                   >
                     {about.hero.headingLine2.en}
@@ -213,7 +213,7 @@ export function AboutPage() {
                 className="inline-flex items-center justify-center text-center px-10 py-4 transition-all duration-500"
                 style={{
                   fontFamily: fontBody,
-                  color: "var(--brand-sage-mid)",
+                  color: "var(--brand-sage)",
                   background: "transparent",
                   border: "1px solid var(--brand-sage-mid)",
                 }}
@@ -407,7 +407,7 @@ export function AboutPage() {
                 className="text-xs tracking-[0.3em] uppercase mb-1"
                 style={{
                   fontFamily: fontBody,
-                  color: "var(--brand-sage-mid)",
+                  color: "var(--brand-sage)",
                 }}
               >
                 {t(about.solution.eyebrow.en, about.solution.eyebrow.ar)}
@@ -439,7 +439,7 @@ export function AboutPage() {
                     <span
                       style={{
                         whiteSpace: "pre-line",
-                        color: "var(--brand-sage-mid)",
+                        color: "var(--brand-sage)",
                       }}
                     >
                       {about.solution.headingLine2.en}
@@ -671,7 +671,7 @@ export function AboutPage() {
               className="text-xs tracking-[0.3em] uppercase mb-1"
               style={{
                 fontFamily: fontBody,
-                color: "var(--brand-sage-mid)",
+                color: "var(--brand-sage)",
               }}
             >
               {t(about.standards.eyebrow.en, about.standards.eyebrow.ar)}
@@ -703,7 +703,7 @@ export function AboutPage() {
                   <span
                     style={{
                       whiteSpace: "pre-line",
-                      color: "var(--brand-sage-mid)",
+                      color: "var(--brand-sage)",
                     }}
                   >
                     {about.standards.headingLine2.en}
@@ -743,7 +743,7 @@ export function AboutPage() {
                 className="text-xs tracking-[0.3em] uppercase mb-1"
                 style={{
                   fontFamily: fontBody,
-                  color: "var(--brand-sage-mid)",
+                  color: "var(--brand-sage)",
                 }}
               >
                 {t(about.beliefs.eyebrow.en, about.beliefs.eyebrow.ar)}
@@ -775,7 +775,7 @@ export function AboutPage() {
                     <span
                       style={{
                         whiteSpace: "pre-line",
-                        color: "var(--brand-sage-mid)",
+                        color: "var(--brand-sage)",
                       }}
                     >
                       {about.beliefs.headingLine2.en}
@@ -824,7 +824,7 @@ export function AboutPage() {
               className="text-xs tracking-[0.3em] uppercase mb-1"
               style={{
                 fontFamily: fontBody,
-                color: "var(--brand-sage-mid)",
+                color: "var(--brand-sage)",
               }}
             >
               {t(about.values.eyebrow.en, about.values.eyebrow.ar)}
@@ -924,7 +924,7 @@ export function AboutPage() {
               className="text-xs tracking-[0.3em] uppercase mb-8"
               style={{
                 fontFamily: fontBody,
-                color: "var(--brand-sage-mid)",
+                color: "var(--brand-sage)",
               }}
             >
               {t(about.philosophy.eyebrow.en, about.philosophy.eyebrow.ar)}
@@ -967,7 +967,7 @@ export function AboutPage() {
               className="text-xs tracking-[0.3em] uppercase mb-1"
               style={{
                 fontFamily: fontBody,
-                color: "var(--brand-sage-mid)",
+                color: "var(--brand-sage)",
               }}
             >
               {t(about.privacy.eyebrow.en, about.privacy.eyebrow.ar)}
@@ -998,7 +998,7 @@ export function AboutPage() {
                   <span
                     style={{
                       whiteSpace: "pre-line",
-                      color: "var(--brand-sage-mid)",
+                      color: "var(--brand-sage)",
                     }}
                   >
                     {about.privacy.headingLine2.en}

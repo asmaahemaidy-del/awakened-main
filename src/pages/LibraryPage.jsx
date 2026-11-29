@@ -253,8 +253,8 @@ export function LibraryPage() {
                         style={{
                           display: "inline-block",
                           background: "#FAF7F2",
-                          border: "1px solid #C9A84C",
-                          color: "#9E7E2E",
+                          border: "1px solid #7C5F1E",
+                          color: "#7C5F1E",
                           fontSize: "0.72rem",
                           fontWeight: 700,
                           letterSpacing: "0.14em",
@@ -271,12 +271,12 @@ export function LibraryPage() {
                           display: "inline-flex",
                           alignItems: "center",
                           background: "#FAF7F2",
-                          border: doc.isPaid ? "1px solid #C9A84C" : "1px solid #D9CBBA",
+                          border: doc.isPaid ? "1px solid #7C5F1E" : "1px solid #D9CBBA",
                           padding: "4px 12px",
                           borderRadius: "16px",
                           fontSize: "0.82rem",
                           fontWeight: 700,
-                          color: doc.isPaid ? "#9E7E2E" : "#5C8A62",
+                          color: doc.isPaid ? "#7C5F1E" : "#3D6B44",
                         }}
                       >
                         {doc.price}
@@ -296,11 +296,11 @@ export function LibraryPage() {
                       {doc.title}
                     </h2>
 
-                    <p style={{ fontSize: "0.85rem", color: "#8B958D", margin: "0 0 16px", fontWeight: 500 }}>
+                    <p style={{ fontSize: "0.85rem", color: "#556057", margin: "0 0 16px", fontWeight: 500 }}>
                       {doc.subtitle}
                     </p>
 
-                    <p style={{ fontSize: "0.92rem", color: "#555E57", lineHeight: "1.7", margin: "0 0 22px" }}>
+                    <p style={{ fontSize: "0.92rem", color: "#243828", lineHeight: "1.7", margin: "0 0 22px" }}>
                       {doc.description}
                     </p>
 
@@ -308,7 +308,7 @@ export function LibraryPage() {
                       <div
                         style={{
                           background: "#FAF7F2",
-                          border: "1px solid #C9A84C",
+                          border: "1px solid #7C5F1E",
                           borderRadius: "8px",
                           padding: "12px 16px",
                           marginBottom: "16px",
@@ -320,7 +320,7 @@ export function LibraryPage() {
                         }}
                       >
                         <span style={{ fontWeight: 600 }}>{t("Price:", "السعر:")}</span>
-                        <strong style={{ fontSize: "1.08rem", color: "#9E7E2E", fontFamily: isAr ? "var(--font-arabic)" : "var(--font-sans)" }}>
+                        <strong style={{ fontSize: "1.08rem", color: "#7C5F1E", fontFamily: isAr ? "var(--font-arabic)" : "var(--font-sans)" }}>
                           {doc.priceFull}
                         </strong>
                       </div>
@@ -341,7 +341,7 @@ export function LibraryPage() {
                       <strong>{t("Format:", "الصيغة:")}</strong> {doc.format}
                     </div>
 
-                    <div style={{ fontSize: "0.78rem", color: "#8B958D" }}>
+                    <div style={{ fontSize: "0.78rem", color: "#556057" }}>
                       {t("File Size:", "حجم الملف:")} <strong>{doc.size}</strong> • {t("Format: Adobe PDF", "الصيغة: Adobe PDF")}
                     </div>
                   </div>

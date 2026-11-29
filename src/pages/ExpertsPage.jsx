@@ -485,7 +485,7 @@ export function ExpertsPage() {
                 className="text-xs tracking-[0.3em] uppercase mb-5"
                 style={{
                   fontFamily: fontBody,
-                  color: "var(--brand-sage-mid)",
+                  color: "var(--brand-sage)",
                 }}
               >
                 {t("Our Team", "فريقنا")}
@@ -506,7 +506,7 @@ export function ExpertsPage() {
                     <span
                       style={{
                         fontStyle: "italic",
-                        color: "var(--brand-sage-mid)",
+                        color: "var(--brand-sage)",
                       }}
                     >
                       Advisors

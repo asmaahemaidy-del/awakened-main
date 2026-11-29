@@ -67,7 +67,7 @@ export function PaymentResultPage() {
           style={{
             height: "6px",
             background: isSuccess
-              ? "linear-gradient(90deg, #9E7E2E 0%, #C9A84C 50%, #4A7A50 100%)"
+              ? "linear-gradient(90deg, #7C5F1E 0%, #C9A84C 50%, #4A7A50 100%)"
               : "linear-gradient(90deg, #C53030 0%, #E53E3E 100%)",
           }}
         />
@@ -145,7 +145,7 @@ export function PaymentResultPage() {
                       fontSize: "13px",
                     }}
                   >
-                    <span style={{ color: "#7B857E" }}>Transaction ID:</span>
+                    <span style={{ color: "#556057" }}>Transaction ID:</span>
                     <strong style={{ fontFamily: "monospace", color: "#141F15" }}>{transId}</strong>
                   </div>
                 )}
@@ -158,7 +158,7 @@ export function PaymentResultPage() {
                       fontSize: "13px",
                     }}
                   >
-                    <span style={{ color: "#7B857E" }}>Payment ID:</span>
+                    <span style={{ color: "#556057" }}>Payment ID:</span>
                     <span style={{ fontFamily: "monospace", color: "#555" }}>{id}</span>
                   </div>
                 )}
@@ -171,7 +171,7 @@ export function PaymentResultPage() {
                     paddingTop: "8px",
                   }}
                 >
-                  <span style={{ color: "#7B857E" }}>Status:</span>
+                  <span style={{ color: "#556057" }}>Status:</span>
                   <span style={{ color: "#1F4225", fontWeight: 700 }}>PAID (Status 2)</span>
                 </div>
               </div>
@@ -216,7 +216,7 @@ export function PaymentResultPage() {
                     display: "block",
                     padding: "12px 24px",
                     backgroundColor: "transparent",
-                    color: "#9E7E2E",
+                    color: "#7C5F1E",
                     borderRadius: "6px",
                     border: "1px solid #D9CBBA",
                     fontSize: "13px",
@@ -314,12 +314,12 @@ export function PaymentResultPage() {
                       fontSize: "13px",
                     }}
                   >
-                    <span style={{ color: "#7B857E" }}>Transaction Reference:</span>
+                    <span style={{ color: "#556057" }}>Transaction Reference:</span>
                     <strong style={{ fontFamily: "monospace", color: "#141F15" }}>{transId}</strong>
                   </div>
                 )}
                 <div style={{ display: "flex", justifyContent: "space-between", fontSize: "13px" }}>
-                  <span style={{ color: "#7B857E" }}>Status Code:</span>
+                  <span style={{ color: "#556057" }}>Status Code:</span>
                   <span style={{ color: "#C53030", fontWeight: 600 }}>
                     {getStatusLabel(statusId)} (Status {statusId || "N/A"})
                   </span>
@@ -353,7 +353,7 @@ export function PaymentResultPage() {
                     display: "block",
                     padding: "12px 24px",
                     backgroundColor: "transparent",
-                    color: "#7B857E",
+                    color: "#556057",
                     fontSize: "13px",
                     textDecoration: "none",
                   }}

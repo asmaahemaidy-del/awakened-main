@@ -335,7 +335,7 @@ export function Footer() {
           style={{
             fontFamily: fBody,
             fontSize: ar ? "0.75rem" : "0.68rem",
-            color: "rgba(184,208,188,0.5)",
+            color: "rgba(184,208,188,0.88)",
             lineHeight: ar ? 2 : 1.75,
             textAlign: "center",
           }}
@@ -361,27 +361,27 @@ export function Footer() {
       >
         <Link
           to="/privacy"
-          style={{ fontFamily: fBody, fontSize: "0.72rem", color: "rgba(184,208,188,0.6)", textDecoration: "none" }}
-          onMouseEnter={(e) => (e.currentTarget.style.color = "rgba(184,208,188,0.9)")}
-          onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(184,208,188,0.6)")}
+          style={{ fontFamily: fBody, fontSize: "0.72rem", color: "rgba(184,208,188,0.92)", textDecoration: "none" }}
+          onMouseEnter={(e) => (e.currentTarget.style.color = "#FFFFFF")}
+          onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(184,208,188,0.92)")}
         >
           {t("Privacy Policy", "سياسة الخصوصية")}
         </Link>
-        <span style={{ color: "rgba(184,208,188,0.3)" }}>·</span>
+        <span aria-hidden="true" style={{ color: "rgba(184,208,188,0.6)" }}>·</span>
         <Link
           to="/terms"
-          style={{ fontFamily: fBody, fontSize: "0.72rem", color: "rgba(184,208,188,0.6)", textDecoration: "none" }}
-          onMouseEnter={(e) => (e.currentTarget.style.color = "rgba(184,208,188,0.9)")}
-          onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(184,208,188,0.6)")}
+          style={{ fontFamily: fBody, fontSize: "0.72rem", color: "rgba(184,208,188,0.92)", textDecoration: "none" }}
+          onMouseEnter={(e) => (e.currentTarget.style.color = "#FFFFFF")}
+          onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(184,208,188,0.92)")}
         >
           {t("Terms of Service", "شروط الخدمة")}
         </Link>
-        <span style={{ color: "rgba(184,208,188,0.3)" }}>·</span>
+        <span aria-hidden="true" style={{ color: "rgba(184,208,188,0.6)" }}>·</span>
         <Link
           to="/refund-policy"
-          style={{ fontFamily: fBody, fontSize: "0.72rem", color: "rgba(184,208,188,0.6)", textDecoration: "none" }}
-          onMouseEnter={(e) => (e.currentTarget.style.color = "rgba(184,208,188,0.9)")}
-          onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(184,208,188,0.6)")}
+          style={{ fontFamily: fBody, fontSize: "0.72rem", color: "rgba(184,208,188,0.92)", textDecoration: "none" }}
+          onMouseEnter={(e) => (e.currentTarget.style.color = "#FFFFFF")}
+          onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(184,208,188,0.92)")}
         >
           {t("Refund Policy", "سياسة الاسترداد")}
         </Link>
@@ -403,12 +403,12 @@ export function Footer() {
           direction: ar ? "rtl" : "ltr",
         }}
       >
-        <p style={{ fontFamily: fBody, fontSize: ar ? "0.75rem" : "0.68rem", color: "rgba(184,208,188,0.5)", margin: 0 }}>
+        <p style={{ fontFamily: fBody, fontSize: ar ? "0.75rem" : "0.68rem", color: "rgba(184,208,188,0.88)", margin: 0 }}>
           {"© "}{year}{" Awakened · أوايكند — "}{t("All rights reserved", "جميع الحقوق محفوظة")}
         </p>
         <span
           dir="ltr"
-          style={{ fontFamily: fBody, fontSize: "0.68rem", letterSpacing: "0.06em", color: "rgba(184,208,188,0.4)", direction: "ltr" }}
+          style={{ fontFamily: fBody, fontSize: "0.68rem", letterSpacing: "0.06em", color: "rgba(184,208,188,0.82)", direction: "ltr" }}
         >
           CR 241070 · Doha, Qatar
         </span>

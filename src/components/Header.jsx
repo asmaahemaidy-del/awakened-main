@@ -18,7 +18,7 @@ function LangSwitcher({ dark = true }) {
   };
   const activeColor = dark ? "#C9A84C" : "#1A2B1C";
   const inactiveColor = dark ? "var(--brand-sage-pale)" : "#3D5C42";
-  const dividerColor = dark ? "var(--brand-sage-mid)" : "#8A8070";
+  const dividerColor = dark ? "var(--brand-sage-light)" : "#3D5C42";
   return (
     <div
       className="flex items-center gap-0"
