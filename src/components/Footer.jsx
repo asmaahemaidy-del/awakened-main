@@ -193,6 +193,7 @@ export function Footer() {
                 style={{
                   height: 72,
                   width: "auto",
+                  aspectRatio: "108 / 72",
                   objectFit: "contain",
                   filter: "drop-shadow(0 0 10px rgba(201,168,76,0.25))",
                 }}

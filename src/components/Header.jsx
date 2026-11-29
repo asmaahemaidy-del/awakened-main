@@ -297,6 +297,7 @@ export function Header() {
                 style={{
                   height: 48,
                   width: "auto",
+                  aspectRatio: "72 / 48",
                   objectFit: "contain",
                   filter:
                     "brightness(0) invert(1) sepia(1) saturate(2) hue-rotate(5deg) brightness(1.1)",
@@ -694,6 +695,7 @@ export function Header() {
                     style={{
                       height: 42,
                       width: "auto",
+                      aspectRatio: "63 / 42",
                       objectFit: "contain",
                       filter:
                         "brightness(0) invert(1) sepia(1) saturate(2) hue-rotate(5deg) brightness(1.1)",
@@ -723,6 +725,7 @@ export function Header() {
                     style={{
                       height: 42,
                       width: "auto",
+                      aspectRatio: "63 / 42",
                       objectFit: "contain",
                       filter:
                         "brightness(0) invert(1) sepia(1) saturate(2) hue-rotate(5deg) brightness(1.1)",

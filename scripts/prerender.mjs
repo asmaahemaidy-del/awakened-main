@@ -16,12 +16,24 @@ const template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
 if (!template.includes("<!--app-head-->") || !template.includes("<!--app-html-->"))
   throw new Error("index.html is missing the <!--app-head--> / <!--app-html--> placeholders");
 
+// Inline stylesheet directly into HTML to eliminate render-blocking CSS requests
+let inlinedTemplate = template;
+const cssLinkMatch = template.match(/<link\s+rel="stylesheet"\s+crossorigin\s+href="(\/assets\/[^"]+\.css)">/i);
+if (cssLinkMatch) {
+  const cssRelPath = cssLinkMatch[1].replace(/^\//, "");
+  const cssFullPath = path.join(dist, cssRelPath);
+  if (fs.existsSync(cssFullPath)) {
+    const cssContent = fs.readFileSync(cssFullPath, "utf8");
+    inlinedTemplate = template.replace(cssLinkMatch[0], `<style>${cssContent}</style>`);
+  }
+}
+
 const page = (head, html) => {
   // React emits resource hints (image preloads) ahead of the markup; they belong in <head>.
   const hints = html.match(/^(?:<link [^>]*\/>)+/)?.[0] ?? "";
   const body = html.slice(hints.length);
   const headTags = [head, ...(hints.match(/<link [^>]*\/>/g) ?? [])].filter(Boolean).join("\n    ");
-  return template.replace("<!--app-head-->", headTags).replace("<!--app-html-->", body);
+  return inlinedTemplate.replace("<!--app-head-->", headTags).replace("<!--app-html-->", body);
 };
 const write = (file, content) => {
   const out = path.join(dist, file);

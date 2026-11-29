@@ -659,19 +659,7 @@ export function HomePage() {
               textAlign: "center",
             }}
           >
-            <motion.div
-              initial={{
-                opacity: 0,
-                y: -10,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-              }}
-              transition={{
-                duration: 1,
-                ease: "easeOut",
-              }}
+            <div
               style={{
                 marginBottom: 48,
               }}
@@ -689,13 +677,14 @@ export function HomePage() {
                   height: 380,
                   width: "auto",
                   maxWidth: "90vw",
+                  aspectRatio: "570 / 380",
                   objectFit: "contain",
                   margin: "0 auto",
                   display: "block",
                   filter: "drop-shadow(0 0 24px var(--brand-gold-border))",
                 }}
               />
-            </motion.div>
+            </div>
             <motion.p
               initial={{
                 opacity: 0,
