@@ -783,7 +783,7 @@ export function HomePage() {
               }}
             >
               <Link
-                to="/contact?interest=discovery"
+                to="/book"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -801,7 +801,7 @@ export function HomePage() {
                 onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.88")}
                 onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
               >
-                {t("Book a Free Discovery Call", "احجز مكالمة اكتشاف مجانية")}
+                {t("Book", "احجز")}
               </Link>
               <Link
                 to="/services"
@@ -2508,7 +2508,7 @@ export function HomePage() {
                 )}
               </p>
               <Link
-                to="/book"
+                to="/contact?interest=discovery"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -2526,7 +2526,7 @@ export function HomePage() {
                 onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.88")}
                 onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
               >
-                {t("Book", "احجز")}
+                {t("Book a Free Discovery Call", "احجز مكالمة اكتشاف مجانية")}
               </Link>
             </Reveal>
           </div>
