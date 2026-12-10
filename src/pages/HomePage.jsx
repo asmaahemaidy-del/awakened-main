@@ -890,8 +890,8 @@ export function HomePage() {
             >
               {[
                 {
-                  metricEn: "Max 8",
-                  metricAr: "حد أقصى ٨",
+                  metricEn: "8–12 Max",
+                  metricAr: "٨–١٢ بحد أقصى",
                   labelEn: "Participants Per Retreat",
                   labelAr: "مشاركين في كل رحلة",
                   subEn: "Intimate, uncrowded, curated settings",
