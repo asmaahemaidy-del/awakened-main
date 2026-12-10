@@ -1014,14 +1014,14 @@ const pages = {
         en: {
           name: '"Stillness in Motion" Weekend Retreat',
           location: "Qatar",
-          date: "November 2026",
+          date: "22–23 January 2027",
           spots: "Max 8 participants",
           desc: "Two days of guided stillness, movement, and reflection. A rare chance to step away from the pace of daily life and return with clarity.",
         },
         ar: {
           name: 'رحلة نهاية الأسبوع للعافية والرفاهية "السكون في الحركة"',
           location: "قطر",
-          date: "نوفمبر 2026",
+          date: "٢٢–٢٣ يناير ٢٠٢٧",
           spots: "بحد أقصى 8 مشاركين",
           desc: "يومان من السكون الموجَّه والحركة والتأمل. فرصة نادرة للابتعاد عن إيقاع الحياة اليومية والعودة بوضوح.",
         },

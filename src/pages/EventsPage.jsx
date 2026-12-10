@@ -26,8 +26,8 @@ const events = [
   },
   {
     skuId: "019dce11-33ea-74f8-938f-5c60c3ac7dee",
-    month: "January",
-    monthAr: "يناير",
+    month: "22–23 January",
+    monthAr: "٢٢–٢٣ يناير",
     year: "2027",
     type: "Weekend Retreat",
     typeAr: "رحلة نهاية الأسبوع للعافية والرفاهية",
@@ -434,7 +434,7 @@ export function EventsPage() {
                 >
                   <div className="p-8 md:p-10 grid grid-cols-1 md:grid-cols-4 gap-6 items-start">
                     <div
-                      className="flex flex-col items-center justify-center text-center py-4 rounded-xl"
+                      className="flex flex-col items-center justify-center text-center py-4 px-3 rounded-xl"
                       style={{
                         background: dark ? "rgba(107,153,112,0.15)" : "#F0EBE3",
                       }}
