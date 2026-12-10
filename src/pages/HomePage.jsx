@@ -783,7 +783,7 @@ export function HomePage() {
               }}
             >
               <Link
-                to="/contact"
+                to="/contact?interest=discovery"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -804,7 +804,7 @@ export function HomePage() {
                 {t("Book a Free Discovery Call", "احجز مكالمة اكتشاف مجانية")}
               </Link>
               <Link
-                to="/retreats"
+                to="/services"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -827,7 +827,7 @@ export function HomePage() {
                   e.currentTarget.style.color = "var(--brand-sage-pale)";
                 }}
               >
-                {t("Explore Our Retreats", "استكشف رحلات العافية والرفاهية")}
+                {t("Explore Our Services", "استكشف خدماتنا")}
               </Link>
             </motion.div>
             <motion.div
@@ -2508,7 +2508,7 @@ export function HomePage() {
                 )}
               </p>
               <Link
-                to="/contact"
+                to="/book"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -2526,7 +2526,7 @@ export function HomePage() {
                 onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.88")}
                 onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
               >
-                {t("Book Primary Session", "احجز الجلسة الأولى")}
+                {t("Book", "احجز")}
               </Link>
             </Reveal>
           </div>
