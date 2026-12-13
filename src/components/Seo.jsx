@@ -12,7 +12,9 @@ import {
 export const SeoContext = createContext(null);
 
 export function buildHead({ title, description, path, noindex = false, jsonLd, type = "website" }) {
-  const url = path === "/" ? SITE_URL : `${SITE_URL}${path}`;
+  const rawPath = typeof path === "string" && path.trim() ? path.trim() : "/";
+  const normalizedPath = rawPath === "/" ? "/" : `/${rawPath.replace(/^\/+|\/+$/g, "")}`;
+  const url = normalizedPath === "/" ? `${SITE_URL}/` : `${SITE_URL}${normalizedPath}`;
   const t = title || DEFAULT_TITLE;
   const d = description || DEFAULT_DESCRIPTION;
   return {

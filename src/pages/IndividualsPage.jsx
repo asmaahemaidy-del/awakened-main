@@ -3,6 +3,7 @@ import { useRef } from "react";
 import { Link } from "react-router";
 import { individuals } from "../content/pages";
 import { Seo } from "../components/Seo";
+import { SITE_URL } from "../lib/site";
 import { useLanguage } from "../i18n/LanguageContext";
 import { LeafSilhouette } from "../components/LeafSilhouette";
 
@@ -62,7 +63,7 @@ export function IndividualsPage() {
           name: "How Awakened Works — Individual Coaching Process",
           description:
             "The five-step process Awakened uses to support individuals through whole-person coaching and lifestyle advisory.",
-          url: "https://www.gotawakened.com/individuals",
+          url: `${SITE_URL}/individuals`,
           step: [
             {
               "@type": "HowToStep",

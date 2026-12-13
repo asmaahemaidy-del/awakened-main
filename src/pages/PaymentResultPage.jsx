@@ -1,4 +1,5 @@
 import { useSearchParams, Link } from "react-router";
+import { Seo } from "../components/Seo";
 
 /**
  * PaymentResultPage
@@ -51,6 +52,7 @@ export function PaymentResultPage() {
         fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
       }}
     >
+      <Seo path="/payment/result" noindex title="Payment Result — Awakened" />
       <div
         style={{
           maxWidth: "580px",

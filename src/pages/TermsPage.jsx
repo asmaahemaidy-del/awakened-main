@@ -35,6 +35,7 @@ export function TermsPage() {
   return (
     <>
       <Seo
+        path="/terms"
         title="Terms of Service"
         titleAr="شروط الخدمة"
         description="Terms of service governing individual coaching, wellbeing advisory, retreats, corporate services, fixed QAR & USD pricing, and payments for Awakened for Consultations and Reservations."

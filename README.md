@@ -41,7 +41,7 @@ npm run preview  # serve dist/ locally (no clean URLs; use `vercel dev` for exac
 
 ## SEO notes
 
-- Canonical domain is `https://www.gotawakened.com` (`src/lib/site.js`); the bare `gotawakened.com` redirects to it (set in Vercel → Domains).
+- Canonical domain is `https://gotawakened.com` (`src/lib/site.js`); `www.gotawakened.com` redirects permanently to it (set in `vercel.json` and Vercel → Domains).
 - `/checkout/*` pages are `noindex` and rendered client-side only (they depend on the query string).
 - Unknown URLs get `404.html` with a real 404 status.
 - Language is switched in the browser on the same URL, so there are no separate `/ar` URLs;

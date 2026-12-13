@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { SkipCashCheckoutButton } from "../components/SkipCashCheckoutButton";
 import { PhoneInputWithCountry } from "../components/PhoneInputWithCountry";
+import { Seo } from "../components/Seo";
 
 export function CheckoutPage() {
   const [searchParams] = useSearchParams();
@@ -29,6 +30,7 @@ export function CheckoutPage() {
         fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
       }}
     >
+      <Seo path="/checkout" noindex title="Checkout — Awakened" />
       <div
         style={{
           maxWidth: "560px",

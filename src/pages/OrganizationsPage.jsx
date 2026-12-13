@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import { Link } from "react-router";
 import { organizations } from "../content/pages";
 import { Seo } from "../components/Seo";
+import { SITE_URL } from "../lib/site";
 import { useLanguage } from "../i18n/LanguageContext";
 import { LeafSilhouette } from "../components/LeafSilhouette";
 import { PhoneInputWithCountry } from "../components/PhoneInputWithCountry";
@@ -82,10 +83,10 @@ export function OrganizationsPage() {
             provider: {
               "@type": "Organization",
               name: "Awakened",
-              url: "https://www.gotawakened.com",
+              url: `${SITE_URL}/`,
             },
             areaServed: "Qatar and worldwide",
-            url: "https://www.gotawakened.com/organizations",
+            url: `${SITE_URL}/organizations`,
           })),
         }}
       />

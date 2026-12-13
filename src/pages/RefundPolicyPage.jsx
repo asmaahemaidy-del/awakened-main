@@ -48,6 +48,7 @@ export function RefundPolicyPage() {
   return (
     <>
       <Seo
+        path="/refund-policy"
         title="Refund & Cancellation Policy"
         titleAr="سياسة الاسترداد والإلغاء"
         description="Refund and cancellation policies for Awakened retreats, sessions, and packages under Qatar Consumer Protection Law No. 8 of 2008."

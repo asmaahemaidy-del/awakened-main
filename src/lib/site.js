@@ -1,5 +1,5 @@
 // Site-wide constants used for SEO tags, the sitemap and structured data.
-export const SITE_URL = "https://www.gotawakened.com";
+export const SITE_URL = "https://gotawakened.com";
 export const SITE_NAME = "Awakened";
 export const DEFAULT_TITLE = "Awakened — Holistic Lifestyle Advisory | Global";
 export const DEFAULT_DESCRIPTION =

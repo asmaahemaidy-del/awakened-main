@@ -48,6 +48,7 @@ export function PrivacyPolicyPage() {
   return (
     <>
       <Seo
+        path="/privacy"
         title="Privacy & Data Protection Policy"
         titleAr="سياسة الخصوصية وحماية البيانات"
         description="How Awakened for Consultations and Reservations collects, uses, and protects your personal data in accordance with Qatar Law No. 13 of 2016."

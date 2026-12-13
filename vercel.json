@@ -6,6 +6,12 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.gotawakened.com" }],
+      "destination": "https://gotawakened.com/:path*",
+      "permanent": true
+    },
     { "source": "/reserve", "destination": "/events", "permanent": true },
     {
       "source": "/whatsapp",
