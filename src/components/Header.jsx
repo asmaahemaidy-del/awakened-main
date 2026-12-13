@@ -283,24 +283,22 @@ export function Header() {
               aria-label="Awakened — Home"
               style={{
                 flexShrink: 0,
-                width: 140,
               }}
             >
               <img
-                src="/images/logo-160.webp"
-                srcSet="/images/logo-160.webp 160w, /images/logo-320.webp 320w"
-                sizes="52px"
-                width={52}
-                height={48}
+                src="/images/logo-header-320.webp"
+                srcSet="/images/logo-header-320.webp 320w, /images/logo-header-640.webp 640w"
+                sizes="146px"
+                width={146}
+                height={46}
                 decoding="async"
                 alt="Awakened for Consultations and Reservations"
                 style={{
-                  height: 48,
+                  height: 46,
                   width: "auto",
-                  aspectRatio: "1024 / 944",
+                  aspectRatio: "1024 / 323",
                   objectFit: "contain",
-                  filter:
-                    "brightness(0) invert(1) sepia(1) saturate(2) hue-rotate(5deg) brightness(1.1)",
+                  filter: "drop-shadow(0 0 10px rgba(201,168,76,0.22))",
                   transition: "filter 0.5s ease",
                 }}
               />
@@ -685,20 +683,19 @@ export function Header() {
                   }}
                 >
                   <img
-                    src="/images/logo-160.webp"
-                    srcSet="/images/logo-160.webp 160w, /images/logo-320.webp 320w"
-                    sizes="46px"
-                    width={46}
-                    height={42}
+                    src="/images/logo-header-320.webp"
+                    srcSet="/images/logo-header-320.webp 320w, /images/logo-header-640.webp 640w"
+                    sizes="127px"
+                    width={127}
+                    height={40}
                     decoding="async"
                     alt="Awakened for Consultations and Reservations"
                     style={{
-                      height: 42,
+                      height: 40,
                       width: "auto",
-                      aspectRatio: "1024 / 944",
+                      aspectRatio: "1024 / 323",
                       objectFit: "contain",
-                      filter:
-                        "brightness(0) invert(1) sepia(1) saturate(2) hue-rotate(5deg) brightness(1.1)",
+                      filter: "drop-shadow(0 0 10px rgba(201,168,76,0.22))",
                       transition: "filter 0.5s ease",
                     }}
                   />
@@ -715,20 +712,19 @@ export function Header() {
                   }}
                 >
                   <img
-                    src="/images/logo-160.webp"
-                    srcSet="/images/logo-160.webp 160w, /images/logo-320.webp 320w"
-                    sizes="46px"
-                    width={46}
-                    height={42}
+                    src="/images/logo-header-320.webp"
+                    srcSet="/images/logo-header-320.webp 320w, /images/logo-header-640.webp 640w"
+                    sizes="127px"
+                    width={127}
+                    height={40}
                     decoding="async"
                     alt="Awakened for Consultations and Reservations"
                     style={{
-                      height: 42,
+                      height: 40,
                       width: "auto",
-                      aspectRatio: "1024 / 944",
+                      aspectRatio: "1024 / 323",
                       objectFit: "contain",
-                      filter:
-                        "brightness(0) invert(1) sepia(1) saturate(2) hue-rotate(5deg) brightness(1.1)",
+                      filter: "drop-shadow(0 0 10px rgba(201,168,76,0.22))",
                       transition: "filter 0.5s ease",
                     }}
                   />

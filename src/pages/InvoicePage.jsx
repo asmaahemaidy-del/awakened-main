@@ -197,8 +197,8 @@ export function InvoicePage() {
             >
               <div className="flex justify-center mb-4">
                 <img
-                  src="/images/logo-320.webp"
-                  srcSet="/images/logo-160.webp 160w, /images/logo-320.webp 320w, /images/logo-640.webp 640w, /images/logo-1024.webp 1024w"
+                  src="/images/logo-bilingual-320.webp"
+                  srcSet="/images/logo-bilingual-160.webp 160w, /images/logo-bilingual-320.webp 320w, /images/logo-bilingual-640.webp 640w, /images/logo-bilingual-1024.webp 1024w"
                   sizes="140px"
                   width={140}
                   height={129}

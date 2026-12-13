@@ -132,7 +132,7 @@ export function WhatsAppButton() {
                   }}
                 >
                   <img
-                    src="/images/logo-160.webp"
+                    src="/images/logo-bilingual-160.webp"
                     width={28}
                     height={26}
                     loading="lazy"

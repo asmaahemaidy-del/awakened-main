@@ -182,16 +182,16 @@ export function Footer() {
           <div style={{ textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
             <Link to="/" aria-label="Awakened — Home" style={{ display: "inline-block", marginBottom: 16 }}>
               <img
-                src="/images/logo-320.webp"
-                srcSet="/images/logo-160.webp 160w, /images/logo-320.webp 320w"
-                sizes="87px"
-                width={87}
-                height={80}
+                src="/images/logo-bilingual-320.webp"
+                srcSet="/images/logo-bilingual-160.webp 160w, /images/logo-bilingual-320.webp 320w"
+                sizes="96px"
+                width={96}
+                height={88}
                 loading="lazy"
                 decoding="async"
                 alt="Awakened for Consultations and Reservations"
                 style={{
-                  height: 80,
+                  height: 88,
                   width: "auto",
                   aspectRatio: "1024 / 944",
                   objectFit: "contain",
