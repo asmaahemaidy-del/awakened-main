@@ -54,6 +54,8 @@ export function OrganizationsPage() {
   const [enquiryForm, setEnquiryForm] = useState({
     name: "",
     email: "",
+    designation: "",
+    isOfficialRepresentative: false,
     phone: "",
     organisation: "",
     message: "",
@@ -650,6 +652,8 @@ export function OrganizationsPage() {
                 border: "1px solid color-mix(in srgb, var(--brand-gold) 28%, transparent)",
                 maxWidth: 520,
                 width: "100%",
+                maxHeight: "90vh",
+                overflowY: "auto",
                 padding: "48px 40px",
                 position: "relative",
                 direction: isAr ? "rtl" : "ltr",
@@ -767,6 +771,8 @@ export function OrganizationsPage() {
                             subject: "Corporate Programme Enquiry",
                             message: [
                               enquiryForm.message,
+                              enquiryForm.designation ? `Designation: ${enquiryForm.designation}` : null,
+                              `Official Representative: ${enquiryForm.isOfficialRepresentative ? "Yes" : "No"}`,
                               enquiryForm.organisation ? `Organisation: ${enquiryForm.organisation}` : null,
                             ].filter(Boolean).join("\n\n") || undefined,
                             source_page: "/organizations",
@@ -782,6 +788,15 @@ export function OrganizationsPage() {
                             ...enquiryForm,
                             interest: "Corporate Programme Enquiry",
                           }),
+                        });
+                        setEnquiryForm({
+                          name: "",
+                          email: "",
+                          designation: "",
+                          isOfficialRepresentative: false,
+                          phone: "",
+                          organisation: "",
+                          message: "",
                         });
                         setEnquirySubmitted(true);
                       } finally {
@@ -808,6 +823,21 @@ export function OrganizationsPage() {
                         required: true,
                       },
                       {
+                        key: "designation",
+                        label: t("Designation", "المسمى الوظيفي"),
+                        type: "text",
+                        required: false,
+                      },
+                      {
+                        key: "isOfficialRepresentative",
+                        label: t(
+                          "Are you representing your company officially?",
+                          "هل تمثل شركتك بشكل رسمي؟",
+                        ),
+                        type: "checkbox",
+                        required: false,
+                      },
+                      {
                         key: "phone",
                         label: t("Phone / WhatsApp", "الهاتف / واتساب"),
                         type: "tel",
@@ -819,81 +849,127 @@ export function OrganizationsPage() {
                         type: "text",
                         required: false,
                       },
-                    ].map((field) => (
-                      <div
-                        key={field.key}
-                        style={{
-                          display: "flex",
-                          flexDirection: "column",
-                          gap: 6,
-                        }}
-                      >
+                    ].map((field) =>
+                      field.type === "checkbox" ? (
                         <label
+                          key={field.key}
+                          htmlFor={`corporate-${field.key}`}
                           style={{
-                            fontFamily: fontBody,
-                            fontSize: "0.7rem",
-                            letterSpacing: isAr ? 0 : "0.12em",
-                            textTransform: isAr ? "none" : "uppercase",
-                            color: "var(--brand-sage-pale)",
+                            display: "flex",
+                            alignItems: "flex-start",
+                            gap: 10,
+                            cursor: "pointer",
+                            userSelect: "none",
+                            paddingTop: 2,
+                            paddingBottom: 2,
                           }}
                         >
-                          {field.label}
-                          {field.required && (
-                            <span
-                              style={{
-                                color: "var(--brand-gold)",
-                                marginInlineStart: 4,
-                              }}
-                            >
-                              *
-                            </span>
-                          )}
-                        </label>
-                        {field.key === "phone" ? (
-                          <PhoneInputWithCountry
-                            value={enquiryForm.phone}
-                            onChange={(val) =>
-                              setEnquiryForm((f) => ({
-                                ...f,
-                                phone: val,
-                              }))
-                            }
-                            variant="dark"
-                          />
-                        ) : (
                           <input
-                            type={field.type}
-                            required={field.required}
-                            value={enquiryForm[field.key]}
+                            id={`corporate-${field.key}`}
+                            type="checkbox"
+                            checked={Boolean(enquiryForm[field.key])}
                             onChange={(e) =>
                               setEnquiryForm((f) => ({
                                 ...f,
-                                [field.key]: e.target.value,
+                                [field.key]: e.target.checked,
                               }))
                             }
                             style={{
-                              background: "color-mix(in srgb, var(--brand-forest) 60%, transparent)",
-                              border:
-                                "1px solid color-mix(in srgb, var(--brand-gold) 25%, transparent)",
-                              padding: "10px 14px",
-                              fontFamily: fontBody,
-                              fontSize: "0.9rem",
-                              color: "var(--brand-cream)",
-                              outline: "none",
-                              transition: "border-color 0.3s",
-                            }}
-                            onFocus={(e) => {
-                              e.currentTarget.style.borderColor =
-                                "color-mix(in srgb, var(--brand-gold) 65%, transparent)";
-                            }}
-                            onBlur={(e) => {
-                              e.currentTarget.style.borderColor =
-                                "color-mix(in srgb, var(--brand-gold) 25%, transparent)";
+                              marginTop: 3,
+                              width: 16,
+                              height: 16,
+                              accentColor: "var(--brand-gold)",
+                              cursor: "pointer",
+                              flexShrink: 0,
                             }}
                           />
-                        )}
-                      </div>
-                    ))}
+                          <span
+                            style={{
+                              fontFamily: fontBody,
+                              fontSize: isAr ? "0.86rem" : "0.8rem",
+                              color: "var(--brand-sage-pale)",
+                              lineHeight: 1.5,
+                            }}
+                          >
+                            {field.label}
+                          </span>
+                        </label>
+                      ) : (
+                        <div
+                          key={field.key}
+                          style={{
+                            display: "flex",
+                            flexDirection: "column",
+                            gap: 6,
+                          }}
+                        >
+                          <label
+                            style={{
+                              fontFamily: fontBody,
+                              fontSize: "0.7rem",
+                              letterSpacing: isAr ? 0 : "0.12em",
+                              textTransform: isAr ? "none" : "uppercase",
+                              color: "var(--brand-sage-pale)",
+                            }}
+                          >
+                            {field.label}
+                            {field.required && (
+                              <span
+                                style={{
+                                  color: "var(--brand-gold)",
+                                  marginInlineStart: 4,
+                                }}
+                              >
+                                *
+                              </span>
+                            )}
+                          </label>
+                          {field.key === "phone" ? (
+                            <PhoneInputWithCountry
+                              value={enquiryForm.phone}
+                              onChange={(val) =>
+                                setEnquiryForm((f) => ({
+                                  ...f,
+                                  phone: val,
+                                }))
+                              }
+                              variant="dark"
+                            />
+                          ) : (
+                            <input
+                              type={field.type}
+                              required={field.required}
+                              value={enquiryForm[field.key]}
+                              onChange={(e) =>
+                                setEnquiryForm((f) => ({
+                                  ...f,
+                                  [field.key]: e.target.value,
+                                }))
+                              }
+                              style={{
+                                background: "color-mix(in srgb, var(--brand-forest) 60%, transparent)",
+                                border:
+                                  "1px solid color-mix(in srgb, var(--brand-gold) 25%, transparent)",
+                                padding: "10px 14px",
+                                fontFamily: fontBody,
+                                fontSize: "0.9rem",
+                                color: "var(--brand-cream)",
+                                outline: "none",
+                                transition: "border-color 0.3s",
+                              }}
+                              onFocus={(e) => {
+                                e.currentTarget.style.borderColor =
+                                  "color-mix(in srgb, var(--brand-gold) 65%, transparent)";
+                              }}
+                              onBlur={(e) => {
+                                e.currentTarget.style.borderColor =
+                                  "color-mix(in srgb, var(--brand-gold) 25%, transparent)";
+                              }}
+                            />
+                          )}
+                        </div>
+                      ),
+                    )}
                     <div
                       style={{
                         display: "flex",
