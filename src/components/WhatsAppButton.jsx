@@ -62,8 +62,8 @@ export function WhatsAppButton() {
     // 2. Open official WhatsApp Business chat (+974 7710 6177)
     // Personalized automatic greeting including topic and visiting number
     const greeting = isAr
-      ? `مرحباً أوايكند للاستشارات، أود الاستفسار بخصوص: ${selectedTopic}${name.trim() ? ` (الاسم: ${name.trim()})` : ""}${phone.trim() ? ` (الهاتف: ${phone.trim()})` : ""}`
-      : `Hello Awakened for Consultations, I would like to inquire regarding: ${selectedTopic}${name.trim() ? ` (Name: ${name.trim()})` : ""}${phone.trim() ? ` (Phone: ${phone.trim()})` : ""}`;
+      ? `مرحباً أوايكند للاستشارات والحجوزات، أود الاستفسار بخصوص: ${selectedTopic}${name.trim() ? ` (الاسم: ${name.trim()})` : ""}${phone.trim() ? ` (الهاتف: ${phone.trim()})` : ""}`
+      : `Hello Awakened for Consultations and Reservations, I would like to inquire regarding: ${selectedTopic}${name.trim() ? ` (Name: ${name.trim()})` : ""}${phone.trim() ? ` (Phone: ${phone.trim()})` : ""}`;
 
     const whatsappUrl = `https://wa.me/97477106177?text=${encodeURIComponent(greeting)}`;
 
@@ -134,11 +134,11 @@ export function WhatsAppButton() {
                   <img
                     src="/images/logo-160.webp"
                     width={28}
-                    height={28}
+                    height={26}
                     loading="lazy"
                     decoding="async"
-                    alt="Awakened"
-                    style={{ width: 28, height: 28, objectFit: "contain" }}
+                    alt="Awakened for Consultations and Reservations"
+                    style={{ width: 28, height: 26, aspectRatio: "1024 / 944", objectFit: "contain" }}
                     onError={(e) => {
                       e.currentTarget.style.display = "none";
                     }}
@@ -168,7 +168,7 @@ export function WhatsAppButton() {
                     lineHeight: 1.2,
                   }}
                 >
-                  {t("Awakened for Consultations", "أوايكند للاستشارات")}
+                  {t("Awakened for Consultations and Reservations", "أوايكند للاستشارات والحجوزات")}
                 </p>
                 <p
                   style={{

@@ -50,7 +50,7 @@ export function PrivacyPolicyPage() {
       <Seo
         title="Privacy & Data Protection Policy"
         titleAr="سياسة الخصوصية وحماية البيانات"
-        description="How Awakened for Consultations collects, uses, and protects your personal data in accordance with Qatar Law No. 13 of 2016."
+        description="How Awakened for Consultations and Reservations collects, uses, and protects your personal data in accordance with Qatar Law No. 13 of 2016."
       />
       <section
         style={{
@@ -91,8 +91,8 @@ export function PrivacyPolicyPage() {
           <h2 style={h2Style}>{t("A1. Who We Are", "أ1. من نحن")}</h2>
           <p style={pStyle}>
             {t(
-              "Awakened for Consultation W.L.L., trading as Awakened for Consultations (“Awakened”, “we”, “us”), Commercial Registration No. 241070, Zone 53, Street 627, Building 23, 2nd Floor, Office 1, Doha, State of Qatar, is the controller of your personal data.",
-              "شركة أوايكند للاستشارات ذ.م.م، وتعمل تحت الاسم التجاري أوايكند للاستشارات («أوايكند»، «نحن»)، سجل تجاري رقم 241070، المنطقة 53، الشارع 627، المبنى 23، الطابق الثاني، المكتب 1، الدوحة، دولة قطر، هي المتحكّم في بياناتكم الشخصية."
+              "Awakened for Consultations and Reservations W.L.L. (“Awakened”, “we”, “us”), Commercial Registration No. 241070, Zone 53, Street 627, Building 23, 2nd Floor, Office 1, Doha, State of Qatar, is the controller of your personal data.",
+              "شركة أوايكند للاستشارات والحجوزات ذ.م.م («أوايكند»، «نحن»)، سجل تجاري رقم 241070، المنطقة 53، الشارع 627، المبنى 23، الطابق الثاني، المكتب 1، الدوحة، دولة قطر، هي المتحكّم في بياناتكم الشخصية."
             )}
           </p>
           <p style={pStyle}>

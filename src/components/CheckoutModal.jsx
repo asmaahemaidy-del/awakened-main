@@ -467,7 +467,7 @@ export function CheckoutModal({
                         <span>
                           {item.isBooklet || item.itemType === "publication"
                             ? (isAr
-                                ? "تحميل فوري للمطبوع الرقمي بصيغة PDF وحقوق النشر محفوظة لشركة أوايكند للاستشارات"
+                                ? "تحميل فوري للمطبوع الرقمي بصيغة PDF وحقوق النشر محفوظة لشركة أوايكند للاستشارات والحجوزات"
                                 : "Instant digital PDF download access & copyright reserved by Awakened")
                             : (isAr
                                 ? "الإقرار بالطبيعة غير الطبية للخدمات (استشارات عافية وتطوير استراتيجي وليست علاجاً سريرياً)"

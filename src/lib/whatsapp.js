@@ -15,20 +15,20 @@ export function buildWhatsAppWelcomeText({ toPhone, clientName, topic, sourcePag
   if (isAr) {
     return (
       `مرحباً ${name}،\n\n` +
-      `نشكركم على تواصلكم واهتمامكم بـ أوايكند للاستشارات بخصوص: *${topicName}*.\n\n` +
+      `نشكركم على تواصلكم واهتمامكم بـ أوايكند للاستشارات والحجوزات بخصوص: *${topicName}*.\n\n` +
       `يسعدنا تقديم كامل الدعم والإجابة عن استفساراتكم وترتيب موعدكم الاستشاري الخاص.\n\n` +
       `لأي استفسار عاجل، يسعدنا تواصلكم المباشر معنا هنا عبر واتساب أو الاتصال على الرقم: +974 7710 6177.\n\n` +
-      `أوايكند للاستشارات ذ.م.م · الدوحة، قطر\n` +
+      `أوايكند للاستشارات والحجوزات ذ.م.م · الدوحة، قطر\n` +
       `gotawakened.com`
     );
   }
 
   return (
     `Hello ${name},\n\n` +
-    `Thank you for connecting with Awakened for Consultations regarding: *${topicName}*.\n\n` +
+    `Thank you for connecting with Awakened for Consultations and Reservations regarding: *${topicName}*.\n\n` +
     `Our advisory desk has received your details and we are delighted to assist you with your personalized consultation and scheduling.\n\n` +
     `For immediate assistance, you can reply directly to this message or call our concierge line at +974 7710 6177.\n\n` +
-    `Awakened for Consultations LLC · Doha, State of Qatar\n` +
+    `Awakened for Consultations and Reservations W.L.L. · Doha, State of Qatar\n` +
     `gotawakened.com`
   );
 }

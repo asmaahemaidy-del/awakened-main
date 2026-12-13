@@ -548,8 +548,8 @@ export function HomePage() {
       {
         "@type": "Organization",
         "@id": `${site}/#organization`,
-        name: "Awakened for Consultations",
-        alternateName: ["Awakened", "أوايكند للاستشارات"],
+        name: "Awakened for Consultations and Reservations",
+        alternateName: ["Awakened", "أوايكند للاستشارات والحجوزات"],
         url: `${site}/`,
         logo: LOGO_URL,
         image: OG_IMAGE,
@@ -666,18 +666,18 @@ export function HomePage() {
             >
               <img
                 src="/images/logo-640.webp"
-                srcSet="/images/logo-320.webp 320w, /images/logo-640.webp 640w, /images/logo-1200.webp 1200w"
-                sizes="(max-width: 640px) 340px, 570px"
-                width={570}
+                srcSet="/images/logo-320.webp 320w, /images/logo-640.webp 640w, /images/logo-1024.webp 1024w"
+                sizes="(max-width: 640px) 340px, 412px"
+                width={412}
                 height={380}
                 fetchPriority="high"
                 decoding="async"
-                alt="Awakened"
+                alt="Awakened for Consultations and Reservations"
                 style={{
                   height: 380,
                   width: "auto",
                   maxWidth: "90vw",
-                  aspectRatio: "570 / 380",
+                  aspectRatio: "1024 / 944",
                   objectFit: "contain",
                   margin: "0 auto",
                   display: "block",

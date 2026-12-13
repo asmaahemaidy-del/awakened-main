@@ -37,7 +37,7 @@ export function TermsPage() {
       <Seo
         title="Terms of Service"
         titleAr="شروط الخدمة"
-        description="Terms of service governing individual coaching, wellbeing advisory, retreats, corporate services, fixed QAR & USD pricing, and payments for Awakened for Consultations."
+        description="Terms of service governing individual coaching, wellbeing advisory, retreats, corporate services, fixed QAR & USD pricing, and payments for Awakened for Consultations and Reservations."
       />
       <section
         style={{
@@ -78,8 +78,8 @@ export function TermsPage() {
           <h2 style={h2Style}>{t("1. Who Provides the Services", "١. الجهة المقدِّمة للخدمات")}</h2>
           <p style={pStyle}>
             {t(
-              "Awakened for Consultation W.L.L., trading as Awakened for Consultations, CR 241070, Doha, Qatar.",
-              "شركة أوايكند للاستشارات ذ.م.م، وتعمل تحت الاسم التجاري أوايكند للاستشارات، سجل تجاري 241070، الدوحة، قطر."
+              "Awakened for Consultations and Reservations W.L.L., CR 241070, Doha, Qatar.",
+              "شركة أوايكند للاستشارات والحجوزات ذ.م.م، سجل تجاري 241070، الدوحة، قطر."
             )}
           </p>
 
@@ -269,7 +269,7 @@ export function TermsPage() {
           {/* 15 */}
           <h2 style={h2Style}>{t("15. Contact", "١٥. للتواصل")}</h2>
           <p style={pStyle}>
-            <strong>{t("Awakened for Consultations", "شركة أوايكند للاستشارات ذ.م.م")}</strong>
+            <strong>{t("Awakened for Consultations and Reservations W.L.L.", "شركة أوايكند للاستشارات والحجوزات ذ.م.م")}</strong>
             <br />
             {t(
               "Commercial Registration No. 241070",

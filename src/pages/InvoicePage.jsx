@@ -47,7 +47,7 @@ export function InvoicePage() {
       ? "Official 3-leaflet publication folder • National Parent Conference on Digital Safety (PDF 3.9 MB)"
       : "90-minute executive diagnostic and wellbeing alignment session.";
     const defaultDescAr = isBooklet
-      ? "المجلد التوعوي الرسمي الصادر عن أوايكند للاستشارات؛ يشمل دليل الوالدين وقائمة التحقق (٣.٩ ميجابايت)"
+      ? "المجلد التوعوي الرسمي الصادر عن أوايكند للاستشارات والحجوزات؛ يشمل دليل الوالدين وقائمة التحقق (٣.٩ ميجابايت)"
       : "جلسة تشخيصية تنفيذية لمدة ٩٠ دقيقة لمواءمة العافية والوضوح";
 
     const itemNameEn = isBooklet
@@ -198,13 +198,14 @@ export function InvoicePage() {
               <div className="flex justify-center mb-4">
                 <img
                   src="/images/logo-320.webp"
-                  srcSet="/images/logo-160.webp 160w, /images/logo-320.webp 320w, /images/logo-640.webp 640w"
-                  sizes="128px"
-                  width={192}
-                  height={128}
+                  srcSet="/images/logo-160.webp 160w, /images/logo-320.webp 320w, /images/logo-640.webp 640w, /images/logo-1024.webp 1024w"
+                  sizes="140px"
+                  width={140}
+                  height={129}
                   decoding="async"
-                  alt="Awakened for Consultations | أوايكند للاستشارات"
+                  alt="Awakened for Consultations and Reservations | أوايكند للاستشارات والحجوزات"
                   className="h-28 sm:h-32 w-auto object-contain"
+                  style={{ aspectRatio: "1024 / 944" }}
                 />
               </div>
               <h1
@@ -214,7 +215,7 @@ export function InvoicePage() {
                   color: "#141F15",
                 }}
               >
-                Awakened for Consultations LLC
+                Awakened for Consultations and Reservations W.L.L.
               </h1>
               <p
                 className="text-base font-medium mt-1"
@@ -223,7 +224,7 @@ export function InvoicePage() {
                   color: "#3D6B44",
                 }}
               >
-                شركة أوايكند للاستشارات ذ.م.م
+                شركة أوايكند للاستشارات والحجوزات ذ.م.م
               </p>
               <div
                 className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs"
@@ -515,7 +516,7 @@ export function InvoicePage() {
               {invoice.isBooklet ? (
                 <>
                   <p>
-                    &bull; <strong>{t("Copyright & Rights:", "حقوق الملكية الفكرية:")}</strong> {t("Official copyrighted publication of Awakened for Consultations LLC (Doha, Qatar). Licensed for personal and family use. Unauthorized duplication or redistribution is prohibited.", "إصدار رسمي ومحمي بموجب حقوق النشر لشركة أوايكند للاستشارات ذ.م.م (الدوحة، قطر). مرخص للاستخدام الشخصي والأسري.")}
+                    &bull; <strong>{t("Copyright & Rights:", "حقوق الملكية الفكرية:")}</strong> {t("Official copyrighted publication of Awakened for Consultations and Reservations W.L.L. (Doha, Qatar). Licensed for personal and family use. Unauthorized duplication or redistribution is prohibited.", "إصدار رسمي ومحمي بموجب حقوق النشر لشركة أوايكند للاستشارات والحجوزات ذ.م.م (الدوحة، قطر). مرخص للاستخدام الشخصي والأسري.")}
                   </p>
                   <p>
                     &bull; <strong>{t("Digital Delivery:", "التسليم الرقمي:")}</strong> {t("Instant lifetime digital download access is granted upon settlement.", "تم توفير صلاحية التحميل الرقمي الفوري فور إتمام التسوية.")}
@@ -539,13 +540,13 @@ export function InvoicePage() {
               style={{ background: "#141F15", color: "#FAF7F2" }}
             >
               <div className="font-serif text-sm font-semibold tracking-wider" style={{ color: "#C9A84C" }}>
-                AWAKENED FOR CONSULTATIONS &bull; أوايكند للاستشارات
+                AWAKENED FOR CONSULTATIONS AND RESERVATIONS &bull; أوايكند للاستشارات والحجوزات
               </div>
               <div className="mt-1" style={{ color: "#8FB896" }}>
                 Doha, State of Qatar &bull; Contact: info@gotawakened.com &bull; https://gotawakened.com
               </div>
               <div className="mt-3 text-[10px]" style={{ color: "#6C7A6E" }}>
-                &copy; {new Date().getFullYear()} Awakened for Consultations LLC. All rights reserved under the laws of the State of Qatar.
+                &copy; {new Date().getFullYear()} Awakened for Consultations and Reservations W.L.L. All rights reserved under the laws of the State of Qatar.
               </div>
             </div>
           </div>

@@ -64,8 +64,8 @@ export function LibraryPage() {
       price: t("1 QAR", "١ ريال"),
       priceFull: t("1 QAR", "١ ريال قطري"),
       description: t(
-        "The official 3-leaflet publication folder published by Awakened for Consultations. Features the complete Parent Guide, Family Digital-Safety Checklist & Wellness Agreement, and Cyberbullying & Grooming Response Guide.",
-        "المجلد التوعوي الرسمي الصادر عن شركة أوايكند للاستشارات؛ يشمل دليل الوالدين، وقائمة التحقق من السلامة الرقمية وميثاق الأسرة، ودليل التعرّف على التنمّر والاستدراج وخطوات الاستجابة."
+        "The official 3-leaflet publication folder published by Awakened for Consultations and Reservations. Features the complete Parent Guide, Family Digital-Safety Checklist & Wellness Agreement, and Cyberbullying & Grooming Response Guide.",
+        "المجلد التوعوي الرسمي الصادر عن شركة أوايكند للاستشارات والحجوزات؛ يشمل دليل الوالدين، وقائمة التحقق من السلامة الرقمية وميثاق الأسرة، ودليل التعرّف على التنمّر والاستدراج وخطوات الاستجابة."
       ),
       format: t(
         "Printable A4 Tri-Fold Brochure • Bilingual Arabic & English • High-Resolution Vector",
@@ -112,8 +112,8 @@ export function LibraryPage() {
           "المكتبة الرقمية والإصدارات — أوايكند"
         )}
         description={t(
-          "Official documents, parent guides, and corporate publications published by Awakened for Consultations in Qatar.",
-          "الوثائق الرسمية والأدلة التوعوية وإصدارات شركة أوايكند للاستشارات في دولة قطر."
+          "Official documents, parent guides, and corporate publications published by Awakened for Consultations and Reservations in Qatar.",
+          "الوثائق الرسمية والأدلة التوعوية وإصدارات شركة أوايكند للاستشارات والحجوزات في دولة قطر."
         )}
       />
 
@@ -191,8 +191,8 @@ export function LibraryPage() {
               }}
             >
               {t(
-                "Official publication documents and parent guides published by Awakened for Consultations for direct purchase and download.",
-                "الوثائق والمطبوعات والأدلة الرسمية الصادرة عن شركة أوايكند للاستشارات للشراء والتحميل المباشر."
+                "Official publication documents and parent guides published by Awakened for Consultations and Reservations for direct purchase and download.",
+                "الوثائق والمطبوعات والأدلة الرسمية الصادرة عن شركة أوايكند للاستشارات والحجوزات للشراء والتحميل المباشر."
               )}
             </p>
           </div>

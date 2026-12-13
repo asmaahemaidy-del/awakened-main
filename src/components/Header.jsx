@@ -289,15 +289,15 @@ export function Header() {
               <img
                 src="/images/logo-160.webp"
                 srcSet="/images/logo-160.webp 160w, /images/logo-320.webp 320w"
-                sizes="72px"
-                width={72}
+                sizes="52px"
+                width={52}
                 height={48}
                 decoding="async"
-                alt="Awakened"
+                alt="Awakened for Consultations and Reservations"
                 style={{
                   height: 48,
                   width: "auto",
-                  aspectRatio: "72 / 48",
+                  aspectRatio: "1024 / 944",
                   objectFit: "contain",
                   filter:
                     "brightness(0) invert(1) sepia(1) saturate(2) hue-rotate(5deg) brightness(1.1)",
@@ -687,15 +687,15 @@ export function Header() {
                   <img
                     src="/images/logo-160.webp"
                     srcSet="/images/logo-160.webp 160w, /images/logo-320.webp 320w"
-                    sizes="63px"
-                    width={63}
+                    sizes="46px"
+                    width={46}
                     height={42}
                     decoding="async"
-                    alt="Awakened"
+                    alt="Awakened for Consultations and Reservations"
                     style={{
                       height: 42,
                       width: "auto",
-                      aspectRatio: "63 / 42",
+                      aspectRatio: "1024 / 944",
                       objectFit: "contain",
                       filter:
                         "brightness(0) invert(1) sepia(1) saturate(2) hue-rotate(5deg) brightness(1.1)",
@@ -717,15 +717,15 @@ export function Header() {
                   <img
                     src="/images/logo-160.webp"
                     srcSet="/images/logo-160.webp 160w, /images/logo-320.webp 320w"
-                    sizes="63px"
-                    width={63}
+                    sizes="46px"
+                    width={46}
                     height={42}
                     decoding="async"
-                    alt="Awakened"
+                    alt="Awakened for Consultations and Reservations"
                     style={{
                       height: 42,
                       width: "auto",
-                      aspectRatio: "63 / 42",
+                      aspectRatio: "1024 / 944",
                       objectFit: "contain",
                       filter:
                         "brightness(0) invert(1) sepia(1) saturate(2) hue-rotate(5deg) brightness(1.1)",

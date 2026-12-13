@@ -9,8 +9,8 @@
  */
 
 export const COMPANY_INFO = {
-  nameEn: "Awakened for Consultations LLC",
-  nameAr: "شركة أوايكند للاستشارات ذ.م.م",
+  nameEn: "Awakened for Consultations and Reservations W.L.L.",
+  nameAr: "شركة أوايكند للاستشارات والحجوزات ذ.م.م",
   crNumber: "CR No. 241070",
   taxCard: "TIN: 000109482100001",
   addressEn: "Doha, State of Qatar",
@@ -111,7 +111,7 @@ export function generateInvoiceEmailHtml(invoice) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Official Invoice & Receipt — Awakened for Consultations</title>
+  <title>Official Invoice & Receipt — Awakened for Consultations and Reservations</title>
   <!--[if mso]>
   <noscript>
     <xml>
@@ -143,7 +143,7 @@ export function generateInvoiceEmailHtml(invoice) {
                 <tr>
                   <td align="center">
                     <a href="${COMPANY_INFO.website}" target="_blank" style="text-decoration: none; display: inline-block;">
-                      <img src="${COMPANY_INFO.logoUrl}" alt="Awakened for Consultations | أوايكند للاستشارات" width="220" style="display: block; border: 0; max-width: 220px; height: auto;" />
+                      <img src="${COMPANY_INFO.logoUrl}" alt="Awakened for Consultations and Reservations | أوايكند للاستشارات والحجوزات" width="220" style="display: block; border: 0; max-width: 220px; height: auto;" />
                     </a>
                   </td>
                 </tr>
@@ -343,7 +343,7 @@ export function generateInvoiceEmailHtml(invoice) {
                 &bull; <strong>Qatar Law No. 13 of 2016:</strong> Your personal data is held in strict compliance with the Personal Data Protection Law of the State of Qatar and is never sold or shared.
               </p>
               <p style="margin: 0 0 6px; font-size: 11px; color: #667068; line-height: 1.5;">
-                &bull; <strong>Non-Medical Disclaimer:</strong> Services provided by Awakened for Consultations are educational, strategic, and wellness-focused, and do not constitute clinical psychological or medical treatment.
+                &bull; <strong>Non-Medical Disclaimer:</strong> Services provided by Awakened for Consultations and Reservations are educational, strategic, and wellness-focused, and do not constitute clinical psychological or medical treatment.
               </p>
               <p style="margin: 0 0 6px; font-size: 11px; color: #667068; line-height: 1.5;">
                 &bull; <strong>Rescheduling Policy:</strong> Private sessions may be rescheduled with at least 72 hours prior notice. Corporate services are governed by the agreed Statement of Work (SOW).
@@ -358,13 +358,13 @@ export function generateInvoiceEmailHtml(invoice) {
           <tr>
             <td align="center" style="padding: 24px 32px; background-color: #141F15; color: #FAF7F2;">
               <div style="font-family: 'Georgia', serif; font-size: 14px; letter-spacing: 0.08em; color: #C9A84C; font-weight: 600;">
-                AWAKENED FOR CONSULTATIONS &bull; أوايكند للاستشارات
+                AWAKENED FOR CONSULTATIONS AND RESERVATIONS &bull; أوايكند للاستشارات والحجوزات
               </div>
               <div style="font-size: 11px; color: #A8B5AA; margin-top: 4px;">
                 Doha, State of Qatar &bull; Concierge: <a href="mailto:${COMPANY_INFO.email}" style="color: #DFC07A; text-decoration: none;">${COMPANY_INFO.email}</a>
               </div>
               <div style="font-size: 10px; color: #6C7A6E; margin-top: 8px;">
-                &copy; ${new Date().getFullYear()} Awakened for Consultations LLC. All rights reserved.
+                &copy; ${new Date().getFullYear()} Awakened for Consultations and Reservations W.L.L. All rights reserved.
               </div>
             </td>
           </tr>

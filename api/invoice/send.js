@@ -3,18 +3,18 @@
 
 function sanitizeFromEmail(raw) {
   if (!raw || typeof raw !== "string") {
-    return "Awakened for Consultations <info@gotawakened.com>";
+    return "Awakened for Consultations and Reservations <info@gotawakened.com>";
   }
   let cleaned = raw.trim().replace(/^["']+|["']+$/g, "").trim();
   if (!cleaned.includes("@")) {
-    return "Awakened for Consultations <info@gotawakened.com>";
+    return "Awakened for Consultations and Reservations <info@gotawakened.com>";
   }
   if (!cleaned.includes("<") && cleaned.includes("@")) {
-    return `Awakened for Consultations <${cleaned}>`;
+    return `Awakened for Consultations and Reservations <${cleaned}>`;
   }
   const match = cleaned.match(/^(.*?)\s*<([^>]+)>$/);
   if (match) {
-    const name = match[1].replace(/["']/g, "").trim() || "Awakened for Consultations";
+    const name = match[1].replace(/["']/g, "").trim() || "Awakened for Consultations and Reservations";
     const email = match[2].trim();
     return `${name} <${email}>`;
   }
@@ -124,7 +124,7 @@ export default async function handler(req, res) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Official Invoice & Receipt — Awakened for Consultations</title>
+  <title>Official Invoice & Receipt — Awakened for Consultations and Reservations</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #F4EDE2; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #F4EDE2; width: 100%;">
@@ -144,17 +144,17 @@ export default async function handler(req, res) {
                 <tr>
                   <td align="center">
                     <a href="https://gotawakened.com" target="_blank" style="text-decoration: none; display: inline-block;">
-                      <img src="https://gotawakened.com/images/awakened-gold-logo.png" alt="Awakened for Consultations | أوايكند للاستشارات" width="220" style="display: block; border: 0; max-width: 220px; height: auto;" />
+                      <img src="https://gotawakened.com/images/awakened-gold-logo.png" alt="Awakened for Consultations and Reservations | أوايكند للاستشارات والحجوزات" width="220" style="display: block; border: 0; max-width: 220px; height: auto;" />
                     </a>
                   </td>
                 </tr>
                 <tr>
                   <td align="center" style="padding-top: 14px;">
                     <div style="font-family: 'Georgia', serif; font-size: 15px; color: #141F15; letter-spacing: 0.05em; font-weight: 600;">
-                      Awakened for Consultations LLC
+                      Awakened for Consultations and Reservations W.L.L.
                     </div>
                     <div style="font-family: 'Arial', sans-serif; font-size: 13px; color: #3D6B44; margin-top: 2px;">
-                      شركة أوايكند للاستشارات ذ.م.م
+                      شركة أوايكند للاستشارات والحجوزات ذ.م.م
                     </div>
                     <div style="font-family: 'Arial', sans-serif; font-size: 11px; color: #7B857E; margin-top: 4px; letter-spacing: 0.05em;">
                       CR No. 241070 &bull; Doha, State of Qatar &bull; https://gotawakened.com
@@ -360,7 +360,7 @@ export default async function handler(req, res) {
               </p>
               ${isBooklet ? `
               <p style="margin: 0 0 6px; font-size: 11px; color: #667068; line-height: 1.5;">
-                &bull; <strong>Copyright & Rights:</strong> Official copyrighted publication of Awakened for Consultations LLC (Doha, Qatar). Licensed for personal and family use. Unauthorized redistribution or commercial duplication is prohibited.
+                &bull; <strong>Copyright & Rights:</strong> Official copyrighted publication of Awakened for Consultations and Reservations W.L.L. (Doha, Qatar). Licensed for personal and family use. Unauthorized redistribution or commercial duplication is prohibited.
               </p>
               <p style="margin: 0 0 6px; font-size: 11px; color: #667068; line-height: 1.5;">
                 &bull; <strong>Digital Delivery:</strong> Instant lifetime digital download access provided upon settlement.
@@ -380,13 +380,13 @@ export default async function handler(req, res) {
           <tr>
             <td align="center" style="padding: 24px 32px; background-color: #141F15; color: #FAF7F2;">
               <div style="font-family: 'Georgia', serif; font-size: 14px; letter-spacing: 0.08em; color: #C9A84C; font-weight: 600;">
-                AWAKENED FOR CONSULTATIONS &bull; أوايكند للاستشارات
+                AWAKENED FOR CONSULTATIONS AND RESERVATIONS &bull; أوايكند للاستشارات والحجوزات
               </div>
               <div style="font-size: 11px; color: #A8B5AA; margin-top: 4px;">
                 Doha, State of Qatar &bull; Concierge: <a href="mailto:info@gotawakened.com" style="color: #DFC07A; text-decoration: none;">info@gotawakened.com</a>
               </div>
               <div style="font-size: 10px; color: #6C7A6E; margin-top: 8px;">
-                &copy; ${new Date().getFullYear()} Awakened for Consultations LLC. All rights reserved.
+                &copy; ${new Date().getFullYear()} Awakened for Consultations and Reservations W.L.L. All rights reserved.
               </div>
             </td>
           </tr>
@@ -408,7 +408,7 @@ export default async function handler(req, res) {
         let fromEmail = sanitizeFromEmail(process.env.RESEND_FROM_EMAIL);
         const emailSubject = isBooklet
           ? `Official Invoice & Receipt #${invoiceNumber} — Awakened Publication Booklet (${totalQar} QAR)`
-          : `Official Invoice & Receipt #${invoiceNumber} — Awakened for Consultations`;
+          : `Official Invoice & Receipt #${invoiceNumber} — Awakened for Consultations and Reservations`;
 
         let resendRes = await fetch("https://api.resend.com/emails", {
           method: "POST",
@@ -430,7 +430,7 @@ export default async function handler(req, res) {
         // If primary sender failed due to domain verification or format, fallback gracefully
         if (!resendRes.ok && (resendRes.status === 403 || resendRes.status === 422 || resendData?.name === "validation_error")) {
           console.warn("[Invoice Send] Resend primary from rejected, attempting fallback sender:", resendData);
-          const fallbackFrom = "Awakened for Consultations <onboarding@resend.dev>";
+          const fallbackFrom = "Awakened for Consultations and Reservations <onboarding@resend.dev>";
           const fallbackRes = await fetch("https://api.resend.com/emails", {
             method: "POST",
             headers: {

@@ -5,18 +5,18 @@
 
 function sanitizeFromEmail(raw) {
   if (!raw || typeof raw !== "string") {
-    return "Awakened for Consultations <info@gotawakened.com>";
+    return "Awakened for Consultations and Reservations <info@gotawakened.com>";
   }
   let cleaned = raw.trim().replace(/^["']+|["']+$/g, "").trim();
   if (!cleaned.includes("@")) {
-    return "Awakened for Consultations <info@gotawakened.com>";
+    return "Awakened for Consultations and Reservations <info@gotawakened.com>";
   }
   if (!cleaned.includes("<") && cleaned.includes("@")) {
-    return `Awakened for Consultations <${cleaned}>`;
+    return `Awakened for Consultations and Reservations <${cleaned}>`;
   }
   const match = cleaned.match(/^(.*?)\s*<([^>]+)>$/);
   if (match) {
-    const name = match[1].replace(/["']/g, "").trim() || "Awakened for Consultations";
+    const name = match[1].replace(/["']/g, "").trim() || "Awakened for Consultations and Reservations";
     const email = match[2].trim();
     return `${name} <${email}>`;
   }
@@ -138,8 +138,8 @@ export default async function handler(req, res) {
     }
 
     const emailSubject = isArabic
-      ? `${emailHeadingAr} · أوايكند للاستشارات`
-      : `${emailHeadingEn} · Awakened for Consultations`;
+      ? `${emailHeadingAr} · أوايكند للاستشارات والحجوزات`
+      : `${emailHeadingEn} · Awakened for Consultations and Reservations`;
 
     // ── Auto-reply HTML email ──────────────────────────────────────────────────
     const emailHtml = `<!DOCTYPE html>
@@ -147,7 +147,7 @@ export default async function handler(req, res) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thank You — Awakened for Consultations</title>
+  <title>Thank You — Awakened for Consultations and Reservations</title>
 </head>
 <body style="margin:0;padding:0;background-color:#F4EDE2;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F4EDE2;">
@@ -166,11 +166,11 @@ export default async function handler(req, res) {
             <td align="center" style="padding:36px 32px 24px;background:#FAF7F2;border-bottom:1px solid #EAE3D6;">
               <a href="https://gotawakened.com" target="_blank" style="text-decoration:none;">
                 <img src="https://gotawakened.com/images/awakened-gold-logo.png"
-                  alt="Awakened for Consultations" width="200"
+                  alt="Awakened for Consultations and Reservations" width="200"
                   style="display:block;border:0;max-width:200px;height:auto;" />
               </a>
               <div style="font-family:'Georgia',serif;font-size:13px;color:#3D6B44;margin-top:10px;letter-spacing:0.06em;">
-                أوايكند للاستشارات &nbsp;•&nbsp; Awakened for Consultations
+                أوايكند للاستشارات والحجوزات &nbsp;•&nbsp; Awakened for Consultations and Reservations
               </div>
             </td>
           </tr>
@@ -186,8 +186,8 @@ export default async function handler(req, res) {
               </h1>
               <p style="margin:0 0 14px;font-size:15px;color:#3D3D3D;line-height:1.7;">
                 ${isArabic
-                  ? "نشكركم على تواصلكم مع <strong>أوايكند للاستشارات</strong>. لقد تلقّينا استفساركم باهتمام وسرية تامة، وسيتواصل معكم فريقنا الاستشاري خلال <strong>٢٤ ساعة عمل</strong>."
-                  : "Thank you for reaching out to <strong>Awakened for Consultations</strong>. We have received your inquiry with complete discretion, and our advisory circle will be in touch within <strong>24 business hours</strong>."}
+                  ? "نشكركم على تواصلكم مع <strong>أوايكند للاستشارات والحجوزات</strong>. لقد تلقّينا استفساركم باهتمام وسرية تامة، وسيتواصل معكم فريقنا الاستشاري خلال <strong>٢٤ ساعة عمل</strong>."
+                  : "Thank you for reaching out to <strong>Awakened for Consultations and Reservations</strong>. We have received your inquiry with complete discretion, and our advisory circle will be in touch within <strong>24 business hours</strong>."}
               </p>
               ${interest ? `
               <div style="background:#FAF7F2;border-left:3px solid #C9A84C;border-radius:4px;padding:14px 18px;margin:18px 0;">
@@ -275,14 +275,14 @@ export default async function handler(req, res) {
           <tr>
             <td align="center" style="padding:22px 32px;background:#141F15;">
               <div style="font-family:'Georgia',serif;font-size:13px;letter-spacing:0.08em;color:#C9A84C;font-weight:600;">
-                AWAKENED FOR CONSULTATIONS &bull; أوايكند للاستشارات
+                AWAKENED FOR CONSULTATIONS AND RESERVATIONS &bull; أوايكند للاستشارات والحجوزات
               </div>
               <div style="font-size:11px;color:#A8B5AA;margin-top:4px;">
                 Doha, State of Qatar &bull;
                 <a href="mailto:info@gotawakened.com" style="color:#DFC07A;text-decoration:none;">info@gotawakened.com</a>
               </div>
               <div style="font-size:10px;color:#6C7A6E;margin-top:6px;">
-                &copy; ${year} Awakened for Consultations LLC. All rights reserved.
+                &copy; ${year} Awakened for Consultations and Reservations W.L.L. All rights reserved.
               </div>
             </td>
           </tr>
@@ -322,7 +322,7 @@ export default async function handler(req, res) {
         // If domain verification or formatting failed, fallback to verified Resend sender
         if (!resendRes.ok && (resendRes.status === 403 || resendRes.status === 422 || data?.name === "validation_error")) {
           console.warn("[Enquiry Reply] Resend primary from rejected, attempting fallback sender:", data);
-          const fallbackFrom = "Awakened for Consultations <onboarding@resend.dev>";
+          const fallbackFrom = "Awakened for Consultations and Reservations <onboarding@resend.dev>";
           const fallbackRes = await fetch("https://api.resend.com/emails", {
             method: "POST",
             headers: {

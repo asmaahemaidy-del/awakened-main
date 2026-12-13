@@ -184,16 +184,16 @@ export function Footer() {
               <img
                 src="/images/logo-320.webp"
                 srcSet="/images/logo-160.webp 160w, /images/logo-320.webp 320w"
-                sizes="108px"
-                width={108}
-                height={72}
+                sizes="87px"
+                width={87}
+                height={80}
                 loading="lazy"
                 decoding="async"
-                alt="Awakened"
+                alt="Awakened for Consultations and Reservations"
                 style={{
-                  height: 72,
+                  height: 80,
                   width: "auto",
-                  aspectRatio: "108 / 72",
+                  aspectRatio: "1024 / 944",
                   objectFit: "contain",
                   filter: "drop-shadow(0 0 10px rgba(201,168,76,0.25))",
                 }}
