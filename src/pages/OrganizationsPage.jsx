@@ -227,7 +227,8 @@ export function OrganizationsPage() {
                   display: "flex",
                   flexWrap: "wrap",
                   gap: 16,
-                  justifyContent: isAr ? "flex-end" : "flex-start",
+                  justifyContent: "center",
+                  alignItems: "center",
                 }}
               >
                 <button
@@ -238,6 +239,8 @@ export function OrganizationsPage() {
                   style={{
                     display: "inline-flex",
                     alignItems: "center",
+                    justifyContent: "center",
+                    textAlign: "center",
                     cursor: "pointer",
                     border: "1px solid var(--brand-gold)",
                     padding: "12px 32px",
@@ -265,6 +268,8 @@ export function OrganizationsPage() {
                   style={{
                     display: "inline-flex",
                     alignItems: "center",
+                    justifyContent: "center",
+                    textAlign: "center",
                     cursor: "pointer",
                     background: "var(--brand-gold)",
                     padding: "12px 32px",

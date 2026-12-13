@@ -1,6 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from "react";
-import { createBrowserRouter } from "react-router";
-import { RouterProvider } from "react-router/dom";
+import { BrowserRouter, useRoutes } from "react-router";
 import { CookieBannerErrorBoundary } from "./components/CookieBannerErrorBoundary";
 import { routes } from "./routes";
 
@@ -13,7 +12,9 @@ const CookieBanner = lazy(() =>
   }),
 );
 
-const router = createBrowserRouter(routes);
+function AppRoutes() {
+  return useRoutes(routes);
+}
 
 export function App() {
   // The cookie banner depends on localStorage, so it is only mounted in the browser after hydration.
@@ -21,7 +22,9 @@ export function App() {
   useEffect(() => setMounted(true), []);
   return (
     <>
-      <RouterProvider router={router} />
+      <BrowserRouter>
+        <AppRoutes />
+      </BrowserRouter>
       {mounted && (
         <CookieBannerErrorBoundary>
           <Suspense fallback={null}>

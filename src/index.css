@@ -270,3 +270,41 @@ html {
 [dir="rtl"] .rounded-r-full { border-radius: 9999px 0 0 9999px !important; }
 [dir="rtl"] .ml-auto { margin-left: 0 !important; margin-right: auto !important; }
 [dir="rtl"] .mr-auto { margin-right: 0 !important; margin-left: auto !important; }
+
+/* Lightweight CSS animations replacing runtime JS animation libraries on initial load */
+@keyframes aw-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes aw-fade-up {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes aw-modal-in {
+  from { opacity: 0; transform: translate3d(0, 24px, 0) scale(0.97); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes aw-float-orb {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(10px, -28px, 0); }
+}
+@keyframes aw-float-leaf-a {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -22px, 0) rotate(5deg); }
+}
+@keyframes aw-float-leaf-b {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, 20px, 0) rotate(-6deg); }
+}
+@keyframes aw-scroll-bob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, 8px, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-aw-anim] {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

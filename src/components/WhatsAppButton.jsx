@@ -1,7 +1,10 @@
-import { useState, useEffect } from "react";
+import { Suspense, lazy, useState, useEffect } from "react";
 import { useLanguage } from "../i18n/LanguageContext";
-import { PhoneInputWithCountry } from "./PhoneInputWithCountry";
 import { getWhatsAppDirectUrl } from "../lib/whatsapp";
+
+const PhoneInputWithCountry = lazy(() =>
+  import("./PhoneInputWithCountry").then((m) => ({ default: m.PhoneInputWithCountry })),
+);
 
 export function WhatsAppButton() {
   const [isOpen, setIsOpen] = useState(false);
@@ -308,12 +311,14 @@ export function WhatsAppButton() {
             </div>
 
             <div style={{ marginBottom: 14 }}>
-              <PhoneInputWithCountry
-                value={phone}
-                onChange={(val) => setPhone(val)}
-                placeholder={t("Your Phone Number", "رقم هاتفكم الكريم")}
-                variant="dark"
-              />
+              <Suspense fallback={null}>
+                <PhoneInputWithCountry
+                  value={phone}
+                  onChange={(val) => setPhone(val)}
+                  placeholder={t("Your Phone Number", "رقم هاتفكم الكريم")}
+                  variant="dark"
+                />
+              </Suspense>
             </div>
 
             {/* Action button */}

@@ -8,21 +8,20 @@ export default defineConfig({
     chunkSizeWarningLimit: 600,
     rollupOptions: {
       output: {
-        // Split heavy third-party libs into separate cacheable chunks
+        // Split core framework libs into cacheable chunks; keep lazy-only libs (like framer-motion) out of the entry preload graph
         manualChunks(id) {
-          if (id.includes("node_modules/framer-motion")) return "framer-motion";
+          const norm = id.replace(/\\/g, "/");
           if (
-            id.includes("node_modules/react-dom") ||
-            id.includes("node_modules/react/") ||
-            id.includes("node_modules/scheduler")
+            norm.includes("/node_modules/react-dom/") ||
+            norm.includes("/node_modules/react/") ||
+            norm.includes("/node_modules/scheduler/")
           )
             return "react-core";
           if (
-            id.includes("node_modules/react-router") ||
-            id.includes("node_modules/@remix-run")
+            norm.includes("/node_modules/react-router/") ||
+            norm.includes("/node_modules/@remix-run/")
           )
             return "react-router";
-          if (id.includes("node_modules/lucide-react")) return "lucide";
         },
       },
     },
