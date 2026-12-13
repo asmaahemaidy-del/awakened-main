@@ -27,13 +27,13 @@ export function InvoicePage() {
 
     const paramAmount = params.get("amount") || params.get("total") || params.get("price");
     const storedPriceQar = stored?.item?.price ? stored.item.price / 100 : stored?.item?.priceQar;
-    const priceQar = paramAmount ? Number(paramAmount) : (storedPriceQar !== undefined ? storedPriceQar : 1);
+    const priceQar = paramAmount ? Number(paramAmount) : (storedPriceQar !== undefined ? storedPriceQar : 11);
 
     const isBooklet =
       Boolean(stored?.item?.isBooklet) ||
       stored?.item?.itemType === "publication" ||
       stored?.item?.skuId?.startsWith("doc-") ||
-      priceQar <= 10 ||
+      priceQar <= 25 ||
       params.get("item")?.toLowerCase().includes("children") ||
       params.get("title")?.toLowerCase().includes("children");
 
@@ -63,7 +63,7 @@ export function InvoicePage() {
       ? defaultDescAr
       : (stored?.item?.descAr || stored?.item?.sessionsAr || defaultDescAr);
 
-    const priceUsd = stored?.item?.priceUsd || (priceQar <= 10 ? 1 : Math.round(priceQar / 3.64));
+    const priceUsd = stored?.item?.priceUsd || (priceQar <= 25 ? Math.max(1, Math.round(priceQar / 3.64)) : Math.round(priceQar / 3.64));
 
     setInvoice({
       invoiceNumber: id,

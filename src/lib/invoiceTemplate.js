@@ -49,7 +49,7 @@ export function generateInvoiceEmailHtml(invoice) {
 
   const isBooklet =
     invoice.isBooklet ||
-    totalQar <= 10 ||
+    totalQar <= 25 ||
     items.some((it) => it.name && (it.name.includes("Children") || it.name.includes("Booklet") || it.name.includes("Parent")));
 
   // Render items rows

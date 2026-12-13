@@ -61,8 +61,8 @@ export function LibraryPage() {
       ),
       badge: t("Parent Guide & Leaflets Series", "سلسلة مطويات ودليل الوالدين"),
       isPaid: true,
-      price: t("1 QAR", "١ ريال"),
-      priceFull: t("1 QAR", "١ ريال قطري"),
+      price: t("$3 USD · 11 QAR", "٣ دولارات · ١١ ريال"),
+      priceFull: t("$3 USD (11 QAR)", "٣ دولارات (١١ ريال قطري)"),
       description: t(
         "The official 3-leaflet publication folder published by Awakened for Consultations and Reservations. Features the complete Parent Guide, Family Digital-Safety Checklist & Wellness Agreement, and Cyberbullying & Grooming Response Guide.",
         "المجلد التوعوي الرسمي الصادر عن شركة أوايكند للاستشارات والحجوزات؛ يشمل دليل الوالدين، وقائمة التحقق من السلامة الرقمية وميثاق الأسرة، ودليل التعرّف على التنمّر والاستدراج وخطوات الاستجابة."
@@ -94,12 +94,24 @@ export function LibraryPage() {
         "الملف التعريفي الشامل لعام ٢٠٢٦؛ يوضح منهجية أوايكند للتوجيه المتكامل، ومسارات العافية الفردية، والاستشارات الخاصة، وبرامج العافية المؤسسية والتنفيذية، والملاذات، ونهج الركائز الأربع ومعايير الجودة والسرية."
       ),
       format: t(
-        "Official 9-Page Publication • High-Resolution Vector PDF",
-        "إصدار رسمي شامل من ٩ صفحات • صيغة PDF متجهية فائقة الدقة"
+        "Official 8-Page Publication • English & Arabic Editions • Vector PDF",
+        "إصدار رسمي شامل من ٨ صفحات • النسختان العربية والإنجليزية • صيغة PDF متجهية"
       ),
-      url: "/documents/Awakened_Company_Profile.pdf",
-      fileName: "Awakened_Company_Profile.pdf",
-      size: "550 KB",
+      url: isAr ? "/documents/Awakened_Company_Profile_AR.pdf" : "/documents/Awakened_Company_Profile.pdf",
+      fileName: isAr ? "Awakened_Company_Profile_AR.pdf" : "Awakened_Company_Profile.pdf",
+      size: isAr ? "663 KB" : "605 KB",
+      editions: [
+        {
+          label: t("English Edition (605 KB)", "النسخة الإنجليزية (605 KB)"),
+          url: "/documents/Awakened_Company_Profile.pdf",
+          fileName: "Awakened_Company_Profile.pdf",
+        },
+        {
+          label: t("Arabic Edition (663 KB)", "النسخة العربية (663 KB)"),
+          url: "/documents/Awakened_Company_Profile_AR.pdf",
+          fileName: "Awakened_Company_Profile_AR.pdf",
+        },
+      ],
     },
   ];
 
@@ -361,21 +373,22 @@ export function LibraryPage() {
                       type="button"
                       onClick={() =>
                         setCheckoutItem({
-                          skuId: "doc-parent-digital-safety-1qar",
+                          skuId: "doc-parent-digital-safety-3usd",
                           title: doc.title,
                           titleEn: doc.title,
                           titleAr: doc.title,
                           name: doc.title,
                           nameEn: doc.title,
                           nameAr: doc.title,
-                          subtitleEn: "Official Publication Booklet • 1 QAR",
-                          subtitleAr: "الكتيب التوعوي الرسمي • ١ ريال قطري",
+                          subtitleEn: "Official Publication Booklet • $3 USD (11 QAR)",
+                          subtitleAr: "الكتيب التوعوي الرسمي • ٣ دولارات (١١ ريال قطري)",
                           description: doc.description,
-                          priceQAR: "1.00 QAR",
-                          priceUSD: "$0.27 USD",
-                          priceQar: 1.0,
-                          amountQar: 1.0,
-                          price: 100, // 100 cents = 1.00 QAR
+                          priceQAR: "11.00 QAR",
+                          priceUSD: "$3.00 USD",
+                          priceQar: 11.0,
+                          amountQar: 11.0,
+                          priceUsd: 3,
+                          price: 1100, // 1100 dirhams = 11.00 QAR (~$3 USD at 3.64 peg)
                           isBooklet: true,
                           itemType: "publication",
                           downloadUrl: "https://gotawakened.com/documents/Awakened_Parent_Digital_Safety_Guide_Qatar.pdf",
@@ -404,8 +417,71 @@ export function LibraryPage() {
                         <rect x="1" y="4" width="22" height="16" rx="2" ry="2" />
                         <line x1="1" y1="10" x2="23" y2="10" />
                       </svg>
-                      {t("Purchase Booklet — 1 QAR", "شراء الكتيب — ١ ريال")}
+                      {t("Purchase Booklet — $3 USD (11 QAR)", "شراء الكتيب — ٣ دولارات (١١ ريال)")}
                     </button>
+                  ) : doc.editions ? (
+                    /* Free Publication with English & Arabic Editions */
+                    <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                      {doc.editions.map((ed) => (
+                        <div key={ed.fileName} style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
+                          <a
+                            href={ed.url}
+                            download={ed.fileName}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{
+                              flex: "1 1 190px",
+                              display: "inline-flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              gap: "8px",
+                              background: "#141F15",
+                              color: "#FAF7F2",
+                              padding: "11px 18px",
+                              borderRadius: "8px",
+                              fontSize: "0.85rem",
+                              fontWeight: 600,
+                              textDecoration: "none",
+                              border: "1px solid #C9A84C",
+                              boxShadow: "0 4px 12px rgba(20, 31, 21, 0.12)",
+                            }}
+                          >
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                              <polyline points="7 10 12 15 17 10" />
+                              <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>
+                            {ed.label}
+                          </a>
+                          <a
+                            href={ed.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{
+                              flex: "0 1 120px",
+                              display: "inline-flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              gap: "6px",
+                              background: "#FFFFFF",
+                              color: "#141F15",
+                              padding: "11px 14px",
+                              borderRadius: "8px",
+                              fontSize: "0.85rem",
+                              fontWeight: 600,
+                              textDecoration: "none",
+                              border: "1px solid #D9CBBA",
+                            }}
+                          >
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                              <circle cx="12" cy="12" r="3" />
+                            </svg>
+                            {t("View", "عرض")}
+                          </a>
+                        </div>
+                      ))}
+                    </div>
                   ) : (
                     /* Free Publication: Direct download & view */
                     <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>

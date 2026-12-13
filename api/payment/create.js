@@ -17,12 +17,12 @@ export default async function handler(req, res) {
     // SKU fallback lookup if item details were omitted
     const sku = body.skuId || item.skuId || body.lineItems?.[0]?.skuId;
     if (sku && (!item.priceQar && !item.price && !item.amountQar && !body.amount)) {
-      if (sku === "doc-parent-digital-safety-1qar") {
+      if (sku === "doc-parent-digital-safety-3usd" || sku === "doc-parent-digital-safety-1qar") {
         item = {
           ...item,
           skuId: sku,
           title: "Raising Safe, Aware and Resilient Children in a Digital World",
-          priceQar: 1.0,
+          priceQar: 11.0,
           isBooklet: true,
           itemType: "publication",
         };
@@ -118,7 +118,7 @@ export default async function handler(req, res) {
       Boolean(item.isBooklet) ||
       item.itemType === "publication" ||
       item.skuId?.startsWith("doc-") ||
-      amountNumber <= 10;
+      amountNumber <= 25;
 
     const itemTitle =
       item.title ||

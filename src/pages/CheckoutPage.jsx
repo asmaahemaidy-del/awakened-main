@@ -9,7 +9,7 @@ export function CheckoutPage() {
     searchParams.get("title") ||
     searchParams.get("item") ||
     "Raising Safe, Aware and Resilient Children in a Digital World";
-  const defaultAmount = searchParams.get("amount") || "1.00";
+  const defaultAmount = searchParams.get("amount") || "11.00";
 
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");

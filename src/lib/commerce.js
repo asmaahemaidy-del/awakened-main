@@ -59,8 +59,8 @@ export async function syncCustomerToAdmin(checkoutData) {
     item.isBooklet ||
     item.itemType === "publication" ||
     item.skuId?.startsWith("doc-") ||
-    (item.priceQar !== undefined && Number(item.priceQar) <= 10) ||
-    (item.price !== undefined && Number(item.price) <= 1000);
+    (item.priceQar !== undefined && Number(item.priceQar) <= 25) ||
+    (item.price !== undefined && Number(item.price) <= 2500);
 
   const itemTitle =
     item.title ||
@@ -77,7 +77,7 @@ export async function syncCustomerToAdmin(checkoutData) {
     item.subtitleEn ||
     item.sessions ||
     item.tagEn ||
-    (isPublication ? "Official Publication Booklet • 1 QAR" : "Direct Consultation");
+    (isPublication ? "Official Publication Booklet • $3 USD (11 QAR)" : "Direct Consultation");
 
   const invoiceNum = checkoutData.invoiceNumber || `INV-${new Date().getFullYear()}-${Math.floor(10000 + Math.random() * 90000)}`;
 

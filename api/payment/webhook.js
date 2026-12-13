@@ -59,11 +59,11 @@ export default async function handler(req, res) {
     const organization = parsedCustom.organization || "";
 
     const totalQar = amount !== undefined && amount !== null ? Number(amount) : (parsedCustom.priceQar !== undefined ? Number(parsedCustom.priceQar) : 1747);
-    const totalUsd = totalQar <= 10 ? 1 : Math.round(totalQar / 3.64);
+    const totalUsd = Math.max(1, Math.round(totalQar / 3.64));
 
     const isBooklet =
       parsedCustom.itemType === "publication" ||
-      totalQar <= 10 ||
+      totalQar <= 25 ||
       (parsedCustom.itemTitle && (
         parsedCustom.itemTitle.toLowerCase().includes("children") ||
         parsedCustom.itemTitle.toLowerCase().includes("booklet") ||

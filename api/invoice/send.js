@@ -40,13 +40,13 @@ export default async function handler(req, res) {
 
     const totalQar = body.totalQar !== undefined ? Number(body.totalQar) : (body.subtotalQar !== undefined ? Number(body.subtotalQar) : (body.items?.[0]?.priceQar !== undefined ? Number(body.items[0].priceQar) : 1747));
     const subtotalQar = body.subtotalQar !== undefined ? Number(body.subtotalQar) : totalQar;
-    const totalUsd = body.totalUsd !== undefined ? Number(body.totalUsd) : (totalQar <= 10 ? 1 : Math.round(totalQar / 3.64));
+    const totalUsd = body.totalUsd !== undefined ? Number(body.totalUsd) : Math.max(1, Math.round(totalQar / 3.64));
     const subtotalUsd = body.subtotalUsd !== undefined ? Number(body.subtotalUsd) : totalUsd;
     const taxQar = body.taxQar || 0;
 
     const isBooklet =
       body.itemType === "publication" ||
-      totalQar <= 10 ||
+      totalQar <= 25 ||
       (body.items && body.items.some(it =>
         (it.name && (it.name.includes("Children") || it.name.includes("Booklet") || it.name.includes("Parent") || it.name.includes("كتيب") || it.name.includes("أطفال")))
       ));

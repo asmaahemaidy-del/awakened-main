@@ -26,7 +26,7 @@ export function CheckoutSuccessPage() {
       Boolean(stored?.item?.isBooklet) ||
       stored?.item?.itemType === "publication" ||
       stored?.item?.skuId?.startsWith("doc-") ||
-      stored?.item?.priceQar === 1 ||
+      (stored?.item?.priceQar !== undefined && Number(stored.item.priceQar) <= 25) ||
       params.get("item")?.toLowerCase().includes("children") ||
       params.get("title")?.toLowerCase().includes("children");
 
@@ -36,8 +36,8 @@ export function CheckoutSuccessPage() {
     const defaultTitleAr = isBooklet
       ? "تنشئة أطفال آمنين وواعين وقادرين على التكيف في عالم رقمي"
       : "جلسة استشارية أوايكند";
-    const defaultPriceQar = isBooklet ? 1 : 1747;
-    const defaultPriceUsd = isBooklet ? 1 : 480;
+    const defaultPriceQar = isBooklet ? 11 : 1747;
+    const defaultPriceUsd = isBooklet ? 3 : 480;
 
     const currentOrder = stored || {
       invoiceNumber: orderId,
@@ -106,7 +106,10 @@ export function CheckoutSuccessPage() {
   }, [params]);
 
   const invoiceId = order?.invoiceNumber || params.get("orderId") || "";
-  const isBooklet = Boolean(order?.item?.isBooklet) || order?.item?.priceQar === 1;
+  const isBooklet =
+    Boolean(order?.item?.isBooklet) ||
+    order?.item?.itemType === "publication" ||
+    (order?.item?.priceQar !== undefined && Number(order.item.priceQar) <= 25);
 
   return (
     <>
