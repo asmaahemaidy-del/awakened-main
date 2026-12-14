@@ -182,8 +182,8 @@ export function Footer() {
           <div style={{ textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
             <Link to="/" aria-label="Awakened — Home" style={{ display: "inline-block", marginBottom: 16 }}>
               <img
-                src="/images/logo-bilingual-320.webp"
-                srcSet="/images/logo-bilingual-160.webp 160w, /images/logo-bilingual-320.webp 320w"
+                src="/images/logo-bilingual-192.webp"
+                srcSet="/images/logo-bilingual-160.webp 160w, /images/logo-bilingual-192.webp 192w, /images/logo-bilingual-320.webp 320w"
                 sizes="96px"
                 width={96}
                 height={88}

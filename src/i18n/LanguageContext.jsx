@@ -20,11 +20,24 @@ function detectBrowserLang() {
   }
 }
 
+const ARABIC_FONTS_HREF =
+  "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Scheherazade+New:wght@400;500;600;700&display=swap";
+
+function ensureArabicFonts() {
+  if (typeof document === "undefined" || document.getElementById("aw-arabic-fonts")) return;
+  const link = document.createElement("link");
+  link.id = "aw-arabic-fonts";
+  link.rel = "stylesheet";
+  link.href = ARABIC_FONTS_HREF;
+  document.head.appendChild(link);
+}
+
 function applyLang(lang) {
   const dir = lang === "ar" ? "rtl" : "ltr";
   document.documentElement.lang = lang;
   document.documentElement.dir = dir;
   document.documentElement.setAttribute("data-lang", lang);
+  if (lang === "ar") ensureArabicFonts();
   try {
     localStorage.setItem(STORAGE_KEY, lang);
   } catch {}

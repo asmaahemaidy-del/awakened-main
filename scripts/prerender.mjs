@@ -29,11 +29,22 @@ if (cssLinkMatch) {
 }
 
 const page = (head, html) => {
-  // React emits resource hints (image preloads) ahead of the markup; they belong in <head>.
+  // React emits resource hints (image preloads) ahead of the markup; promote only high-priority LCP hints to top of <head>.
   const hints = html.match(/^(?:<link [^>]*\/>)+/)?.[0] ?? "";
   const body = html.slice(hints.length);
-  const headTags = [head, ...(hints.match(/<link [^>]*\/>/g) ?? [])].filter(Boolean).join("\n    ");
-  return inlinedTemplate.replace("<!--app-head-->", headTags).replace("<!--app-html-->", body);
+  const lcpPreloads = (hints.match(/<link [^>]*\/>/g) ?? [])
+    .filter((tag) => /fetchPriority="high"/i.test(tag))
+    .map((tag) =>
+      tag
+        .replace(/imageSrcSet=/g, "imagesrcset=")
+        .replace(/imageSizes=/g, "imagesizes=")
+        .replace(/fetchPriority=/g, "fetchpriority="),
+    )
+    .join("\n    ");
+  return inlinedTemplate
+    .replace("<!--lcp-preload-->", lcpPreloads)
+    .replace("<!--app-head-->", head)
+    .replace("<!--app-html-->", body);
 };
 const write = (file, content) => {
   const out = path.join(dist, file);

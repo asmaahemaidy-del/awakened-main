@@ -207,17 +207,17 @@ export function HomePage() {
             >
               <img
                 src="/images/logo-bilingual-640.webp"
-                srcSet="/images/logo-bilingual-320.webp 320w, /images/logo-bilingual-640.webp 640w, /images/logo-bilingual-1024.webp 1024w"
-                sizes="(max-width: 640px) 340px, 412px"
+                srcSet="/images/logo-bilingual-320.webp 320w, /images/logo-bilingual-480.webp 480w, /images/logo-bilingual-640.webp 640w, /images/logo-bilingual-1024.webp 1024w"
+                sizes="(max-width: 458px) 90vw, 412px"
                 width={412}
                 height={380}
                 fetchPriority="high"
-                decoding="async"
+                decoding="sync"
                 alt="Awakened for Consultations and Reservations"
                 style={{
-                  height: 380,
-                  width: "auto",
-                  maxWidth: "90vw",
+                  width: "min(412px, 90vw)",
+                  height: "auto",
+                  maxHeight: 380,
                   aspectRatio: "1024 / 944",
                   objectFit: "contain",
                   margin: "0 auto",

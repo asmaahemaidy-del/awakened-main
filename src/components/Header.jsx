@@ -287,7 +287,7 @@ export function Header() {
             >
               <img
                 src="/images/logo-header-320.webp"
-                srcSet="/images/logo-header-320.webp 320w, /images/logo-header-640.webp 640w"
+                srcSet="/images/logo-header-256.webp 256w, /images/logo-header-320.webp 320w, /images/logo-header-640.webp 640w"
                 sizes="146px"
                 width={146}
                 height={46}
@@ -683,8 +683,8 @@ export function Header() {
                   }}
                 >
                   <img
-                    src="/images/logo-header-320.webp"
-                    srcSet="/images/logo-header-320.webp 320w, /images/logo-header-640.webp 640w"
+                    src="/images/logo-header-256.webp"
+                    srcSet="/images/logo-header-256.webp 256w, /images/logo-header-320.webp 320w, /images/logo-header-640.webp 640w"
                     sizes="127px"
                     width={127}
                     height={40}
@@ -712,8 +712,8 @@ export function Header() {
                   }}
                 >
                   <img
-                    src="/images/logo-header-320.webp"
-                    srcSet="/images/logo-header-320.webp 320w, /images/logo-header-640.webp 640w"
+                    src="/images/logo-header-256.webp"
+                    srcSet="/images/logo-header-256.webp 256w, /images/logo-header-320.webp 320w, /images/logo-header-640.webp 640w"
                     sizes="127px"
                     width={127}
                     height={40}

@@ -1,11 +1,11 @@
 import { lazy } from "react";
 import { Navigate, Outlet } from "react-router";
 import { RootLayout } from "./layouts/RootLayout";
+import { HomePage } from "./pages/HomePage";
 
-// Each page is its own chunk; prerendering resolves them before writing HTML.
+// Secondary pages are code-split; HomePage is eager so the landing page renders without a Suspense swap or chunk waterfall.
 const page = (load, name) => lazy(() => load().then((m) => ({ default: m[name] })));
 
-const HomePage = page(() => import("./pages/HomePage"), "HomePage");
 const ServicesPage = page(() => import("./pages/ServicesPage"), "ServicesPage");
 const IndividualsPage = page(() => import("./pages/IndividualsPage"), "IndividualsPage");
 const OrganizationsPage = page(() => import("./pages/OrganizationsPage"), "OrganizationsPage");
