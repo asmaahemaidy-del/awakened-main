@@ -16,7 +16,7 @@ export const COMPANY_INFO = {
   addressEn: "Doha, State of Qatar",
   addressAr: "الدوحة، دولة قطر",
   email: "info@gotawakened.com",
-  phone: "+974 4400 0000",
+  phone: "+974 7710 6177",
   website: "https://gotawakened.com",
   logoUrl: "https://gotawakened.com/images/awakened-gold-logo.png",
 };

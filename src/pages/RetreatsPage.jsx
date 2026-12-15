@@ -66,20 +66,32 @@ const RETREAT_LISTINGS = [
     ar: "رحلة عافية خاصة ومختارة",
     destinationEn: "Qatar & Select International Partner Destinations",
     destinationAr: "قطر ووجهات شريكة مختارة دولياً",
-    providerEn: "Coordinated by Awakened with vetted partner hospitality & wellness providers",
-    providerAr: "بتنسيق من أوايكند مع شركاء ضيافة وعافية معتمدين",
     durationEn: "Custom (typically 2–7 nights)",
     durationAr: "مخصصة (عادةً من ٢ إلى ٧ ليالٍ)",
-    inclusionsEn:
-      "Bespoke itinerary, personal consultancy sessions, guided movement/rest practices, venue coordination, and optional healthy food & meal subscriptions coordinated with partner meal-prep and catering companies.",
-    inclusionsAr:
-      "برنامج مخصص بالكامل، وجلسات استشارة شخصية، وممارسات حركة وراحة موجَّهة، وتنسيق الموقع، وخيار تنسيق وجبات صحية واشتراكات غذائية عبر شركات تجهيز الوجبات الشريكة.",
-    pricingEn: "Priced upon itinerary confirmation — see Book page for deposit guidance.",
-    pricingAr: "يُحدَّد السعر عند تأكيد البرنامج — راجع صفحة الأسعار والحجز.",
+    groupSizeEn: "1–4 private guests",
+    groupSizeAr: "١–٤ ضيوف (خاصة)",
+    inclusionsEn: "Bespoke itinerary, personal consultancy sessions, guided movement/rest practices, and coordination support.",
+    inclusionsAr: "برنامج مخصص بالكامل، وجلسات استشارة شخصية، وممارسات حركة وراحة موجَّهة، وتنسيق متكامل.",
+    optionalEn: "Private airport transfers, additional specialist 1:1 sessions, custom meal subscription options.",
+    optionalAr: "تنقلات خاصة، وجلسات فردية إضافية، وخيارات اشتراكات الوجبات المخصصة.",
+    accommodationEn: "Booked directly with or coordinated through vetted partner hospitality venues (confirmed per quote).",
+    accommodationAr: "إقامة منسّقة لدى مواقع ضيافة شريكة معتمدة (تُؤكَّد تفاصيلها ضمن العرض).",
+    foodEn: "Partner hotel dining or healthy meal-prep and catering arranged through vetted external catering companies.",
+    foodAr: "ضيافة الفندق الشريك أو خيارات وجبات صحية عبر شركات تجهيز الوجبات والتموين الشريكة.",
+    pricingEn: "Quotation issued after dates & preferences review (fixed QAR shown prior to commitment).",
+    pricingAr: "يُصدر عرض السعر بالريال القطري بعد مراجعة التواريخ والتفضيلات وقبل أي التزام.",
+    recipientEn: "Awakened for Consultations & Reservations W.L.L. (or specified venue partner per written itinerary).",
+    recipientAr: "شركة أوايكند للاستشارات والحجوزات ذ.م.م (أو الشريك المحدد في خط السير المكتوب).",
     cancellationEn:
-      ">60 days: full refund minus 20% non-refundable deposit · 30–60 days: 50% refund · <30 days: non-refundable (transferable with 7 days' notice).",
+      ">60 days: refund less 20% non-refundable deposit · 30–60 days: 50% refund · <30 days: non-refundable (transferable with 7 days' notice).",
     cancellationAr:
-      "أكثر من 60 يوماً: استرداد كامل بعد خصم عربون 20% · 30–60 يوماً: استرداد 50% · أقل من 30 يوماً: غير مسترد (قابل للتحويل بإشعار 7 أيام).",
+      "أكثر من 60 يوماً: استرداد بعد خصم عربون 20% · 30–60 يوماً: استرداد 50% · أقل من 30 يوماً: غير مسترد (قابل للتحويل بإشعار 7 أيام).",
+    refundEn: "Processed within 5–14 business days to original payment method via SkipCash / wire transfer per Refund Policy.",
+    refundAr: "يُعالج الاسترداد خلال 5–14 يوم عمل إلى وسيلة الدفع الأصلية عبر سكيب كاش أو التحويل وفق سياسة الاسترداد.",
+    partnerRespEn: "Partner venues & independent facilitators deliver accommodation, catering, site safety and on-site hospitality.",
+    partnerRespAr: "يتولى الشركاء والميسّرون المستقلون توفير الإقامة والضيافة وسلامة الموقع والخدمات الميدانية.",
+    awakenedRespEn: "Awakened coordinates discovery, matching, itinerary alignment, communications and pre-retreat client support.",
+    awakenedRespAr: "تتولى أوايكند الاستكشاف والمواءمة وتنسيق البرنامج والتواصل والمتابعة قبل الرحلة.",
     availabilityEn: "Enquire to confirm dates & partner venue availability",
     availabilityAr: "استفسر لتأكيد التواريخ وتوافر الموقع الشريك",
   },
@@ -89,20 +101,32 @@ const RETREAT_LISTINGS = [
     ar: "رحلة عافية جماعية محدودة العدد",
     destinationEn: "Qatar (Partner Venues) & Regional Destinations",
     destinationAr: "قطر (مواقع شريكة) ووجهات إقليمية",
-    providerEn: "Coordinated by Awakened with partner venues & facilitators",
-    providerAr: "بتنسيق من أوايكند مع المواقع والميسّرين الشركاء",
-    durationEn: "2–3 days · Max 8–12 participants",
-    durationAr: "٢–٣ أيام · بحد أقصى ٨–١٢ مشاركاً",
-    inclusionsEn:
-      "Facilitated group workshops, personal consultancy sessions, mindful movement, quiet reflection time, and partner catering/healthy meal coordination.",
-    inclusionsAr:
-      "ورش عمل جماعية ميسّرة، وجلسات استشارة شخصية، وحركة واعية، ووقت للتأمل، وتنسيق وجبات صحية عبر شركات التجهيز الشريكة.",
-    pricingEn: "Per-person rate confirmed per scheduled cohort (see Book page).",
-    pricingAr: "يُؤكَّد السعر للشخص حسب الدفعة المجدولة (راجع صفحة الأسعار والحجز).",
+    durationEn: "2–3 days",
+    durationAr: "٢–٣ أيام",
+    groupSizeEn: "8–12 participants max",
+    groupSizeAr: "٨–١٢ مشاركاً بحد أقصى",
+    inclusionsEn: "Facilitated group workshops, personal consultancy sessions, mindful movement, and guided reflection.",
+    inclusionsAr: "ورش عمل جماعية ميسّرة، وجلسات استشارة شخصية، وحركة واعية، وجلسات تأمل موجَّهة.",
+    optionalEn: "Overnight room upgrade, extra 1:1 follow-up coaching, partner post-retreat meal-prep plan.",
+    optionalAr: "ترقية الغرفة، جلسات متابعة فردية إضافية، وخطة وجبات صحية شريكة بعد الرحلة.",
+    accommodationEn: "Partner boutique/resort accommodation packages clearly specified in the cohort information sheet.",
+    accommodationAr: "باقات إقامة في منتجعات شريكة تُحدَّد تفاصيلها بالكامل في نشرة الدفعة.",
+    foodEn: "Curated group dining and dietary options coordinated with partner venue kitchens & catering providers.",
+    foodAr: "وجبات جماعية متوازنة وخيارات غذائية منسّقة مع مطابخ المواقع الشريكة وشركات التموين.",
+    pricingEn: "Per-person fixed QAR rate confirmed once cohort dates open (USD shown as indicative on Book page).",
+    pricingAr: "سعر ثابت بالريال القطري للشخص يُؤكَّد عند فتح التسجيل (الدولار تقديري في صفحة الأسعار).",
+    recipientEn: "Awakened for Consultations & Reservations W.L.L. via SkipCash or bank transfer.",
+    recipientAr: "شركة أوايكند للاستشارات والحجوزات ذ.م.م عبر سكيب كاش أو التحويل البنكي.",
     cancellationEn:
-      ">60 days: full refund minus 20% non-refundable deposit · 30–60 days: 50% refund · <30 days: non-refundable (transferable with 7 days' notice).",
+      ">60 days: refund less 20% non-refundable deposit · 30–60 days: 50% refund · <30 days: non-refundable (transferable with 7 days' notice).",
     cancellationAr:
-      "أكثر من 60 يوماً: استرداد كامل بعد خصم عربون 20% · 30–60 يوماً: استرداد 50% · أقل من 30 يوماً: غير مسترد (قابل للتحويل بإشعار 7 أيام).",
+      "أكثر من 60 يوماً: استرداد بعد خصم عربون 20% · 30–60 يوماً: استرداد 50% · أقل من 30 يوماً: غير مسترد (قابل للتحويل بإشعار 7 أيام).",
+    refundEn: "Full refund or transfer offered if Awakened reschedules/cancels; standard refund timeline 5–14 business days.",
+    refundAr: "استرداد كامل أو نقل للموعد الجديد إذا ألغت أوايكند؛ معالجة الاسترداد خلال 5–14 يوم عمل.",
+    partnerRespEn: "Partner venue operates facilities, hospitality, food safety & lodging; independent facilitators lead workshops.",
+    partnerRespAr: "يدير الموقع الشريك المرافق والإقامة وسلامة الغذاء؛ ويقود الميسّرون المستقلون الورش.",
+    awakenedRespEn: "Awakened curates group cohorts, coordinates facilitators, manages pre-retreat intake & communicates terms.",
+    awakenedRespAr: "تتولى أوايكند تشكيل المجموعة وتنسيق الميسّرين وإدارة الاستقبال وتوضيح الشروط.",
     availabilityEn: "Stillness in Motion (22–23 Jan 2027) — Enquire for availability",
     availabilityAr: "السكون في الحركة (٢٢–٢٣ يناير ٢٠٢٧) — استفسر عن التوافر",
   },
@@ -112,18 +136,30 @@ const RETREAT_LISTINGS = [
     ar: "رحلة عافية مؤسسية خارج المقر",
     destinationEn: "Qatar & International Partner Venues",
     destinationAr: "قطر ومواقع شريكة دولياً",
-    providerEn: "Coordinated by Awakened with partner venues, specialists & catering partners",
-    providerAr: "بتنسيق من أوايكند مع المواقع الشريكة والمختصين وشركات التجهيز",
     durationEn: "Half-day to multi-day (scoped by proposal)",
     durationAr: "من نصف يوم إلى عدة أيام (وفق عرض العمل)",
-    inclusionsEn:
-      "Needs scoping, structured team & leadership wellbeing sessions, optional 1:1 personal consultancy sessions, partner venue coordination, and healthy meal-prep/catering options.",
-    inclusionsAr:
-      "تحديد الاحتياجات، وجلسات رفاهية منظمة للفرق والقيادة، وجلسات استشارة شخصية اختيارية، وتنسيق الموقع الشريك، وخيارات الوجبات الصحية.",
-    pricingEn: "Proposal-first — scoped in your written Corporate Proposal & SOW.",
-    pricingAr: "يُقدَّم عرض عمل أولاً — يُحدَّد السعر في المقترح المكتوب ووثيقة نطاق العمل.",
-    cancellationEn: "Governed by written Corporate Agreement / SOW (30 days written notice to reschedule).",
-    cancellationAr: "يخضع للاتفاقية المؤسسية المكتوبة (إشعار كتابي قبل 30 يوماً لإعادة الجدولة).",
+    groupSizeEn: "Scoped per team / leadership cohort",
+    groupSizeAr: "وفق حجم الفريق أو المجموعة القيادية",
+    inclusionsEn: "Needs scoping, leadership/team wellbeing workshops, and optional 1:1 personal consultancy allocations.",
+    inclusionsAr: "تحديد الاحتياجات، وورش عمل لرفاهية الفرق والقيادة، ومخصصات استشارة شخصية اختيارية.",
+    optionalEn: "Executive 1:1 follow-up packages, partner nutrition workshops, and aggregated post-retreat feedback.",
+    optionalAr: "باقات متابعة تنفيذية فردية، وورش تغذية شريكة، وتقرير تغذية راجعة مجمّع.",
+    accommodationEn: "Contracted via Statement of Work with approved partner venues (day-retreat or residential options).",
+    accommodationAr: "تُرتَّب بموجب وثيقة نطاق العمل مع مواقع شريكة معتمدة (نصف يوم أو إقامة كاملة).",
+    foodEn: "Healthy corporate menus & coffee-break catering arranged through external venue or meal-prep partners.",
+    foodAr: "قوائم طعام صحية للشركات وضيافة منظمة عبر مطابخ المواقع أو شركات التموين الشريكة.",
+    pricingEn: "Proposal-first — custom QAR quotation in your Corporate Proposal & Statement of Work (SOW).",
+    pricingAr: "عرض عمل أولاً — تسعير مخصص بالريال القطري في المقترح ووثيقة نطاق العمل.",
+    recipientEn: "Awakened for Consultations & Reservations W.L.L. per corporate invoice milestones.",
+    recipientAr: "شركة أوايكند للاستشارات والحجوزات ذ.م.م وفق مراحل الفوترة المؤسسية.",
+    cancellationEn: "Governed by SOW (30+ calendar days' written notice to reschedule; non-recoverable venue costs apply).",
+    cancellationAr: "تخضع لوثيقة نطاق العمل (إشعار كتابي قبل 30 يوماً لإعادة الجدولة؛ تُحتسب الالتزامات غير المستردة).",
+    refundEn: "Reconciliation or credit handled strictly per signed SOW and Refund Policy.",
+    refundAr: "تتم التسوية أو الرصيد وفق وثيقة نطاق العمل الموقعة وسياسة الاسترداد.",
+    partnerRespEn: "Independent venues & facilitators deliver site facilities, hospitality and on-site session delivery.",
+    partnerRespAr: "تقدم المواقع الشريكة والميسّرون المستقلون المرافق والضيافة والتنفيذ الميداني.",
+    awakenedRespEn: "Awakened leads scoping, specialist matching, end-to-end logistics coordination and aggregated reporting.",
+    awakenedRespAr: "تتولى أوايكند تحديد النطاق ومواءمة المختصين وتنسيق اللوجستيات وإعداد التقرير المجمّع.",
     availabilityEn: "Enquire to request a scoped proposal",
     availabilityAr: "استفسر لطلب عرض عمل مؤسسي",
   },
@@ -430,34 +466,20 @@ export function RetreatsPage() {
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
-                    <div>
-                      <strong>{t("Destination: ", "الوجهة: ")}</strong>
-                      {t(r.destinationEn, r.destinationAr)}
-                    </div>
-                    <div>
-                      <strong>{t("Provider: ", "الجهة المنسّقة: ")}</strong>
-                      {t(r.providerEn, r.providerAr)}
-                    </div>
-                    <div>
-                      <strong>{t("Duration: ", "المدة: ")}</strong>
-                      {t(r.durationEn, r.durationAr)}
-                    </div>
-                    <div>
-                      <strong>{t("Availability: ", "التوافر: ")}</strong>
-                      {t(r.availabilityEn, r.availabilityAr)}
-                    </div>
-                    <div className="md:col-span-2">
-                      <strong>{t("Inclusions: ", "ما تشمله الرحلة: ")}</strong>
-                      {t(r.inclusionsEn, r.inclusionsAr)}
-                    </div>
-                    <div>
-                      <strong>{t("Price & Coverage: ", "السعر وما يغطيه: ")}</strong>
-                      {t(r.pricingEn, r.pricingAr)}
-                    </div>
-                    <div>
-                      <strong>{t("Cancellation Terms: ", "شروط الإلغاء: ")}</strong>
-                      {t(r.cancellationEn, r.cancellationAr)}
-                    </div>
+                    <div><strong>{t("Destination: ", "الوجهة: ")}</strong>{t(r.destinationEn, r.destinationAr)}</div>
+                    <div><strong>{t("Duration: ", "المدة: ")}</strong>{t(r.durationEn, r.durationAr)}</div>
+                    <div><strong>{t("Maximum Group Size: ", "الحد الأقصى للمشاركين: ")}</strong>{t(r.groupSizeEn, r.groupSizeAr)}</div>
+                    <div><strong>{t("Availability: ", "التوافر: ")}</strong>{t(r.availabilityEn, r.availabilityAr)}</div>
+                    <div className="md:col-span-2"><strong>{t("Programme Inclusions: ", "ما يشمله البرنامج: ")}</strong>{t(r.inclusionsEn, r.inclusionsAr)}</div>
+                    <div><strong>{t("Optional Services: ", "الخدمات الاختيارية: ")}</strong>{t(r.optionalEn, r.optionalAr)}</div>
+                    <div><strong>{t("Accommodation: ", "الإقامة: ")}</strong>{t(r.accommodationEn, r.accommodationAr)}</div>
+                    <div className="md:col-span-2"><strong>{t("Food & Partner Catering: ", "الغذاء والتموين الشريك: ")}</strong>{t(r.foodEn, r.foodAr)}</div>
+                    <div><strong>{t("Price / Quotation: ", "السعر / عرض الأسعار: ")}</strong>{t(r.pricingEn, r.pricingAr)}</div>
+                    <div><strong>{t("Payment Recipient: ", "جهة استلام الدفع: ")}</strong>{t(r.recipientEn, r.recipientAr)}</div>
+                    <div><strong>{t("Cancellation Terms: ", "شروط الإلغاء: ")}</strong>{t(r.cancellationEn, r.cancellationAr)}</div>
+                    <div><strong>{t("Refund Process: ", "آلية الاسترداد: ")}</strong>{t(r.refundEn, r.refundAr)}</div>
+                    <div><strong>{t("Awakened's Role: ", "مسؤولية أوايكند (التنسيق): ")}</strong>{t(r.awakenedRespEn, r.awakenedRespAr)}</div>
+                    <div><strong>{t("Partner Responsibilities: ", "مسؤوليات الشركاء: ")}</strong>{t(r.partnerRespEn, r.partnerRespAr)}</div>
                   </div>
                 </div>
               </Reveal>

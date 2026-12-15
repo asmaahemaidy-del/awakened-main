@@ -18,9 +18,9 @@ export function PrivacyPolicyPage() {
 
   const pStyle = {
     fontFamily: fontBody,
-    fontSize: isAr ? "0.92rem" : "0.9rem",
+    fontSize: isAr ? "1.02rem" : "1rem",
     color: "#2E4A32",
-    lineHeight: isAr ? 2 : 1.75,
+    lineHeight: isAr ? 2 : 1.78,
     marginBottom: 16,
   };
 
@@ -148,9 +148,9 @@ export function PrivacyPolicyPage() {
                   <td style={tableCellStyle}>{t("Assessment and sessions, only with your explicit consent", "التقييم والجلسات، وبموافقتكم الصريحة فقط")}</td>
                 </tr>
                 <tr>
-                  <td style={tableCellStyle}><strong>{t("Session records", "سجلات الجلسات")}</strong></td>
-                  <td style={tableCellStyle}>{t("Recordings and advisor notes", "التسجيلات وملاحظات المستشار")}</td>
-                  <td style={tableCellStyle}>{t("Sessions, under your consent", "الجلسات، بموجب موافقتكم")}</td>
+                  <td style={tableCellStyle}><strong>{t("Session documentation", "توثيق الجلسات")}</strong></td>
+                  <td style={tableCellStyle}>{t("Personal Coaching Action Plans, Confidential Coach Session Reports, client session confirmations, and separate restricted incident/safeguarding records where applicable (coaching sessions are not routinely recorded)", "خطط العمل الشخصية، وتقارير الجلسات السرية للمدرب، وتأكيدات العميل، وسجلات الحوادث أو السلامة المقيّدة عند الاقتضاء (لا تُسجَّل الجلسات بشكل روتيني)")}</td>
+                  <td style={tableCellStyle}>{t("Sessions, per service agreement & consent", "أثناء الجلسات، وفق اتفاقية الخدمة والموافقة")}</td>
                 </tr>
                 <tr>
                   <td style={tableCellStyle}><strong>{t("Payment records", "سجلات الدفع")}</strong></td>
@@ -210,9 +210,14 @@ export function PrivacyPolicyPage() {
                   <td style={tableCellStyle}>{t("Contract; legal obligations", "العقد؛ والالتزامات القانونية")}</td>
                 </tr>
                 <tr>
-                  <td style={tableCellStyle}>{t("Record sessions for legal records, safety and quality", "تسجيل الجلسات للسجلات القانونية والسلامة والجودة")}</td>
-                  <td style={tableCellStyle}>{t("Recordings", "التسجيلات")}</td>
-                  <td style={tableCellStyle}>{t("Your explicit consent (required for sessions)", "موافقتكم الصريحة (مطلوبة لإجراء الجلسات)")}</td>
+                  <td style={tableCellStyle}>{t("Document sessions proportionately (Personal Coaching Action Plans, Coach Session Reports, and client confirmations)", "توثيق الجلسات بشكل متناسب (خطط العمل الشخصية وتقارير الجلسات وتأكيدات العميل)")}</td>
+                  <td style={tableCellStyle}>{t("Client-facing action plans and internal session reports", "خطط العمل وتقارير الجلسات الداخلية")}</td>
+                  <td style={tableCellStyle}>{t("Contract; legitimate interests in service continuity & quality", "العقد؛ ومصلحة مشروعة في استمرارية الخدمة وجودتها")}</td>
+                </tr>
+                <tr>
+                  <td style={tableCellStyle}>{t("Exceptional session recording (only where genuinely necessary for a specific legitimate purpose)", "التسجيل الاستثنائي للجلسة (عند الضرورة الحقيقية لغرض مشروع محدد فقط)")}</td>
+                  <td style={tableCellStyle}>{t("Audio/video recording (never routine; non-recorded session always offered)", "تسجيل صوتي/مرئي (ليس روتينياً؛ ويتوفر دائماً خيار غير مسجَّل)")}</td>
+                  <td style={tableCellStyle}>{t("Your separate, explicit opt-in consent", "موافقتكم الصريحة المنفصلة والاختيارية")}</td>
                 </tr>
                 <tr>
                   <td style={tableCellStyle}>{t("Process health information so your advisor can coach you safely", "معالجة المعلومات الصحية ليتمكن مستشاركم من تدريبكم بأمان")}</td>
@@ -244,21 +249,23 @@ export function PrivacyPolicyPage() {
           </div>
           <p style={pStyle}>
             {t(
-              "We do not sell your data, and we do not use recordings for marketing or social media. Analytics tools run only if you accept non-essential cookies, and never on assessment, consent, or booking-confirmation pages.",
-              "لا نبيع بياناتكم، ولا نستخدم التسجيلات في التسويق أو على وسائل التواصل الاجتماعي. ولا تعمل أدوات التحليلات إلا إذا قبلتم ملفات تعريف الارتباط غير الأساسية، ولا تعمل أبدًا في صفحات التقييم أو الموافقة أو تأكيد الحجز."
+              "We do not sell your data, coaching sessions are not routinely recorded, and we never use session records for marketing or social media. Analytics tools run only if you accept non-essential cookies, and never on assessment, consent, or booking-confirmation pages.",
+              "لا نبيع بياناتكم، ولا تُسجَّل جلسات التوجيه بشكل روتيني، ولا نستخدم سجلات الجلسات إطلاقاً في التسويق أو وسائل التواصل الاجتماعي. ولا تعمل أدوات التحليلات إلا إذا قبلتم ملفات تعريف الارتباط غير الأساسية، ولا تعمل أبدًا في صفحات التقييم أو الموافقة أو تأكيد الحجز."
             )}
           </p>
 
           {/* A4 */}
-          <h2 style={h2Style}>{t("A4. Recordings", "أ4. التسجيلات")}</h2>
+          <h2 style={h2Style}>{t("A4. Session Documentation & Exceptional Recording Policy", "أ4. توثيق الجلسات وسياسة التسجيل الاستثنائي")}</h2>
           <p style={pStyle}>
             {t(
-              <>
-                Sessions are held on Microsoft Teams and recorded (audio and video) so that both you and Awakened have a reliable, confidential record for mutual legal protection, dispute handling, safety, and coaching quality. Access is strictly restricted to Awakened’s authorised administrators and is logged. Recordings are encrypted and stored in Awakened’s secure database and our Microsoft 365 enterprise account (data location: Qatar and EMEA region). We retain them securely for 5 years, then permanently delete them unless required longer by applicable law or an open legal matter. Recordings are never used for marketing, and are shared only with our legal advisers, competent courts, or regulatory authorities where mandated by law. Your advisor confirms at the start of each session that recording is active.
-              </>,
-              <>
-                تُعقد الجلسات عبر Microsoft Teams وتُسجَّل (صوتياً ومرئياً) ليكون لديكم ولدى أوايكند سجل سري وموثوق للحماية القانونية المتبادلة ومعالجة النزاعات وضمان أعلى معايير السلامة والجودة التدريبية. يقتصر الوصول إليها بشكل صارم على الإدارة المخوّلة في أوايكند ويُسجَّل كل دخول. تُشفَّر التسجيلات وتُخزَّن في قاعدة بيانات أوايكند الآمنة وفي حساب Microsoft 365 المؤسسي (موقع البيانات: دولة قطر ومنطقة أوروبا والشرق الأوسط). نحتفظ بها بأمان لمدة 5 سنوات ثم تُحذف نهائياً، ما لم يوجب القانون مدة أطول أو كان هناك نزاع قضائي قائم. لا تُستخدم التسجيلات إطلاقاً لأغراض تسويقية، ولا تُشارك إلا مع مستشارينا القانونيين أو المحاكم المختصة عند الضرورة القانونية. ويؤكد مستشاركم في بداية كل جلسة أن التسجيل قيد التشغيل.
-              </>
+              "Coaching sessions are not routinely recorded. Instead, Awakened operates a proportionate three-tier documentation structure designed around client privacy and continuity: (1) a client-facing Personal Coaching Action Plan shared after each session (agreed objectives, key takeaways, actions, responsibilities, target dates, and next-session focus) with an opportunity to confirm receipt or raise feedback; (2) an internal Confidential Coach Session Report completed by the independent coach (client reference code, coach reference, date, duration, attendance, broad focus, agreed objectives, general progress notes, and next steps — avoiding unnecessary personal details, subjective diagnoses, or verbatim transcripts); and (3) a separate, strictly restricted Incident, Complaint & Safeguarding Record held apart from ordinary coaching notes if a complaint, safety issue, conduct concern, or dispute arises. No report or action plan is represented as guaranteeing legal protection.",
+              "لا تُسجَّل جلسات التوجيه بشكل روتيني. وبدلاً من ذلك، تطبق أوايكند نظام توثيق متدرجاً ومتناسباً يوازن بين خصوصية العميل واستمرارية الخدمة: (1) خطة عمل شخصية للعميل تُرسل بعد كل جلسة (الأهداف المتفق عليها، والملخصات الرئيسية، والإجراءات، والمسؤوليات، والمواعيد المستهدفة، والترتيبات القادمة) مع إمكانية تأكيد الاستلام وتقديم الملاحظات؛ (2) تقرير جلسة سري داخلي يُعدّه المستشار المستقل (رمز العميل، ومرجع المستشار، والتاريخ، والمدة، والحضور، والمحور العام، والأهداف، وملاحظات التقدم العامة، والخطوات التالية — مع تجنّب التفاصيل الشخصية غير الضرورية أو التشخيصات الذاتية أو النصوص الحرفية)؛ و(3) سجل منفصل ومقيّد الوصول للحوادث والشكاوى والسلامة يُحفظ بعيداً عن ملاحظات التوجيه العادية عند نشوء شكوى أو مسألة سلامة أو سلوك مهني أو نزاع. ولا يُعد أي تقرير أو خطة عمل ضماناً للحماية القانونية."
+            )}
+          </p>
+          <p style={pStyle}>
+            {t(
+              "Recording exceptions: Where recording is genuinely necessary for a specific legitimate purpose, Awakened obtains separate, explicit opt-in consent beforehand, explaining the purpose, who may access the recording, and retention/deletion arrangements, while always offering a non-recorded alternative. Routine recording is never a condition of receiving coaching.",
+              "الاستثناءات الخاصة بالتسجيل: في الحالات النادرة التي تكون فيها الحاجة إلى التسجيل ضرورية لغرض مشروع محدد، تطلب أوايكند موافقة صريحة منفصلة ومسبقة توضّح الغرض والجهات المصرح لها بالوصول وإجراءات الحفظ والحذف، مع توفير بديل غير مسجَّل دائماً. ولا يُشترط التسجيل الروتيني إطلاقاً للحصول على خدمات التوجيه."
             )}
           </p>
 
@@ -278,14 +285,14 @@ export function PrivacyPolicyPage() {
           </p>
 
           {/* A6 */}
-          <h2 style={h2Style}>{t("A6. Your Personal Coded Email", "أ6. بريدكم الإلكتروني الشخصي المرمّز")}</h2>
+          <h2 style={h2Style}>{t("A6. Coded Email Privacy Measure", "أ6. البريد الإلكتروني المرمّز كإجراء خصوصية")}</h2>
           <p style={pStyle}>
             {t(
               <>
-                Every client receives a personal coded email address, created at your first payment and hosted on Microsoft 365. We use it for all communication about your programme, with neutral subject lines and no health details. Your own email is kept only for account recovery, in a restricted system. A mapping between your code and your identity is held securely, with access strictly limited to authorised senior management and logged.
+                Clients may be issued a coded email address hosted on Microsoft 365 as a practical confidentiality measure to keep session scheduling and neutral correspondence separate from your regular inbox, without sensitive health details in subject lines. A coded email address is a privacy safeguard — not complete anonymity — because Awakened maintains a restricted, access-logged mapping between your code and identity solely for coordination, billing, and safeguarding. For corporate programmes, employers receive aggregated participation and programme feedback only; individual coaching discussions, personal action plans, and confidential session notes are not disclosed to employers without an appropriate lawful basis and the individual’s explicit authorization.
               </>,
               <>
-                يحصل كل عميل على عنوان بريد إلكتروني شخصي مرمّز، يُنشأ عند أول دفعة ويُستضاف على Microsoft 365. نستخدمه لكل المراسلات المتعلقة ببرنامجكم، مع عناوين محايدة ودون أي تفاصيل صحية. ويُحتفظ ببريدكم الخاص لأغراض استعادة الحساب فقط، في نظام مقيَّد الوصول. وتُحفظ العلاقة بين الرمز وهويتكم بشكل آمن، ويقتصر الوصول إليها بشكل صارم على الإدارة العليا المخوّلة ويُسجَّل كل دخول.
+                قد يُخصَّص للعميل عنوان بريد إلكتروني مرمّز مستضاف على Microsoft 365 كإجراء عملي لتعزيز الخصوصية وفصل مراسلات الجدولة المحايدة عن بريدكم اليومي دون ذكر أي تفاصيل صحية في العناوين. ويُعد البريد المرمّز تدبيراً للخصوصية وليس إخفاءً كاملاً للهوية، حيث تحتفظ أوايكند بربط مقيّد ومُسجَّل الدخول بين الرمز وهويتكم لأغراض التنسيق والفوترة والسلامة فقط. وفي البرامج المؤسسية، تتلقى جهة العمل تقارير مشاركة وتقييمات إجمالية فقط؛ ولا تُكشف مناقشات التوجيه الفردي أو خطط العمل الشخصية أو ملاحظات الجلسات السرية لجهة العمل دون أساس قانوني مناسب وتفويض صريح من الفرد.
               </>
             )}
           </p>
@@ -294,14 +301,18 @@ export function PrivacyPolicyPage() {
           <h2 style={h2Style}>{t("A7. Who We Share Data With", "أ7. مع من نشارك البيانات")}</h2>
           <ul style={{ ...pStyle, paddingLeft: isAr ? 0 : 20, paddingRight: isAr ? 20 : 0 }}>
             <li style={{ marginBottom: 10 }}>
-              <strong>{t("Within Awakened: ", "داخل أوايكند: ")}</strong>
-              {t("Your matched advisor, the matching lead, and team members who need it.", "مستشاركم المطابَق، ومسؤول المطابقة، وأعضاء الفريق الذين يحتاجون إلى البيانات.")}
+              <strong>{t("Within Awakened & Matched Professionals: ", "داخل أوايكند والمختصون المستقلون: ")}</strong>
+              {t("Your matched independent coach/advisor receives only the information needed to deliver your coaching safely; authorised coordination staff manage matching, billing, and restricted safeguarding/complaint records separately.", "يتلقى المستشار المستقل المطابَق معكم المعلومات اللازمة لتقديم التوجيه بأمان فقط؛ ويدير فريق التنسيق المختص إجراءات المواءمة والفوترة وسجلات الشكاوى والسلامة المقيّدة بشكل منفصل.")}
+            </li>
+            <li style={{ marginBottom: 10 }}>
+              <strong>{t("Retreat & Catering Partners: ", "شركاء الرحلات والضيافة: ")}</strong>
+              {t("When you enquire about or confirm a curated retreat or partner meal-prep option, relevant booking or dietary details are shared with partner venues or catering providers only as needed to coordinate your requested arrangement.", "عند الاستفسار عن رحلة عافية أو خيار وجبات شريكة أو تأكيده، تُشارك بيانات الحجز أو التفضيلات الغذائية ذات الصلة مع الشركاء بالقدر اللازم لتنفيذ الترتيب المطلوب فقط.")}
             </li>
             <li style={{ marginBottom: 10 }}>
               <strong>{t("Service providers (processors): ", "مزوّدو الخدمات (معالجو البيانات): ")}</strong>
               {t(
-                "SkipCash (card payments; we never receive your card number); Microsoft (Microsoft Teams for sessions, Microsoft 365 for email and files); and Google (Google Analytics) and Meta (Meta Pixel) only if you accept non-essential cookies. Providers process data on our instructions under written agreements.",
-                "سكيب كاش (SkipCash لمعالجة مدفوعات البطاقات دون استلام رقم بطاقتكم)؛ ومايكروسوفت (Microsoft Teams للجلسات وMicrosoft 365 للبريد والملفات)؛ وأدوات التحليلات فقط في حال موافقتكم على ملفات تعريف الارتباط. يعالج المزوّدون البيانات بتعليماتنا وبموجب اتفاقيات مكتوبة."
+                "SkipCash (card payments; we never receive your card number); Microsoft (Microsoft Teams / video meetings and Microsoft 365 for email and structured files); and Google (Google Analytics) and Meta (Meta Pixel) only if you accept non-essential cookies. Providers process data on our instructions under written agreements.",
+                "سكيب كاش (SkipCash لمعالجة مدفوعات البطاقات دون استلام رقم بطاقتكم)؛ ومايكروسوفت (Microsoft Teams للاجتماعات وMicrosoft 365 للبريد والملفات)؛ وأدوات التحليلات فقط في حال موافقتكم على ملفات تعريف الارتباط. يعالج المزوّدون البيانات بتعليماتنا وبموجب اتفاقيات مكتوبة."
               )}
             </li>
             <li style={{ marginBottom: 10 }}>
@@ -319,16 +330,22 @@ export function PrivacyPolicyPage() {
           <p style={pStyle}>
             {t(
               <>
-                Microsoft, Google, and Meta may store or process data outside Qatar. We transfer data only where there is a documented basis and safeguards that protect it to a comparable standard. We keep personal data away from analytics and advertising tools: they are not loaded on assessment, consent, or booking-confirmation pages, and run only after you accept cookies..
+                Microsoft, Google, and Meta may store or process data outside Qatar. We transfer data only where there is a documented basis and safeguards that protect it to a comparable standard. We keep personal data away from analytics and advertising tools: they are not loaded on assessment, consent, or booking-confirmation pages, and run only after you accept cookies.
               </>,
               <>
-                قد تخزّن مايكروسوفت وجوجل وميتا البيانات أو تعالجها خارج قطر. ولا ننقل البيانات إلا حيث يوجد أساس موثّق وضمانات تحميها بمستوى مماثل. ونُبقي البيانات الشخصية بعيدًا عن أدوات التحليلات والإعلانات: فلا تُحمَّل في صفحات التقييم أو الموافقة أو تأكيد الحجز، ولا تعمل إلا بعد قبولكم ملفات تعريف الارتباط..
+                قد تخزّن مايكروسوفت وجوجل وميتا البيانات أو تعالجها خارج قطر. ولا ننقل البيانات إلا حيث يوجد أساس موثّق وضمانات تحميها بمستوى مماثل. ونُبقي البيانات الشخصية بعيدًا عن أدوات التحليلات والإعلانات: فلا تُحمَّل في صفحات التقييم أو الموافقة أو تأكيد الحجز، ولا تعمل إلا بعد قبولكم ملفات تعريف الارتباط.
               </>
             )}
           </p>
 
           {/* A9 */}
           <h2 style={h2Style}>{t("A9. How Long We Keep Data", "أ9. مدة الاحتفاظ بالبيانات")}</h2>
+          <p style={pStyle}>
+            {t(
+              "The operational retention schedules below are working periods applied by Awakened and remain subject to final confirmation under applicable Qatari law.",
+              "الجداول الزمنية أدناه هي مدد تشغيلية معتمدة لدى أوايكند وتخضع للتأكيد النهائي وفق القوانين القطرية المطبقة."
+            )}
+          </p>
           <div style={{ overflowX: "auto", marginBottom: 20 }}>
             <table style={{ width: "100%", borderCollapse: "collapse", border: "1px solid rgba(35, 62, 49, 0.12)", borderRadius: 4 }}>
               <thead>
@@ -340,15 +357,19 @@ export function PrivacyPolicyPage() {
               <tbody>
                 <tr>
                   <td style={tableCellStyle}>{t("Enquiries that don’t become clients", "الاستفسارات التي لا تتحول إلى عملاء")}</td>
-                  <td style={tableCellStyle}>{t("12 months", "12 شهراً")}</td>
+                  <td style={tableCellStyle}>{t("Up to 12 months", "حتى 12 شهراً")}</td>
                 </tr>
                 <tr>
-                  <td style={tableCellStyle}>{t("Assessment answers and advisor notes", "إجابات التقييم وملاحظات المستشار")}</td>
-                  <td style={tableCellStyle}>{t("5 years after your last session", "5 سنوات بعد آخر جلسة لكم")}</td>
+                  <td style={tableCellStyle}>{t("Personal Coaching Action Plans & Coach Session Reports", "خطط العمل الشخصية وتقارير الجلسات")}</td>
+                  <td style={tableCellStyle}>{t("Retained for continuity during engagement and operational review period (subject to legal confirmation)", "تُحفظ لاستمرارية الخدمة وفترة المراجعة التشغيلية (رهن التأكيد القانوني)")}</td>
                 </tr>
                 <tr>
-                  <td style={tableCellStyle}>{t("Recordings", "التسجيلات")}</td>
-                  <td style={tableCellStyle}>{t("5 years, then deleted", "5 سنوات ثم تُحذف")}</td>
+                  <td style={tableCellStyle}>{t("Restricted incident, complaint & safeguarding records", "سجلات الحوادث والشكاوى والسلامة المقيّدة")}</td>
+                  <td style={tableCellStyle}>{t("Stored separately under restricted access for resolution and legal limitation periods", "تُحفظ بشكل منفصل ومقيّد الوصول حتى تمام المعالجة وطوال المدد النظامية")}</td>
+                </tr>
+                <tr>
+                  <td style={tableCellStyle}>{t("Exceptional recordings (only where separately consented)", "التسجيلات الاستثنائية (عند الموافقة المنفصلة فقط)")}</td>
+                  <td style={tableCellStyle}>{t("Per the specific written consent notice, then deleted (never retained routinely)", "وفق إشعار الموافقة المحدد ثم تُحذف (ولا تُحتفظ بشكل روتيني)")}</td>
                 </tr>
                 <tr>
                   <td style={tableCellStyle}>{t("Payment and accounting records", "سجلات الدفع والمحاسبة")}</td>
@@ -380,10 +401,10 @@ export function PrivacyPolicyPage() {
           <p style={pStyle}>
             {t(
               <>
-                You may ask to see your data, correct it, delete it, restrict or object to some uses, and withdraw any consent at any time. We reply within 30 days. If you withdraw recording or health processing consent, we may not be able to continue your coaching sessions, and recordings already made are kept for the period in A9. Contact: <a href="mailto:info@gotawakened.com" style={{ color: "var(--brand-forest)", fontWeight: "bold" }}>info@gotawakened.com</a>. You may also lodge a complaint with the National Cyber Governance and Assurance Affairs (NCGAA) / Ministry of Communications and Information Technology in Qatar.
+                You may ask to access, correct, or delete your personal data, restrict or object to certain processing, and withdraw consent at any time where applicable. We reply within 30 days. Declining or withdrawing any optional recording request never affects your access to coaching (non-recorded sessions remain the standard default). If you withdraw consent for health-related information needed for safe matching, we will discuss non-health-based coaching options or respectful closure. To exercise rights or raise a privacy or safeguarding complaint, contact <a href="mailto:info@gotawakened.com" style={{ color: "var(--brand-forest)", fontWeight: "bold" }}>info@gotawakened.com</a>. You may also lodge a complaint with the National Cyber Governance and Assurance Affairs (NCGAA) / National Cyber Security Agency in Qatar.
               </>,
               <>
-                يحق لكم طلب الاطلاع على بياناتكم وتصحيحها وحذفها، وتقييد بعض الاستخدامات أو الاعتراض عليها، وسحب أي موافقة في أي وقت. نرد خلال 30 يوماً. وإذا سحبتم موافقة التسجيل أو معالجة المعلومات، فقد يتعذر علينا مواصلة جلساتكم، وتُحفظ التسجيلات السابقة للمدة المحددة في أ9. للتواصل: <a href="mailto:info@gotawakened.com" style={{ color: "var(--brand-forest)", fontWeight: "bold" }}>info@gotawakened.com</a>. كما يحق لكم تقديم شكوى إلى الوكالة الوطنية للأمن السيبراني / وزارة الاتصالات وتكنولوجيا المعلومات بدولة قطر.
+                يحق لكم طلب الاطلاع على بياناتكم وتصحيحها أو حذفها، وتقييد بعض الاستخدامات أو الاعتراض عليها، وسحب الموافقة في أي وقت متى كان ذلك منطبقاً. نرد خلال 30 يوماً. ولا يؤثر رفض أي تسجيل اختياري أو سحبه على استمرار جلسات التوجيه (فعدم التسجيل هو الأصل المعتمد). وإذا سحبتم موافقة معالجة المعلومات الصحية اللازمة للمواءمة الآمنة، نناقش معكم البدائل غير الصحية أو إنهاء الخدمة بشكل منظم. لممارسة حقوقكم أو تقديم شكوى تتعلق بالخصوصية أو السلامة، تواصلوا عبر: <a href="mailto:info@gotawakened.com" style={{ color: "var(--brand-forest)", fontWeight: "bold" }}>info@gotawakened.com</a>. كما يحق لكم التقدم بشكوى لدى الوكالة الوطنية للأمن السيبراني / الجهة المختصة بحماية البيانات في دولة قطر.
               </>
             )}
           </p>

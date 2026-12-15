@@ -1,7 +1,7 @@
 import { Suspense, lazy, useCallback, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { home } from "../content/home";
-import { FIVE_STEP_PROCESS, MEDICAL_DISCLAIMER, PRIVACY_STATEMENT, THREE_DIVISIONS } from "../content/shared";
+import { FIVE_STEP_PROCESS, MEDICAL_DISCLAIMER, PRIVACY_STATEMENT } from "../content/shared";
 import { Seo } from "../components/Seo";
 import { LOGO_URL, OG_IMAGE, SITE_URL } from "../lib/site";
 import { useLanguage } from "../i18n/LanguageContext";
@@ -290,29 +290,29 @@ export function HomePage() {
                 animation: "aw-fade-up 0.7s ease-out 0.55s both",
               }}
             >
-              <Link
-                to="/contact?category=corporate"
-                data-ga-event="hero_corporate_enquiry"
-                data-ga-category="home_hero"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  background: "var(--brand-gold)",
-                  padding: "14px 32px",
-                  fontFamily: fontBody,
-                  fontSize: isAr ? "0.9rem" : "0.7rem",
-                  letterSpacing: isAr ? 0 : "0.16em",
-                  textTransform: isAr ? "none" : "uppercase",
-                  color: "var(--brand-forest)",
-                  textDecoration: "none",
-                  fontWeight: isAr ? 600 : 600,
-                  transition: "opacity 0.3s",
-                }}
-                onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.88")}
-                onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
-              >
-                {t("Corporate Enquiry", "استفسار مؤسسي")}
-              </Link>
+                <Link
+                  to="/organizations#corporate-proposal"
+                  data-ga-event="hero_corporate_enquiry"
+                  data-ga-category="home_hero"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    background: "var(--brand-gold)",
+                    padding: "14px 32px",
+                    fontFamily: fontBody,
+                    fontSize: isAr ? "0.9rem" : "0.7rem",
+                    letterSpacing: isAr ? 0 : "0.16em",
+                    textTransform: isAr ? "none" : "uppercase",
+                    color: "var(--brand-forest)",
+                    textDecoration: "none",
+                    fontWeight: isAr ? 600 : 600,
+                    transition: "opacity 0.3s",
+                  }}
+                  onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.88")}
+                  onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
+                >
+                  {t("Request a Corporate Proposal", "طلب عرض عمل مؤسسي")}
+                </Link>
               <Link
                 to="/contact?category=coaching"
                 data-ga-event="hero_private_consultation"
@@ -654,8 +654,8 @@ export function HomePage() {
                         flexDirection: "column",
                         height: "100%",
                         padding: "36px 28px",
-                        border: "1px solid var(--brand-border-subtle)",
-                        background: "var(--brand-overlay-card)",
+                        border: card.id === "corporate" ? "1.5px solid var(--brand-gold)" : "1px solid var(--brand-border-subtle)",
+                        background: card.id === "corporate" ? "rgba(201,168,76,0.08)" : "var(--brand-overlay-card)",
                         transition: "border-color 0.3s, transform 0.3s",
                       }}
                     >
@@ -765,7 +765,7 @@ export function HomePage() {
                   marginBottom: 16,
                 }}
               >
-                {t("Our Framework", "إطار عملنا")}
+                {t("Primary Focus · Corporate Wellness", "التركيز الرئيسي · العافية المؤسسية")}
               </p>
               <h2
                 style={{
@@ -779,87 +779,88 @@ export function HomePage() {
                   fontStyle: isAr ? "normal" : "italic",
                 }}
               >
-                {t("Three Divisions. Five Clear Steps.", "ثلاثة أقسام. خمس خطوات واضحة.")}
+                {t("Strategic Workplace Wellbeing Coordination", "شراكة استراتيجية لتنسيق العافية المؤسسية")}
               </h2>
               <p
                 style={{
                   fontFamily: fontBody,
-                  fontSize: isAr ? "0.95rem" : "0.9rem",
+                  fontSize: isAr ? "0.98rem" : "0.96rem",
                   color: "var(--brand-forest-mid)",
                   textAlign: "center",
-                  lineHeight: isAr ? 2 : 1.7,
-                  maxWidth: 620,
-                  margin: "0 auto 48px",
+                  lineHeight: isAr ? 2 : 1.75,
+                  maxWidth: 680,
+                  margin: "0 auto 40px",
                 }}
               >
                 {t(
-                  "Every engagement — corporate, individual, or experiential — follows one structured process.",
-                  "تتبع كل خدمة — مؤسسية أو فردية أو تجريبية — مساراً منظماً واحداً من خمس خطوات.",
+                  "Awakened partners with HR and leadership teams across four core pillars — Employee Wellbeing, Leadership & Executive Coaching, Organisational Programmes, and Off-Site Retreats — backed by periodic aggregated reporting only.",
+                  "تتعاون أوايكند مع فرق الموارد البشرية والقيادات عبر أربعة محاور — رفاهية الموظفين، وتوجيه القيادات التنفيذية، والبرامج المؤسسية الممتدة، ورحلات الشركات — مع تقارير مشاركة إجمالية فقط دون كشف بيانات الأفراد.",
                 )}
               </p>
             </Reveal>
+
             <div
               style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-                gap: 20,
+                background: "var(--brand-forest)",
+                padding: "32px 28px",
                 marginBottom: 48,
+                border: "1px solid var(--brand-gold)",
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 24,
                 direction: isAr ? "rtl" : "ltr",
               }}
             >
-              {THREE_DIVISIONS.map((div, i) => {
-                const c = isAr ? div.ar : div.en;
-                return (
-                  <Reveal key={div.id} delay={i * 0.06}>
-                    <Link
-                      to={div.href}
-                      style={{
-                        display: "block",
-                        height: "100%",
-                        padding: "24px",
-                        background: "var(--brand-cream)",
-                        border: "1px solid var(--brand-border-subtle)",
-                        textDecoration: "none",
-                      }}
-                    >
-                      <p
-                        style={{
-                          fontFamily: fontBody,
-                          fontSize: "0.7rem",
-                          letterSpacing: isAr ? 0 : "0.18em",
-                          textTransform: isAr ? "none" : "uppercase",
-                          color: "var(--brand-gold-dark)",
-                          marginBottom: 8,
-                          fontWeight: 600,
-                        }}
-                      >
-                        {div.number} · {c.label}
-                      </p>
-                      <h3
-                        style={{
-                          fontFamily: fontHead,
-                          fontSize: "1.2rem",
-                          color: "var(--brand-forest)",
-                          marginBottom: 8,
-                          fontWeight: 600,
-                        }}
-                      >
-                        {c.title}
-                      </h3>
-                      <p
-                        style={{
-                          fontFamily: fontBody,
-                          fontSize: "0.85rem",
-                          color: "var(--brand-forest-mid)",
-                          lineHeight: 1.7,
-                        }}
-                      >
-                        {c.desc}
-                      </p>
-                    </Link>
-                  </Reveal>
-                );
-              })}
+              <div style={{ flex: "1 1 420px" }}>
+                <p style={{ fontFamily: fontBody, fontSize: "0.75rem", letterSpacing: isAr ? 0 : "0.2em", textTransform: isAr ? "none" : "uppercase", color: "var(--brand-gold)", marginBottom: 8 }}>
+                  {t("How We Match & Vet Our Network", "كيف نختار ونوائم شبكتنا المهنية")}
+                </p>
+                <h3 style={{ fontFamily: fontHead, fontSize: "1.45rem", color: "var(--brand-cream)", fontWeight: 400, marginBottom: 10 }}>
+                  {t("Curated Advisory Coordination — Not an Open Directory", "تنسيق مهني مختار — وليس دليلاً مفتوحاً")}
+                </h3>
+                <p style={{ fontFamily: fontBody, fontSize: "0.92rem", color: "var(--brand-sage-pale)", lineHeight: 1.75, margin: 0 }}>
+                  {t(
+                    "Independent coaches and partner venues are vetted for qualifications, practical experience and ethical non-clinical boundaries before client matching or corporate deployment.",
+                    "يخضع المستشارون المستقلون والشركاء للمراجعة من حيث المؤهلات والخبرة العملية والالتزام بالحدود الأخلاقية غير السريرية قبل المواءمة مع الأفراد أو المؤسسات.",
+                  )}
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  to="/organizations#corporate-proposal"
+                  className="px-6 py-3 text-xs tracking-[0.14em] uppercase font-semibold no-underline"
+                  style={{ fontFamily: fontBody, background: "var(--brand-gold)", color: "var(--brand-forest)" }}
+                >
+                  {t("Request a Corporate Proposal", "طلب عرض عمل مؤسسي")}
+                </Link>
+                <Link
+                  to="/experts"
+                  className="px-5 py-3 text-xs tracking-[0.14em] uppercase font-semibold no-underline"
+                  style={{ fontFamily: fontBody, border: "1px solid var(--brand-sage-mid)", color: "var(--brand-cream)" }}
+                >
+                  {t("Our Network Standards", "معايير شبكتنا")}
+                </Link>
+              </div>
+            </div>
+
+            <div style={{ textAlign: "center", marginBottom: 28 }}>
+              <p
+                style={{
+                  fontFamily: fontBody,
+                  fontSize: isAr ? "0.82rem" : "0.65rem",
+                  letterSpacing: isAr ? 0 : "0.26em",
+                  textTransform: isAr ? "none" : "uppercase",
+                  color: "var(--brand-gold-dark)",
+                  marginBottom: 8,
+                }}
+              >
+                {t("One Clear Five-Step Framework", "مسار موحّد من خمس خطوات")}
+              </p>
+              <h3 style={{ fontFamily: fontHead, fontSize: "1.6rem", color: "var(--brand-forest)", fontWeight: 400 }}>
+                {t("How Every Engagement Progresses", "كيف تسير رحلة العمل في جميع خدماتنا")}
+              </h3>
             </div>
             <div
               style={{
@@ -1478,7 +1479,7 @@ export function HomePage() {
                 }}
               >
                 <Link
-                  to="/contact?category=corporate"
+                  to="/organizations#corporate-proposal"
                   data-ga-event="bottom_corporate_enquiry"
                   data-ga-category="home_bottom"
                   style={{
@@ -1496,7 +1497,7 @@ export function HomePage() {
                     transition: "opacity 0.3s",
                   }}
                 >
-                  {t("Corporate Enquiry", "استفسار مؤسسي")}
+                  {t("Request a Corporate Proposal", "طلب عرض عمل مؤسسي")}
                 </Link>
                 <Link
                   to="/contact?category=coaching"
@@ -1517,10 +1518,10 @@ export function HomePage() {
                     transition: "opacity 0.3s",
                   }}
                 >
-                  {t("Private Consultation", "استشارة خاصة")}
+                  {t("Request a Private Consultation", "طلب استشارة خاصة")}
                 </Link>
                 <Link
-                  to="/contact?category=retreat"
+                  to="/retreats"
                   data-ga-event="bottom_retreat_enquiry"
                   data-ga-category="home_bottom"
                   style={{
@@ -1538,7 +1539,7 @@ export function HomePage() {
                     transition: "opacity 0.3s",
                   }}
                 >
-                  {t("Retreat Enquiry", "استفسار رحلات")}
+                  {t("Explore Curated Retreats", "استكشف الرحلات المختارة")}
                 </Link>
               </div>
             </Reveal>

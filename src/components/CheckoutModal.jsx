@@ -488,8 +488,8 @@ export function CheckoutModal({
                           <span className="text-[#C9A84C] font-bold shrink-0">✓</span>
                           <span>
                             {isAr
-                              ? "الموافقة على تسجيل الجلسات عبر Microsoft Teams لأغراض الحماية القانونية المتبادلة والسلامة والجودة"
-                              : "Consent to session recording (Microsoft Teams) for legal records, safety & quality"}
+                              ? "لا تُسجَّل الجلسات بشكل روتيني؛ تعتمد المتابعة على خطة العمل الشخصية وتقرير الجلسة المختصر وفق اتفاقية الخدمة"
+                              : "Sessions are not routinely recorded; follow-up uses Personal Coaching Action Plans & concise session reports per Service Agreement"}
                           </span>
                         </div>
                       )}

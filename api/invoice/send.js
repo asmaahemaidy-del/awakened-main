@@ -64,9 +64,9 @@ export default async function handler(req, res) {
         ]
       : [
           {
-            name: "Foundational Awakening Consultation",
-            nameAr: "جلسة استشارية تشخيصية استراتيجية (٩٠ دقيقة)",
-            description: "Comprehensive 90-minute whole-person diagnostic and wellness advisory.",
+            name: "Coaching Needs Assessment & Matching Session",
+            nameAr: "جلسة تقييم احتياجات التوجيه والمواءمة (٩٠ دقيقة)",
+            description: "Structured 90-minute Coaching Needs Assessment & Top-3 Advisor Matching Session.",
             quantity: 1,
             priceQar: totalQar,
             priceUsd: totalUsd,
@@ -367,10 +367,10 @@ export default async function handler(req, res) {
               </p>
               ` : `
               <p style="margin: 0 0 6px; font-size: 11px; color: #667068; line-height: 1.5;">
-                &bull; <strong>Non-Medical Disclaimer:</strong> Services are wellness and strategic consulting sessions and do not substitute medical or psychiatric diagnostics.
+                &bull; <strong>Non-Medical Disclaimer:</strong> Services focus on personal development, wellbeing coaching, and lifestyle support, and do not substitute medical, psychological, or psychiatric care.
               </p>
               <p style="margin: 0 0 6px; font-size: 11px; color: #667068; line-height: 1.5;">
-                &bull; <strong>Rescheduling:</strong> 72-hour notice required for private consultation changes. Corporate programs are subject to the executed Statement of Work (SOW).
+                &bull; <strong>Rescheduling:</strong> At least 24 hours' prior notice is required to reschedule private sessions without deduction per our Refund Policy. Corporate programmes follow the executed Statement of Work (SOW).
               </p>
               `}
             </td>

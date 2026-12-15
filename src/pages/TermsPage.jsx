@@ -18,17 +18,17 @@ export function TermsPage() {
 
   const pStyle = {
     fontFamily: fontBody,
-    fontSize: isAr ? "0.92rem" : "0.9rem",
+    fontSize: isAr ? "1.02rem" : "1rem",
     color: "#2E4A32",
-    lineHeight: isAr ? 2 : 1.75,
+    lineHeight: isAr ? 2 : 1.78,
     marginBottom: 16,
   };
 
   const liStyle = {
     fontFamily: fontBody,
-    fontSize: isAr ? "0.92rem" : "0.9rem",
+    fontSize: isAr ? "1.02rem" : "1rem",
     color: "#2E4A32",
-    lineHeight: isAr ? 2 : 1.75,
+    lineHeight: isAr ? 2 : 1.78,
     marginBottom: 10,
   };
 
@@ -76,11 +76,11 @@ export function TermsPage() {
           </p>
 
           {/* 1 */}
-          <h2 style={h2Style}>{t("1. Who Provides the Services", "١. الجهة المقدِّمة للخدمات")}</h2>
+          <h2 style={h2Style}>{t("1. Who Provides & Coordinates the Services", "١. الجهة المنسّقة والمقدِّمة للخدمات")}</h2>
           <p style={pStyle}>
             {t(
-              "Awakened for Consultations and Reservations W.L.L., CR 241070, Doha, Qatar.",
-              "شركة أوايكند للاستشارات والحجوزات ذ.م.م، سجل تجاري 241070، الدوحة، قطر."
+              "Awakened for Consultations and Reservations W.L.L., CR 241070, Doha, Qatar operates as an advisory, professional matching, and experience coordination company. Coaching sessions and specialist partner services are delivered by vetted independent professionals or partner providers coordinated through Awakened under clear scope and service agreements.",
+              "تعمل شركة أوايكند للاستشارات والحجوزات ذ.م.م (سجل تجاري 241070، الدوحة، قطر) كشركة استشارات عافية ومواءمة مهنية وتنسيق تجارب. وتُقدَّم جلسات التوجيه وخدمات الشركاء من قِبَل مختصين مستقلين معتمدين أو مزوّدين شركاء يتم التنسيق معهم عبر أوايكند وفق اتفاقيات واضحة."
             )}
           </p>
 
@@ -112,11 +112,11 @@ export function TermsPage() {
           </p>
 
           {/* 5 */}
-          <h2 style={h2Style}>{t("5. Consent & Session Recordings", "٥. الموافقة وتسجيل الجلسات")}</h2>
+          <h2 style={h2Style}>{t("5. Consent, Documentation & Non-Recording Default", "٥. الموافقة والتوثيق وعدم التسجيل كأصل عام")}</h2>
           <p style={pStyle}>
             {t(
-              "Before the assessment or programme begins, you must accept our consent terms, including session recording as outlined in our Privacy Policy. Optional consents (research and marketing) do not affect your access to services.",
-              "قبل بدء التقييم أو البرنامج التدريبي، يجب أن تقبلوا موافقتنا، بما في ذلك تسجيل الجلسات الموضح في سياسة الخصوصية. ولا تؤثر الموافقات الاختيارية (البحث والتسويق) في خدمتكم الأساسية."
+              "Before the assessment or programme begins, you review and accept our Service Agreement and Privacy Policy. Coaching sessions are not routinely recorded. Session continuity uses a concise Coach Session Report (broad focus and agreed next steps, without transcripts or sensitive personal over-detail), a client-facing Personal Coaching Action Plan, client feedback confirmation, and a separate restricted Incident/Safeguarding record if ever needed. If recording is ever genuinely necessary for a specific legitimate purpose, separate explicit consent is requested with access, retention, and deletion details, and a non-recorded alternative is always offered. Optional research or marketing consents do not affect access to services.",
+              "قبل بدء التقييم أو البرنامج، تراجعون وتقبلون اتفاقية الخدمة وسياسة الخصوصية. لا تُسجَّل جلسات التوجيه بشكل روتيني، بل يعتمد التوثيق على تقرير جلسة مختصر للمدرب، وخطة عمل شخصية للعميل بعد كل جلسة، وتأكيد استلام من العميل، وسجل منفصل ومقيّد للحوادث أو الشكاوى أو السلامة عند الحاجة فقط. وإذا دعت ضرورة مشروعة محددة إلى التسجيل، يُطلب إذن صريح منفصل مع توفير بديل غير مسجَّل دائماً. ولا تؤثر الموافقات الاختيارية للبحث أو التسويق على حصولكم على الخدمة."
             )}
           </p>
 

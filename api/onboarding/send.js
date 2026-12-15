@@ -174,13 +174,13 @@ export default async function handler(req, res) {
                   </td>
                   <td valign="top" style="padding-left: 12px;">
                     <div style="font-family: 'Georgia', serif; font-size: 15px; color: #141F15; font-weight: 600;">
-                      Coaching Needs Assessment & Diagnostic Review
+                      Coaching Needs Assessment &amp; Matching Review
                     </div>
                     <div style="font-size: 13px; color: #3D6B44; margin-top: 2px; font-weight: 500;">
                       جلسة تقييم الاحتياجات التدريبية والمواءمة
                     </div>
                     <p style="margin: 6px 0 0; font-size: 13px; color: #555E57; line-height: 1.5;">
-                      Your programme begins with a comprehensive 1:1 needs assessment to examine your personal wellbeing pillars, professional trajectory, and transformational priorities.
+                      Your programme begins with a structured 90-minute 1:1 Coaching Needs Assessment &amp; Matching Session to review your priorities, preferences, and stated goals.
                     </p>
                   </td>
                 </tr>
@@ -224,7 +224,7 @@ export default async function handler(req, res) {
                       تحديد المواعيد وخيارات الجلسات (حضورياً أو عن بُعد)
                     </div>
                     <p style="margin: 6px 0 0; font-size: 13px; color: #555E57; line-height: 1.5;">
-                      Sessions are held in absolute privacy — in-person at executive partner suites in Doha, Qatar, or virtually via encrypted high-definition video link.
+                      Sessions are handled with discretion — in-person at partner venues in Doha, Qatar, or virtually via Microsoft Teams / encrypted video link. Coaching sessions are not routinely recorded.
                     </p>
                   </td>
                 </tr>
@@ -284,7 +284,7 @@ export default async function handler(req, res) {
                 CONFIDENTIALITY & LEGAL COMPLIANCE &bull; السرية والامتثال القانوني
               </div>
               <p style="margin: 0; font-size: 11px; color: #667068; line-height: 1.5;">
-                All consultations, notes, and diagnostic materials are held under strict non-disclosure pursuant to Qatar Law No. 13 of 2016. Client records are never shared with third parties.
+                All consultations, assessment notes, and personal action plans are handled with discretion pursuant to Qatar Law No. 13 of 2016 and our Privacy Policy, and are never disclosed to employers without your explicit authorization.
               </p>
             </td>
           </tr>

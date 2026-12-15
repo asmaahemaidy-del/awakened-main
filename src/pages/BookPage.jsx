@@ -348,8 +348,8 @@ export function BookPage() {
               />
               <span style={{ fontFamily: fontBody, fontSize: "0.82rem", color: "#1A2B1C", lineHeight: 1.7 }}>
                 {t(
-                  "I confirm my consent prior to payment: sessions are held on Microsoft Teams and recorded for legal, safety and quality records; health information I choose to share is used only for safe matching and coaching; optional anonymised research consent can be chosen at checkout; and I agree to the ",
-                  "أؤكد موافقتي قبل الدفع: تُعقد الجلسات عبر Microsoft Teams وتُسجَّل لأغراض السجلات القانونية والسلامة والجودة؛ وتُستخدم المعلومات الصحية التي أختار مشاركتها للمواءمة والتوجيه الآمن فقط؛ مع خيار الموافقة الاختيارية للأبحاث مجهولة الهوية عند الدفع؛ وأوافق على ",
+                  "I confirm my consent prior to payment: coaching sessions are delivered by independent vetted professionals coordinated by Awakened and are not routinely recorded (follow-up uses a Personal Coaching Action Plan and concise session report); health information I choose to share is used only for safe matching and coaching; optional research consent can be chosen at checkout; and I agree to the ",
+                  "أؤكد موافقتي قبل الدفع: يُقدَّم التوجيه عبر مختصين مستقلين معتمدين بتنسيق من أوايكند ولا تُسجَّل الجلسات بشكل روتيني (تعتمد المتابعة على خطة عمل شخصية وتقرير جلسة موجز)؛ وتُستخدم المعلومات الصحية التي أختار مشاركتها للمواءمة والتوجيه الآمن فقط؛ ويمكن اختيار الموافقة الاختيارية للأبحاث عند الدفع؛ وأوافق على ",
                 )}
                 <Link to="/privacy" target="_blank" className="underline font-semibold" style={{ color: "#1A2B1C" }}>
                   {t("Privacy Policy", "سياسة الخصوصية")}

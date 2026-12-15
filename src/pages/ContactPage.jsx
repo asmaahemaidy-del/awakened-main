@@ -66,8 +66,10 @@ export function ContactPage() {
     role: "",
     email: "",
     phone: "",
+    orgSize: "",
     participants: "",
     programmeType: "Annual Partnership",
+    areasOfInterest: "Employee Wellbeing & Leadership Coaching",
     timeframe: "",
     objectives: "",
     language: "en",
@@ -80,6 +82,7 @@ export function ContactPage() {
     language: "en",
     step: "Free 15-Minute Discovery Call (Informational)",
     focusArea: "Self & Personal Development",
+    preferredMethod: "Online Video Call",
     message: "",
   });
 
@@ -89,8 +92,10 @@ export function ContactPage() {
     phone: "",
     language: "en",
     retreatType: "Small-Group Curated Retreat",
+    destination: "Qatar",
     preferredDates: "",
     participants: "1–2 guests",
+    budgetRange: "",
     message: "",
   });
 
@@ -129,8 +134,10 @@ export function ContactPage() {
           message: [
             `Organisation: ${corpForm.organisation}`,
             `Role: ${corpForm.role}`,
+            corpForm.orgSize ? `Organisation Size: ${corpForm.orgSize}` : null,
             corpForm.participants ? `Participants: ${corpForm.participants}` : null,
             `Programme Type: ${corpForm.programmeType}`,
+            corpForm.areasOfInterest ? `Areas of Interest: ${corpForm.areasOfInterest}` : null,
             corpForm.timeframe ? `Timeframe: ${corpForm.timeframe}` : null,
             corpForm.objectives,
           ]
@@ -141,8 +148,10 @@ export function ContactPage() {
           language: lang,
           extraFields: {
             jobtitle: corpForm.role,
+            org_size: corpForm.orgSize,
             participants_count: corpForm.participants,
             programme_type: corpForm.programmeType,
+            areas_of_interest: corpForm.areasOfInterest,
             timeframe: corpForm.timeframe,
           },
         });
@@ -156,16 +165,18 @@ export function ContactPage() {
           message: [
             `Step: ${coachForm.step}`,
             `Focus Area: ${coachForm.focusArea}`,
+            `Preferred Consultation Method: ${coachForm.preferredMethod}`,
             coachForm.message,
           ]
             .filter(Boolean)
             .join("\n"),
-          preferredContact: coachForm.language,
+          preferredContact: `${coachForm.preferredMethod} (${coachForm.language})`,
           sourcePage: "/contact?category=coaching",
           language: lang,
           extraFields: {
             consultation_step: coachForm.step,
             coaching_area: coachForm.focusArea,
+            preferred_method: coachForm.preferredMethod,
           },
         });
       } else {
@@ -177,8 +188,10 @@ export function ContactPage() {
           subject: `Retreat / Experience Enquiry — ${retreatForm.retreatType}`,
           message: [
             `Format: ${retreatForm.retreatType}`,
+            retreatForm.destination ? `Destination Preference: ${retreatForm.destination}` : null,
             retreatForm.preferredDates ? `Preferred Dates: ${retreatForm.preferredDates}` : null,
             `Participants: ${retreatForm.participants}`,
+            retreatForm.budgetRange ? `Budget Range: ${retreatForm.budgetRange}` : null,
             retreatForm.message,
           ]
             .filter(Boolean)
@@ -188,7 +201,9 @@ export function ContactPage() {
           language: lang,
           extraFields: {
             retreat_type: retreatForm.retreatType,
+            destination: retreatForm.destination,
             preferred_dates: retreatForm.preferredDates,
+            budget_range: retreatForm.budgetRange,
           },
         });
       }
@@ -395,8 +410,18 @@ export function ContactPage() {
                           <PhoneInputWithCountry value={corpForm.phone} onChange={(val) => setCorpForm((f) => ({ ...f, phone: val }))} variant="light" />
                         </div>
                         <div>
-                          <label style={fieldLabelStyle}>{t("Participants", "عدد المشاركين")}</label>
+                          <label style={fieldLabelStyle}>{t("Organisation Size (Optional)", "حجم المؤسسة (اختياري)")}</label>
+                          <input value={corpForm.orgSize} onChange={(e) => setCorpForm((f) => ({ ...f, orgSize: e.target.value }))} placeholder={t("e.g. 50–250 employees", "مثال: ٥٠–٢٥٠ موظف")} style={inputStyle} />
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label style={fieldLabelStyle}>{t("Estimated Participants", "عدد المشاركين المتوقع")}</label>
                           <input value={corpForm.participants} onChange={(e) => setCorpForm((f) => ({ ...f, participants: e.target.value }))} placeholder={t("e.g. 25–50", "مثال: ٢٥–٥٠")} style={inputStyle} />
+                        </div>
+                        <div>
+                          <label style={fieldLabelStyle}>{t("Areas of Interest", "مجالات الاهتمام")}</label>
+                          <input value={corpForm.areasOfInterest} onChange={(e) => setCorpForm((f) => ({ ...f, areasOfInterest: e.target.value }))} placeholder={t("Workshops, Coaching, Retreats...", "ورش العمل، التوجيه، الرحلات...")} style={inputStyle} />
                         </div>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -426,7 +451,7 @@ export function ContactPage() {
                     <>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                          <label style={fieldLabelStyle}>{t("Full Name *", "الاسم الكامل *")}</label>
+                          <label style={fieldLabelStyle}>{t("Full Name / Preferred Identifier *", "الاسم الكامل أو المعرّف المفضل *")}</label>
                           <input required value={coachForm.name} onChange={(e) => setCoachForm((f) => ({ ...f, name: e.target.value }))} style={inputStyle} />
                         </div>
                         <div>
@@ -440,11 +465,12 @@ export function ContactPage() {
                           <PhoneInputWithCountry value={coachForm.phone} onChange={(val) => setCoachForm((f) => ({ ...f, phone: val }))} variant="light" />
                         </div>
                         <div>
-                          <label style={fieldLabelStyle}>{t("Preferred Language", "لغة التواصل")}</label>
-                          <select value={coachForm.language} onChange={(e) => setCoachForm((f) => ({ ...f, language: e.target.value }))} style={inputStyle}>
-                            <option value="en">English</option>
-                            <option value="ar">العربية</option>
-                            <option value="both">{t("Both", "كلاهما")}</option>
+                          <label style={fieldLabelStyle}>{t("Preferred Consultation Method", "طريقة التواصل المفضلة")}</label>
+                          <select value={coachForm.preferredMethod} onChange={(e) => setCoachForm((f) => ({ ...f, preferredMethod: e.target.value }))} style={inputStyle}>
+                            <option value="Online Video Call">{t("Online Video Call", "مكالمة فيديو عبر الإنترنت")}</option>
+                            <option value="Phone Call">{t("Phone Call", "مكالمة هاتفية")}</option>
+                            <option value="WhatsApp">{t("WhatsApp", "واتساب")}</option>
+                            <option value="In Person (Doha)">{t("In Person (Doha)", "حضورياً (الدوحة)")}</option>
                           </select>
                         </div>
                       </div>
@@ -504,16 +530,26 @@ export function ContactPage() {
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
+                          <label style={fieldLabelStyle}>{t("Destination Preference", "الوجهة المفضلة")}</label>
+                          <input value={retreatForm.destination} onChange={(e) => setRetreatForm((f) => ({ ...f, destination: e.target.value }))} placeholder={t("e.g. Qatar, GCC, Europe", "مثال: قطر، الخليج، أو دولياً")} style={inputStyle} />
+                        </div>
+                        <div>
                           <label style={fieldLabelStyle}>{t("Preferred Dates", "التواريخ المفضلة")}</label>
                           <input value={retreatForm.preferredDates} onChange={(e) => setRetreatForm((f) => ({ ...f, preferredDates: e.target.value }))} placeholder={t("e.g. Q1 2027", "مثال: الربع الأول ٢٠٢٧")} style={inputStyle} />
                         </div>
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                           <label style={fieldLabelStyle}>{t("Participants", "عدد المشاركين")}</label>
                           <input value={retreatForm.participants} onChange={(e) => setRetreatForm((f) => ({ ...f, participants: e.target.value }))} style={inputStyle} />
                         </div>
+                        <div>
+                          <label style={fieldLabelStyle}>{t("Budget Range (Optional)", "الميزانية التقديرية (اختياري)")}</label>
+                          <input value={retreatForm.budgetRange} onChange={(e) => setRetreatForm((f) => ({ ...f, budgetRange: e.target.value }))} placeholder={t("e.g. QAR 5,000–15,000 / custom", "مثال: ٥٬٠٠٠–١٥٬٠٠٠ ر.ق")} style={inputStyle} />
+                        </div>
                       </div>
                       <div>
-                        <label style={fieldLabelStyle}>{t("Notes & Preferences", "ملاحظات وتفضيلات")}</label>
+                        <label style={fieldLabelStyle}>{t("Notes & Preferences (do not share sensitive medical history)", "ملاحظات وتفضيلات (يرجى عدم مشاركة تفاصيل طبية حساسة)")}</label>
                         <textarea rows={4} value={retreatForm.message} onChange={(e) => setRetreatForm((f) => ({ ...f, message: e.target.value }))} style={{ ...inputStyle, resize: "vertical" }} />
                       </div>
                     </>
@@ -521,8 +557,8 @@ export function ContactPage() {
 
                   <div className="flex items-start gap-2.5">
                     <input type="checkbox" id="contact-consent" required style={{ marginTop: 4, accentColor: "#1A2B1C", flexShrink: 0 }} />
-                    <label htmlFor="contact-consent" style={{ fontFamily: fontBody, fontSize: "0.8rem", color: "#2E4A32", lineHeight: 1.6, cursor: "pointer" }}>
-                      {t("I have read and agree to the ", "لقد قرأت وأوافق على ")}
+                    <label htmlFor="contact-consent" style={{ fontFamily: fontBody, fontSize: "0.86rem", color: "#2E4A32", lineHeight: 1.65, cursor: "pointer" }}>
+                      {t("I consent to Awakened contacting me regarding this enquiry, and I agree to the ", "أوافق على تواصل أوايكند معي بخصوص هذا الطلب، وأوافق على ")}
                       <Link to="/privacy" className="underline font-semibold" style={{ color: "#1A2B1C" }}>
                         {t("Privacy Policy", "سياسة الخصوصية")}
                       </Link>{" "}

@@ -27,48 +27,66 @@ function Reveal({ children, delay = 0, className }) {
 const COACHING_STEPS = [
   {
     step: "01",
-    en: "Understand — Free 15-Minute Discovery Call",
-    ar: "الفهم — مكالمة استكشافية مجانية (١٥ دقيقة)",
+    en: "Free 15-Minute Discovery Call",
+    ar: "مكالمة استكشافية مجانية (١٥ دقيقة)",
     enDesc:
-      "Informational only, with no obligation or pitch. We answer your questions about how Awakened works and confirm whether coaching matching fits what you are looking for.",
+      "Informational only, with no obligation or pitch. We explain how Awakened's coordination model works and whether matching suits your needs.",
     arDesc:
-      "مكالمة تعريفية فقط دون أي التزام. نجيب فيها عن أسئلتك حول آلية عمل أوايكند ونؤكد مدى ملاءمة خدمة المواءمة والتوجيه لاحتياجاتك.",
+      "مكالمة تعريفية فقط دون أي التزام. نوضح فيها آلية التنسيق في أوايكند ومدى ملاءمة خدمة المواءمة لاحتياجاتك.",
   },
   {
     step: "02",
-    en: "Assess — Paid Coaching Needs Assessment (90 Minutes)",
-    ar: "التقييم — جلسة تقييم احتياجات التوجيه والمواءمة (٩٠ دقيقة)",
+    en: "Paid 90-Minute Coaching Needs Assessment",
+    ar: "جلسة تقييم احتياجات التوجيه المدفوعة (٩٠ دقيقة)",
     enDesc:
-      "You complete our structured intake form and attend a 90-minute Coaching Needs Assessment & Matching Session (see Pricing & Booking for fees). You decide what personal or health context to share.",
+      "Conducted by Awakened's matching team using your structured intake form (see Pricing & Booking). You choose what personal or health context to share.",
     arDesc:
-      "تُكمل استمارة التقييم المنظمة وتحضر جلسة تقييم احتياجات التوجيه والمواءمة لمدة 90 دقيقة (انظر صفحة الأسعار والحجز). وأنت من يقرر ما تختار مشاركته.",
+      "يجريها فريق المواءمة في أوايكند اعتماداً على استمارة التقييم (انظر الأسعار والحجز). وأنت من يقرر ما تختار مشاركته.",
   },
   {
     step: "03",
-    en: "Recommend — Top-3 Advisor Shortlist",
-    ar: "التوصية — قائمة مختصرة بأفضل ٣ مستشارين",
+    en: "Top-3 Professional Shortlist",
+    ar: "قائمة مختصرة بأفضل ٣ مستشارين",
     enDesc:
-      "Using our points system weighted by your stated priorities, language and format preferences, we present a shortlist of the top three vetted advisors matched to you.",
+      "Independent vetted coaches are scored against your stated priorities, coaching area, language, format and scheduling fit to produce a Top-3 shortlist.",
     arDesc:
-      "باستخدام نظام النقاط الموزون وفق أولوياتك المعلنة واللغة وصيغة الجلسات، نقدم لك قائمة مختصرة بأفضل ثلاثة مستشارين معتمدين يلائمون وضعك.",
+      "يتم تقييم المختصين المستقلين المعتمدين وفق أولوياتك المعلنة ومجال التوجيه واللغة والصيغة والجدول الزمني لإعداد قائمة بأفضل 3 مستشارين.",
   },
   {
     step: "04",
-    en: "Coordinate — Coded Email, Consent & Scheduling",
-    ar: "التنسيق — البريد المرمّز والموافقة والجدولة",
+    en: "Client Review & Choice to Proceed",
+    ar: "مراجعة العميل وحرية الاختيار",
     enDesc:
-      "You receive a personalised coded email address for programme communications, confirm consent (including Microsoft Teams recording for legal, safety and quality records), and schedule your sessions.",
+      "You review your shortlist and decide whether to proceed. You may decline all recommendations; if none fit, we provide one complimentary re-match search.",
     arDesc:
-      "تحصل على عنوان بريد إلكتروني شخصي مرمّز لمراسلات البرنامج، وتؤكد الموافقات المطلوبة (بما في ذلك تسجيل جلسات Microsoft Teams للأغراض القانونية والسلامة والجودة)، وتحدّد مواعيد جلساتك.",
+      "تراجع القائمة المقترحة وتقرر بحرية ما إذا كنت ترغب بالمتابعة. ويمكنك رفض جميع الترشيحات؛ وفي حال عدم الملاءمة نقدم إعادة مواءمة واحدة دون رسوم إضافية.",
   },
   {
     step: "05",
-    en: "Support — Single Sessions or Optional Packages",
-    ar: "الدعم — جلسات فردية أو باقات اختيارية",
+    en: "Session Coordination & Safeguards",
+    ar: "التنسيق وبريد المراسلات المرمّز",
     enDesc:
-      "Continue with single sessions or choose an optional package priced lower per session than single bookings. Your 90-minute assessment fee is included in advisory packages.",
+      "Once selected, Awakened coordinates scheduling with your independent coach, issues your coded email safeguard, and confirms consent (sessions are not routinely recorded).",
     arDesc:
-      "تواصل بالجلسات الفردية أو اختر إحدى الباقات الاختيارية بسعر أقل للجلسة مقارنةً بالحجز الفردي، حيث تُحتسب جلسة التقييم ضمن الباقات الاستشارية.",
+      "بعد الاختيار، تنسّق أوايكند المواعيد مع المستشار المستقل وتصدر بريدك المرمّز وتؤكد الموافقات (ولا تُسجَّل الجلسات بشكل روتيني).",
+  },
+  {
+    step: "06",
+    en: "Coaching Summary & Personal Action Plan",
+    ar: "ملخص الجلسة وخطة العمل الشخصية",
+    enDesc:
+      "After each session, you receive a Personal Coaching Action Plan (agreed objectives, key takeaways, concrete actions, target dates and next-session focus).",
+    arDesc:
+      "بعد كل جلسة، تستلم خطة عمل شخصية تتضمن الأهداف المتفق عليها وأهم الخلاصات والخطوات العملية والمواعيد المستهدفة.",
+  },
+  {
+    step: "07",
+    en: "Client Confirmation, Follow-Up & Feedback",
+    ar: "تأكيد الاستلام والمتابعة والتغذية الراجعة",
+    enDesc:
+      "You confirm receipt of your action plan and may share feedback or raise any service concern directly with Awakened. Assessment fees credit toward eligible packages.",
+    arDesc:
+      "تؤكد استلام خطة العمل مع إمكانية مشاركة ملاحظاتك أو رفع أي استفسار لأوايكند مباشرة، مع احتساب رسوم التقييم كرصيد في الباقات المؤهلة.",
   },
 ];
 
@@ -152,13 +170,13 @@ export function IndividualsPage() {
                   fontSize: isAr ? "1.05rem" : "1rem",
                   color: "var(--brand-sage-pale)",
                   lineHeight: isAr ? 2 : 1.8,
-                  maxWidth: 620,
+                  maxWidth: 640,
                   margin: "0 auto 36px",
                 }}
               >
                 {t(
-                  "Instead of guessing from open directories, Awakened evaluates your goals and matches you with a Top-3 shortlist of vetted advisors using your stated priorities — confidentially, virtually or in person.",
-                  "بدلاً من البحث العشوائي في الأدلة المفتوحة، تقيّم أوايكند أهدافك وتقدم لك قائمة مختصرة بأفضل ٣ مستشارين معتمدين وفق أولوياتك المعلنة — بسرية تامة، حضورياً أو عبر الإنترنت.",
+                  "Awakened coordinates assessment and professional matching while independent vetted coaches deliver your coaching sessions. Begin with a free 15-minute discovery call, followed by a structured needs assessment and Top-3 advisor shortlist.",
+                  "تتولى أوايكند تقييم الاحتياجات والمواءمة المهنية وتنسيق الرحلة، بينما يقدّم المستشارون المستقلون المعتمدون جلسات التوجيه. ابدأ بمكالمة استكشافية مجانية (١٥ دقيقة)، تليها جلسة تقييم منظمة وقائمة بأفضل ٣ مستشارين.",
                 )}
               </p>
               <div className="flex flex-wrap gap-4 justify-center">
@@ -414,7 +432,7 @@ export function IndividualsPage() {
                     marginBottom: 12,
                   }}
                 >
-                  {t("How individual coaching & matching works", "كيف تسير رحلة التوجيه والمواءمة")}
+                  {t("Seven clear steps from discovery to action plan", "سبع خطوات واضحة من الاستكشاف إلى خطة العمل")}
                 </h2>
               </div>
             </Reveal>
@@ -461,6 +479,45 @@ export function IndividualsPage() {
                 </Reveal>
               ))}
               <div style={{ height: 1, background: "var(--brand-forest-mid)" }} />
+            </div>
+
+            {/* ASSESSMENT & MATCHING CLARITY GRID */}
+            <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-5">
+              {[
+                {
+                  en: "Who conducts the assessment & what you receive",
+                  ar: "من يجري التقييم وماذا تستلم بعده",
+                  descEn: "Conducted by Awakened's matching team. Following your 90-minute session and intake review, you receive a written needs summary and a Top-3 shortlist of vetted independent advisors matched to your stated goals.",
+                  descAr: "يجري التقييم فريق المواءمة في أوايكند. بعد الجلسة (90 دقيقة) تستلم ملخصاً مكتوباً للاحتياجات وقائمة بأفضل 3 مستشارين مستقلين معتمدين وفق أهدافك المعلنة.",
+                },
+                {
+                  en: "Matching criteria & declining recommendations",
+                  ar: "معايير المواءمة وإمكانية رفض الترشيحات",
+                  descEn: "Advisors are scored against your priorities, coaching focus area, language, format and availability. You are free to decline all three matches; if none feel right, we offer one complimentary re-match search. Specific matching or individual outcomes are never guaranteed.",
+                  descAr: "يُقيَّم المستشارون وفق أولوياتك ومجال التوجيه واللغة وصيغة الجلسات والتوافر. ولك حرية رفض جميع الترشيحات، وفي حال عدم ملاءمتها نقدم إعادة مواءمة واحدة دون رسوم إضافية، دون ضمان نتيجة بعينها.",
+                },
+                {
+                  en: "How the assessment fee relates to packages",
+                  ar: "علاقة رسوم التقييم بالباقات اللاحقة",
+                  descEn: "Full pricing is displayed on our Pricing & Booking page. The 90-minute Coaching Needs Assessment fee is credited in full toward Core or Immersive coaching packages if you choose to continue.",
+                  descAr: "تُعرض الأسعار كاملة في صفحة الأسعار والحجز. ويُحتسب رسم جلسة التقييم كاملاً كرصيد مخصوم عند اشتراكك لاحقاً في الباقات الاستشارية المؤهلة.",
+                },
+                {
+                  en: "Coordinator vs independent coaching delivery",
+                  ar: "دور أوايكند التنسيقي مقابل المستشار المستقل",
+                  descEn: "Awakened acts as your advisory, matching and coordination partner; coaching sessions themselves are delivered by independent vetted professionals under clear non-clinical scope.",
+                  descAr: "تعمل أوايكند كجهة استشارية وتنسيقية للمواءمة، بينما تُقدَّم جلسات التوجيه نفسها عبر مختصين مستقلين معتمدين ضمن نطاق غير سريري واضح.",
+                },
+              ].map((card, idx) => (
+                <div key={idx} className="p-6" style={{ background: "rgba(255,255,255,0.04)", border: "1px solid var(--brand-border-mid)" }}>
+                  <h3 style={{ fontFamily: fontHead, fontSize: "1.18rem", color: "var(--brand-gold)", marginBottom: 8 }}>
+                    {t(card.en, card.ar)}
+                  </h3>
+                  <p style={{ fontFamily: fontBody, fontSize: "0.88rem", color: "var(--brand-sage-pale)", lineHeight: 1.75, margin: 0 }}>
+                    {t(card.descEn, card.descAr)}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -523,10 +580,10 @@ export function IndividualsPage() {
                   descAr: "يحصل كل عميل على عنوان بريد إلكتروني شخصي مرمّز لمراسلات الجلسات بعناوين محايدة ودون تفاصيل صحية.",
                 },
                 {
-                  en: "Session Recording for Legal Protection",
-                  ar: "تسجيل الجلسات للحماية القانونية",
-                  descEn: "Coaching sessions are held on Microsoft Teams and recorded for mutual legal protection, safety and quality records under strict access logging — never for marketing.",
-                  descAr: "تُعقد الجلسات عبر Microsoft Teams وتُسجَّل للحماية القانونية المتبادلة والسلامة والجودة مع صلاحيات وصول مقيدة — ولا تُستخدم للتسويق مطلقاً.",
+                  en: "Not Routinely Recorded · Action Plans",
+                  ar: "لا تسجيل روتيني · خطط عمل واضحة",
+                  descEn: "Coaching sessions are not routinely recorded. Follow-up uses a Personal Coaching Action Plan shared with you after each session, a concise confidential session report, and separate restricted-access handling if any safety or complaint issue arises.",
+                  descAr: "لا تُسجَّل جلسات التوجيه بشكل روتيني. تعتمد المتابعة على خطة عمل شخصية تُسلَّم لك بعد كل جلسة، وتقرير جلسة سري موجز، وسجل مقيّد ومنفصل لأي بلاغ أو مسألة سلامة.",
                 },
               ].map((box, i) => (
                 <div

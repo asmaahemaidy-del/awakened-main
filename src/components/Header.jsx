@@ -79,7 +79,7 @@ export function Header() {
 
   const mainLinks = [
     { href: "/", en: "Home", ar: "الرئيسية" },
-    { href: "/about", en: "About", ar: "من نحن" },
+    { href: "/about", en: "About Awakened", ar: "عن أوايكند" },
     { href: "/organizations", en: "Corporate Wellness", ar: "العافية المؤسسية" },
     { href: "/individuals", en: "Personal Coaching", ar: "التوجيه الفردي" },
     { href: "/retreats", en: "Retreats & Experiences", ar: "الرحلات والتجارب" },

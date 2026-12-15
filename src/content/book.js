@@ -27,8 +27,8 @@ export const book = {
       ar: "تقييم احتياجات التوجيه والمواءمة مع المستشار",
     },
     body: {
-      en: "Your paid assessment begins with a dedicated 90-minute one-on-one session (QAR 1,747 / ~$480 USD indicative). We review your structured intake form and stated priorities, then score and present a Top-3 advisor shortlist matched to your needs. This session is included in every advisory package. It is a coaching needs evaluation and matching session — not a medical or clinical assessment.",
-      ar: "تبدأ جلسة التقييم المدفوعة بلقاء فردي مخصص لمدة 90 دقيقة (1,747 ر.ق / ~480 دولار أمريكي تقديري). نراجع استمارتك وأولوياتك المعلنة، ثم نعدّ قائمة مختصرة بأفضل 3 مستشارين وفق نظام النقاط المعتمد. هذه الجلسة مشمولة في جميع الباقات الاستشارية، وهي جلسة تقييم احتياجات ومواءمة — وليست تقييماً طبياً أو سريرياً.",
+      en: "Your paid assessment begins with a dedicated 90-minute one-on-one session (QAR 1,747 / ~$480 USD indicative) led by Awakened's matching team. Included: structured intake review, 90-minute priorities evaluation, written needs summary, and a scored Top-3 independent advisor shortlist. Credited in full toward Core or Immersive packages; free reschedule or refund with 24h+ notice (non-refundable once delivered, with one complimentary re-match if needed). No VAT currently applies in Qatar and there are no hidden surcharges.",
+      ar: "تبدأ جلسة التقييم المدفوعة بلقاء فردي لمدة 90 دقيقة (1,747 ر.ق / ~480 دولار أمريكي تقديري) مع فريق المواءمة في أوايكند. تشمل: مراجعة الاستمارة، وتقييم الأولويات، وملخصاً مكتوباً، وقائمة بأفضل 3 مستشارين مستقلين. تُحتسب الرسوم كاملةً كرصيد في الباقات الاستشارية المؤهلة، وتتوفر إعادة الجدولة أو الاسترداد قبل 24 ساعة على الأقل (غير مستردة بعد التنفيذ مع إعادة مواءمة واحدة مجانية عند الحاجة). ولا توجد ضريبة قيمة مضافة حالياً في قطر أو رسوم خفية.",
     },
     note: {
       en: "Paid 1:1 session · 90 minutes · Virtual worldwide or in person in Doha. Not ready to book? Start with a free 15-minute discovery call (informational only).",

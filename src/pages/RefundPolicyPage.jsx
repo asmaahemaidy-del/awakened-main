@@ -18,9 +18,9 @@ export function RefundPolicyPage() {
 
   const pStyle = {
     fontFamily: fontBody,
-    fontSize: isAr ? "0.92rem" : "0.9rem",
+    fontSize: isAr ? "1.02rem" : "1rem",
     color: "#2E4A32",
-    lineHeight: isAr ? 2 : 1.75,
+    lineHeight: isAr ? 2 : 1.78,
     marginBottom: 16,
   };
 

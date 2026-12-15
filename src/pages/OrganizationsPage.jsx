@@ -1,7 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { organizations } from "../content/pages";
-import { PRIVACY_STATEMENT } from "../content/shared";
+import { CORPORATE_PRIVACY_BOUNDARY, PRIVACY_STATEMENT } from "../content/shared";
 import { Seo } from "../components/Seo";
 import { SITE_URL } from "../lib/site";
 import { submitLead, trackButtonEvent } from "../lib/analytics";
@@ -209,13 +209,13 @@ export function OrganizationsPage() {
                   fontSize: isAr ? "1.05rem" : "1rem",
                   color: "var(--brand-sage-pale)",
                   lineHeight: isAr ? 2 : 1.8,
-                  maxWidth: 640,
+                  maxWidth: 660,
                   margin: "0 auto 32px",
                 }}
               >
                 {t(
-                  "We partner with organisations in Qatar and internationally to design and coordinate structured employee wellbeing, leadership support and off-site corporate programmes — scoped around your people and objectives.",
-                  "نتعاون مع المؤسسات في قطر وحول العالم لتصميم وتنسيق برامج منظمة لرفاهية الموظفين، ودعم القيادات، وبرامج الشركات خارج المقر — بما يلائم فرقكم وأهدافكم.",
+                  "Awakened acts as your strategic corporate wellness coordination partner — not merely a workshop booking vendor. We design and coordinate employee wellbeing programmes, confidential leadership coaching allocations, organisational assessments and corporate retreats in Qatar and worldwide.",
+                  "تعمل أوايكند كشريك استراتيجي لتنسيق العافية المؤسسية — وليس مجرد جهة لحجز ورش العمل. نصمم وننسّق برامج رفاهية الموظفين، ومخصصات التوجيه السري للقيادات، وتقييمات احتياجات المؤسسة، ورحلات العافية للشركات في قطر وحول العالم.",
                 )}
               </p>
               <div className="flex flex-wrap gap-4 justify-center">
@@ -238,7 +238,7 @@ export function OrganizationsPage() {
                     fontWeight: 600,
                   }}
                 >
-                  {t("Request a Corporate Proposal", "طلب عرض عمل مؤسسي")}
+                  {t("Request a Tailored Corporate Wellness Proposal", "طلب عرض مخصص للعافية المؤسسية")}
                 </a>
                 <a
                   href="https://wa.me/97477106177?text=Hello%20Awakened%2C%20I%20would%20like%20to%20request%20a%20corporate%20wellness%20proposal"
@@ -335,17 +335,106 @@ export function OrganizationsPage() {
                       <p
                         style={{
                           fontFamily: fontBody,
-                          fontSize: isAr ? "0.9rem" : "0.86rem",
+                          fontSize: isAr ? "0.95rem" : "0.9rem",
                           color: "var(--brand-forest-mid)",
                           lineHeight: isAr ? 2 : 1.75,
+                          marginBottom: 14,
                         }}
                       >
                         {content.desc}
                       </p>
+                      {content.bullets && (
+                        <ul className="flex flex-col gap-1.5" style={{ listStyle: "none", padding: 0, margin: 0 }}>
+                          {content.bullets.map((b, bi) => (
+                            <li
+                              key={bi}
+                              className="flex items-start gap-2"
+                              style={{ fontFamily: fontBody, fontSize: isAr ? "0.88rem" : "0.84rem", color: "var(--brand-forest)", lineHeight: 1.6 }}
+                            >
+                              <span style={{ color: "var(--brand-gold-dark)", fontWeight: 700 }}>·</span>
+                              <span>{b}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
                   </Reveal>
                 );
               })}
+            </div>
+          </div>
+        </section>
+
+        {/* ILLUSTRATIVE PROGRAMME EXAMPLES */}
+        <section style={{ background: "var(--brand-cream-mid)", padding: "76px 24px", borderTop: "1px solid var(--brand-border-subtle)" }}>
+          <div style={{ maxWidth: 1020, margin: "0 auto" }}>
+            <Reveal>
+              <p
+                style={{
+                  fontFamily: fontBody,
+                  fontSize: isAr ? "0.82rem" : "0.65rem",
+                  letterSpacing: isAr ? 0 : "0.24em",
+                  textTransform: isAr ? "none" : "uppercase",
+                  color: "var(--brand-gold-dark)",
+                  textAlign: "center",
+                  marginBottom: 10,
+                }}
+              >
+                {t("Practical Programme Examples", "أمثلة تطبيقية للبرامج")}
+              </p>
+              <h2
+                style={{
+                  fontFamily: fontHead,
+                  fontSize: isAr ? "clamp(1.6rem,3.6vw,2.3rem)" : "clamp(1.8rem,3.6vw,2.5rem)",
+                  fontWeight: 400,
+                  color: "var(--brand-forest)",
+                  textAlign: "center",
+                  marginBottom: 12,
+                }}
+              >
+                {t("Illustrative Corporate Programme Formats", "صيغ استرشادية لبرامج العافية المؤسسية")}
+              </h2>
+              <p
+                style={{
+                  fontFamily: fontBody,
+                  fontSize: isAr ? "0.95rem" : "0.9rem",
+                  color: "var(--brand-forest-mid)",
+                  textAlign: "center",
+                  maxWidth: 660,
+                  margin: "0 auto 40px",
+                  lineHeight: 1.75,
+                }}
+              >
+                {t(
+                  "The formats below are illustrative engagement models showing how programmes can be structured — they do not represent existing client contracts or guaranteed outcomes.",
+                  "الأمثلة التالية هي نماذج استرشادية توضّح كيفية هيكلة البرامج، ولا تمثّل عقوداً قائمة أو نتائج مضمونة.",
+                )}
+              </p>
+            </Reveal>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" style={{ direction: isAr ? "rtl" : "ltr" }}>
+              {organizations.PROGRAMME_EXAMPLES.map((ex, i) => (
+                <Reveal key={ex.id} delay={i * 0.05}>
+                  <div
+                    className="p-6 h-full flex flex-col justify-between"
+                    style={{ background: "var(--brand-cream)", border: "1px solid var(--brand-border-subtle)" }}
+                  >
+                    <div>
+                      <p
+                        className="text-xs uppercase font-semibold mb-2"
+                        style={{ fontFamily: fontBody, color: "var(--brand-gold-dark)", letterSpacing: isAr ? 0 : "0.14em" }}
+                      >
+                        {t(ex.tagEn, ex.tagAr)}
+                      </p>
+                      <h3 style={{ fontFamily: fontHead, fontSize: "1.22rem", fontWeight: 600, color: "var(--brand-forest)", marginBottom: 8 }}>
+                        {t(ex.en, ex.ar)}
+                      </h3>
+                      <p style={{ fontFamily: fontBody, fontSize: isAr ? "0.9rem" : "0.86rem", color: "var(--brand-forest-mid)", lineHeight: 1.7, margin: 0 }}>
+                        {t(ex.descEn, ex.descAr)}
+                      </p>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
             </div>
           </div>
         </section>
@@ -402,6 +491,72 @@ export function OrganizationsPage() {
                     </p>
                     <p style={{ fontFamily: fontBody, fontSize: "0.88rem", color: "var(--brand-forest)", fontWeight: 600, margin: 0 }}>
                       {t(stage.en, stage.ar)}
+                    </p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* SAMPLE ANNUAL CORPORATE WELLBEING ROADMAP */}
+        <section style={{ background: "var(--brand-cream)", padding: "80px 24px" }}>
+          <div style={{ maxWidth: 1020, margin: "0 auto" }}>
+            <Reveal>
+              <p
+                style={{
+                  fontFamily: fontBody,
+                  fontSize: isAr ? "0.82rem" : "0.65rem",
+                  letterSpacing: isAr ? 0 : "0.24em",
+                  textTransform: isAr ? "none" : "uppercase",
+                  color: "var(--brand-gold-dark)",
+                  textAlign: "center",
+                  marginBottom: 10,
+                }}
+              >
+                {t("Sample Annual Structure", "نموذج سنوي استرشادي")}
+              </p>
+              <h2
+                style={{
+                  fontFamily: fontHead,
+                  fontSize: isAr ? "clamp(1.6rem,3.6vw,2.3rem)" : "clamp(1.8rem,3.6vw,2.5rem)",
+                  fontWeight: 400,
+                  color: "var(--brand-forest)",
+                  textAlign: "center",
+                  marginBottom: 12,
+                }}
+              >
+                {t("Sample Annual Corporate Wellbeing Roadmap", "نموذج خارطة الطريق السنوية للعافية المؤسسية")}
+              </h2>
+              <p
+                style={{
+                  fontFamily: fontBody,
+                  fontSize: isAr ? "0.95rem" : "0.9rem",
+                  color: "var(--brand-forest-mid)",
+                  textAlign: "center",
+                  maxWidth: 640,
+                  margin: "0 auto 40px",
+                  lineHeight: 1.75,
+                }}
+              >
+                {t(
+                  "An illustrative four-quarter rhythm showing how an organisation can pace workshops, leadership matching and aggregated reviews across a year.",
+                  "مثال ربعي يوضّح كيفية تنظيم ورش العمل ومواءمة القيادات والمراجعات المجمّعة على مدار العام.",
+                )}
+              </p>
+            </Reveal>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" style={{ direction: isAr ? "rtl" : "ltr" }}>
+              {organizations.ANNUAL_ROADMAP.map((q, i) => (
+                <Reveal key={q.quarter} delay={i * 0.06}>
+                  <div className="p-6 h-full" style={{ background: "var(--brand-cream-mid)", border: "1px solid var(--brand-border-subtle)" }}>
+                    <p style={{ fontFamily: fontHead, fontSize: "1.3rem", color: "var(--brand-gold-dark)", fontWeight: 600, marginBottom: 6 }}>
+                      {q.quarter}
+                    </p>
+                    <h3 style={{ fontFamily: fontHead, fontSize: "1.15rem", fontWeight: 600, color: "var(--brand-forest)", marginBottom: 8 }}>
+                      {t(q.en, q.ar)}
+                    </h3>
+                    <p style={{ fontFamily: fontBody, fontSize: isAr ? "0.88rem" : "0.86rem", color: "var(--brand-forest-mid)", lineHeight: 1.7, margin: 0 }}>
+                      {t(q.descEn, q.descAr)}
                     </p>
                   </div>
                 </Reveal>
@@ -575,7 +730,7 @@ export function OrganizationsPage() {
                 {t(PRIVACY_STATEMENT.text.en, PRIVACY_STATEMENT.text.ar)}
               </p>
               <div
-                className="p-5 rounded"
+                className="p-6 rounded text-start mb-6"
                 style={{
                   background: "var(--brand-cream-warm)",
                   border: "1px solid var(--brand-border-subtle)",
@@ -584,18 +739,43 @@ export function OrganizationsPage() {
                 <p
                   style={{
                     fontFamily: fontBody,
-                    fontSize: "0.92rem",
+                    fontSize: "0.94rem",
                     color: "var(--brand-forest)",
                     fontWeight: 600,
                     margin: 0,
-                    lineHeight: 1.75,
+                    lineHeight: 1.8,
                   }}
                 >
-                  {t(
-                    "Corporate Reporting Boundary: Companies receive aggregated participation and feedback only, never individual coaching details.",
-                    "حدود التقارير المؤسسية: تتلقى الشركات تقارير مجمّعة عن المشاركة والتغذية الراجعة فقط، ولا تحصل إطلاقاً على تفاصيل التوجيه الفردي.",
-                  )}
+                  {t(CORPORATE_PRIVACY_BOUNDARY.en, CORPORATE_PRIVACY_BOUNDARY.ar)}
                 </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-start">
+                <div className="p-6" style={{ background: "var(--brand-cream-mid)", border: "1px solid var(--brand-border-subtle)" }}>
+                  <p className="text-xs uppercase font-semibold mb-3" style={{ fontFamily: fontBody, color: "#2E4A32", letterSpacing: isAr ? 0 : "0.14em" }}>
+                    {t("What Corporate Clients May Receive", "ما تتلقاه الجهة المتعاقدة")}
+                  </p>
+                  <ul className="flex flex-col gap-2" style={{ listStyle: "none", padding: 0, margin: 0 }}>
+                    {(isAr ? organizations.REPORTING_BOUNDARIES.receiveAr : organizations.REPORTING_BOUNDARIES.receiveEn).map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-2" style={{ fontFamily: fontBody, fontSize: "0.88rem", color: "var(--brand-forest-mid)", lineHeight: 1.65 }}>
+                        <span style={{ color: "#2E4A32", fontWeight: 700 }}>✓</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="p-6" style={{ background: "var(--brand-cream-mid)", border: "1px solid var(--brand-border-subtle)" }}>
+                  <p className="text-xs uppercase font-semibold mb-3" style={{ fontFamily: fontBody, color: "#7C5F1E", letterSpacing: isAr ? 0 : "0.14em" }}>
+                    {t("Never Automatically Disclosed to Employers", "لا يُكشف لجهة العمل تلقائياً")}
+                  </p>
+                  <ul className="flex flex-col gap-2" style={{ listStyle: "none", padding: 0, margin: 0 }}>
+                    {(isAr ? organizations.REPORTING_BOUNDARIES.neverAr : organizations.REPORTING_BOUNDARIES.neverEn).map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-2" style={{ fontFamily: fontBody, fontSize: "0.88rem", color: "var(--brand-forest-mid)", lineHeight: 1.65 }}>
+                        <span style={{ color: "#7C5F1E", fontWeight: 700 }}>—</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </Reveal>
           </div>

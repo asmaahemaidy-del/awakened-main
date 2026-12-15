@@ -27,39 +27,75 @@ function Reveal({ children, delay = 0 }) {
 const SELECTION_CRITERIA = [
   {
     number: "01",
-    en: "Qualifications & Credentials",
-    ar: "المؤهلات والاعتمادات",
+    en: "Credential Verification",
+    ar: "التحقق من المؤهلات والاعتمادات",
     descEn:
-      "Every advisor in our professional network is reviewed for recognised training, coaching or advisory credentials, and relevant professional background.",
+      "Awakened verifies academic degrees, recognised coaching or advisory certifications, and professional background documentation before admitting any independent specialist to our matching pool.",
     descAr:
-      "تتم مراجعة كل مستشار في شبكتنا المهنية للتحقق من التدريب المعتمد والشهادات المهنية والخلفية العملية ذات الصلة.",
+      "تتحقق أوايكند من الشهادات الأكاديمية والاعتمادات المهنية الموثقة وخلفية الممارسة قبل إدراج أي مختص مستقل في شبكة المواءمة.",
   },
   {
     number: "02",
-    en: "Practical Experience & Fit",
-    ar: "الخبرة العملية والملاءمة",
+    en: "Relevant Practical Experience",
+    ar: "متطلبات الخبرة العملية",
     descEn:
-      "We evaluate practical experience supporting corporate leaders, professionals, individuals or groups across Qatar and international contexts.",
+      "Practitioners must demonstrate practical experience supporting corporate executives, working professionals, individuals or groups across Qatar and international cultural contexts.",
     descAr:
-      "نقيّم الخبرة العملية في دعم القيادات والمهنيين والأفراد والمجموعات في قطر والسياقات الدولية.",
+      "يشترط توفر خبرة عملية مثبتة في دعم القيادات التنفيذية والمهنيين والأفراد أو المجموعات ضمن السياق المحلي في قطر والسياقات الدولية.",
   },
   {
     number: "03",
-    en: "Ethical Practice & Clear Boundaries",
-    ar: "الممارسة الأخلاقية والحدود الواضحة",
+    en: "Ethical Standards & Non-Clinical Boundaries",
+    ar: "المعايير الأخلاقية والحدود غير السريرية",
     descEn:
-      "Professionals adhere to strict confidentiality, respectful communication, and non-clinical scope — recommending referral to a qualified medical or mental health professional where appropriate.",
+      "Independent specialists agree to strict client confidentiality, respectful conduct, and clear non-clinical coaching scope — recommending referral to a qualified medical or mental health professional where appropriate.",
     descAr:
-      "يلتزم المختصون بالسرية التامة والتواصل المهني والالتزام بالحدود غير السريرية — مع التوصية بالإحالة إلى مختص طبي أو نفسي مؤهل عند الحاجة.",
+      "يلتزم المختصون المستقلون بسرية العميل والسلوك المهني والالتزام بنطاق التوجيه غير السريري — مع التوصية بالإحالة إلى مختص طبي أو نفسي مؤهل متى لزم ذلك.",
   },
   {
     number: "04",
-    en: "Points-Based Top-3 Matching",
-    ar: "المواءمة بنظام النقاط (أفضل ٣ مستشارين)",
+    en: "How Matching Works (Points-Based Shortlist)",
+    ar: "آلية المواءمة (القائمة المختصرة)",
     descEn:
-      "Rather than leaving you to browse a directory alone, our matching team scores advisors against your stated priorities, language, format and goals to present a Top-3 advisor shortlist.",
+      "Following your 90-minute Coaching Needs Assessment, Awakened scores independent advisors against your stated priorities, language, delivery format and availability to present a Top-3 shortlist.",
     descAr:
-      "بدلاً من تركك تبحث في دليل مفتوح، يقيّم فريق المواءمة المستشارين وفق أولوياتك المعلنة ولغتك وصيغة الجلسات لتقديم قائمة بأفضل 3 مستشارين.",
+      "عقب جلسة تقييم الاحتياجات (90 دقيقة)، تقيّم أوايكند المختصين وفق أولوياتك المعلنة واللغة وصيغة الجلسات والتوافر لتقديم قائمة بأفضل 3 مستشارين.",
+  },
+];
+
+const ILLUSTRATIVE_PROFILES = [
+  {
+    id: "ex-a",
+    tagEn: "Illustrative Anonymized Example · Not a Public Listing",
+    tagAr: "مثال توضيحي مجهول الهوية · ليس ملفاً منشوراً",
+    roleEn: "Leadership & Executive Resilience Advisor",
+    roleAr: "مستشار مرونة القيادة والأداء التنفيذي",
+    scopeEn: "Focus Areas: Leadership transitions, sustainable executive pacing, workload boundaries, bilingual EN/AR delivery.",
+    scopeAr: "مجالات التركيز: التحولات القيادية، واستدامة الأداء التنفيذي، وتوازن أعباء العمل، والتقديم بالعربية والإنجليزية.",
+    deliveryEn: "Independent coach coordinated by Awakened · Online or Doha partner venue.",
+    deliveryAr: "مستشار مستقل بتنسيق عبر أوايكند · عن بُعد أو في مواقع شريكة بالدوحة.",
+  },
+  {
+    id: "ex-b",
+    tagEn: "Illustrative Anonymized Example · Not a Public Listing",
+    tagAr: "مثال توضيحي مجهول الهوية · ليس ملفاً منشوراً",
+    roleEn: "Daily Routines, Sleep Habits & Lifestyle Coach",
+    roleAr: "مدرب الروتين اليومي وعادات النوم ونمط الحياة",
+    scopeEn: "Focus Areas: Evening wind-down routines, workday habit architecture, stress-habit management, optional partner meal-prep coordination.",
+    scopeAr: "مجالات التركيز: روتين النوم اليومي، وتنظيم عادات العمل، وإدارة ضغوط نمط الحياة، مع خيارات تنسيق الوجبات الصحية الشريكة.",
+    deliveryEn: "Independent coach coordinated by Awakened · Non-clinical lifestyle support.",
+    deliveryAr: "مدرب مستقل بتنسيق عبر أوايكند · دعم غير سريري لنمط الحياة.",
+  },
+  {
+    id: "ex-c",
+    tagEn: "Illustrative Anonymized Example · Not a Public Listing",
+    tagAr: "مثال توضيحي مجهول الهوية · ليس ملفاً منشوراً",
+    roleEn: "Workplace Wellbeing & Group Workshop Facilitator",
+    roleAr: "ميسّر ورش العافية المؤسسية وبرامج الفرق",
+    scopeEn: "Focus Areas: Interactive employee wellbeing workshops, team stress-management sessions, corporate retreat facilitation.",
+    scopeAr: "مجالات التركيز: ورش عمل تفاعلية لرفاهية الموظفين، وجلسات إدارة الضغوط للفرق، وتيسير رحلات العافية للشركات.",
+    deliveryEn: "Independent facilitator coordinated for corporate & retreat programmes.",
+    deliveryAr: "ميسّر مستقل يُنسَّق لبرامج الشركات ورحلات العافية.",
   },
 ];
 
@@ -116,9 +152,9 @@ export function ExpertsPage() {
               className="max-w-2xl mx-auto mb-10"
               style={{
                 fontFamily: fontBody,
-                fontSize: isAr ? "1.05rem" : "1rem",
+                fontSize: isAr ? "1.12rem" : "1.08rem",
                 color: "var(--brand-sage-pale)",
-                lineHeight: isAr ? 2 : 1.8,
+                lineHeight: isAr ? 2 : 1.85,
               }}
             >
               {t(team.body.en, team.body.ar)}
@@ -187,10 +223,42 @@ export function ExpertsPage() {
                   fontWeight: 400,
                 }}
               >
-                {t("Independent professionals, coordinated through Awakened", "مختصون مستقلون، بتنسيق عبر أوايكند")}
+                {t("Independent professionals deliver the service — Awakened coordinates the match", "المختصون المستقلون يقدمون الخدمة — وأوايكند تنسّق المواءمة والترتيب")}
               </h2>
             </div>
           </Reveal>
+
+          <div className="mb-16">
+            <div className="text-center mb-8">
+              <p className="text-xs tracking-[0.22em] uppercase mb-2 font-semibold" style={{ fontFamily: fontBody, color: "var(--brand-gold-dark)" }}>
+                {t("Illustrative Network Examples", "أمثلة توضيحية لشبكة المختصين")}
+              </p>
+              <p className="max-w-2xl mx-auto" style={{ fontFamily: fontBody, fontSize: "0.94rem", color: "var(--brand-forest-mid)", lineHeight: 1.75 }}>
+                {t(
+                  "Because verified individual advisor profiles are published only after practitioner onboarding and permission, the examples below illustrate typical advisory areas across our network.",
+                  "نظراً لأن ملفات المستشارين الفردية تُنشر فقط بعد إتمام الانضمام والموافقة الصريحة، توضّح الأمثلة التالية التخصصات النموذجية ضمن شبكتنا (دون اختلاق أسماء أو شهادات).",
+                )}
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {ILLUSTRATIVE_PROFILES.map((p) => (
+                <div key={p.id} className="p-6" style={{ background: "var(--brand-cream-warm)", border: "1px solid var(--brand-border-subtle)" }}>
+                  <p className="text-xs uppercase font-semibold mb-2" style={{ fontFamily: fontBody, color: "var(--brand-gold-dark)", letterSpacing: isAr ? 0 : "0.1em" }}>
+                    {t(p.tagEn, p.tagAr)}
+                  </p>
+                  <h3 className="mb-3" style={{ fontFamily: fontHead, fontSize: "1.22rem", color: "var(--brand-forest)", fontWeight: 600 }}>
+                    {t(p.roleEn, p.roleAr)}
+                  </h3>
+                  <p className="mb-3" style={{ fontFamily: fontBody, fontSize: "0.9rem", color: "var(--brand-forest-mid)", lineHeight: 1.7 }}>
+                    {t(p.scopeEn, p.scopeAr)}
+                  </p>
+                  <p style={{ fontFamily: fontBody, fontSize: "0.84rem", color: "#2E4A32", fontStyle: isAr ? "normal" : "italic", margin: 0 }}>
+                    {t(p.deliveryEn, p.deliveryAr)}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
             {SELECTION_CRITERIA.map((item, i) => (

@@ -7,9 +7,14 @@ export const PRIVACY_STATEMENT = {
     ar: "خصوصيتك تهمنا.",
   },
   text: {
-    en: "We handle personal information with discretion, share it only with your consent and as needed to coordinate your support, and never pass individual coaching details to employers. Limited legal and safety exceptions are explained in our Privacy Policy. Every client receives a personalised coded email address for their sessions.",
-    ar: "نتعامل مع المعلومات الشخصية بتقدير وسرية، ولا نشاركها إلا بموافقتك وبالقدر اللازم لتنسيق دعمك، ولا نمرر تفاصيل التوجيه الفردي إلى جهات العمل إطلاقاً. وتوضح سياسة الخصوصية الاستثناءات القانونية والمتعلقة بالسلامة المحدودة. ويحصل كل عميل على عنوان بريد إلكتروني شخصي مرمّز لجلساته.",
+    en: "Awakened handles personal information with discretion and shares information only where necessary to coordinate the agreed service, with appropriate consent or another valid legal basis. Individual coaching conversations and personal action plans are not shared with employers. Limited legal and safety exceptions may apply and are explained in our Privacy Policy.",
+    ar: "تتعامل أوايكند مع المعلومات الشخصية بتقدير وسرية، ولا تشاركها إلا بالقدر اللازم لتنسيق الخدمة المتفق عليها، وبموافقة مناسبة أو أساس قانوني سليم. ولا تتم مشاركة محادثات التوجيه الفردي أو خطط العمل الشخصية مع جهات العمل. وقد تنطبق استثناءات قانونية أو متعلقة بالسلامة محدودة وموضحة في سياسة الخصوصية.",
   },
+};
+
+export const CORPORATE_PRIVACY_BOUNDARY = {
+  en: "Employers receive aggregated participation and programme feedback. Individual coaching discussions, personal action plans and confidential session notes are not disclosed to employers without an appropriate lawful basis and the individual’s explicit authorization.",
+  ar: "تحصل جهات العمل على إحصاءات مشاركة وتقييمات إجمالية للبرنامج فقط. ولا يتم الإفصاح عن مناقشات التوجيه الفردي أو خطط العمل الشخصية أو ملاحظات الجلسات السرية لجهات العمل دون أساس قانوني مناسب وتفويض صريح من الفرد.",
 };
 
 export const THREE_DIVISIONS = [
