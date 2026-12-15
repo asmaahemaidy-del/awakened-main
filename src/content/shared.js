@@ -95,8 +95,8 @@ export const FIVE_STEP_PROCESS = [
   },
   {
     step: "03",
-    en: "Recommend",
-    ar: "التوصية",
+    en: "Recommend & Match",
+    ar: "التوصية والمواءمة",
     enDesc:
       "Receive a Top-3 advisor shortlist ranked using our scoring framework against your stated priorities — or a tailored corporate proposal and package outline.",
     arDesc:

@@ -45,8 +45,8 @@ const COACHING_STEPS = [
   },
   {
     step: "03",
-    en: "Recommend — Top-3 Shortlist & Choice to Proceed",
-    ar: "التوصية — قائمة بأفضل ٣ مستشارين وحرية الاختيار",
+    en: "Recommend & Match — Top-3 Shortlist & Choice to Proceed",
+    ar: "التوصية والمواءمة — قائمة بأفضل ٣ مستشارين وحرية الاختيار",
     enDesc:
       "Independent vetted coaches are scored against your stated priorities, language, format and availability to produce a Top-3 shortlist. You may decline all recommendations; if none fit, we provide one complimentary re-match search.",
     arDesc:
