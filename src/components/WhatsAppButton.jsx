@@ -356,8 +356,8 @@ export function WhatsAppButton() {
               }}
             >
               {t(
-                <>Direct line: <bdi dir="ltr">+974 7710 6177</bdi> · Doha, Qatar</>,
-                <>الخط المباشر: <bdi dir="ltr">+974 7710 6177</bdi> · الدوحة، قطر</>
+                <>Direct line: <bdi dir="ltr" style={{ direction: "ltr", unicodeBidi: "isolate" }}>+974 7710 6177</bdi> · Doha, Qatar</>,
+                <>الخط المباشر: <bdi dir="ltr" style={{ direction: "ltr", unicodeBidi: "isolate" }}>+974 7710 6177</bdi> · الدوحة، قطر</>
               )}
             </p>
           </div>

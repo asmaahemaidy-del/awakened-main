@@ -209,7 +209,7 @@ export function generateInvoiceEmailHtml(invoice) {
                     <div style="font-family: 'Arial', sans-serif; font-size: 13px; color: #555E57; margin-top: 4px;">
                       ${customerEmail}
                     </div>
-                    ${customerPhone && customerPhone !== "—" ? `<div style="font-family: 'Arial', sans-serif; font-size: 13px; color: #555E57; margin-top: 2px;">${customerPhone}</div>` : ""}
+                    ${customerPhone && customerPhone !== "—" ? `<div style="font-family: 'Arial', sans-serif; font-size: 13px; color: #555E57; margin-top: 2px;"><bdi dir="ltr" style="direction: ltr; unicode-bidi: isolate; display: inline-block;">${customerPhone}</bdi></div>` : ""}
                   </td>
 
                   <!-- INVOICE META -->

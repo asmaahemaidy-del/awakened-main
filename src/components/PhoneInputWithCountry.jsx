@@ -281,7 +281,7 @@ export function PhoneInputWithCountry({
           aria-label="Select Country Code"
         >
           <span className="text-base leading-none">{currentCountry.flag}</span>
-          <span className="font-semibold tracking-wide">{currentCountry.code}</span>
+          <span dir="ltr" className="font-semibold tracking-wide" style={{ direction: "ltr", unicodeBidi: "isolate" }}>{currentCountry.code}</span>
           <svg
             className={`w-3.5 h-3.5 transition-transform duration-200 text-stone-500 ${
               isOpen ? "rotate-180" : ""
@@ -298,6 +298,7 @@ export function PhoneInputWithCountry({
         <input
           id={id}
           type="tel"
+          dir="ltr"
           required={required}
           value={localNumber}
           onChange={handleNumberChange}
@@ -307,6 +308,8 @@ export function PhoneInputWithCountry({
             fontFamily: fontBody,
             color: theme.text,
             direction: "ltr",
+            unicodeBidi: "isolate",
+            textAlign: "left",
           }}
         />
       </div>
@@ -371,10 +374,13 @@ export function PhoneInputWithCountry({
                       </span>
                     </div>
                     <span
+                      dir="ltr"
                       className="font-mono text-xs font-semibold px-1.5 py-0.5 rounded"
                       style={{
                         background: isSelected ? "var(--brand-gold, #C9A84C)" : "transparent",
                         color: isSelected ? "#FFFFFF" : theme.placeholder,
+                        direction: "ltr",
+                        unicodeBidi: "isolate",
                       }}
                     >
                       {item.code}

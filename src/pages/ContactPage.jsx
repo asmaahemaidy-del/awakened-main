@@ -267,7 +267,15 @@ export function ContactPage() {
               className="inline-flex items-center gap-2 px-6 py-3 text-xs tracking-[0.14em] uppercase font-semibold no-underline"
               style={{ fontFamily: fontBody, border: "1px solid #25D366", color: "#25D366" }}
             >
-              {t("Chat via WhatsApp (+974 7710 6177)", "تواصل عبر واتساب (+974 7710 6177)")}
+              {lang === "ar" ? (
+                <>
+                  تواصل عبر واتساب (<bdi dir="ltr" style={{ direction: "ltr", unicodeBidi: "isolate" }}>+974 7710 6177</bdi>)
+                </>
+              ) : (
+                <>
+                  Chat via WhatsApp (<bdi dir="ltr" style={{ direction: "ltr", unicodeBidi: "isolate" }}>+974 7710 6177</bdi>)
+                </>
+              )}
             </a>
           </Reveal>
         </div>
@@ -323,8 +331,14 @@ export function ContactPage() {
                   {t("Direct Details", "بيانات التواصل المباشر")}
                 </p>
                 <p style={{ fontFamily: fontBody, fontSize: "0.86rem", color: "#1A2B1C", margin: "0 0 6px" }}>info@gotawakened.com</p>
-                <p dir="ltr" style={{ fontFamily: fontBody, fontSize: "0.86rem", color: "#1A2B1C", margin: "0 0 6px", display: "inline-block" }}>
-                  +974 7710 6177
+                <p style={{ fontFamily: fontBody, fontSize: "0.86rem", color: "#1A2B1C", margin: "0 0 6px" }}>
+                  <a
+                    href="tel:+97477106177"
+                    dir="ltr"
+                    style={{ color: "#1A2B1C", textDecoration: "none", direction: "ltr", unicodeBidi: "isolate", display: "inline-block" }}
+                  >
+                    <bdi dir="ltr">+974 7710 6177</bdi>
+                  </a>
                 </p>
                 <p style={{ fontFamily: fontBody, fontSize: "0.78rem", color: "#4A6B4E", margin: 0 }}>
                   CR 241070 · Doha, Qatar

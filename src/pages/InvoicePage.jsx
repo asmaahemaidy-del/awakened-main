@@ -307,7 +307,9 @@ export function InvoicePage() {
                 </div>
                 {invoice.customer.phone && invoice.customer.phone !== "+974 —" && (
                   <div className="text-sm mt-0.5" style={{ color: "#555E57" }}>
-                    {invoice.customer.phone}
+                    <bdi dir="ltr" style={{ direction: "ltr", unicodeBidi: "isolate", display: "inline-block" }}>
+                      {invoice.customer.phone}
+                    </bdi>
                   </div>
                 )}
               </div>

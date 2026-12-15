@@ -293,11 +293,11 @@ export function TermsPage() {
                 color: "var(--brand-forest)",
                 fontWeight: "bold",
                 direction: "ltr",
-                unicodeBidi: "bidi-override",
+                unicodeBidi: "isolate",
                 display: "inline-block",
               }}
             >
-              {"\u202A+974 7710 6177\u202C"}
+              <bdi dir="ltr">+974 7710 6177</bdi>
             </a>
           </p>
         </div>
