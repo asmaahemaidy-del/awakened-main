@@ -27,17 +27,17 @@ function Reveal({ children, delay = 0, className }) {
 const COACHING_STEPS = [
   {
     step: "01",
-    en: "Free 15-Minute Discovery Call",
-    ar: "مكالمة استكشافية مجانية (١٥ دقيقة)",
+    en: "Understand — Free 15-Minute Discovery Call",
+    ar: "الفهم — مكالمة استكشافية مجانية (١٥ دقيقة)",
     enDesc:
-      "Informational only, with no obligation or pitch. We explain how Awakened's coordination model works and whether matching suits your needs.",
+      "Informational only, with no obligation or pitch. We explain Awakened's coordination model and confirm whether coaching matching suits your needs.",
     arDesc:
       "مكالمة تعريفية فقط دون أي التزام. نوضح فيها آلية التنسيق في أوايكند ومدى ملاءمة خدمة المواءمة لاحتياجاتك.",
   },
   {
     step: "02",
-    en: "Paid 90-Minute Coaching Needs Assessment",
-    ar: "جلسة تقييم احتياجات التوجيه المدفوعة (٩٠ دقيقة)",
+    en: "Assess — Paid 90-Minute Coaching Needs Assessment",
+    ar: "التقييم — جلسة تقييم احتياجات التوجيه المدفوعة (٩٠ دقيقة)",
     enDesc:
       "Conducted by Awakened's matching team using your structured intake form (see Pricing & Booking). You choose what personal or health context to share.",
     arDesc:
@@ -45,48 +45,30 @@ const COACHING_STEPS = [
   },
   {
     step: "03",
-    en: "Top-3 Professional Shortlist",
-    ar: "قائمة مختصرة بأفضل ٣ مستشارين",
+    en: "Recommend — Top-3 Shortlist & Choice to Proceed",
+    ar: "التوصية — قائمة بأفضل ٣ مستشارين وحرية الاختيار",
     enDesc:
-      "Independent vetted coaches are scored against your stated priorities, coaching area, language, format and scheduling fit to produce a Top-3 shortlist.",
+      "Independent vetted coaches are scored against your stated priorities, language, format and availability to produce a Top-3 shortlist. You may decline all recommendations; if none fit, we provide one complimentary re-match search.",
     arDesc:
-      "يتم تقييم المختصين المستقلين المعتمدين وفق أولوياتك المعلنة ومجال التوجيه واللغة والصيغة والجدول الزمني لإعداد قائمة بأفضل 3 مستشارين.",
+      "يُقيَّم المختصون المستقلون وفق أولوياتك المعلنة واللغة والصيغة والتوافر لإعداد قائمة بأفضل 3 مستشارين. ولك حرية رفض جميع الترشيحات، وفي حال عدم الملاءمة نقدم إعادة مواءمة واحدة مجاناً.",
   },
   {
     step: "04",
-    en: "Client Review & Choice to Proceed",
-    ar: "مراجعة العميل وحرية الاختيار",
+    en: "Coordinate — Coded Email, Consent & Scheduling",
+    ar: "التنسيق — البريد المرمّز والموافقة والجدولة",
     enDesc:
-      "You review your shortlist and decide whether to proceed. You may decline all recommendations; if none fit, we provide one complimentary re-match search.",
+      "Once you select your coach, Awakened coordinates scheduling, issues a coded email address (a practical privacy safeguard — not complete anonymity), and confirms consent (sessions are not routinely recorded).",
     arDesc:
-      "تراجع القائمة المقترحة وتقرر بحرية ما إذا كنت ترغب بالمتابعة. ويمكنك رفض جميع الترشيحات؛ وفي حال عدم الملاءمة نقدم إعادة مواءمة واحدة دون رسوم إضافية.",
+      "بعد اختيارك، تنسّق أوايكند المواعيد وتصدر عنوان بريد مرمّز كإجراء عملي للخصوصية وتؤكد الموافقات (ولا تُسجَّل الجلسات بشكل روتيني).",
   },
   {
     step: "05",
-    en: "Session Coordination & Safeguards",
-    ar: "التنسيق وبريد المراسلات المرمّز",
+    en: "Support — Sessions, Action Plans & Follow-Up",
+    ar: "الدعم — الجلسات وخطط العمل والمتابعة",
     enDesc:
-      "Once selected, Awakened coordinates scheduling with your independent coach, issues your coded email safeguard, and confirms consent (sessions are not routinely recorded).",
+      "Continue with single sessions or optional packages (assessment fee credited in full toward eligible packages). After each session you receive a Personal Coaching Action Plan, confirm receipt, and can share feedback directly with Awakened.",
     arDesc:
-      "بعد الاختيار، تنسّق أوايكند المواعيد مع المستشار المستقل وتصدر بريدك المرمّز وتؤكد الموافقات (ولا تُسجَّل الجلسات بشكل روتيني).",
-  },
-  {
-    step: "06",
-    en: "Coaching Summary & Personal Action Plan",
-    ar: "ملخص الجلسة وخطة العمل الشخصية",
-    enDesc:
-      "After each session, you receive a Personal Coaching Action Plan (agreed objectives, key takeaways, concrete actions, target dates and next-session focus).",
-    arDesc:
-      "بعد كل جلسة، تستلم خطة عمل شخصية تتضمن الأهداف المتفق عليها وأهم الخلاصات والخطوات العملية والمواعيد المستهدفة.",
-  },
-  {
-    step: "07",
-    en: "Client Confirmation, Follow-Up & Feedback",
-    ar: "تأكيد الاستلام والمتابعة والتغذية الراجعة",
-    enDesc:
-      "You confirm receipt of your action plan and may share feedback or raise any service concern directly with Awakened. Assessment fees credit toward eligible packages.",
-    arDesc:
-      "تؤكد استلام خطة العمل مع إمكانية مشاركة ملاحظاتك أو رفع أي استفسار لأوايكند مباشرة، مع احتساب رسوم التقييم كرصيد في الباقات المؤهلة.",
+      "تواصل بالجلسات الفردية أو الباقات الاختيارية (مع احتساب رسم التقييم كرصيد كامل). وبعد كل جلسة تستلم خطة عمل شخصية وتؤكد الاستلام مع إمكانية مشاركة ملاحظاتك لأوايكند.",
   },
 ];
 
@@ -432,7 +414,7 @@ export function IndividualsPage() {
                     marginBottom: 12,
                   }}
                 >
-                  {t("Seven clear steps from discovery to action plan", "سبع خطوات واضحة من الاستكشاف إلى خطة العمل")}
+                  {t("Five clear steps from discovery to ongoing support", "خمس خطوات واضحة من الاستكشاف إلى الدعم المستمر")}
                 </h2>
               </div>
             </Reveal>

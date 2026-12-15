@@ -116,9 +116,9 @@ export const FIVE_STEP_PROCESS = [
     en: "Support",
     ar: "الدعم",
     enDesc:
-      "Continue with single coaching sessions or optional packages at your own pace, with periodic feedback and aggregated organisational reporting for corporate clients.",
+      "Continue with single sessions or optional packages, receiving a Personal Coaching Action Plan after each session with client confirmation and aggregated feedback for corporate partners.",
     arDesc:
-      "تابع بجلسات فردية أو باقات اختيارية بإيقاعك الخاص، مع متابعة دورية وتقارير إجمالية مجهولة الهوية للعملاء من المؤسسات.",
+      "تابع بجلسات فردية أو باقات اختيارية مع استلام خطة عمل شخصية بعد كل جلسة وتأكيد الاستلام، وتقارير إجمالية مجهولة الهوية للعملاء من المؤسسات.",
   },
 ];
 
