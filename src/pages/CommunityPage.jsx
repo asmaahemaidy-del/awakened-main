@@ -785,42 +785,15 @@ export function CommunityPage() {
                       >
                         {t(tier.desc.en, tier.desc.ar)}
                       </p>
-                      {priceLabel && (
-                        <p
-                          style={{
-                            fontFamily: fontBody,
-                            fontSize: isAr ? "0.72rem" : "0.6rem",
-                            letterSpacing: isAr ? 0 : "0.18em",
-                            textTransform: isAr ? "none" : "uppercase",
-                            color: "var(--brand-sage-pale)",
-                            marginBottom: 6,
-                          }}
-                        >
-                          {t(priceLabel.en, priceLabel.ar)}
-                        </p>
-                      )}
                       <p
                         style={{
-                          whiteSpace: "pre-line",
-                          fontFamily: fontHead,
-                          fontSize: "clamp(1.5rem,2.5vw,2rem)",
-                          fontWeight: 400,
-                          color: tier.highlight ? "var(--brand-gold)" : "var(--brand-cream)",
-                          marginBottom: 4,
-                        }}
-                      >
-                        {tier.priceQAR}
-                      </p>
-                      <p
-                        style={{
-                          whiteSpace: "pre-line",
                           fontFamily: fontBody,
-                          fontSize: "0.82rem",
-                          color: "var(--brand-sage-pale)",
-                          marginBottom: 24,
+                          fontSize: isAr ? "0.78rem" : "0.68rem",
+                          color: "var(--brand-gold)",
+                          marginBottom: 20,
                         }}
                       >
-                        {tier.priceUSD}
+                        {t("See annual pricing on our Book page", "اطّلع على الأسعار السنوية في صفحة الحجز")}
                       </p>
                       <a
                         href="/book#membership"
@@ -840,24 +813,8 @@ export function CommunityPage() {
                             ? "opacity 0.3s"
                             : "background 0.3s, color 0.3s",
                         }}
-                        onMouseEnter={(e) => {
-                          if (tier.highlight) {
-                            e.currentTarget.style.opacity = "0.88";
-                          } else {
-                            e.currentTarget.style.background = "var(--brand-gold)";
-                            e.currentTarget.style.color = "var(--brand-forest)";
-                          }
-                        }}
-                        onMouseLeave={(e) => {
-                          if (tier.highlight) {
-                            e.currentTarget.style.opacity = "1";
-                          } else {
-                            e.currentTarget.style.background = "transparent";
-                            e.currentTarget.style.color = "var(--brand-gold)";
-                          }
-                        }}
                       >
-                        {t(tier.cta.en, tier.cta.ar)}
+                        {t("View Pricing & Apply", "عرض السعر والتقديم")}
                       </a>
                     </div>
                   </Reveal>

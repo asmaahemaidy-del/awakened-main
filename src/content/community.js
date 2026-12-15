@@ -64,8 +64,8 @@ export const community = {
       "ar": "اختر عضويتك"
     },
     "body": {
-      "en": "All memberships are annual. Priority booking, member pricing, and exclusive gatherings are included across every tier.",
-      "ar": "جميع العضويات سنوية. الحجز المبكر وأسعار الأعضاء والتجمعات الحصرية مشمولة في كل المستويات."
+      "en": "All memberships are annual. Priority booking, member pricing, and curated gatherings are included across every tier.",
+      "ar": "جميع العضويات سنوية. الحجز المبكر وأسعار الأعضاء والتجمعات المختارة مشمولة في كل المستويات."
     },
     "tiers": [
       {
@@ -105,8 +105,8 @@ export const community = {
           "ar": "الأكثر طلباً"
         },
         "desc": {
-          "en": "Everything in Essential, plus exclusive quarterly gatherings, one complimentary advisory session, personal mid-year wellness check-in, early retreat access, and a dedicated member concierge.",
-          "ar": "كل ما في الأساسية، بالإضافة إلى تجمعات ربع سنوية حصرية وجلسة استشارية مجانية ومتابعة شخصية منتصف العام والوصول المبكر لرحلات العافية والرفاهية وخدمة كونسيرج مخصصة."
+          "en": "Everything in Essential, plus curated quarterly gatherings, one complimentary advisory session, personal mid-year wellness check-in, early retreat access, and a dedicated member concierge.",
+          "ar": "كل ما في الأساسية، بالإضافة إلى تجمعات ربع سنوية مختارة وجلسة استشارية مجانية ومتابعة شخصية منتصف العام والوصول المبكر لرحلات العافية والرفاهية وخدمة كونسيرج مخصصة."
         },
         "priceQAR": "QAR 5,500",
         "priceUSD": "$1,511 USD / year",

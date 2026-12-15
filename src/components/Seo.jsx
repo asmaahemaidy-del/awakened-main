@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect } from "react";
+import { useLanguage } from "../i18n/LanguageContext";
 import {
   DEFAULT_DESCRIPTION,
   DEFAULT_TITLE,
@@ -11,12 +12,13 @@ import {
 // During prerendering the server passes a collector object here; the last <Seo> rendered wins.
 export const SeoContext = createContext(null);
 
-export function buildHead({ title, description, path, noindex = false, jsonLd, type = "website" }) {
+export function buildHead({ title, description, path, noindex = false, jsonLd, type = "website", lang = "en" }) {
   const rawPath = typeof path === "string" && path.trim() ? path.trim() : "/";
   const normalizedPath = rawPath === "/" ? "/" : `/${rawPath.replace(/^\/+|\/+$/g, "")}`;
   const url = normalizedPath === "/" ? `${SITE_URL}/` : `${SITE_URL}${normalizedPath}`;
   const t = title || DEFAULT_TITLE;
   const d = description || DEFAULT_DESCRIPTION;
+  const isAr = lang === "ar";
   return {
     title: t,
     meta: [
@@ -31,12 +33,13 @@ export function buildHead({ title, description, path, noindex = false, jsonLd, t
       ["property", "og:image:width", "1200"],
       ["property", "og:image:height", "630"],
       ["property", "og:image:alt", OG_IMAGE_ALT],
-      ["property", "og:locale", "en_US"],
-      ["property", "og:locale:alternate", "ar_QA"],
+      ["property", "og:locale", isAr ? "ar_QA" : "en_US"],
+      ["property", "og:locale:alternate", isAr ? "en_US" : "ar_QA"],
       ["name", "twitter:card", "summary_large_image"],
       ["name", "twitter:title", t],
       ["name", "twitter:description", d],
       ["name", "twitter:image", OG_IMAGE],
+      ["name", "twitter:image:alt", OG_IMAGE_ALT],
     ],
     canonical: noindex ? null : url,
     hreflang: noindex
@@ -109,9 +112,18 @@ function applyHead(head) {
   document.head.appendChild(frag);
 }
 
-export function Seo(props) {
+export function Seo({ title, titleAr, description, descriptionAr, ...rest }) {
   const collector = useContext(SeoContext);
-  const head = buildHead(props);
+  const { lang } = useLanguage();
+  const isAr = lang === "ar";
+  const resolvedTitle = isAr && titleAr ? titleAr : title;
+  const resolvedDesc = isAr && descriptionAr ? descriptionAr : description;
+  const head = buildHead({
+    ...rest,
+    title: resolvedTitle,
+    description: resolvedDesc,
+    lang,
+  });
   if (collector) collector.head = head;
   const key = JSON.stringify(head);
   useEffect(() => {

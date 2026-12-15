@@ -2,6 +2,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Link } from "react-router";
 import { about } from "../content/pages";
+import { FIVE_STEP_PROCESS, THREE_DIVISIONS } from "../content/shared";
 import { Seo } from "../components/Seo";
 import { useLanguage } from "../i18n/LanguageContext";
 
@@ -195,35 +196,19 @@ export function AboutPage() {
                   color: "var(--brand-cream)",
                   background: "var(--brand-sage-mid)",
                 }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = "var(--brand-forest)";
-                  e.currentTarget.style.boxShadow = "0 8px 30px rgba(74,122,80,0.3)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = "var(--brand-sage-mid)";
-                  e.currentTarget.style.boxShadow = "none";
-                }}
               >
                 <span className="text-xs tracking-[0.2em] uppercase">
                   {t(about.hero.ctaPrimary.en, about.hero.ctaPrimary.ar)}
                 </span>
               </Link>
               <Link
-                to="/contact#top"
+                to="/contact?category=coaching"
                 className="inline-flex items-center justify-center text-center px-10 py-4 transition-all duration-500"
                 style={{
                   fontFamily: fontBody,
                   color: "var(--brand-sage)",
                   background: "transparent",
                   border: "1px solid var(--brand-sage-mid)",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = "var(--brand-sage-mid)";
-                  e.currentTarget.style.color = "var(--brand-cream)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = "transparent";
-                  e.currentTarget.style.color = "var(--brand-sage-mid)";
                 }}
               >
                 <span className="text-xs tracking-[0.2em] uppercase">
@@ -490,29 +475,8 @@ export function AboutPage() {
           background: "var(--brand-forest)",
         }}
       >
-        <motion.div
-          className="absolute rounded-full pointer-events-none"
-          style={{
-            width: 600,
-            height: 600,
-            top: "50%",
-            right: "-10%",
-            transform: "translateY(-50%)",
-            background: "radial-gradient(circle, var(--brand-sage-mid) 0%, transparent 70%)",
-            filter: "blur(110px)",
-            opacity: 0.12,
-          }}
-          animate={{
-            scale: [1, 1.08, 1],
-          }}
-          transition={{
-            duration: 16,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
         <div className="relative z-10 max-w-5xl mx-auto px-8">
-          <div className="flex flex-col items-center text-center mb-16">
+          <div className="flex flex-col items-center text-center mb-14">
             <Reveal>
               <p
                 className="text-xs tracking-[0.3em] uppercase mb-1"
@@ -521,142 +485,129 @@ export function AboutPage() {
                   color: "var(--brand-gold)",
                 }}
               >
-                {t(about.dimensions.eyebrow.en, about.dimensions.eyebrow.ar)}
+                {t(about.businessModel.eyebrow.en, about.businessModel.eyebrow.ar)}
               </p>
             </Reveal>
             <Reveal delay={0.1}>
               <h2
-                className="mt-5 mb-6"
+                className="mt-5 mb-4"
                 style={{
                   fontFamily: fontHead,
-                  fontSize: "clamp(2rem, 3.5vw, 3.2rem)",
+                  fontSize: "clamp(2rem, 3.5vw, 3rem)",
                   color: "var(--brand-cream)",
                   fontWeight: 600,
                   lineHeight: 1.15,
                 }}
               >
-                {isAr ? (
-                  <span
-                    style={{
-                      whiteSpace: "pre-line",
-                    }}
-                  >
-                    {about.dimensions.headingLine1.ar}
-                  </span>
-                ) : (
-                  <>
-                    {about.dimensions.headingLine1.en}
-                    <br />
-                    <span
-                      style={{
-                        whiteSpace: "pre-line",
-                        color: "var(--brand-sage-light)",
-                        fontStyle: "italic",
-                      }}
-                    >
-                      {about.dimensions.headingLine2.en}
-                    </span>
-                  </>
-                )}
+                {t(about.businessModel.heading.en, about.businessModel.heading.ar)}
               </h2>
             </Reveal>
-            <Reveal delay={0.15}>
-              <p
-                className="max-w-2xl"
-                style={{
-                  fontFamily: fontBody,
-                  fontSize: "0.95rem",
-                  color: "var(--brand-sage-pale)",
-                  lineHeight: 1.85,
-                }}
-              >
-                {t(about.dimensions.body.en, about.dimensions.body.ar)}
-              </p>
-            </Reveal>
           </div>
-          <div
-            className="grid grid-cols-1 sm:grid-cols-2 gap-px"
-            style={{
-              border: "1px solid var(--brand-border-mid)",
-              background: "var(--brand-border-mid)",
-            }}
-          >
-            {about.dimensions.items.map((dim, i) => (
-              <Reveal key={dim.id} delay={i * 0.08}>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+            {about.businessModel.items.map((item, i) => (
+              <Reveal key={item.id} delay={i * 0.08}>
                 <div
-                  className="flex flex-col p-10"
+                  className="flex flex-col h-full p-8"
                   style={{
-                    background: "var(--brand-forest)",
+                    background: "var(--brand-overlay-card)",
+                    border: "1px solid var(--brand-border-mid)",
                   }}
                 >
-                  <div className="flex items-baseline gap-4 mb-5">
-                    <span
-                      className="text-xs tracking-[0.2em]"
-                      style={{
-                        whiteSpace: "pre-line",
-                        fontFamily: fontBody,
-                        color: "var(--brand-sage-pale)",
-                      }}
-                    >
-                      {dim.number}
-                    </span>
-                    <h3
-                      style={{
-                        fontFamily: fontHead,
-                        fontSize: "1.5rem",
-                        color: "var(--brand-cream)",
-                        fontWeight: 600,
-                        fontStyle: isAr ? "normal" : "italic",
-                      }}
-                    >
-                      {t(dim.en, dim.ar)}
-                    </h3>
-                    {!isAr && (
-                      <span
-                        className="text-xs"
-                        style={{
-                          whiteSpace: "pre-line",
-                          fontFamily: "var(--font-arabic)",
-                          color: "var(--brand-sage-pale)",
-                          fontWeight: 600,
-                        }}
-                      >
-                        {dim.ar}
-                      </span>
-                    )}
-                  </div>
-                  <div
-                    className="w-8 h-px mb-5"
+                  <span
+                    className="text-xs tracking-[0.2em] mb-3"
+                    style={{ fontFamily: fontBody, color: "var(--brand-gold)" }}
+                  >
+                    {item.number}
+                  </span>
+                  <h3
+                    className="mb-3"
                     style={{
-                      background: "var(--brand-border-mid)",
+                      fontFamily: fontHead,
+                      fontSize: "1.35rem",
+                      color: "var(--brand-cream)",
+                      fontWeight: 600,
+                      fontStyle: isAr ? "normal" : "italic",
                     }}
-                  />
+                  >
+                    {t(item.en, item.ar)}
+                  </h3>
                   <p
                     style={{
                       fontFamily: fontBody,
                       fontSize: "0.9rem",
                       color: "var(--brand-sage-pale)",
-                      lineHeight: 1.85,
+                      lineHeight: 1.8,
                     }}
                   >
-                    {t(dim.descEn, dim.descAr)}
+                    {t(item.descEn, item.descAr)}
                   </p>
                 </div>
               </Reveal>
             ))}
           </div>
-          <Reveal delay={0.35}>
+          <div className="flex flex-col items-center text-center mb-10">
             <p
-              className="mt-10 text-center text-sm"
+              className="text-xs tracking-[0.3em] uppercase mb-2"
+              style={{ fontFamily: fontBody, color: "var(--brand-gold)" }}
+            >
+              {t("Our Framework", "إطار عملنا")}
+            </p>
+            <h3
               style={{
-                fontFamily: fontBody,
-                color: "var(--brand-sage)",
-                lineHeight: 1.8,
+                fontFamily: fontHead,
+                fontSize: "clamp(1.6rem, 3vw, 2.4rem)",
+                color: "var(--brand-cream)",
+                fontWeight: 400,
               }}
             >
-              {t(about.dimensions.footer.en, about.dimensions.footer.ar)}
-            </p>
-          </Reveal>
+              {t("Three Divisions & Five Clear Steps", "ثلاثة أقسام وخمس خطوات واضحة")}
+            </h3>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            {THREE_DIVISIONS.map((div) => {
+              const c = isAr ? div.ar : div.en;
+              return (
+                <Link
+                  key={div.id}
+                  to={div.href}
+                  className="p-6 block no-underline"
+                  style={{
+                    border: "1px solid var(--brand-border-subtle)",
+                    background: "rgba(255,255,255,0.03)",
+                  }}
+                >
+                  <p className="text-xs tracking-[0.18em] uppercase mb-2" style={{ fontFamily: fontBody, color: "var(--brand-gold)" }}>
+                    {div.number} · {c.label}
+                  </p>
+                  <p style={{ fontFamily: fontHead, fontSize: "1.2rem", color: "var(--brand-cream)", marginBottom: 6 }}>
+                    {c.title}
+                  </p>
+                  <p style={{ fontFamily: fontBody, fontSize: "0.84rem", color: "var(--brand-sage-pale)", lineHeight: 1.7 }}>
+                    {c.desc}
+                  </p>
+                </Link>
+              );
+            })}
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-5 gap-4">
+            {FIVE_STEP_PROCESS.map((s) => (
+              <div
+                key={s.step}
+                className="p-5"
+                style={{
+                  border: "1px solid var(--brand-border-subtle)",
+                  background: "rgba(255,255,255,0.02)",
+                }}
+              >
+                <p style={{ fontFamily: fontHead, fontSize: "1.1rem", color: "var(--brand-gold)", marginBottom: 6 }}>
+                  {s.step} · {t(s.en, s.ar)}
+                </p>
+                <p style={{ fontFamily: fontBody, fontSize: "0.8rem", color: "var(--brand-sage-pale)", lineHeight: 1.65 }}>
+                  {t(s.enDesc, s.arDesc)}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
       <section
@@ -984,27 +935,7 @@ export function AboutPage() {
                 lineHeight: 1.15,
               }}
             >
-              {isAr ? (
-                <span
-                  style={{
-                    whiteSpace: "pre-line",
-                  }}
-                >
-                  {about.privacy.headingLine1.ar}
-                </span>
-              ) : (
-                <>
-                  {about.privacy.headingLine1.en}{" "}
-                  <span
-                    style={{
-                      whiteSpace: "pre-line",
-                      color: "var(--brand-sage)",
-                    }}
-                  >
-                    {about.privacy.headingLine2.en}
-                  </span>
-                </>
-              )}
+              {t(about.privacy.headingLine1, about.privacy.headingLine1Ar)}
             </h2>
           </Reveal>
           <div className="flex flex-col gap-5">
@@ -1106,45 +1037,30 @@ export function AboutPage() {
           <Reveal delay={0.3}>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link
-                to="/contact#top"
-                className="inline-flex items-center justify-center text-center px-12 py-4 transition-all duration-500"
+                to="/contact?category=corporate"
+                className="inline-flex items-center justify-center text-center px-10 py-4 transition-all duration-500"
                 style={{
                   fontFamily: fontBody,
-                  color: "var(--brand-cream)",
-                  background: "var(--brand-sage-mid)",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = "var(--brand-forest-mid)";
-                  e.currentTarget.style.boxShadow = "0 8px 30px rgba(74,122,80,0.3)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = "var(--brand-sage-mid)";
-                  e.currentTarget.style.boxShadow = "none";
+                  color: "var(--brand-forest)",
+                  background: "var(--brand-gold)",
+                  fontWeight: 600,
                 }}
               >
-                <span className="text-xs tracking-[0.2em] uppercase">
+                <span className="text-xs tracking-[0.18em] uppercase">
                   {t(about.cta.ctaPrimary.en, about.cta.ctaPrimary.ar)}
                 </span>
               </Link>
               <Link
-                to="/experts"
-                className="inline-flex items-center justify-center text-center px-12 py-4 transition-all duration-500"
+                to="/contact?category=coaching"
+                className="inline-flex items-center justify-center text-center px-10 py-4 transition-all duration-500"
                 style={{
                   fontFamily: fontBody,
                   color: "var(--brand-sage-light)",
                   background: "transparent",
                   border: "1px solid var(--brand-sage-mid)",
                 }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = "var(--brand-sage-light)";
-                  e.currentTarget.style.color = "var(--brand-cream)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = "var(--brand-sage-mid)";
-                  e.currentTarget.style.color = "var(--brand-sage-light)";
-                }}
               >
-                <span className="text-xs tracking-[0.2em] uppercase">
+                <span className="text-xs tracking-[0.18em] uppercase">
                   {t(about.cta.ctaSecondary.en, about.cta.ctaSecondary.ar)}
                 </span>
               </Link>

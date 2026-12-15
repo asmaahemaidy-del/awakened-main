@@ -2,6 +2,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Link } from "react-router";
 import { individuals } from "../content/pages";
+import { PRIVACY_STATEMENT } from "../content/shared";
 import { Seo } from "../components/Seo";
 import { SITE_URL } from "../lib/site";
 import { useLanguage } from "../i18n/LanguageContext";
@@ -9,100 +10,104 @@ import { LeafSilhouette } from "../components/LeafSilhouette";
 
 function Reveal({ children, delay = 0, className }) {
   const ref = useRef(null);
-  const inView = useInView(ref, {
-    once: true,
-    margin: "-60px",
-  });
+  const inView = useInView(ref, { once: true, margin: "-60px" });
   return (
     <motion.div
       ref={ref}
       className={className}
-      initial={{
-        opacity: 0,
-        y: 24,
-      }}
-      animate={
-        inView
-          ? {
-              opacity: 1,
-              y: 0,
-            }
-          : {
-              opacity: 0,
-              y: 24,
-            }
-      }
-      transition={{
-        duration: 0.7,
-        delay,
-        ease: "easeOut",
-      }}
+      initial={{ opacity: 0, y: 24 }}
+      animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+      transition={{ duration: 0.7, delay, ease: "easeOut" }}
     >
       {children}
     </motion.div>
   );
 }
 
+const COACHING_STEPS = [
+  {
+    step: "01",
+    en: "Understand — Free 15-Minute Discovery Call",
+    ar: "الفهم — مكالمة استكشافية مجانية (١٥ دقيقة)",
+    enDesc:
+      "Informational only, with no obligation or pitch. We answer your questions about how Awakened works and confirm whether coaching matching fits what you are looking for.",
+    arDesc:
+      "مكالمة تعريفية فقط دون أي التزام. نجيب فيها عن أسئلتك حول آلية عمل أوايكند ونؤكد مدى ملاءمة خدمة المواءمة والتوجيه لاحتياجاتك.",
+  },
+  {
+    step: "02",
+    en: "Assess — Paid Coaching Needs Assessment (90 Minutes)",
+    ar: "التقييم — جلسة تقييم احتياجات التوجيه والمواءمة (٩٠ دقيقة)",
+    enDesc:
+      "You complete our structured intake form and attend a 90-minute Coaching Needs Assessment & Matching Session (see Pricing & Booking for fees). You decide what personal or health context to share.",
+    arDesc:
+      "تُكمل استمارة التقييم المنظمة وتحضر جلسة تقييم احتياجات التوجيه والمواءمة لمدة 90 دقيقة (انظر صفحة الأسعار والحجز). وأنت من يقرر ما تختار مشاركته.",
+  },
+  {
+    step: "03",
+    en: "Recommend — Top-3 Advisor Shortlist",
+    ar: "التوصية — قائمة مختصرة بأفضل ٣ مستشارين",
+    enDesc:
+      "Using our points system weighted by your stated priorities, language and format preferences, we present a shortlist of the top three vetted advisors matched to you.",
+    arDesc:
+      "باستخدام نظام النقاط الموزون وفق أولوياتك المعلنة واللغة وصيغة الجلسات، نقدم لك قائمة مختصرة بأفضل ثلاثة مستشارين معتمدين يلائمون وضعك.",
+  },
+  {
+    step: "04",
+    en: "Coordinate — Coded Email, Consent & Scheduling",
+    ar: "التنسيق — البريد المرمّز والموافقة والجدولة",
+    enDesc:
+      "You receive a personalised coded email address for programme communications, confirm consent (including Microsoft Teams recording for legal, safety and quality records), and schedule your sessions.",
+    arDesc:
+      "تحصل على عنوان بريد إلكتروني شخصي مرمّز لمراسلات البرنامج، وتؤكد الموافقات المطلوبة (بما في ذلك تسجيل جلسات Microsoft Teams للأغراض القانونية والسلامة والجودة)، وتحدّد مواعيد جلساتك.",
+  },
+  {
+    step: "05",
+    en: "Support — Single Sessions or Optional Packages",
+    ar: "الدعم — جلسات فردية أو باقات اختيارية",
+    enDesc:
+      "Continue with single sessions or choose an optional package priced lower per session than single bookings. Your 90-minute assessment fee is included in advisory packages.",
+    arDesc:
+      "تواصل بالجلسات الفردية أو اختر إحدى الباقات الاختيارية بسعر أقل للجلسة مقارنةً بالحجز الفردي، حيث تُحتسب جلسة التقييم ضمن الباقات الاستشارية.",
+  },
+];
+
 export function IndividualsPage() {
   const { lang, t } = useLanguage();
   const isAr = lang === "ar";
   const fontBody = isAr ? "var(--font-arabic)" : "var(--font-sans)";
   const fontHead = isAr ? "var(--font-arabic)" : "var(--font-heading)";
+
   return (
     <>
       <Seo
         path="/individuals"
-        title={t("Individual Coaching & Guidance — Awakened", "التوجيه الشخصي — أوايكند")}
+        title={t(
+          "Confidential Coaching & Personalised Professional Matching | Awakened Qatar",
+          "التوجيه الفردي السري والمواءمة المهنية المخصصة | أوايكند قطر",
+        )}
         description={t(
-          "Whole-person coaching for individuals — self, health, career, family and movement. Based in Qatar, serving clients worldwide.",
-          "توجيه شامل للأفراد — الذات والصحة والمسار المهني والأسرة والحركة. مقرنا قطر ونخدم عملاء حول العالم.",
+          "Confidential individual coaching and Top-3 advisor matching in Qatar and worldwide. Start with a free 15-minute discovery call, followed by a 90-minute Coaching Needs Assessment.",
+          "توجيه فردي سري ومواءمة مهنية مع أفضل ٣ مستشارين في قطر وحول العالم. ابدأ بمكالمة استكشافية مجانية (١٥ دقيقة) تليها جلسة تقييم الاحتياجات (٩٠ دقيقة).",
         )}
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "HowTo",
-          name: "How Awakened Works — Individual Coaching Process",
+          name: "How Awakened Works — Individual Coaching & Matching Process",
           description:
-            "The five-step process Awakened uses to support individuals through whole-person coaching and lifestyle advisory.",
+            "Five-step confidential coaching and professional matching journey at Awakened.",
           url: `${SITE_URL}/individuals`,
-          step: [
-            {
-              "@type": "HowToStep",
-              position: 1,
-              name: "Understand",
-              text: "We start with a free introductory call — no pressure, no pitch. Just an honest conversation about where you are, what you are carrying, and what you are hoping to change.",
-            },
-            {
-              "@type": "HowToStep",
-              position: 2,
-              name: "Assess",
-              text: "The Primary Session is a dedicated paid consultation for coaching needs assessment and matching. We clarify your core goals, evaluate your coaching needs, and pair you with the ideal advisor.",
-            },
-            {
-              "@type": "HowToStep",
-              position: 3,
-              name: "Match",
-              text: "Based on your assessment, we match you with the advisors best suited to your situation. Not a generic recommendation — a considered pairing built around who you are.",
-            },
-            {
-              "@type": "HowToStep",
-              position: 4,
-              name: "Support",
-              text: "Sessions are available virtually worldwide or in person in Qatar. Pricing is shown upfront. You continue at your own pace — no hidden fees, no packages you have to commit to before you are ready.",
-            },
-            {
-              "@type": "HowToStep",
-              position: 5,
-              name: "Evolve",
-              text: "Results come from consistency. We ask you to commit to the process — but life happens, and rescheduling is always easy. Your progress is what matters, not the calendar.",
-            },
-          ],
+          step: COACHING_STEPS.map((s, idx) => ({
+            "@type": "HowToStep",
+            position: idx + 1,
+            name: s.en,
+            text: s.enDesc,
+          })),
         }}
       />
-      <div
-        style={{
-          direction: isAr ? "rtl" : "ltr",
-        }}
-      >
+
+      <div style={{ direction: isAr ? "rtl" : "ltr" }}>
+        {/* HERO */}
         <section
           style={{
             background: "var(--brand-forest)",
@@ -112,13 +117,7 @@ export function IndividualsPage() {
             paddingRight: 24,
           }}
         >
-          <div
-            style={{
-              maxWidth: 760,
-              margin: "0 auto",
-              textAlign: "center",
-            }}
-          >
+          <div style={{ maxWidth: 780, margin: "0 auto", textAlign: "center" }}>
             <Reveal>
               <p
                 style={{
@@ -130,7 +129,7 @@ export function IndividualsPage() {
                   marginBottom: 20,
                 }}
               >
-                {t("For Individuals", "للأفراد")}
+                {t("Division 02 · For Individuals", "القسم ٠٢ · للأفراد")}
               </p>
               <h1
                 style={{
@@ -143,8 +142,8 @@ export function IndividualsPage() {
                 }}
               >
                 {t(
-                  "Come back to yourself.\nMove forward with intention.",
-                  "عد إلى نفسك.\nتقدّم بنيّة وهدف",
+                  "Confidential Coaching & Personalised Professional Matching.",
+                  "التوجيه الفردي السري والمواءمة المهنية المخصصة.",
                 )}
               </h1>
               <p
@@ -152,58 +151,158 @@ export function IndividualsPage() {
                   fontFamily: fontBody,
                   fontSize: isAr ? "1.05rem" : "1rem",
                   color: "var(--brand-sage-pale)",
-                  lineHeight: isAr ? 2 : 1.75,
-                  maxWidth: 560,
+                  lineHeight: isAr ? 2 : 1.8,
+                  maxWidth: 620,
                   margin: "0 auto 36px",
                 }}
               >
                 {t(
-                  "We work with you as a whole person — not a set of problems to fix. Every pathway below is connected, and your advisor sees all of them.",
-                  "نعمل معك كإنسان متكامل — لا كمجموعة من المشكلات التي تحتاج إلى حل. كل مسار من المسارات أدناه مترابط، ومستشارك يرى جميعها.",
+                  "Instead of guessing from open directories, Awakened evaluates your goals and matches you with a Top-3 shortlist of vetted advisors using your stated priorities — confidentially, virtually or in person.",
+                  "بدلاً من البحث العشوائي في الأدلة المفتوحة، تقيّم أوايكند أهدافك وتقدم لك قائمة مختصرة بأفضل ٣ مستشارين معتمدين وفق أولوياتك المعلنة — بسرية تامة، حضورياً أو عبر الإنترنت.",
                 )}
               </p>
-              <Link
-                to="/contact"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  border: "1px solid var(--brand-gold)",
-                  padding: "12px 32px",
-                  fontFamily: fontBody,
-                  fontSize: isAr ? "0.9rem" : "0.7rem",
-                  letterSpacing: isAr ? 0 : "0.18em",
-                  textTransform: isAr ? "none" : "uppercase",
-                  color: "var(--brand-gold)",
-                  textDecoration: "none",
-                  transition: "background 0.4s, color 0.4s",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = "var(--brand-gold)";
-                  e.currentTarget.style.color = "var(--brand-forest)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = "transparent";
-                  e.currentTarget.style.color = "var(--brand-gold)";
-                }}
-              >
-                {t("Book Primary Session", "احجز الجلسة الأولى")}
-              </Link>
+              <div className="flex flex-wrap gap-4 justify-center">
+                <Link
+                  to="/contact?category=coaching"
+                  data-ga-event="individuals_discovery_call"
+                  data-ga-category="individuals_hero"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    background: "var(--brand-gold)",
+                    padding: "13px 32px",
+                    fontFamily: fontBody,
+                    fontSize: isAr ? "0.9rem" : "0.7rem",
+                    letterSpacing: isAr ? 0 : "0.16em",
+                    textTransform: isAr ? "none" : "uppercase",
+                    color: "var(--brand-forest)",
+                    textDecoration: "none",
+                    fontWeight: 600,
+                  }}
+                >
+                  {t("Request a Private Consultation", "طلب استشارة خاصة")}
+                </Link>
+                <Link
+                  to="/book#matching"
+                  data-ga-event="individuals_view_pricing"
+                  data-ga-category="individuals_hero"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    border: "1px solid var(--brand-gold)",
+                    padding: "13px 28px",
+                    fontFamily: fontBody,
+                    fontSize: isAr ? "0.9rem" : "0.7rem",
+                    letterSpacing: isAr ? 0 : "0.16em",
+                    textTransform: isAr ? "none" : "uppercase",
+                    color: "var(--brand-gold)",
+                    textDecoration: "none",
+                  }}
+                >
+                  {t("View Assessment & Package Pricing", "عرض أسعار التقييم والباقات")}
+                </Link>
+              </div>
             </Reveal>
           </div>
         </section>
-        <section
-          style={{
-            background: "var(--brand-cream)",
-            padding: "80px 24px",
-          }}
-        >
-          <div
-            style={{
-              maxWidth: 900,
-              margin: "0 auto",
-            }}
-          >
+
+        {/* WHY START WITH AWAKENED */}
+        <section style={{ background: "var(--brand-cream-warm)", padding: "76px 24px", borderBottom: "1px solid var(--brand-cream-mid)" }}>
+          <div style={{ maxWidth: 920, margin: "0 auto" }}>
             <Reveal>
+              <p
+                style={{
+                  fontFamily: fontBody,
+                  fontSize: "0.65rem",
+                  letterSpacing: isAr ? 0 : "0.24em",
+                  textTransform: isAr ? "none" : "uppercase",
+                  color: "var(--brand-gold-dark)",
+                  textAlign: "center",
+                  marginBottom: 12,
+                }}
+              >
+                {t("Why Start With Awakened?", "لماذا تبدأ مع أوايكند؟")}
+              </p>
+              <h2
+                style={{
+                  fontFamily: fontHead,
+                  fontSize: isAr ? "clamp(1.6rem,4vw,2.3rem)" : "clamp(1.8rem,4vw,2.5rem)",
+                  color: "var(--brand-forest)",
+                  textAlign: "center",
+                  marginBottom: 40,
+                  fontWeight: 400,
+                }}
+              >
+                {t("Structured matching before you commit to ongoing sessions", "مواءمة منظّمة قبل الالتزام بالجلسات المستمرة")}
+              </h2>
+            </Reveal>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {[
+                {
+                  en: "Vetted Selection",
+                  ar: "اختيار مدروس ومعتمد",
+                  descEn: "Advisors are reviewed for qualifications, experience and ethical standards before joining our professional network.",
+                  descAr: "تتم مراجعة المستشارين من حيث المؤهلات والخبرة والمعايير الأخلاقية قبل الانضمام إلى شبكتنا المهنية.",
+                },
+                {
+                  en: "Top-3 Shortlist by Priority",
+                  ar: "أفضل ٣ مستشارين وفق أولوياتك",
+                  descEn: "Your intake answers and 90-minute assessment score candidate advisors against your stated priority, language and preferences.",
+                  descAr: "تعتمد المواءمة على استمارتك وجلسة التقييم (90 دقيقة) لترتيب أفضل ثلاثة مستشارين وفق أولوياتك المعلنة.",
+                },
+                {
+                  en: "Flexible Ongoing Options",
+                  ar: "خيارات مرنة للمتابعة",
+                  descEn: "Transparent pricing shown upfront on our booking page. Choose single sessions or optional packages priced lower per session.",
+                  descAr: "الأسعار معلنة مسبقاً في صفحة الحجز. يمكنك اختيار جلسات فردية أو باقات اختيارية بسعر أقل للجلسة.",
+                },
+              ].map((card, i) => (
+                <Reveal key={i} delay={i * 0.07}>
+                  <div
+                    className="p-7 h-full"
+                    style={{
+                      background: "var(--brand-cream)",
+                      border: "1px solid var(--brand-border-subtle)",
+                    }}
+                  >
+                    <h3
+                      style={{
+                        fontFamily: fontHead,
+                        fontSize: "1.25rem",
+                        color: "var(--brand-forest)",
+                        fontWeight: 600,
+                        marginBottom: 10,
+                      }}
+                    >
+                      {t(card.en, card.ar)}
+                    </h3>
+                    <p style={{ fontFamily: fontBody, fontSize: "0.88rem", color: "var(--brand-forest-mid)", lineHeight: 1.75, margin: 0 }}>
+                      {t(card.descEn, card.descAr)}
+                    </p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* FIVE COACHING AREAS (SIMPLE CATEGORIES ONLY) */}
+        <section style={{ background: "var(--brand-cream)", padding: "80px 24px" }}>
+          <div style={{ maxWidth: 940, margin: "0 auto" }}>
+            <Reveal>
+              <p
+                style={{
+                  fontFamily: fontBody,
+                  fontSize: "0.65rem",
+                  letterSpacing: isAr ? 0 : "0.24em",
+                  textTransform: isAr ? "none" : "uppercase",
+                  color: "var(--brand-gold-dark)",
+                  textAlign: "center",
+                  marginBottom: 12,
+                }}
+              >
+                {t("Coaching Areas", "مجالات التوجيه")}
+              </p>
               <h2
                 style={{
                   fontFamily: fontHead,
@@ -211,28 +310,25 @@ export function IndividualsPage() {
                   fontWeight: 400,
                   color: "var(--brand-forest)",
                   textAlign: "center",
-                  marginBottom: 16,
+                  marginBottom: 14,
                 }}
               >
-                {t(
-                  "Five pathways for individuals. One integrated approach.",
-                  "خمسة مسارات للأفراد. نهج متكامل واحد.",
-                )}
+                {t("Five coaching focus areas", "خمس فئات لمجالات التوجيه")}
               </h2>
               <p
                 style={{
                   fontFamily: fontBody,
-                  fontSize: isAr ? "1rem" : "0.95rem",
+                  fontSize: isAr ? "1rem" : "0.94rem",
                   color: "var(--brand-forest-mid)",
                   textAlign: "center",
-                  lineHeight: isAr ? 2 : 1.7,
+                  lineHeight: 1.75,
                   maxWidth: 600,
-                  margin: "0 auto 56px",
+                  margin: "0 auto 48px",
                 }}
               >
                 {t(
-                  "You can start anywhere. Your advisor will help you see how everything connects.",
-                  "يمكنك البدء من أي مكان. سيساعدك مستشارك على رؤية كيف يترابط كل شيء.",
+                  "Choose one primary area or combine categories during your Coaching Needs Assessment so we match you accordingly.",
+                  "اختر مجالاً رئيسياً أو اجمع بين أكثر من فئة خلال جلسة تقييم الاحتياجات لنوائمك مع المستشار الأنسب.",
                 )}
               </p>
             </Reveal>
@@ -240,49 +336,32 @@ export function IndividualsPage() {
               style={{
                 display: "grid",
                 gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-                gap: 24,
-                direction: isAr ? "rtl" : "ltr",
+                gap: 20,
               }}
             >
               {individuals.PATHWAYS.map((p, i) => {
                 const content = isAr ? p.ar : p.en;
                 return (
-                  <Reveal key={p.id} delay={i * 0.08}>
-                    <a
-                      href={`/individuals#${p.id}`}
+                  <Reveal key={p.id} delay={i * 0.06}>
+                    <div
                       id={p.id}
                       style={{
-                        display: "block",
-                        padding: "32px 28px",
+                        height: "100%",
+                        padding: "28px 24px",
                         background: "var(--brand-cream-mid)",
                         border: "1px solid var(--brand-border-subtle)",
-                        textDecoration: "none",
-                        transition: "border-color 0.3s, transform 0.3s",
-                      }}
-                      onMouseEnter={(e) => {
-                        e.currentTarget.style.borderColor = "var(--brand-gold)";
-                        e.currentTarget.style.transform = "translateY(-3px)";
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.borderColor = "var(--brand-border-subtle)";
-                        e.currentTarget.style.transform = "translateY(0)";
                       }}
                     >
-                      <div
-                        style={{
-                          marginBottom: 16,
-                        }}
-                      >
-                        <LeafSilhouette variant="ginkgo" size={28} color="var(--brand-sage)" />
+                      <div style={{ marginBottom: 14 }}>
+                        <LeafSilhouette variant="ginkgo" size={26} color="var(--brand-sage)" />
                       </div>
                       <h3
                         style={{
                           fontFamily: fontHead,
-                          fontSize: isAr ? "1.15rem" : "1.1rem",
+                          fontSize: "1.15rem",
                           fontWeight: 600,
                           color: "var(--brand-forest)",
                           marginBottom: 8,
-                          lineHeight: isAr ? 1.6 : 1.3,
                         }}
                       >
                         {content.title}
@@ -290,51 +369,42 @@ export function IndividualsPage() {
                       <p
                         style={{
                           fontFamily: fontBody,
-                          fontSize: isAr ? "0.88rem" : "0.82rem",
+                          fontSize: "0.84rem",
                           color: "var(--brand-sage)",
                           fontStyle: isAr ? "normal" : "italic",
-                          marginBottom: 12,
-                          lineHeight: isAr ? 1.9 : 1.5,
+                          marginBottom: 10,
                         }}
                       >
                         {content.sub}
                       </p>
-                      <p
-                        style={{
-                          fontFamily: fontBody,
-                          fontSize: isAr ? "0.9rem" : "0.85rem",
-                          color: "var(--brand-forest-mid)",
-                          lineHeight: isAr ? 2 : 1.7,
-                        }}
-                      >
+                      <p style={{ fontFamily: fontBody, fontSize: "0.86rem", color: "var(--brand-forest-mid)", lineHeight: 1.75, margin: 0 }}>
                         {content.desc}
                       </p>
-                    </a>
+                    </div>
                   </Reveal>
                 );
               })}
             </div>
           </div>
         </section>
-        <section
-          style={{
-            background: "var(--brand-forest)",
-            padding: "80px 24px",
-          }}
-        >
-          <div
-            style={{
-              maxWidth: 800,
-              margin: "0 auto",
-            }}
-          >
+
+        {/* FIVE-STEP JOURNEY */}
+        <section style={{ background: "var(--brand-forest)", padding: "84px 24px" }}>
+          <div style={{ maxWidth: 820, margin: "0 auto" }}>
             <Reveal>
-              <div
-                style={{
-                  textAlign: "center",
-                  marginBottom: 56,
-                }}
-              >
+              <div style={{ textAlign: "center", marginBottom: 52 }}>
+                <p
+                  style={{
+                    fontFamily: fontBody,
+                    fontSize: "0.65rem",
+                    letterSpacing: isAr ? 0 : "0.24em",
+                    textTransform: isAr ? "none" : "uppercase",
+                    color: "var(--brand-gold)",
+                    marginBottom: 12,
+                  }}
+                >
+                  {t("The 5-Step Journey", "رحلة الدعم من ٥ خطوات")}
+                </p>
                 <h2
                   style={{
                     fontFamily: fontHead,
@@ -344,105 +414,28 @@ export function IndividualsPage() {
                     marginBottom: 12,
                   }}
                 >
-                  {t(
-                    <>
-                      {"How we "}
-                      <span
-                        style={{
-                          fontStyle: "italic",
-                          color: "var(--brand-gold)",
-                        }}
-                      >
-                        work
-                      </span>
-                    </>,
-                    <span>كيف نعمل</span>,
-                  )}
+                  {t("How individual coaching & matching works", "كيف تسير رحلة التوجيه والمواءمة")}
                 </h2>
               </div>
             </Reveal>
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                direction: isAr ? "rtl" : "ltr",
-              }}
-            >
-              {[
-                {
-                  step: "01",
-                  en: "Understand",
-                  ar: "الفهم",
-                  enDesc:
-                    "We start with a free introductory call — no pressure, no pitch. Just an honest conversation about where you are, what you are carrying, and what you are hoping to change.",
-                  arDesc:
-                    "نبدأ بمكالمة تعريفية مجانية — بلا ضغط ولا عروض. محادثة صادقة فحسب، حول وضعك وما تحمله وما تأمل في تغييره",
-                },
-                {
-                  step: "02",
-                  en: "Assess",
-                  ar: "التقييم",
-                  enDesc:
-                    "The Primary Session is a dedicated paid consultation for coaching needs assessment and matching. We understand what you need from coaching and pair you with the ideal advisor from our circle.",
-                  arDesc:
-                    "الجلسة الأولى هي جلسة استشارية مدفوعة مخصصة لتحديد الاحتياجات التدريبية والمواءمة الدقيقة مع المستشار الأنسب من فريقنا الاستشاري.",
-                },
-                {
-                  step: "03",
-                  en: "Match",
-                  ar: "المطابقة",
-                  enDesc:
-                    "Based on your assessment, we match you with the advisors best suited to your situation. Not a generic recommendation — a considered pairing built around who you are.",
-                  arDesc:
-                    "بناءً على تقييمك، نطابقك مع المستشارين الأنسب لوضعك. ليست توصية عامة — بل اقتران مدروس مبني على شخصيتك",
-                },
-                {
-                  step: "04",
-                  en: "Support",
-                  ar: "الدعم",
-                  enDesc:
-                    "Sessions are available virtually worldwide or in person in Qatar. Pricing is shown upfront. You continue at your own pace — no hidden fees, no packages you have to commit to before you are ready.",
-                  arDesc:
-                    "الجلسات متاحة افتراضياً في كل مكان، أو حضورياً في قطر. الأسعار معلنة مسبقاً. تواصل بإيقاعك الخاص — لا رسوم خفية، ولا باقات تُلزمك قبل أن تكون مستعداً",
-                },
-                {
-                  step: "05",
-                  en: "Evolve",
-                  ar: "التطور",
-                  enDesc:
-                    "Results come from consistency. We ask you to commit to the process — but life happens, and rescheduling is always easy. Your progress is what matters, not the calendar.",
-                  arDesc:
-                    "النتائج تأتي من الاستمرارية. نطلب منك الالتزام بالمسار — لكن الحياة تفرض نفسها، وإعادة الجدولة دائماً سهلة. ما يهم هو تقدمك، لا التقويم",
-                },
-              ].map((s, i) => (
-                <Reveal key={s.step} delay={i * 0.08}>
-                  <div>
-                    {i > 0 && (
-                      <div
-                        style={{
-                          height: 1,
-                          background: "var(--brand-forest-mid)",
-                          margin: "0 0",
-                        }}
-                      />
-                    )}
+            <div style={{ display: "flex", flexDirection: "column" }}>
+              {COACHING_STEPS.map((s, i) => (
+                <Reveal key={s.step} delay={i * 0.07}>
+                  <div style={{ borderTop: "1px solid var(--brand-forest-mid)", padding: "30px 0" }}>
                     <div
                       style={{
                         display: "grid",
-                        gridTemplateColumns: isAr ? "1fr 3fr 0.4fr" : "0.4fr 3fr 1fr",
-                        gap: 24,
-                        padding: "32px 0",
+                        gridTemplateColumns: "56px 1fr",
+                        gap: 20,
                         alignItems: "start",
                       }}
                     >
                       <div
                         style={{
                           fontFamily: fontHead,
-                          fontSize: "1.5rem",
+                          fontSize: "1.45rem",
                           fontStyle: "italic",
                           color: "var(--brand-gold)",
-                          paddingTop: 2,
-                          textAlign: isAr ? "right" : "left",
                         }}
                       >
                         {s.step}
@@ -451,48 +444,110 @@ export function IndividualsPage() {
                         <h3
                           style={{
                             fontFamily: fontHead,
-                            fontSize: isAr ? "1.2rem" : "1.15rem",
+                            fontSize: "1.2rem",
                             fontWeight: 600,
                             color: "var(--brand-cream)",
-                            marginBottom: 10,
-                            lineHeight: isAr ? 1.6 : 1.3,
+                            marginBottom: 8,
                           }}
                         >
-                          {isAr ? s.ar : s.en}
+                          {t(s.en, s.ar)}
                         </h3>
-                        <p
-                          style={{
-                            fontFamily: fontBody,
-                            fontSize: isAr ? "0.95rem" : "0.88rem",
-                            color: "var(--brand-sage-pale)",
-                            lineHeight: isAr ? 2 : 1.75,
-                            margin: 0,
-                          }}
-                        >
-                          {isAr ? s.arDesc : s.enDesc}
+                        <p style={{ fontFamily: fontBody, fontSize: "0.9rem", color: "var(--brand-sage-pale)", lineHeight: 1.8, margin: 0 }}>
+                          {t(s.enDesc, s.arDesc)}
                         </p>
                       </div>
-                      <div />
                     </div>
                   </div>
                 </Reveal>
               ))}
-              <div
-                style={{
-                  height: 1,
-                  background: "var(--brand-forest-mid)",
-                }}
-              />
+              <div style={{ height: 1, background: "var(--brand-forest-mid)" }} />
             </div>
           </div>
         </section>
-        <section
-          style={{
-            background: "var(--brand-cream-warm)",
-            padding: "72px 24px",
-            textAlign: "center",
-          }}
-        >
+
+        {/* CONFIDENTIALITY SECTION (PRIVACY STATEMENT + CODED EMAIL + CONSENT + RECORDING) */}
+        <section style={{ background: "var(--brand-cream)", padding: "76px 24px", borderBottom: "1px solid var(--brand-cream-mid)" }}>
+          <div style={{ maxWidth: 820, margin: "0 auto" }}>
+            <Reveal>
+              <p
+                style={{
+                  fontFamily: fontBody,
+                  fontSize: "0.65rem",
+                  letterSpacing: isAr ? 0 : "0.24em",
+                  textTransform: isAr ? "none" : "uppercase",
+                  color: "var(--brand-gold-dark)",
+                  textAlign: "center",
+                  marginBottom: 12,
+                }}
+              >
+                {t("Privacy, Consent & Session Records", "الخصوصية والموافقة وسجلات الجلسات")}
+              </p>
+              <h2
+                style={{
+                  fontFamily: fontHead,
+                  fontSize: isAr ? "clamp(1.6rem,3.5vw,2.2rem)" : "clamp(1.7rem,3.5vw,2.4rem)",
+                  color: "var(--brand-forest)",
+                  textAlign: "center",
+                  fontStyle: isAr ? "normal" : "italic",
+                  marginBottom: 18,
+                }}
+              >
+                {t(PRIVACY_STATEMENT.title.en, PRIVACY_STATEMENT.title.ar)}
+              </h2>
+              <p
+                style={{
+                  fontFamily: fontBody,
+                  fontSize: "0.95rem",
+                  color: "var(--brand-forest-mid)",
+                  textAlign: "center",
+                  lineHeight: 1.85,
+                  marginBottom: 32,
+                }}
+              >
+                {t(PRIVACY_STATEMENT.text.en, PRIVACY_STATEMENT.text.ar)}
+              </p>
+            </Reveal>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {[
+                {
+                  en: "Explicit Consent First",
+                  ar: "موافقة صريحة مسبقة",
+                  descEn: "Before assessment or sessions begin, you confirm consent terms covering health information you choose to share and optional research use.",
+                  descAr: "قبل بدء التقييم أو الجلسات، تؤكد موافقتك على شروط التعامل مع المعلومات الصحية التي تختار مشاركتها وخيارات البحث الاختيارية.",
+                },
+                {
+                  en: "Personalised Coded Email",
+                  ar: "بريد إلكتروني شخصي مرمّز",
+                  descEn: "Every coaching client receives a personalised coded email address for session coordination with neutral subject lines and no personal health details.",
+                  descAr: "يحصل كل عميل على عنوان بريد إلكتروني شخصي مرمّز لمراسلات الجلسات بعناوين محايدة ودون تفاصيل صحية.",
+                },
+                {
+                  en: "Session Recording for Legal Protection",
+                  ar: "تسجيل الجلسات للحماية القانونية",
+                  descEn: "Coaching sessions are held on Microsoft Teams and recorded for mutual legal protection, safety and quality records under strict access logging — never for marketing.",
+                  descAr: "تُعقد الجلسات عبر Microsoft Teams وتُسجَّل للحماية القانونية المتبادلة والسلامة والجودة مع صلاحيات وصول مقيدة — ولا تُستخدم للتسويق مطلقاً.",
+                },
+              ].map((box, i) => (
+                <div
+                  key={i}
+                  className="p-6"
+                  style={{ background: "var(--brand-cream-warm)", border: "1px solid var(--brand-border-subtle)" }}
+                >
+                  <h3 style={{ fontFamily: fontHead, fontSize: "1.15rem", color: "var(--brand-forest)", fontWeight: 600, marginBottom: 8 }}>
+                    {t(box.en, box.ar)}
+                  </h3>
+                  <p style={{ fontFamily: fontBody, fontSize: "0.85rem", color: "var(--brand-forest-mid)", lineHeight: 1.75, margin: 0 }}>
+                    {t(box.descEn, box.descAr)}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section style={{ background: "var(--brand-cream-warm)", padding: "76px 24px", textAlign: "center" }}>
           <Reveal>
             <h2
               style={{
@@ -503,60 +558,63 @@ export function IndividualsPage() {
                 marginBottom: 16,
               }}
             >
-              {t("Ready to begin?", "هل أنت مستعد للبدء؟")}
+              {t("Begin with a free 15-minute discovery call", "ابدأ بمكالمة استكشافية مجانية (١٥ دقيقة)")}
             </h2>
             <p
               style={{
                 fontFamily: fontBody,
                 fontSize: isAr ? "1rem" : "0.95rem",
                 color: "var(--brand-forest-mid)",
-                lineHeight: isAr ? 2 : 1.75,
-                maxWidth: 480,
-                margin: "0 auto 16px",
-              }}
-            >
-              {t(
-                "Your first call is free. No commitment, no pressure — just an honest conversation about where you are and where you want to be.",
-                "مكالمتك الأولى مجانية. لا التزامات، لا ضغط — مجرد محادثة صادقة حول وضعك الحالي وأين تريد أن تكون",
-              )}
-            </p>
-            <p
-              style={{
-                fontFamily: fontBody,
-                fontSize: isAr ? "0.82rem" : "0.78rem",
-                color: "var(--brand-forest-mid)",
-                lineHeight: isAr ? 1.8 : 1.6,
-                maxWidth: 480,
+                lineHeight: 1.75,
+                maxWidth: 520,
                 margin: "0 auto 32px",
-                opacity: 0.65,
-                letterSpacing: isAr ? 0 : "0.04em",
               }}
             >
               {t(
-                "We work with a small number of clients at a time. Availability is limited.",
-                "نعمل مع عدد محدود من العملاء في وقت واحد. الأماكن المتاحة محدودة",
+                "Ask questions with no commitment, or proceed directly to book your 90-minute Coaching Needs Assessment & Advisor Matching session.",
+                "اطرح أسئلتك دون أي التزام، أو انتقل مباشرة إلى حجز جلسة تقييم الاحتياجات والمواءمة (90 دقيقة).",
               )}
             </p>
-            <Link
-              to="/contact"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                background: "var(--brand-forest)",
-                padding: "14px 36px",
-                fontFamily: fontBody,
-                fontSize: isAr ? "0.9rem" : "0.7rem",
-                letterSpacing: isAr ? 0 : "0.18em",
-                textTransform: isAr ? "none" : "uppercase",
-                color: "var(--brand-gold)",
-                textDecoration: "none",
-                transition: "background 0.4s",
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.background = "var(--brand-forest-mid)")}
-              onMouseLeave={(e) => (e.currentTarget.style.background = "var(--brand-forest)")}
-            >
-              {t("Book Primary Session", "احجز الجلسة الأولى")}
-            </Link>
+            <div className="flex flex-wrap gap-4 justify-center">
+              <Link
+                to="/contact?category=coaching"
+                data-ga-event="individuals_bottom_discovery"
+                data-ga-category="individuals_bottom"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  background: "var(--brand-forest)",
+                  padding: "14px 32px",
+                  fontFamily: fontBody,
+                  fontSize: isAr ? "0.9rem" : "0.7rem",
+                  letterSpacing: isAr ? 0 : "0.16em",
+                  textTransform: isAr ? "none" : "uppercase",
+                  color: "var(--brand-gold)",
+                  textDecoration: "none",
+                  fontWeight: 600,
+                }}
+              >
+                {t("Request a Private Consultation", "طلب استشارة خاصة")}
+              </Link>
+              <Link
+                to="/book#matching"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  border: "1px solid var(--brand-forest)",
+                  padding: "14px 28px",
+                  fontFamily: fontBody,
+                  fontSize: isAr ? "0.9rem" : "0.7rem",
+                  letterSpacing: isAr ? 0 : "0.16em",
+                  textTransform: isAr ? "none" : "uppercase",
+                  color: "var(--brand-forest)",
+                  textDecoration: "none",
+                  fontWeight: 600,
+                }}
+              >
+                {t("See Pricing on Book Page", "عرض الأسعار والحجز")}
+              </Link>
+            </div>
           </Reveal>
         </section>
       </div>

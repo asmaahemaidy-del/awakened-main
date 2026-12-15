@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { useLanguage } from "../i18n/LanguageContext";
+import { submitLead } from "../lib/analytics";
 import { PhoneInputWithCountry } from "./PhoneInputWithCountry";
 
 export function RetreatEnquiryModal({ retreatEn, retreatAr, onClose }) {
@@ -31,44 +32,28 @@ export function RetreatEnquiryModal({ retreatEn, retreatAr, onClose }) {
     }
     setSubmitting(true);
     try {
-      const adminApiBase =
-        import.meta.env.VITE_ADMIN_API_URL ||
-        "https://awakened-admin.vercel.app";
       const messageContent = [
-        form.message,
+        retreatEn ? `Experience / Retreat: ${retreatEn}` : null,
         form.dates ? `Preferred dates: ${form.dates}` : null,
+        form.message,
       ]
         .filter(Boolean)
         .join("\n\n");
 
-      await fetch(`${adminApiBase}/api/inquiries`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          full_name: form.name,
-          email: form.email,
-          phone: form.phone || undefined,
-          inquiry_type: "general",
-          subject: "Home Enquiry Modal",
-          message: messageContent || undefined,
-          source_page: "/",
-          referrer: document.referrer || undefined,
-        }),
-      });
-    } catch (err) {
-      console.error("[Awakened] Home inquiry submission error:", err);
-    }
-    fetch("/api/enquiry/reply", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+      await submitLead({
+        category: "retreat",
         name: form.name,
         email: form.email,
         phone: form.phone || undefined,
-        interest: "Home Page Enquiry",
-        message: form.message || undefined,
-      }),
-    }).catch(() => {});
+        subject: `Retreat / Experience Enquiry: ${retreatEn || "General"}`,
+        message: messageContent || undefined,
+        sourcePage: typeof window !== "undefined" ? window.location.pathname : "/retreats",
+        language: lang,
+        extraFields: { preferred_dates: form.dates },
+      });
+    } catch (err) {
+      console.error("[Awakened] Retreat enquiry submission error:", err);
+    }
     setSubmitting(false);
     setSubmitted(true);
   };

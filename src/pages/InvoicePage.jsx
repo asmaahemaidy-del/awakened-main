@@ -39,16 +39,16 @@ export function InvoicePage() {
 
     const defaultTitleEn = isBooklet
       ? "Raising Safe, Aware and Resilient Children in a Digital World"
-      : "Foundational Awakening Consultation";
+      : "Coaching Needs Assessment & Matching Session";
     const defaultTitleAr = isBooklet
       ? "تنشئة أطفال آمنين وواعين وقادرين على التكيف في عالم رقمي"
-      : "جلسة استشارية تشخيصية استراتيجية";
+      : "جلسة تقييم احتياجات التدريب والمطابقة";
     const defaultDescEn = isBooklet
       ? "Official 3-leaflet publication folder • National Parent Conference on Digital Safety (PDF 3.9 MB)"
-      : "90-minute executive diagnostic and wellbeing alignment session.";
+      : "90-minute Coaching Needs Assessment & Matching Session.";
     const defaultDescAr = isBooklet
       ? "المجلد التوعوي الرسمي الصادر عن أوايكند للاستشارات والحجوزات؛ يشمل دليل الوالدين وقائمة التحقق (٣.٩ ميجابايت)"
-      : "جلسة تشخيصية تنفيذية لمدة ٩٠ دقيقة لمواءمة العافية والوضوح";
+      : "جلسة مدتها 90 دقيقة لتقييم احتياجات التدريب والمطابقة.";
 
     const itemNameEn = isBooklet
       ? defaultTitleEn

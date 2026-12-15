@@ -88,8 +88,8 @@ export function TermsPage() {
           <h2 style={h2Style}>{t("2. What We Provide — Non-Medical Disclaimer", "٢. ما نقدّمه — إخلاء مسؤولية غير طبي")}</h2>
           <p style={pStyle}>
             {t(
-              "Coaching, wellbeing advisory, individual and group retreats, and corporate programmes aimed at personal development, leadership resilience, and lifestyle goals. We are not a medical, psychological, or psychiatric service and do not diagnose or treat conditions. Please keep seeing your doctor and do not stop or change medical treatment because of a session. In an emergency, please call 999.",
-              "التدريب والإرشاد في مجال العافية، ورحلات العافية والرفاهية الفردية والجماعية، والبرامج المؤسسية، بهدف التطوير الشخصي وتعزيز مرونة القيادة وتحقيق أهداف نمط الحياة. لسنا جهة تقدّم خدمات طبية أو علاجًا نفسيًا أو طبًّا نفسيًا، ولا نشخّص الحالات ولا نعالجها. يرجى مواصلة استشارة طبيبكم وعدم إيقاف العلاج الطبي أو تغييره بسبب أي جلسة. وفي حالات الطوارئ اتصلوا على 999."
+              "Coaching, wellbeing advisory, individual and group retreats, and corporate programmes aimed at personal development, leadership resilience, and lifestyle goals. We are not a medical, psychological, or psychiatric service and do not diagnose or treat conditions. Please keep seeing your doctor and do not stop or change medical treatment because of a session. In an emergency, please call 999 or your local emergency number.",
+              "التدريب والإرشاد في مجال العافية، ورحلات العافية والرفاهية الفردية والجماعية، والبرامج المؤسسية، بهدف التطوير الشخصي وتعزيز مرونة القيادة وتحقيق أهداف نمط الحياة. لسنا جهة تقدّم خدمات طبية أو علاجًا نفسيًا أو طبًّا نفسيًا، ولا نشخّص الحالات ولا نعالجها. يرجى مواصلة استشارة طبيبكم وعدم إيقاف العلاج الطبي أو تغييره بسبب أي جلسة. وفي حالات الطوارئ اتصلوا على 999 أو رقم الطوارئ المحلي."
             )}
           </p>
 
@@ -106,8 +106,8 @@ export function TermsPage() {
           <h2 style={h2Style}>{t("4. How It Works (Individual Clients)", "٤. كيف تعمل الخدمة (العملاء الأفراد)")}</h2>
           <p style={pStyle}>
             {t(
-              "A free 15-minute call, then a paid needs assessment, then matching with advisors, followed by individual sessions or packages. Advisors are matched on your stated priorities and preferences. We cannot guarantee a particular advisor or any specific individual outcome.",
-              "مكالمة مجانية مدتها 15 دقيقة، ثم جلسة تقييم احتياجات مدفوعة، ثم المطابقة مع المستشارين، ثم الجلسات أو الباقات. تتم مطابقة المستشارين وفق أولوياتكم وتفضيلاتكم المعلنة. ولا يمكننا ضمان مستشار بعينه أو نتيجة بعينها."
+              "A free 15-minute discovery call, then a paid 90-minute Coaching Needs Assessment & Matching Session, then matching with advisors, followed by individual sessions or packages. Advisors are matched on your stated priorities and preferences. We cannot guarantee a particular advisor or any specific individual outcome.",
+              "مكالمة استكشافية مجانية مدتها 15 دقيقة، ثم جلسة تقييم احتياجات التدريب والمطابقة المدفوعة لمدة 90 دقيقة، ثم المطابقة مع المستشارين، ثم الجلسات الفردية أو الباقات. تتم مطابقة المستشارين وفق أولوياتكم وتفضيلاتكم المعلنة. ولا يمكننا ضمان مستشار بعينه أو نتيجة بعينها."
             )}
           </p>
 
@@ -169,8 +169,8 @@ export function TermsPage() {
             <li style={liStyle}>
               <strong>{t("d. Dual Confidentiality & Employee Coaching Privacy: ", "د. السرية المزدوجة وخصوصية تدريب الموظفين: ")}</strong>
               {t(
-                "Awakened maintains absolute institutional confidentiality regarding client corporate strategy, operations, and proprietary culture. Concurrently, individual coaching sessions conducted with corporate employees, managers, or executives remain strictly confidential between the coach and the participant. Awakened does not disclose personal coaching notes, individual assessments, or private disclosures to corporate management without the participant's explicit prior written consent. Corporate sponsors receive only aggregate, anonymized attendance reports and organizational wellbeing insights.",
-                "تلتزم أوايكند بسرية مؤسسية تامة ومطلقة تجاه استراتيجية المؤسسة العميل وعملياتها وثقافتها الداخلية. وفي الوقت ذاته، تظل جلسات التدريب والإرشاد الفردية للموظفين والمديرين التنفيذيين سرية تمامًا ومحمية بين المشارك ومستشاره. ولن تفصح أوايكند عن أي ملاحظات تدريب شخصية أو تقييمات فردية أو إفصاحات خاصة لإدارة المؤسسة دون موافقة كتابية صريحة ومسبقة من المشارك نفسه. وتقتصر التقارير المقدمة للجهة الراعية على ملخصات الحضور المجمعة والرؤى التنظيمية العامة مجهولة الهوية."
+                "Awakened maintains strict institutional confidentiality regarding client corporate strategy, operations, and proprietary culture. Concurrently, individual coaching sessions conducted with corporate employees, managers, or executives remain strictly confidential between the coach and the participant. Awakened does not disclose personal coaching notes, individual assessments, or private disclosures to corporate management without the participant's explicit prior written consent. Corporate sponsors receive only aggregate, anonymized attendance reports and organizational wellbeing insights.",
+                "تلتزم أوايكند بسرية مؤسسية صارمة تجاه استراتيجية المؤسسة العميل وعملياتها وثقافتها الداخلية. وفي الوقت ذاته، تظل جلسات التدريب والإرشاد الفردية للموظفين والمديرين التنفيذيين سرية تمامًا ومحمية بين المشارك ومستشاره. ولن تفصح أوايكند عن أي ملاحظات تدريب شخصية أو تقييمات فردية أو إفصاحات خاصة لإدارة المؤسسة دون موافقة كتابية صريحة ومسبقة من المشارك نفسه. وتقتصر التقارير المقدمة للجهة الراعية على ملخصات الحضور المجمعة والرؤى التنظيمية العامة مجهولة الهوية."
               )}
             </li>
             <li style={liStyle}>
@@ -183,8 +183,8 @@ export function TermsPage() {
             <li style={liStyle}>
               <strong>{t("f. Corporate Rescheduling & Cancellation: ", "و. إعادة الجدولة والإلغاء المؤسسي: ")}</strong>
               {t(
-                "Written notice of at least thirty (30) calendar days is required to reschedule a corporate workshop or retreat. Rescheduling requests received fewer than 30 days prior to the start date, or any corporate cancellations, may incur administrative rebooking fees and pass-through costs for non-recoverable third-party commitments (such as luxury venue hire, specialized catering, or accommodation). Full cancellation details are set out in the applicable SOW and our Refund Policy.",
-                "يلزم تقديم إشعار كتابي قبل ثلاثين (30) يومًا تقويميًا على الأقل لإعادة جدولة أي ورشة عمل أو رحلة عافية مؤسسية. والطلبات المقدمة خلال مدة تقل عن 30 يومًا من تاريخ البدء، أو حالات الإلغاء المؤسسي، قد تترتب عليها رسوم إعادة جدولة إدارية وتحميل التكاليف الفعلية غير القابلة للاسترداد للأطراف الخارجية (مثل حجز المواقع الفاخرة، أو خدمات الضيافة المتخصصة، أو الإقامة). وتُفصَّل أحكام الإلغاء في وثيقة نطاق العمل وسياسة الاسترداد الخاصة بنا."
+                "Written notice of at least thirty (30) calendar days is required to reschedule a corporate workshop or retreat. Rescheduling requests received fewer than 30 days prior to the start date, or any corporate cancellations, may incur administrative rebooking fees and pass-through costs for non-recoverable third-party commitments (such as partner venue hire, specialized catering, or accommodation). Full cancellation details are set out in the applicable SOW and our Refund Policy.",
+                "يلزم تقديم إشعار كتابي قبل ثلاثين (30) يومًا تقويميًا على الأقل لإعادة جدولة أي ورشة عمل أو رحلة عافية مؤسسية. والطلبات المقدمة خلال مدة تقل عن 30 يومًا من تاريخ البدء، أو حالات الإلغاء المؤسسي، قد تترتب عليها رسوم إعادة جدولة إدارية وتحميل التكاليف الفعلية غير القابلة للاسترداد للأطراف الخارجية (مثل حجز الأماكن الشريكة، أو خدمات الضيافة المتخصصة، أو الإقامة). وتُفصَّل أحكام الإلغاء في وثيقة نطاق العمل وسياسة الاسترداد الخاصة بنا."
               )}
             </li>
             <li style={liStyle}>
@@ -218,8 +218,8 @@ export function TermsPage() {
           <h2 style={h2Style}>{t("10. Intellectual Property", "١٠. الملكية الفكرية")}</h2>
           <p style={pStyle}>
             {t(
-              "Awakened’s methodology, assessments, materials, guides, and brand belong exclusively to us. Individual clients receive a personal, non-transferable right to use materials solely for their own personal development. Corporate clients receive an internal, non-exclusive license for participating employees only, with no right of commercial redistribution or public broadcast.",
-              "منهجية أوايكند وتقييمها ومواردها وعلامتها التجارية ملك حصري لنا. ويحصل العملاء الأفراد على حق شخصي غير قابل للتحويل في استخدام المواد لتطويرهم الذاتي فقط. ويحصل العملاء من الشركات على ترخيص داخلي غير حصري للموظفين المشاركين فقط، دون أي حق في إعادة التوزيع التجاري أو النشر العام."
+              "Awakened’s methodology, assessments, materials, guides, and brand belong solely to us. Individual clients receive a personal, non-transferable right to use materials solely for their own personal development. Corporate clients receive an internal, non-exclusive license for participating employees only, with no right of commercial redistribution or public broadcast.",
+              "منهجية أوايكند وتقييمها ومواردها وعلامتها التجارية مملوكة لنا. ويحصل العملاء الأفراد على حق شخصي غير قابل للتحويل في استخدام المواد لتطويرهم الذاتي فقط. ويحصل العملاء من الشركات على ترخيص داخلي غير حصري للموظفين المشاركين فقط، دون أي حق في إعادة التوزيع التجاري أو النشر العام."
             )}
           </p>
 

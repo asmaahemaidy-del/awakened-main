@@ -2,6 +2,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { useNavigate } from "react-router";
 import { services } from "../content/pages";
+import { FIVE_STEP_PROCESS, MEDICAL_DISCLAIMER } from "../content/shared";
 import { Seo } from "../components/Seo";
 import { useLanguage } from "../i18n/LanguageContext";
 
@@ -56,12 +57,12 @@ export function ServicesPage() {
       <Seo
         path="/services"
         title={t(
-          "Services — Awakened | Holistic Consultancy & Wellness",
-          "الخدمات — أوايكند | استشارات شاملة وعافية",
+          "Services | Corporate Wellness, Coaching & Retreats | Awakened Qatar.",
+          "الخدمات | العافية المؤسسية والتوجيه الفردي والرحلات | أوايكند قطر.",
         )}
         description={t(
-          "Holistic consultancy, transformational coaching, wellness experiences, retreats, and corporate wellbeing — thoughtfully designed around the whole person.",
-          "استشارات شاملة وتدريب تحويلي وتجارب عافية ورحلات العافية والرفاهية والبرامج المؤسسية — مصمَّمة بعناية حول الإنسان بأكمله",
+          "Corporate wellness and employee wellbeing, confidential individual coaching and advisor matching, and curated retreats and experiences in Qatar and worldwide.",
+          "العافية المؤسسية ورفاهية الموظفين، والتوجيه الفردي السري والمواءمة المهنية، ورحلات العافية والتجارب المختارة في قطر وحول العالم.",
         )}
       />
       <section
@@ -131,7 +132,7 @@ export function ServicesPage() {
             <h1
               style={{
                 fontFamily: fontHead,
-                fontSize: "clamp(2.4rem, 6vw, 4.6rem)",
+                fontSize: "clamp(2.4rem, 6vw, 4.4rem)",
                 fontWeight: 400,
                 color: "var(--brand-cream)",
                 lineHeight: isAr ? 1.45 : 1.1,
@@ -140,8 +141,8 @@ export function ServicesPage() {
               }}
             >
               {t(
-                "Thoughtfully designed around the whole person",
-                "مصمَّمة بعناية حول الإنسان بأكمله",
+                "Corporate Wellness, Coaching & Curated Experiences",
+                "العافية المؤسسية، التوجيه الفردي والتجارب المختارة",
               )}
             </h1>
           </Reveal>
@@ -163,38 +164,55 @@ export function ServicesPage() {
               }}
             >
               {t(
-                "Every service at Awakened is built around you — your situation, your goals, your pace. We provide lifestyle advisory and practical wellbeing guidance. Where clinical care is needed, we connect you with the right professionals.",
-                "كل خدمة في أوايكند مبنية حولك — وضعك وأهدافك وإيقاعك. نقدم استشارة نمط الحياة والإرشاد العملي للعافية. حين تستدعي الحالة رعاية سريرية، نربطك بالمختصين المناسبين",
+                "Awakened provides wellness advisory, professional matching and lifestyle support — tailored for organisations and individuals, with referral to a qualified professional where appropriate.",
+                "تقدم أوايكند استشارات العافية والمواءمة المهنية ودعم نمط الحياة — مصممة للمؤسسات والأفراد، مع التوجيه للإحالة إلى مختص مؤهل عند الحاجة.",
               )}
             </p>
           </Reveal>
           <Reveal delay={0.3}>
-            <button
-              onClick={() => navigate("/contact#top")}
-              style={{
-                fontFamily: fontBody,
-                fontSize: isAr ? "0.85rem" : "0.65rem",
-                letterSpacing: isAr ? "0.02em" : "0.22em",
-                textTransform: isAr ? "none" : "uppercase",
-                fontWeight: isAr ? 600 : 400,
-                background: "var(--brand-gold)",
-                color: "var(--brand-forest)",
-                border: "none",
-                padding: "14px 40px",
-                cursor: "pointer",
-                transition: "opacity 0.3s, box-shadow 0.3s",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.opacity = "0.88";
-                e.currentTarget.style.boxShadow = "0 8px 30px rgba(201,168,76,0.3)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.opacity = "1";
-                e.currentTarget.style.boxShadow = "none";
-              }}
-            >
-              {t("Request a Consultation", "طلب استشارة")}
-            </button>
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <button
+                type="button"
+                onClick={() => navigate("/contact?category=corporate")}
+                data-ga-event="services_corporate_enquiry"
+                data-ga-category="services_hero"
+                style={{
+                  fontFamily: fontBody,
+                  fontSize: isAr ? "0.85rem" : "0.65rem",
+                  letterSpacing: isAr ? "0.02em" : "0.2em",
+                  textTransform: isAr ? "none" : "uppercase",
+                  fontWeight: 600,
+                  background: "var(--brand-gold)",
+                  color: "var(--brand-forest)",
+                  border: "none",
+                  padding: "14px 32px",
+                  cursor: "pointer",
+                  transition: "opacity 0.3s, box-shadow 0.3s",
+                }}
+              >
+                {t("Corporate Enquiry", "استفسار مؤسسي")}
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate("/contact?category=coaching")}
+                data-ga-event="services_private_consultation"
+                data-ga-category="services_hero"
+                style={{
+                  fontFamily: fontBody,
+                  fontSize: isAr ? "0.85rem" : "0.65rem",
+                  letterSpacing: isAr ? "0.02em" : "0.2em",
+                  textTransform: isAr ? "none" : "uppercase",
+                  fontWeight: 600,
+                  background: "transparent",
+                  color: "var(--brand-gold)",
+                  border: "1px solid var(--brand-gold)",
+                  padding: "14px 32px",
+                  cursor: "pointer",
+                }}
+              >
+                {t("Request a Private Consultation", "طلب استشارة خاصة")}
+              </button>
+            </div>
           </Reveal>
         </div>
       </section>
@@ -476,10 +494,7 @@ export function ServicesPage() {
                     textAlign: isAr ? "right" : "left",
                   }}
                 >
-                  {t(
-                    "Awakened provides lifestyle advisory and wellbeing guidance only. Our services are not a substitute for medical, psychological, or clinical treatment. Where a situation requires professional clinical care, we will always recommend and, where possible, coordinate a referral to a qualified healthcare provider.",
-                    "تقدم أوايكند استشارات نمط الحياة والإرشاد للعافية فقط. خدماتنا ليست بديلاً عن العلاج الطبي أو النفسي أو السريري. حين تستدعي الحالة رعاية سريرية متخصصة، سنوصي دائماً وننسق، حيثما أمكن، إحالة إلى مقدم رعاية صحية مؤهل",
-                  )}
+                  {t(MEDICAL_DISCLAIMER.en, MEDICAL_DISCLAIMER.ar)}
                 </p>
               </div>
             </div>
@@ -497,16 +512,6 @@ export function ServicesPage() {
       >
         <div
           style={{
-            position: "absolute",
-            inset: 0,
-            pointerEvents: "none",
-            background:
-              "radial-gradient(ellipse 80% 60% at 50% 100%, var(--brand-sage) 0%, transparent 70%)",
-            opacity: 0.05,
-          }}
-        />
-        <div
-          style={{
             maxWidth: 1080,
             margin: "0 auto",
             padding: "0 clamp(1.5rem, 5vw, 3rem)",
@@ -514,11 +519,7 @@ export function ServicesPage() {
             zIndex: 1,
           }}
         >
-          <Reveal
-            style={{
-              direction: isAr ? "rtl" : "ltr",
-            }}
-          >
+          <Reveal style={{ direction: isAr ? "rtl" : "ltr" }}>
             <p
               style={{
                 fontFamily: fontBody,
@@ -530,15 +531,10 @@ export function ServicesPage() {
                 marginBottom: "1.25rem",
               }}
             >
-              {t("Our Approach", "نهجنا")}
+              {t("Our Process", "مسار العمل")}
             </p>
           </Reveal>
-          <Reveal
-            delay={0.1}
-            style={{
-              direction: isAr ? "rtl" : "ltr",
-            }}
-          >
+          <Reveal delay={0.1} style={{ direction: isAr ? "rtl" : "ltr" }}>
             <h2
               style={{
                 fontFamily: fontHead,
@@ -551,15 +547,10 @@ export function ServicesPage() {
                 fontStyle: isAr ? "normal" : "italic",
               }}
             >
-              {t("A life fully integrated — in every dimension", "حياة متكاملة من جميع النواحي")}
+              {t("Five steps from first conversation to ongoing support", "خمس خطوات من المحادثة الأولى إلى الدعم المستمر")}
             </h2>
           </Reveal>
-          <Reveal
-            delay={0.2}
-            style={{
-              direction: isAr ? "rtl" : "ltr",
-            }}
-          >
+          <Reveal delay={0.2} style={{ direction: isAr ? "rtl" : "ltr" }}>
             <p
               style={{
                 fontFamily: fontBody,
@@ -572,41 +563,39 @@ export function ServicesPage() {
               }}
             >
               {t(
-                "True wellbeing cannot be addressed in isolation. At Awakened, we work across all four dimensions of the human experience — mental, physical, emotional, and spiritual — because lasting change requires the whole person.",
-                "لا يمكن معالجة العافية الحقيقية بمعزل عن بعضها. في أوايكند، نعمل عبر الأبعاد الأربعة للتجربة الإنسانية — النفسية والجسدية والعاطفية والروحية — لأن التغيير الدائم يتطلب الإنسان في كماله",
+                "Every corporate, coaching and retreat engagement follows one clear, transparent process.",
+                "يتبع كل برنامج مؤسسي أو توجيهي أو رحلة عافية مساراً واحداً واضحاً وشفافاً.",
               )}
             </p>
           </Reveal>
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-              gap: "1.5rem",
+              gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
+              gap: "1.25rem",
               direction: isAr ? "rtl" : "ltr",
             }}
           >
-            {services.pillars.map((p, i) => (
-              <Reveal
-                key={p.en}
-                delay={i * 0.08}
-                style={{
-                  direction: isAr ? "rtl" : "ltr",
-                }}
-              >
+            {FIVE_STEP_PROCESS.map((p, i) => (
+              <Reveal key={p.step} delay={i * 0.08} style={{ direction: isAr ? "rtl" : "ltr" }}>
                 <div
                   style={{
-                    padding: "2rem 1.75rem",
+                    padding: "2rem 1.5rem",
+                    height: "100%",
                     background: "var(--brand-forest-overlay-card)",
                     borderTop: "2px solid var(--brand-gold)",
                     display: "flex",
                     flexDirection: "column",
-                    gap: "1rem",
+                    gap: "0.75rem",
                   }}
                 >
+                  <span style={{ fontFamily: fontBody, fontSize: "0.72rem", color: "var(--brand-gold)", letterSpacing: "0.15em" }}>
+                    {p.step}
+                  </span>
                   <h3
                     style={{
                       fontFamily: fontHead,
-                      fontSize: "1.4rem",
+                      fontSize: "1.35rem",
                       color: "var(--brand-cream)",
                       fontWeight: 400,
                       fontStyle: isAr ? "normal" : "italic",
@@ -614,23 +603,17 @@ export function ServicesPage() {
                   >
                     {t(p.en, p.ar)}
                   </h3>
-                  <div
-                    style={{
-                      width: 32,
-                      height: 1,
-                      background: "var(--brand-gold-border)",
-                    }}
-                  />
+                  <div style={{ width: 32, height: 1, background: "var(--brand-gold-border)" }} />
                   <p
                     style={{
                       fontFamily: fontBody,
-                      fontSize: isAr ? "0.92rem" : "0.85rem",
+                      fontSize: isAr ? "0.9rem" : "0.84rem",
                       color: "var(--brand-sage-pale)",
-                      lineHeight: isAr ? 1.95 : 1.8,
+                      lineHeight: isAr ? 1.9 : 1.75,
                       fontWeight: isAr ? 500 : 400,
                     }}
                   >
-                    {t(p.descEn, p.descAr)}
+                    {t(p.enDesc, p.arDesc)}
                   </p>
                 </div>
               </Reveal>

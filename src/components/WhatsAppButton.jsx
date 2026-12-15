@@ -1,6 +1,6 @@
-import { Suspense, lazy, useState, useEffect } from "react";
+import { Suspense, lazy, useState } from "react";
 import { useLanguage } from "../i18n/LanguageContext";
-import { getWhatsAppDirectUrl } from "../lib/whatsapp";
+import { submitLead, trackButtonEvent } from "../lib/analytics";
 
 const PhoneInputWithCountry = lazy(() =>
   import("./PhoneInputWithCountry").then((m) => ({ default: m.PhoneInputWithCountry })),
@@ -10,63 +10,51 @@ export function WhatsAppButton() {
   const [isOpen, setIsOpen] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [topic, setTopic] = useState("Executive Consultation");
+  const [topicKey, setTopicKey] = useState("corporate");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { lang, t } = useLanguage();
   const isAr = lang === "ar";
 
   const fontBody = isAr ? "var(--font-arabic)" : "var(--font-sans)";
-  const fontHead = isAr ? "var(--font-arabic)" : "var(--font-heading)";
-
-  // Synchronize topic default when language changes
-  useEffect(() => {
-    setTopic(isAr ? "استشارة تنفيذية" : "Executive Consultation");
-  }, [isAr]);
 
   const topics = [
-    { en: "Executive Consultation", ar: "استشارة تنفيذية" },
-    { en: "Wellness & Wellbeing Retreat", ar: "رحلات العافية والرفاهية" },
-    { en: "Private Sessions & Events", ar: "الجلسات الخاصة والفعاليات" },
-    { en: "General Inquiry", ar: "استفسار عام" },
+    { key: "corporate", en: "Corporate Wellness", ar: "العافية المؤسسية" },
+    { key: "coaching", en: "Individual Coaching & Matching", ar: "التوجيه الفردي والمواءمة" },
+    { key: "retreat", en: "Curated Retreats & Experiences", ar: "الرحلات والتجارب المختارة" },
+    { key: "general", en: "General Enquiry", ar: "استفسار عام" },
   ];
+
+  const selectedObj = topics.find((item) => item.key === topicKey) || topics[0];
+  const selectedTopicLabel = isAr ? selectedObj.ar : selectedObj.en;
 
   const handleStartChat = async (e) => {
     if (e) e.preventDefault();
     setIsSubmitting(true);
 
     const clientName = name.trim() || (isAr ? "زائر واتساب" : "WhatsApp Visitor");
-    const selectedTopic = topic;
     const currentPath = typeof window !== "undefined" ? window.location.pathname : "/";
-    const adminApiBase =
-      (typeof import.meta !== "undefined" && import.meta.env?.VITE_ADMIN_API_URL) ||
-      "https://awakened-admin.vercel.app";
 
-    // 1. Log inquiry to Awakened Admin Console so they show up in inquiries immediately
-    try {
-      await fetch(`${adminApiBase}/api/inquiries`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          full_name: clientName,
-          email: "whatsapp-chat@gotawakened.com",
-          phone: phone.trim() || undefined,
-          inquiry_type: "consultation",
-          subject: `WhatsApp Business Inquiry: ${selectedTopic}`,
-          message: `Visitor initiated WhatsApp chat from page: ${currentPath} | Topic: ${selectedTopic} | Name: ${clientName} | Phone: ${phone.trim() || "Direct"}`,
-          source_page: currentPath,
-          preferred_contact: "whatsapp",
-          referrer: typeof document !== "undefined" ? document.referrer || undefined : undefined,
-        }),
-      });
-    } catch (err) {
-      console.warn("[Awakened WhatsApp] Inquiry log notice:", err);
-    }
+    trackButtonEvent("whatsapp_chat_start", {
+      category: "whatsapp",
+      label: selectedTopicLabel,
+      topic_key: topicKey,
+    });
 
-    // 2. Open official WhatsApp Business chat (+974 7710 6177)
-    // Personalized automatic greeting including topic and visiting number
+    submitLead({
+      category: topicKey === "general" ? "coaching" : topicKey,
+      name: clientName,
+      email: "whatsapp-chat@gotawakened.com",
+      phone: phone.trim() || undefined,
+      subject: `WhatsApp Inquiry: ${selectedTopicLabel}`,
+      message: `Visitor initiated WhatsApp chat from page: ${currentPath} | Topic: ${selectedTopicLabel} | Name: ${clientName} | Phone: ${phone.trim() || "Direct"}`,
+      preferredContact: "whatsapp",
+      sourcePage: currentPath,
+      language: lang,
+    }).catch(() => {});
+
     const greeting = isAr
-      ? `مرحباً أوايكند للاستشارات والحجوزات، أود الاستفسار بخصوص: ${selectedTopic}${name.trim() ? ` (الاسم: ${name.trim()})` : ""}${phone.trim() ? ` (الهاتف: ${phone.trim()})` : ""}`
-      : `Hello Awakened for Consultations and Reservations, I would like to inquire regarding: ${selectedTopic}${name.trim() ? ` (Name: ${name.trim()})` : ""}${phone.trim() ? ` (Phone: ${phone.trim()})` : ""}`;
+      ? `مرحباً أوايكند للاستشارات والحجوزات، أود الاستفسار بخصوص: ${selectedTopicLabel}${name.trim() ? ` (الاسم: ${name.trim()})` : ""}${phone.trim() ? ` (الهاتف: ${phone.trim()})` : ""}`
+      : `Hello Awakened for Consultations and Reservations, I would like to inquire regarding: ${selectedTopicLabel}${name.trim() ? ` (Name: ${name.trim()})` : ""}${phone.trim() ? ` (Phone: ${phone.trim()})` : ""}`;
 
     const whatsappUrl = `https://wa.me/97477106177?text=${encodeURIComponent(greeting)}`;
 
@@ -236,8 +224,8 @@ export function WhatsAppButton() {
                 }}
               >
                 {t(
-                  "Welcome to Awakened. Connect directly with our private advisory circle in Doha via WhatsApp for private sessions, events, and wellness retreats.",
-                  "مرحباً بكم في أوايكند. تواصلوا مباشرة مع دائرتنا الاستشارية في الدوحة عبر واتساب لطلب الجلسات الخاصة والفعاليات وحجز رحلات العافية والرفاهية بكل خصوصية.",
+                  "Welcome to Awakened. Connect directly with our team in Doha via WhatsApp for corporate wellbeing, confidential coaching, and curated retreats.",
+                  "مرحباً بكم في أوايكند. تواصلوا مباشرة مع فريقنا في الدوحة عبر واتساب لخدمات العافية المؤسسية والتوجيه الفردي والرحلات المختارة.",
                 )}
               </p>
             </div>
@@ -266,12 +254,12 @@ export function WhatsAppButton() {
             >
               {topics.map((tItem) => {
                 const label = isAr ? tItem.ar : tItem.en;
-                const isSelected = topic === label;
+                const isSelected = topicKey === tItem.key;
                 return (
                   <button
-                    key={tItem.en}
+                    key={tItem.key}
                     type="button"
-                    onClick={() => setTopic(label)}
+                    onClick={() => setTopicKey(tItem.key)}
                     style={{
                       fontSize: "0.72rem",
                       padding: "4px 10px",

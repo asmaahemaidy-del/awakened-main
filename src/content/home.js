@@ -1,118 +1,77 @@
 export const home = {
-  "WHO_WE_SUPPORT": [
+  WHO_WE_SUPPORT: [
     {
-      "en": {
-        "label": "Individuals",
-        "title": "People ready to live more intentionally",
-        "desc": "Self, health, career, family, movement — addressed together, not in isolation."
+      id: "organisations",
+      en: {
+        label: "01 · Organisations",
+        title: "Corporate Wellness & Employee Wellbeing",
+        desc: "Workplace wellbeing programmes, leadership support, organisational initiatives and corporate retreats scoped to your teams.",
+        cta: "Corporate Enquiry",
       },
-      "ar": {
-        "label": "الأفراد",
-        "title": "أشخاص مستعدون للعيش بوعي أكبر",
-        "desc": "الذات والصحة والمسار المهني والأسرة والحركة — تُعالَج معًا لا بمعزل."
+      ar: {
+        label: "٠١ · المؤسسات",
+        title: "العافية المؤسسية ورفاهية الموظفين",
+        desc: "برامج رفاهية بيئة العمل، ودعم القيادات، والمبادرات المؤسسية، ورحلات العافية للشركات المصممة لفرقكم.",
+        cta: "استفسار مؤسسي",
       },
-      "href": "/individuals",
-      "icon": "◎",
-      "id": "VMMgsBL4J8-fDFraSRtE8"
+      href: "/organizations",
+      ctaHref: "/contact?category=corporate",
+      icon: "◈",
     },
     {
-      "en": {
-        "label": "Organisations",
-        "title": "Teams and leaders who want to build something lasting",
-        "desc": "Workplace wellbeing, leadership coaching, and corporate retreats."
+      id: "individuals",
+      en: {
+        label: "02 · Individuals",
+        title: "Confidential Individual Coaching & Matching",
+        desc: "Start with a free 15-minute discovery call, followed by a 90-minute Coaching Needs Assessment & Top-3 advisor shortlist.",
+        cta: "Explore Coaching",
       },
-      "ar": {
-        "label": "المؤسسات",
-        "title": "فرق وقادة يريدون بناء شيء دائم",
-        "desc": "رفاهية بيئة العمل، والتوجيه القيادي، ورحلات العافية والرفاهية المؤسسية."
+      ar: {
+        label: "٠٢ · الأفراد",
+        title: "التوجيه الفردي السري والمواءمة المهنية",
+        desc: "ابدأ بمكالمة استكشافية مجانية (15 دقيقة)، تليها جلسة تقييم احتياجات التوجيه (90 دقيقة) وقائمة بأفضل 3 مستشارين.",
+        cta: "استكشف التوجيه الفردي",
       },
-      "href": "/organizations",
-      "icon": "◈",
-      "id": "FbBZ6iSbyhLhu1eNXwCNT"
+      href: "/individuals",
+      ctaHref: "/individuals",
+      icon: "◎",
     },
     {
-      "en": {
-        "label": "Community",
-        "title": "Anyone curious about living with more depth",
-        "desc": "Events, workshops, retreats, and a book club — open to all."
+      id: "experiences",
+      en: {
+        label: "03 · Experiences",
+        title: "Curated Retreats & Experiences",
+        desc: "Small-group and private retreats, workshops and curated experiences coordinated with partner providers in Qatar and worldwide.",
+        cta: "Explore Retreats & Experiences",
       },
-      "ar": {
-        "label": "المجتمع",
-        "title": "كل من يتطلع إلى حياة أعمق",
-        "desc": "فعاليات، ورش عمل، ورحلات العافية والرفاهية، ونادي قراءة — مفتوحة للجميع."
+      ar: {
+        label: "٠٣ · التجارب",
+        title: "رحلات العافية والتجارب المختارة",
+        desc: "رحلات جماعية محدودة العدد وخاصة، وورش عمل وتجارب بالتنسيق مع شركاء مختارين في قطر وحول العالم.",
+        cta: "استكشف الرحلات والتجارب",
       },
-      "href": "/community",
-      "icon": "◉",
-      "id": "_f_gPMk4MEcHUeSnkDhwV"
-    }
+      href: "/retreats",
+      ctaHref: "/retreats",
+      icon: "◇",
+    },
   ],
-  "PATHWAYS": [
+  RETREAT_SLIDES: [
     {
-      "en": "Self & Personal Transformation",
-      "ar": "الذات والتطور الشخصي",
-      "href": "/individuals#self",
-      "id": "-e4xr1vrN23Gtq1UAqpGy"
+      id: "stillness-in-motion-retreat",
+      en: {
+        name: '"Stillness in Motion" Weekend Retreat',
+        location: "Qatar",
+        date: "22–23 January 2027",
+        spots: "Max 8 participants · Enquire for availability",
+        desc: "Two days of guided stillness, movement, and reflection. A calm pause from the pace of daily life to return with clarity.",
+      },
+      ar: {
+        name: 'رحلة نهاية الأسبوع للعافية "السكون في الحركة"',
+        location: "قطر",
+        date: "٢٢–٢٣ يناير ٢٠٢٧",
+        spots: "بحد أقصى 8 مشاركين · استفسر عن التوافر",
+        desc: "يومان من السكون الموجَّه والحركة والتأمل. استراحة هادئة من إيقاع الحياة اليومية للعودة بوضوح.",
+      },
     },
-    {
-      "en": "Holistic Health & Lifestyle",
-      "ar": "الصحة الشاملة ونمط الحياة",
-      "href": "/individuals#health",
-      "id": "7Bb5gjYTH_0glHToR-tHz"
-    },
-    {
-      "en": "Career & Purpose",
-      "ar": "المسار المهني والهدف",
-      "href": "/individuals#career",
-      "id": "-Xw7rQWagXsNIj-12INOS"
-    },
-    {
-      "en": "Parent & Family Guidance",
-      "ar": "توجيه الوالدين والأسرة",
-      "href": "/individuals#family",
-      "id": "jfxZgrlby_PLghiujHYKk"
-    },
-    {
-      "en": "Movement & Fitness",
-      "ar": "الحركة واللياقة",
-      "href": "/individuals#movement",
-      "id": "nIawXFV8LXfg0AQ9NeQL0"
-    },
-    {
-      "en": "Leadership Wellbeing",
-      "ar": "رفاهية القيادة",
-      "href": "/organizations",
-      "id": "mQHStu-UDWp1SP3Og4KKO"
-    },
-    {
-      "en": "Team Wellness Programmes",
-      "ar": "برامج رفاهية الفريق",
-      "href": "/organizations",
-      "id": "yc37mV9RLSh2aakr33Nh-"
-    },
-    {
-      "en": "Retreats & Experiences",
-      "ar": "رحلات العافية والرفاهية والتجارب",
-      "href": "/retreats",
-      "id": "asB3HrBuoJizS7eeVHygb"
-    }
   ],
-  "RETREAT_SLIDES": [
-    {
-      "en": {
-        "name": "\"Stillness in Motion\" Weekend Retreat",
-        "location": "Qatar",
-        "date": "22–23 January 2027",
-        "spots": "Max 8 participants",
-        "desc": "Two days of guided stillness, movement, and reflection. A rare chance to step away from the pace of daily life and return with clarity."
-      },
-      "ar": {
-        "name": "رحلة نهاية الأسبوع للعافية والرفاهية \"السكون في الحركة\"",
-        "location": "قطر",
-        "date": "٢٢–٢٣ يناير ٢٠٢٧",
-        "spots": "بحد أقصى 8 مشاركين",
-        "desc": "يومان من السكون الموجَّه والحركة والتأمل. فرصة نادرة للابتعاد عن إيقاع الحياة اليومية والعودة بوضوح."
-      },
-      "id": "vxOeP7SvHUmEXluoHohi_"
-    }
-  ]
 };

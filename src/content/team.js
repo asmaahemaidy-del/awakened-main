@@ -1,72 +1,26 @@
 export const team = {
-  "eyebrow": {
-    "en": "Our Team",
-    "ar": "فريقنا"
+  eyebrow: {
+    en: "Our Network",
+    ar: "شبكتنا المهنية",
   },
-  "headingLine1": {
-    "en": "Meet Our",
-    "ar": "تعرف على مستشارينا"
+  headingLine1: {
+    en: "How We Select",
+    ar: "كيف نختار ونوائم المختصين",
   },
-  "headingLine2": {
-    "en": "Advisors",
-    "ar": ""
+  headingLine2: {
+    en: "& Match Professionals",
+    ar: "",
   },
-  "body": {
-    "en": "Every advisor on our platform has been reviewed in person — credentials checked, approach assessed, and held to a standard we would recommend to someone we care about.",
-    "ar": "تمت مراجعة كل مستشار على منصتنا شخصياً — اعتمادات موثّقة، ونهج مُقيَّم، ومعيار نرضاه لمن نهتم بهم"
+  body: {
+    en: "Every advisor in our professional network is reviewed for qualifications, experience and ethical practice before any client match is made.",
+    ar: "تتم مراجعة كل مستشار في شبكتنا المهنية من حيث المؤهلات والخبرة والممارسة الأخلاقية قبل إجراء أي مواءمة مع العملاء.",
   },
-  "cta": {
-    "en": "View All Advisors",
-    "ar": "عرض جميع المستشارين"
+  notice: {
+    en: "Advisor profiles will be published soon.",
+    ar: "سيتم نشر ملفات المستشارين قريباً.",
   },
-  "advisors": [
-    {
-      "id": "a1",
-      "slot": "team/dr-sarah-chen",
-      "nameEn": "Dr Sarah Chen",
-      "nameAr": "د. سارة تشن",
-      "specEn": "Integrative Medicine",
-      "specAr": "الطب التكاملي"
-    },
-    {
-      "id": "a2",
-      "slot": "team/amara-okafor",
-      "nameEn": "Amara Okafor",
-      "nameAr": "أمارا أوكافور",
-      "specEn": "Sound Healing & Therapy",
-      "specAr": "العلاج بالصوت"
-    },
-    {
-      "id": "a3",
-      "slot": "team/marcus-williams",
-      "nameEn": "Marcus Williams",
-      "nameAr": "ماركوس ويليامز",
-      "specEn": "Executive Coaching",
-      "specAr": "التوجيه التنفيذي"
-    },
-    {
-      "id": "a4",
-      "slot": "team/priya-sharma",
-      "nameEn": "Priya Sharma",
-      "nameAr": "بريا شارما",
-      "specEn": "Mindfulness & Meditation",
-      "specAr": "اليقظة الذهنية والتأمل"
-    },
-    {
-      "id": "a5",
-      "slot": "team/james-park",
-      "nameEn": "James Park",
-      "nameAr": "جيمس بارك",
-      "specEn": "Ayurvedic Wellness",
-      "specAr": "العافية الآيورفيدية"
-    },
-    {
-      "id": "a6",
-      "slot": "team/elena-rodriguez",
-      "nameEn": "Elena Rodriguez",
-      "nameAr": "إيلينا رودريغيز",
-      "specEn": "Holistic Nutrition",
-      "specAr": "التغذية الشاملة"
-    }
-  ]
+  cta: {
+    en: "Request a Private Consultation",
+    ar: "طلب استشارة خاصة",
+  },
 };

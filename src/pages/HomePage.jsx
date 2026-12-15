@@ -1,7 +1,7 @@
 import { Suspense, lazy, useCallback, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { home } from "../content/home";
-import { team } from "../content/team";
+import { FIVE_STEP_PROCESS, MEDICAL_DISCLAIMER, PRIVACY_STATEMENT, THREE_DIVISIONS } from "../content/shared";
 import { Seo } from "../components/Seo";
 import { LOGO_URL, OG_IMAGE, SITE_URL } from "../lib/site";
 import { useLanguage } from "../i18n/LanguageContext";
@@ -17,28 +17,28 @@ const EVENT_SLIDES = [
     en: {
       name: '"The Art of Rest" Masterclass',
       location: "Doha",
-      date: "December 2026",
-      desc: "A practical masterclass on the science and practice of genuine rest — not just sleep.",
+      date: "March 2027",
+      desc: "A practical masterclass on restorative rest, daily rhythm, and sustainable personal habits — beyond sleep alone.",
     },
     ar: {
       name: 'ماستركلاس "فن الراحة"',
       location: "الدوحة",
-      date: "ديسمبر ٢٠٢٦",
-      desc: "ماستركلاس عملي حول علم وممارسة الراحة الحقيقية — لا مجرد النوم.",
+      date: "مارس ٢٠٢٧",
+      desc: "ماستركلاس عملي حول الراحة التجددية والإيقاع اليومي والعادات الشخصية المستدامة — إلى ما هو أبعد من النوم وحده.",
     },
   },
   {
     en: {
       name: '"Stillness in Motion" Weekend Retreat',
-      location: "Qatar (Luxury Venue)",
+      location: "Qatar (Partner Venue)",
       date: "22–23 January 2027",
-      desc: "A private 2-day immersive retreat in movement, breathwork, and mindful presence. Limited to 8 participants.",
+      desc: "A 2-day curated experience in movement, breathwork, and mindful presence. Limited to 8 participants — enquire for availability.",
     },
     ar: {
       name: 'رحلة نهاية الأسبوع "السكون في الحركة"',
-      location: "قطر (منتجع راقٍ)",
+      location: "قطر (موقع شريك)",
       date: "٢٢–٢٣ يناير ٢٠٢٧",
-      desc: "رحلة عافية ورفاهية خاصة لمدة يومين تركز على الحركة والتنفس الواعي. محددة لـ ٨ مشاركين فقط.",
+      desc: "تجربة مختارة لمدة يومين في الحركة والتنفس الواعي والحضور الذهني. محدودة لـ ٨ مشاركين — استفسر عن التوافر.",
     },
   },
   {
@@ -46,10 +46,10 @@ const EVENT_SLIDES = [
       name: "Leadership & Longevity Workshop",
       location: "Doha",
       date: "February 2027",
-      desc: "Sustainable vitality and high-performance energy management for senior leaders.",
+      desc: "Sustainable vitality and energy management for senior leaders.",
     },
     ar: {
-      name: "ورشة القيادة وطول العمر",
+      name: "ورشة القيادة والاستدامة الشخصية",
       location: "الدوحة",
       date: "فبراير ٢٠٢٧",
       desc: "الأداء المستدام وإدارة الطاقة والحيوية طويلة الأمد للقادة التنفيذيين.",
@@ -57,16 +57,16 @@ const EVENT_SLIDES = [
   },
   {
     en: {
-      name: "High-Value Book Club",
+      name: "Curated Book Club",
       location: "Doha",
       date: "Monthly",
-      desc: "A curated reading community for those who think deeply about how they live.",
+      desc: "A curated reading community for those who think thoughtfully about how they live and lead.",
     },
     ar: {
-      name: "نادي الكتاب الراقي",
+      name: "نادي الكتاب المختار",
       location: "الدوحة",
       date: "شهريًا",
-      desc: "مجتمع قراءة منتقى لمن يفكرون بعمق في كيفية حياتهم.",
+      desc: "مجتمع قراءة منتقى لمن يفكرون بعمق في أسلوب حياتهم وقيادتهم.",
     },
   },
 ];
@@ -134,10 +134,14 @@ export function HomePage() {
     <>
       <Seo
         path="/"
-        title={"Awakened | Whole-Person Coaching & Luxury Wellness Retreats | Qatar & Worldwide"}
-        description={
-          "Private whole-person coaching and curated luxury retreats in Qatar and worldwide destinations, plus corporate wellness experiences. Book your coaching needs assessment and advisor matching session."
-        }
+        title={t(
+          "Awakened Qatar | Corporate Wellness, Coaching & Retreats.",
+          "أوايكند قطر | العافية المؤسسية والتوجيه الفردي والرحلات.",
+        )}
+        description={t(
+          "Awakened is a Qatar-based wellness advisory company offering corporate wellbeing programmes, confidential coaching and curated wellness retreats in Qatar and worldwide.",
+          "أوايكند شركة استشارات عافية مقرها قطر، تقدم برامج العافية المؤسسية، والتوجيه الفردي السري، ورحلات العافية المختارة في قطر وحول العالم.",
+        )}
         jsonLd={jsonLd}
       />
       {retreatModal && (
@@ -239,7 +243,10 @@ export function HomePage() {
                 animation: "aw-fade-in 0.7s ease-out 0.15s both",
               }}
             >
-              {t("Whole-Person Coaching & Transformation", "التوجيه والتطوير المتكامل للإنسان")}
+              {t(
+                "Wellness Advisory, Professional Matching & Curated Experiences",
+                "استشارات العافية، المواءمة المهنية والتجارب المختارة",
+              )}
             </p>
             <h1
               data-aw-anim=""
@@ -254,7 +261,7 @@ export function HomePage() {
                 animation: "aw-fade-up 0.8s ease-out 0.25s both",
               }}
             >
-              {t("A private space for meaningful transformation", "فضاء خاص للتحول الحقيقي")}
+              {t("Wellbeing Begins With the Right Support.", "تبدأ العافية بالدعم الصحيح.")}
             </h1>
             <p
               data-aw-anim=""
@@ -263,14 +270,14 @@ export function HomePage() {
                 fontSize: isAr ? "1.1rem" : "1.05rem",
                 color: "var(--brand-sage-pale)",
                 lineHeight: isAr ? 2 : 1.75,
-                maxWidth: 620,
+                maxWidth: 660,
                 margin: "0 auto 40px",
                 animation: "aw-fade-up 0.7s ease-out 0.4s both",
               }}
             >
               {t(
-                "Whole-person coaching, retreats and corporate wellbeing. Confidential, unhurried, designed around you.",
-                "التوجيه المتكامل للإنسان، ورحلات العافية والرفاهية، والبرامج المؤسسية. سرية تامة، وتأنٍ مدروس، مصممة بالكامل حولكم.",
+                "We connect individuals and organizations with the right wellness professionals, tailored wellbeing programmes and carefully curated experiences, in Qatar and worldwide.",
+                "نربط الأفراد والمؤسسات بالمختصين المناسبين في العافية، وبرامج الرفاهية المصممة بعناية، والتجارب المختارة في قطر وحول العالم.",
               )}
             </p>
             <div
@@ -284,36 +291,40 @@ export function HomePage() {
               }}
             >
               <Link
-                to="/book"
+                to="/contact?category=corporate"
+                data-ga-event="hero_corporate_enquiry"
+                data-ga-category="home_hero"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
                   background: "var(--brand-gold)",
-                  padding: "14px 36px",
+                  padding: "14px 32px",
                   fontFamily: fontBody,
                   fontSize: isAr ? "0.9rem" : "0.7rem",
-                  letterSpacing: isAr ? 0 : "0.18em",
+                  letterSpacing: isAr ? 0 : "0.16em",
                   textTransform: isAr ? "none" : "uppercase",
                   color: "var(--brand-forest)",
                   textDecoration: "none",
-                  fontWeight: isAr ? 600 : 400,
+                  fontWeight: isAr ? 600 : 600,
                   transition: "opacity 0.3s",
                 }}
                 onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.88")}
                 onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
               >
-                {t("Book", "احجز")}
+                {t("Corporate Enquiry", "استفسار مؤسسي")}
               </Link>
               <Link
-                to="/services"
+                to="/contact?category=coaching"
+                data-ga-event="hero_private_consultation"
+                data-ga-category="home_hero"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
                   border: "1px solid var(--brand-sage-mid)",
-                  padding: "14px 36px",
+                  padding: "14px 32px",
                   fontFamily: fontBody,
                   fontSize: isAr ? "0.9rem" : "0.7rem",
-                  letterSpacing: isAr ? 0 : "0.18em",
+                  letterSpacing: isAr ? 0 : "0.16em",
                   textTransform: isAr ? "none" : "uppercase",
                   color: "var(--brand-sage-pale)",
                   textDecoration: "none",
@@ -328,7 +339,7 @@ export function HomePage() {
                   e.currentTarget.style.color = "var(--brand-sage-pale)";
                 }}
               >
-                {t("Explore Our Services", "استكشف خدماتنا")}
+                {t("Request a Private Consultation", "طلب استشارة خاصة")}
               </Link>
             </div>
             <div
@@ -377,36 +388,36 @@ export function HomePage() {
             >
               {[
                 {
+                  metricEn: "15-Min",
+                  metricAr: "١٥ دقيقة",
+                  labelEn: "Free discovery call",
+                  labelAr: "مكالمة استكشافية مجانية",
+                  subEn: "Informational intro with no commitment",
+                  subAr: "مكالمة تعريفية أولية دون التزام",
+                },
+                {
+                  metricEn: "Top-3",
+                  metricAr: "أفضل ٣",
+                  labelEn: "Top-3 advisor shortlist",
+                  labelAr: "قائمة بأفضل ٣ مستشارين",
+                  subEn: "Matched to your stated priorities",
+                  subAr: "مواءمة مدروسة وفق أولوياتك المعلنة",
+                },
+                {
                   metricEn: "8–12 Max",
                   metricAr: "٨–١٢ بحد أقصى",
-                  labelEn: "Participants Per Retreat",
-                  labelAr: "مشاركين في كل رحلة",
-                  subEn: "Intimate, uncrowded, curated settings",
-                  subAr: "تجارب خاصة وغير مزدحمة مصممة بعناية",
-                },
-                {
-                  metricEn: "100%",
-                  metricAr: "١٠٠٪",
-                  labelEn: "Private By Design",
-                  labelAr: "خصوصية وسرية تامة",
-                  subEn: "Absolute discretion and confidentiality",
-                  subAr: "تعهد صارم بحماية خصوصيتك ومعلوماتك",
-                },
-                {
-                  metricEn: "1-on-1",
-                  metricAr: "فردي ومباشر",
-                  labelEn: "Dedicated Advisor Matching",
-                  labelAr: "مواءمة دقيقة مع المستشار",
-                  subEn: "Diagnostic session before any programme",
-                  subAr: "جلسة تشخيصية لتحديد الاحتياجات بدقة",
+                  labelEn: "8–12 max per retreat",
+                  labelAr: "٨–١٢ بحد أقصى لكل رحلة",
+                  subEn: "Small, uncrowded, curated settings",
+                  subAr: "تجارب هادئة وغير مزدحمة مختارة بعناية",
                 },
                 {
                   metricEn: "Doha · Global",
                   metricAr: "الدوحة · عالمياً",
-                  labelEn: "Virtual & In-Person Practice",
-                  labelAr: "حضورياً وعبر روابط افتراضية خاصة",
-                  subEn: "Serving clients in Qatar and internationally",
-                  subAr: "خدمة العملاء في قطر وجميع أنحاء العالم",
+                  labelEn: "Virtual & In-Person Support",
+                  labelAr: "دعم حضوري وعبر الإنترنت",
+                  subEn: "Serving clients in Qatar and worldwide",
+                  subAr: "نخدم العملاء في قطر وجميع أنحاء العالم",
                 },
               ].map((item, i) => (
                 <Reveal key={i} delay={i * 0.08}>
@@ -461,262 +472,6 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* TESTIMONIALS: Hidden until real client quotes are confirmed by owner. Remove {false &&} to show. */}
-        {false && (
-        <section
-          style={{
-            background: "var(--brand-cream)",
-            padding: "clamp(5rem,10vw,8rem) 24px",
-            direction: isAr ? "rtl" : "ltr",
-          }}
-        >
-          <div
-            style={{
-              maxWidth: 1080,
-              margin: "0 auto",
-            }}
-          >
-            <Reveal>
-              <div
-                style={{
-                  textAlign: "center",
-                  marginBottom: "clamp(3rem,6vw,5rem)",
-                }}
-              >
-                <p
-                  style={{
-                    fontFamily: fontBody,
-                    fontSize: isAr ? "0.82rem" : "0.62rem",
-                    letterSpacing: isAr ? 0 : "0.32em",
-                    textTransform: isAr ? "none" : "uppercase",
-                    color: "var(--brand-sage)",
-                    fontWeight: isAr ? 600 : 500,
-                    marginBottom: 14,
-                  }}
-                >
-                  {t("Client Voices", "أصوات عملائنا")}
-                </p>
-                <h2
-                  style={{
-                    fontFamily: fontHead,
-                    fontSize: isAr ? "clamp(1.8rem,4vw,2.8rem)" : "clamp(2rem,4vw,3rem)",
-                    fontWeight: 400,
-                    color: "var(--brand-forest)",
-                    lineHeight: isAr ? 1.45 : 1.1,
-                    fontStyle: isAr ? "normal" : "italic",
-                  }}
-                >
-                  {t("In Their Words", "بكلماتهم")}
-                </h2>
-              </div>
-            </Reveal>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-                gap: "1.75rem",
-                direction: isAr ? "rtl" : "ltr",
-              }}
-            >
-              <Reveal delay={0}>
-                <div
-                  style={{
-                    background: "var(--brand-cream-warm)",
-                    padding: "clamp(2rem,4vw,2.75rem)",
-                    borderTop: "2px solid var(--brand-gold)",
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "1.75rem",
-                    height: "100%",
-                    direction: isAr ? "rtl" : "ltr",
-                  }}
-                >
-                  <span
-                    aria-hidden="true"
-                    style={{
-                      fontFamily: fontHead,
-                      fontSize: "3.5rem",
-                      color: "var(--brand-gold-dark)",
-                      lineHeight: 0.8,
-                      fontStyle: "italic",
-                      display: "block",
-                      opacity: 0.8,
-                    }}
-                  >
-                    "
-                  </span>
-                  <p
-                    style={{
-                      fontFamily: fontHead,
-                      fontSize: isAr ? "1.05rem" : "1.15rem",
-                      color: "var(--brand-forest)",
-                      lineHeight: isAr ? 1.85 : 1.65,
-                      fontStyle: isAr ? "normal" : "italic",
-                      fontWeight: 400,
-                      flex: 1,
-                      /* PLACEHOLDER — replace with real client quote */
-                    }}
-                  >
-                    {t(
-                      "[PLACEHOLDER] I came to Awakened feeling completely depleted — professionally successful but personally lost. Within a few months, I had a clarity I hadn't felt in years. The process was private, unhurried, and genuinely transformative.",
-                      "[نص مؤقت] جئت إلى أوايكند وأنا أشعر بالإرهاق التام — ناجح مهنياً لكن ضائع شخصياً. في غضون أشهر قليلة، وجدت وضوحاً لم أشعر به منذ سنوات. كانت العملية خاصة وغير متسرعة وتحويلية حقاً",
-                    )}
-                  </p>
-                  <div
-                    style={{
-                      borderTop: "1px solid var(--brand-sage-pale)",
-                      paddingTop: "1.25rem",
-                    }}
-                  >
-                    <p
-                      style={{
-                        fontFamily: fontBody,
-                        fontSize: isAr ? "0.8rem" : "0.68rem",
-                        letterSpacing: isAr ? 0 : "0.18em",
-                        textTransform: isAr ? "none" : "uppercase",
-                        color: "var(--brand-sage)",
-                        fontWeight: isAr ? 600 : 400,
-                      }}
-                    >
-                      {t("Private Client, Doha", "عميل خاص، الدوحة")}
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-              <Reveal delay={0.1}>
-                <div
-                  style={{
-                    background: "var(--brand-cream-warm)",
-                    padding: "clamp(2rem,4vw,2.75rem)",
-                    borderTop: "2px solid var(--brand-gold)",
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "1.75rem",
-                    height: "100%",
-                    direction: isAr ? "rtl" : "ltr",
-                  }}
-                >
-                  <span
-                    aria-hidden="true"
-                    style={{
-                      fontFamily: fontHead,
-                      fontSize: "3.5rem",
-                      color: "var(--brand-gold-dark)",
-                      lineHeight: 0.8,
-                      fontStyle: "italic",
-                      display: "block",
-                      opacity: 0.8,
-                    }}
-                  >
-                    "
-                  </span>
-                  <p
-                    style={{
-                      fontFamily: fontHead,
-                      fontSize: isAr ? "1.05rem" : "1.15rem",
-                      color: "var(--brand-forest)",
-                      lineHeight: isAr ? 1.85 : 1.65,
-                      fontStyle: isAr ? "normal" : "italic",
-                      fontWeight: 400,
-                      flex: 1,
-                      /* PLACEHOLDER — replace with real client quote */
-                    }}
-                  >
-                    {t(
-                      "[PLACEHOLDER] The retreat was unlike anything I'd experienced before. Every detail was considered, the privacy was absolute, and I returned home with a renewed sense of purpose. I've recommended Awakened to several close friends.",
-                      "[نص مؤقت] كانت رحلة العافية والرفاهية تجربة فارقة على عكس أي شيء مررت به من قبل. كل تفصيل كان مدروساً، والخصوصية كانت مطلقة، وعدت إلى المنزل بإحساس متجدد بالهدف. لقد أوصيت بأوايكند لعدد من أصدقائي المقربين",
-                    )}
-                  </p>
-                  <div
-                    style={{
-                      borderTop: "1px solid var(--brand-sage-pale)",
-                      paddingTop: "1.25rem",
-                    }}
-                  >
-                    <p
-                      style={{
-                        fontFamily: fontBody,
-                        fontSize: isAr ? "0.8rem" : "0.68rem",
-                        letterSpacing: isAr ? 0 : "0.18em",
-                        textTransform: isAr ? "none" : "uppercase",
-                        color: "var(--brand-sage)",
-                        fontWeight: isAr ? 600 : 400,
-                      }}
-                    >
-                      {t("Private Advisory Client", "عميل خاص، استشارات قيادية")}
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-              <Reveal delay={0.2}>
-                <div
-                  style={{
-                    background: "var(--brand-cream-warm)",
-                    padding: "clamp(2rem,4vw,2.75rem)",
-                    borderTop: "2px solid var(--brand-gold)",
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "1.75rem",
-                    height: "100%",
-                    direction: isAr ? "rtl" : "ltr",
-                  }}
-                >
-                  <span
-                    aria-hidden="true"
-                    style={{
-                      fontFamily: fontHead,
-                      fontSize: "3.5rem",
-                      color: "var(--brand-gold-dark)",
-                      lineHeight: 0.8,
-                      fontStyle: "italic",
-                      display: "block",
-                      opacity: 0.8,
-                    }}
-                  >
-                    "
-                  </span>
-                  <p
-                    style={{
-                      fontFamily: fontHead,
-                      fontSize: isAr ? "1.05rem" : "1.15rem",
-                      color: "var(--brand-forest)",
-                      lineHeight: isAr ? 1.85 : 1.65,
-                      fontStyle: isAr ? "normal" : "italic",
-                      fontWeight: 400,
-                      flex: 1,
-                      /* PLACEHOLDER — replace with real client quote */
-                    }}
-                  >
-                    {t(
-                      "[PLACEHOLDER] We brought Awakened in to support our leadership team during a period of significant organisational change. The programme was thoughtfully designed, deeply practical, and the impact on our team's cohesion was immediate and lasting.",
-                      "[نص مؤقت] أحضرنا أوايكند لدعم فريق قيادتنا خلال فترة تغيير مؤسسي كبير. كان البرنامج مصمماً بعناية وعملياً للغاية، وكان تأثيره على تماسك فريقنا فورياً ودائماً",
-                    )}
-                  </p>
-                  <div
-                    style={{
-                      borderTop: "1px solid var(--brand-sage-pale)",
-                      paddingTop: "1.25rem",
-                    }}
-                  >
-                    <p
-                      style={{
-                        fontFamily: fontBody,
-                        fontSize: isAr ? "0.8rem" : "0.68rem",
-                        letterSpacing: isAr ? 0 : "0.18em",
-                        textTransform: isAr ? "none" : "uppercase",
-                        color: "var(--brand-sage)",
-                        fontWeight: isAr ? 600 : 400,
-                      }}
-                    >
-                      {t("Corporate Client, Qatar", "عميل مؤسسي، قطر")}
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-            </div>
-          </div>
-        </section>
-        )}
         <section
           style={{
             background: "var(--brand-cream-warm)",
@@ -726,7 +481,7 @@ export function HomePage() {
         >
           <div
             style={{
-              maxWidth: 680,
+              maxWidth: 720,
               margin: "0 auto",
               textAlign: "center",
             }}
@@ -742,7 +497,7 @@ export function HomePage() {
                   marginBottom: 16,
                 }}
               >
-                {t("Our Promise", "وعدنا")}
+                {t("Confidentiality & Discretion", "السرية والخصوصية")}
               </p>
               <h2
                 style={{
@@ -755,10 +510,7 @@ export function HomePage() {
                   fontStyle: isAr ? "normal" : "italic",
                 }}
               >
-                {t(
-                  "Privacy, discretion, and complete confidentiality",
-                  "الخصوصية والتكتم والسرية التامة",
-                )}
+                {t(PRIVACY_STATEMENT.title.en, PRIVACY_STATEMENT.title.ar)}
               </h2>
               <p
                 style={{
@@ -768,10 +520,7 @@ export function HomePage() {
                   lineHeight: isAr ? 2 : 1.8,
                 }}
               >
-                {t(
-                  "Everything shared with Awakened stays with Awakened. We serve clients who value discretion, and we take that responsibility seriously.",
-                  "كل ما يُشارَك مع أوايكند يبقى مع أوايكند. نخدم عملاء يُقدّرون التكتم، ونأخذ هذه المسؤولية بجدية تامة.",
-                )}
+                {t(PRIVACY_STATEMENT.text.en, PRIVACY_STATEMENT.text.ar)}
               </p>
             </Reveal>
           </div>
@@ -779,12 +528,12 @@ export function HomePage() {
         <section
           style={{
             background: "var(--brand-cream)",
-            padding: "96px 24px",
+            padding: "80px 24px",
           }}
         >
           <div
             style={{
-              maxWidth: 760,
+              maxWidth: 700,
               margin: "0 auto",
               textAlign: "center",
             }}
@@ -797,12 +546,12 @@ export function HomePage() {
                   letterSpacing: isAr ? 0 : "0.32em",
                   textTransform: isAr ? "none" : "uppercase",
                   color: "var(--brand-gold-dark)",
-                  marginBottom: 24,
+                  marginBottom: 20,
                 }}
               >
                 {t("Our Philosophy", "فلسفتنا")}
               </p>
-              <SageLine className="w-12 mx-auto mb-10" />
+              <SageLine className="w-12 mx-auto mb-8" />
               <h2
                 style={{
                   fontFamily: fontHead,
@@ -810,11 +559,11 @@ export function HomePage() {
                   fontWeight: 400,
                   color: "var(--brand-forest)",
                   lineHeight: isAr ? 1.5 : 1.15,
-                  marginBottom: 28,
+                  marginBottom: 24,
                   fontStyle: isAr ? "normal" : "italic",
                 }}
               >
-                {t("A different kind of support", "نهج مختلف في الدعم")}
+                {t("The right support, matched to your reality", "الدعم المناسب، بما يلائم واقعك")}
               </h2>
               <p
                 style={{
@@ -822,56 +571,12 @@ export function HomePage() {
                   fontSize: isAr ? "1.05rem" : "1rem",
                   color: "var(--brand-forest-mid)",
                   lineHeight: isAr ? 2.1 : 1.8,
-                  marginBottom: 20,
-                  fontWeight: isAr ? 600 : 500,
+                  marginBottom: 16,
                 }}
               >
                 {t(
-                  "Most support systems focus on one part of life at a time — the mind, the body, the career, or relationships. But you are never just one of these things.",
-                  "تركّز معظم أنظمة الدعم على جانب واحد من الحياة في كل مرة — العقل، أو الجسد، أو المسار المهني، أو العلاقات. لكنك لست أبدًا مجرد واحد من هذه الأشياء.",
-                )}
-              </p>
-              <p
-                style={{
-                  fontFamily: fontBody,
-                  fontSize: isAr ? "1.05rem" : "1rem",
-                  color: "var(--brand-forest-mid)",
-                  lineHeight: isAr ? 2.1 : 1.8,
-                  marginBottom: 20,
-                }}
-              >
-                {t(
-                  "At Awakened, we look at the whole person.",
-                  "في أوايكند، ننظر إلى الإنسان في كماله.",
-                )}
-              </p>
-              <p
-                style={{
-                  fontFamily: fontBody,
-                  fontSize: isAr ? "1.05rem" : "1rem",
-                  color: "var(--brand-forest-mid)",
-                  lineHeight: isAr ? 2.1 : 1.8,
-                  marginBottom: 20,
-                }}
-              >
-                {t(
-                  "Because how you feel in your body can influence how you think. Your relationships can shape how you experience life. Your daily habits can affect your energy. And your sense of purpose can influence the choices you make.",
-                  "لأن ما تشعر به في جسدك يؤثر في طريقة تفكيرك. وعلاقاتك تُشكّل كيف تعيش حياتك. وعاداتك اليومية تؤثر في طاقتك. وإحساسك بالهدف يؤثر في الخيارات التي تتخذها.",
-                )}
-              </p>
-              <p
-                style={{
-                  fontFamily: fontBody,
-                  fontSize: isAr ? "1.05rem" : "1rem",
-                  color: "var(--brand-forest-mid)",
-                  lineHeight: isAr ? 2.1 : 1.8,
-                  marginBottom: 20,
-                  fontWeight: isAr ? 600 : 500,
-                }}
-              >
-                {t(
-                  "We believe meaningful change begins when all of these parts are understood together.",
-                  "نؤمن بأن التغيير الحقيقي يبدأ حين تُفهم هذه الجوانب كلها معًا.",
+                  "Work, daily habits, relationships and personal goals rarely sit in separate boxes. Instead of offering generic programmes, Awakened focuses on careful assessment, professional matching and structured coordination.",
+                  "نادراً ما تنفصل ضغوط العمل والعادات اليومية والعلاقات والأهداف الشخصية عن بعضها. وبدلاً من تقديم قوالب جاهزة، تركّز أوايكند على التقييم الدقيق والمواءمة المهنية والتنسيق المنظّم.",
                 )}
               </p>
               <p
@@ -883,8 +588,8 @@ export function HomePage() {
                 }}
               >
                 {t(
-                  "Awakened brings personalized coaching, guidance, wellbeing, personal growth, career support, family guidance, movement, retreats, and transformational experiences into one connected approach — helping you understand where you are, discover what you need, and move forward with greater clarity and intention.",
-                  "تجمع أوايكند بين التوجيه الشخصي والإرشاد والعافية والنمو الشخصي ودعم المسار المهني وتوجيه الأسرة والحركة ورحلات العافية والرفاهية والتجارب الاستشارية في نهج متكامل واحد — يساعدك على فهم وضعك الحالي، واكتشاف ما تحتاجه، والمضي قدمًا بوضوح أكبر وهدف أعمق.",
+                  "Whether supporting an organisation's workforce, matching an individual with a vetted coach, or coordinating a curated retreat, we connect people with practical guidance they can sustain.",
+                  "سواء في دعم فرق العمل بالمؤسسات، أو مواءمة الأفراد مع مستشارين معتمدين، أو تنسيق رحلات العافية المختارة، نربط الناس بإرشاد عملي مستدام.",
                 )}
               </p>
             </Reveal>
@@ -942,78 +647,79 @@ export function HomePage() {
               {home.WHO_WE_SUPPORT.map((card, i) => {
                 const c = isAr ? card.ar : card.en;
                 return (
-                  <Reveal key={i} delay={i * 0.1}>
+                  <Reveal key={card.id} delay={i * 0.1}>
                     <div
-                      role="link"
-                      tabIndex={0}
-                      onClick={() => navigate(card.href)}
-                      onKeyDown={(e) => e.key === "Enter" && navigate(card.href)}
                       style={{
-                        display: "block",
-                        textDecoration: "none",
-                        cursor: "pointer",
+                        display: "flex",
+                        flexDirection: "column",
+                        height: "100%",
+                        padding: "36px 28px",
+                        border: "1px solid var(--brand-border-subtle)",
+                        background: "var(--brand-overlay-card)",
+                        transition: "border-color 0.3s, transform 0.3s",
                       }}
                     >
-                      <div
+                      <div style={{ marginBottom: 16 }}>
+                        <LeafSilhouette variant="ginkgo" size={28} color="var(--brand-sage-light)" />
+                      </div>
+                      <p
                         style={{
-                          padding: "36px 28px",
-                          border: "1px solid var(--brand-border-subtle)",
-                          background: "var(--brand-overlay-card)",
-                          transition: "border-color 0.3s, transform 0.3s",
-                        }}
-                        onMouseEnter={(e) => {
-                          e.currentTarget.style.borderColor = "var(--brand-gold)";
-                          e.currentTarget.style.transform = "translateY(-4px)";
-                        }}
-                        onMouseLeave={(e) => {
-                          e.currentTarget.style.borderColor = "var(--brand-border-subtle)";
-                          e.currentTarget.style.transform = "translateY(0)";
+                          fontFamily: fontBody,
+                          fontSize: isAr ? "0.78rem" : "0.62rem",
+                          letterSpacing: isAr ? 0 : "0.2em",
+                          textTransform: isAr ? "none" : "uppercase",
+                          color: "var(--brand-gold)",
+                          marginBottom: 10,
+                          fontWeight: isAr ? 500 : 400,
                         }}
                       >
-                        <div
-                          style={{
-                            marginBottom: 16,
-                          }}
-                        >
-                          <LeafSilhouette variant="ginkgo" size={28} color="var(--brand-sage-light)" />
-                        </div>
-                        <p
+                        {c.label}
+                      </p>
+                      <h3
+                        style={{
+                          fontFamily: fontHead,
+                          fontSize: isAr ? "1.2rem" : "1.15rem",
+                          fontWeight: 400,
+                          color: "var(--brand-cream)",
+                          lineHeight: isAr ? 1.6 : 1.3,
+                          marginBottom: 12,
+                        }}
+                      >
+                        {c.title}
+                      </h3>
+                      <p
+                        style={{
+                          fontFamily: fontBody,
+                          fontSize: isAr ? "0.9rem" : "0.85rem",
+                          color: "var(--brand-sage-pale)",
+                          lineHeight: isAr ? 2 : 1.7,
+                          marginBottom: 24,
+                          flex: 1,
+                        }}
+                      >
+                        {c.desc}
+                      </p>
+                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
+                        <Link
+                          to={card.ctaHref}
+                          data-ga-event={`who_we_support_${card.id}`}
+                          data-ga-category="home_divisions"
                           style={{
                             fontFamily: fontBody,
-                            fontSize: isAr ? "0.78rem" : "0.62rem",
-                            letterSpacing: isAr ? 0 : "0.2em",
+                            fontSize: isAr ? "0.85rem" : "0.68rem",
+                            letterSpacing: isAr ? 0 : "0.14em",
                             textTransform: isAr ? "none" : "uppercase",
-                            color: "var(--brand-gold)",
-                            marginBottom: 10,
-                            fontWeight: isAr ? 500 : 400,
+                            color: "var(--brand-forest)",
+                            background: "var(--brand-gold)",
+                            padding: "10px 18px",
+                            textDecoration: "none",
+                            fontWeight: 600,
                           }}
                         >
-                          {c.label}
-                        </p>
-                        <h3
-                          style={{
-                            fontFamily: fontHead,
-                            fontSize: isAr ? "1.2rem" : "1.15rem",
-                            fontWeight: 400,
-                            color: "var(--brand-cream)",
-                            lineHeight: isAr ? 1.6 : 1.3,
-                            marginBottom: 12,
-                          }}
-                        >
-                          {c.title}
-                        </h3>
-                        <p
-                          style={{
-                            fontFamily: fontBody,
-                            fontSize: isAr ? "0.9rem" : "0.85rem",
-                            color: "var(--brand-sage-pale)",
-                            lineHeight: isAr ? 2 : 1.7,
-                            marginBottom: 20,
-                          }}
-                        >
-                          {c.desc}
-                        </p>
-                        <span
+                          {c.cta}
+                        </Link>
+                        <Link
+                          to={card.href}
                           style={{
                             fontFamily: fontBody,
                             fontSize: isAr ? "0.82rem" : "0.68rem",
@@ -1022,10 +728,11 @@ export function HomePage() {
                             color: "var(--brand-sage-light)",
                             borderBottom: "1px solid var(--brand-sage-mid)",
                             paddingBottom: 2,
+                            textDecoration: "none",
                           }}
                         >
                           {t("Learn more", "اعرف المزيد")}
-                        </span>
+                        </Link>
                       </div>
                     </div>
                   </Reveal>
@@ -1042,7 +749,7 @@ export function HomePage() {
         >
           <div
             style={{
-              maxWidth: 900,
+              maxWidth: 1000,
               margin: "0 auto",
             }}
           >
@@ -1058,7 +765,7 @@ export function HomePage() {
                   marginBottom: 16,
                 }}
               >
-                {t("Awakened Pathways", "مسارات أوايكند")}
+                {t("Our Framework", "إطار عملنا")}
               </p>
               <h2
                 style={{
@@ -1072,7 +779,7 @@ export function HomePage() {
                   fontStyle: isAr ? "normal" : "italic",
                 }}
               >
-                {t("Eight areas. One integrated practice.", "ثمانية مجالات. ممارسة متكاملة واحدة.")}
+                {t("Three Divisions. Five Clear Steps.", "ثلاثة أقسام. خمس خطوات واضحة.")}
               </h2>
               <p
                 style={{
@@ -1081,71 +788,119 @@ export function HomePage() {
                   color: "var(--brand-forest-mid)",
                   textAlign: "center",
                   lineHeight: isAr ? 2 : 1.7,
-                  maxWidth: 560,
+                  maxWidth: 620,
                   margin: "0 auto 48px",
                 }}
               >
                 {t(
-                  "You can start anywhere. Your advisor will help you see how everything connects.",
-                  "يمكنك البدء من أي مكان. سيساعدك مستشارك على رؤية كيف يترابط كل شيء.",
+                  "Every engagement — corporate, individual, or experiential — follows one structured process.",
+                  "تتبع كل خدمة — مؤسسية أو فردية أو تجريبية — مساراً منظماً واحداً من خمس خطوات.",
                 )}
               </p>
             </Reveal>
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+                gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+                gap: 20,
+                marginBottom: 48,
+                direction: isAr ? "rtl" : "ltr",
+              }}
+            >
+              {THREE_DIVISIONS.map((div, i) => {
+                const c = isAr ? div.ar : div.en;
+                return (
+                  <Reveal key={div.id} delay={i * 0.06}>
+                    <Link
+                      to={div.href}
+                      style={{
+                        display: "block",
+                        height: "100%",
+                        padding: "24px",
+                        background: "var(--brand-cream)",
+                        border: "1px solid var(--brand-border-subtle)",
+                        textDecoration: "none",
+                      }}
+                    >
+                      <p
+                        style={{
+                          fontFamily: fontBody,
+                          fontSize: "0.7rem",
+                          letterSpacing: isAr ? 0 : "0.18em",
+                          textTransform: isAr ? "none" : "uppercase",
+                          color: "var(--brand-gold-dark)",
+                          marginBottom: 8,
+                          fontWeight: 600,
+                        }}
+                      >
+                        {div.number} · {c.label}
+                      </p>
+                      <h3
+                        style={{
+                          fontFamily: fontHead,
+                          fontSize: "1.2rem",
+                          color: "var(--brand-forest)",
+                          marginBottom: 8,
+                          fontWeight: 600,
+                        }}
+                      >
+                        {c.title}
+                      </h3>
+                      <p
+                        style={{
+                          fontFamily: fontBody,
+                          fontSize: "0.85rem",
+                          color: "var(--brand-forest-mid)",
+                          lineHeight: 1.7,
+                        }}
+                      >
+                        {c.desc}
+                      </p>
+                    </Link>
+                  </Reveal>
+                );
+              })}
+            </div>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(175px, 1fr))",
                 gap: 16,
                 direction: isAr ? "rtl" : "ltr",
               }}
             >
-              {home.PATHWAYS.map((p, i) => (
-                <Reveal key={i} delay={i * 0.06}>
+              {FIVE_STEP_PROCESS.map((s, i) => (
+                <Reveal key={s.step} delay={i * 0.06}>
                   <div
-                    role="link"
-                    tabIndex={0}
-                    onClick={() => navigate(p.href)}
-                    onKeyDown={(e) => e.key === "Enter" && navigate(p.href)}
                     style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 12,
-                      padding: "18px 20px",
+                      padding: "22px 18px",
+                      height: "100%",
                       background: "var(--brand-cream-mid)",
                       border: "1px solid var(--brand-border-subtle)",
-                      textDecoration: "none",
-                      cursor: "pointer",
-                      transition: "border-color 0.3s, background 0.3s",
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.borderColor = "var(--brand-gold)";
-                      e.currentTarget.style.background = "var(--brand-cream)";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.borderColor = "var(--brand-border-subtle)";
-                      e.currentTarget.style.background = "var(--brand-cream-mid)";
                     }}
                   >
-                    <span
+                    <p
                       style={{
-                        width: 6,
-                        height: 6,
-                        borderRadius: "50%",
-                        background: "var(--brand-sage)",
-                        flexShrink: 0,
-                      }}
-                    />
-                    <span
-                      style={{
-                        fontFamily: fontBody,
-                        fontSize: isAr ? "0.9rem" : "0.78rem",
-                        color: "var(--brand-forest)",
-                        lineHeight: isAr ? 1.8 : 1.4,
-                        fontWeight: isAr ? 500 : 400,
+                        fontFamily: fontHead,
+                        fontSize: "1.2rem",
+                        fontStyle: isAr ? "normal" : "italic",
+                        color: "var(--brand-gold-dark)",
+                        marginBottom: 6,
                       }}
                     >
-                      {isAr ? p.ar : p.en}
-                    </span>
+                      {s.step} · {isAr ? s.ar : s.en}
+                    </p>
+                    <p
+                      style={{
+                        fontFamily: fontBody,
+                        fontSize: isAr ? "0.88rem" : "0.8rem",
+                        color: "var(--brand-forest-mid)",
+                        lineHeight: isAr ? 1.85 : 1.6,
+                        margin: 0,
+                      }}
+                    >
+                      {isAr ? s.arDesc : s.enDesc}
+                    </p>
                   </div>
                 </Reveal>
               ))}
@@ -1204,12 +959,12 @@ export function HomePage() {
               {[
                 {
                   q: {
-                    en: "What is whole-person coaching?",
-                    ar: "ما هو التدريب الشامل للإنسان؟",
+                    en: "What does Awakened offer?",
+                    ar: "ماذا تقدم أوايكند؟",
                   },
                   a: {
-                    en: "Whole-person coaching addresses every dimension of your life — physical health, mental clarity, emotional wellbeing, relationships, purpose, and environment — as an interconnected system rather than isolated problems. Rather than focusing on a single goal or symptom, your Awakened advisor works with you to understand the deeper patterns shaping your experience and supports meaningful, lasting change across all areas.",
-                    ar: "يتناول التدريب الشامل للإنسان كل جانب من جوانب حياتك — الصحة الجسدية، والوضوح الذهني، والعافية العاطفية، والعلاقات، والغاية، والبيئة — باعتبارها منظومة متكاملة لا مشكلات منفصلة. بدلاً من التركيز على هدف واحد أو عَرَض بعينه، يعمل مستشارك في أوايكند معك لفهم الأنماط العميقة التي تشكّل تجربتك، ويدعمك في إحداث تغيير حقيقي ودائم في جميع المجالات",
+                    en: "Awakened is a wellness advisory, professional matching and curated experiences company. We deliver three core divisions: Corporate Wellness & Employee Wellbeing (our primary division), Confidential Individual Coaching & Matching, and Curated Retreats & Experiences in Qatar and worldwide.",
+                    ar: "أوايكند شركة لاستشارات العافية والمواءمة المهنية والتجارب المختارة. نعمل عبر ثلاثة أقسام رئيسية: العافية المؤسسية ورفاهية الموظفين (قسمنا الرئيسي)، والتوجيه الفردي السري والمواءمة، ورحلات العافية والتجارب المختارة في قطر وحول العالم.",
                   },
                 },
                 {
@@ -1218,18 +973,18 @@ export function HomePage() {
                     ar: "كيف تختلف أوايكند عن مدرب الحياة العادي أو المعالج النفسي؟",
                   },
                   a: {
-                    en: "Awakened sits at the intersection of advisory, coaching, and curated wellbeing — drawing on evidence-informed frameworks without being bound by any single discipline. Unlike a life coach, our advisors bring deep specialist knowledge across health, psychology, and lifestyle design. Unlike therapy, our focus is on forward movement, personal growth, and building the conditions for a life that feels genuinely aligned.",
-                    ar: "تقع أوايكند عند تقاطع الاستشارة والتدريب والعافية المنتقاة — مستندةً إلى أطر مدعومة بالأدلة دون أن تكون مقيّدة بتخصص واحد. على خلاف مدرب الحياة، يمتلك مستشارونا معرفة متخصصة عميقة في الصحة وعلم النفس وتصميم أسلوب الحياة. وعلى خلاف العلاج النفسي، ينصبّ تركيزنا على المضيّ قُدُمًا والنمو الشخصي وبناء الظروف الملائمة لحياة تشعر فيها بالتوافق الحقيقي",
+                    en: "Awakened provides structured wellness advisory, professional matching and lifestyle support. Unlike therapy or clinical care, we focus on personal development, wellbeing habits and forward-looking coaching. Every advisor in our professional network is vetted for qualifications, experience and ethical practice.",
+                    ar: "تقدم أوايكند استشارات عافية منظمة ومواءمة مهنية ودعماً لنمط الحياة. وعلى خلاف العلاج النفسي أو الرعاية السريرية، نركّز على التطور الشخصي وعادات العافية والتوجيه المستقبلي. ويخضع كل مستشار في شبكتنا المهنية للمراجعة من حيث المؤهلات والخبرة والممارسة الأخلاقية.",
                   },
                 },
                 {
                   q: {
-                    en: "Who are Awakened's retreats and coaching for?",
-                    ar: "لمن تُوجَّه رحلات العافية والرفاهية وجلسات أوايكند الاستشارية؟",
+                    en: "Who are Awakened's programmes and coaching for?",
+                    ar: "لمن تُوجَّه برامج أوايكند وجلساتها الاستشارية؟",
                   },
                   a: {
-                    en: "Awakened works with individuals, couples, and senior professionals who are ready for a more intentional approach to their health, clarity, and quality of life. Our clients come from across the Gulf and internationally — many are high-achieving people who have found that conventional approaches no longer meet the depth of change they are seeking.",
-                    ar: "تعمل أوايكند مع الأفراد والأزواج وكبار المهنيين الذين هم على استعداد لاتباع نهج أكثر تعمّدًا في صحتهم ووضوحهم الذهني وجودة حياتهم. يأتي عملاؤنا من منطقة الخليج ومن حول العالم — كثيرون منهم أشخاص متميزون وجدوا أن الأساليب التقليدية لم تعد تلبّي عمق التغيير الذي يسعون إليه",
+                    en: "We support organisations investing in employee and leadership wellbeing, as well as individuals seeking confidential coaching and curated retreat experiences in Qatar and internationally.",
+                    ar: "ندعم المؤسسات التي تستثمر في رفاهية الموظفين والقيادات، إلى جانب الأفراد الباحثين عن التوجيه السري وتجارب الرحلات المختارة في قطر وحول العالم.",
                   },
                 },
                 {
@@ -1238,18 +993,18 @@ export function HomePage() {
                     ar: "هل يُغني تدريب أوايكند عن العلاج النفسي أو الرعاية الطبية؟",
                   },
                   a: {
-                    en: "Awakened coaching and wellbeing services are designed to support personal development, wellbeing, and lifestyle goals. They are not a substitute for medical, psychiatric, or emergency care. If you are managing a clinical condition, we encourage you to work alongside your existing healthcare providers — our advisors are experienced in collaborating with medical teams where appropriate.",
-                    ar: "صُمِّمت خدمات التدريب والعافية في أوايكند لدعم التطوير الشخصي وأهداف العافية وأسلوب الحياة، وهي ليست بديلاً عن الرعاية الطبية أو النفسية أو الطارئة. إذا كنت تتعامل مع حالة سريرية، فنحن نشجعك على العمل إلى جانب مقدمي الرعاية الصحية الحاليين — إذ يمتلك مستشارونا خبرة في التعاون مع الفرق الطبية عند الاقتضاء",
+                    en: "No. Awakened coaching and wellbeing services support personal development, wellbeing and lifestyle goals. They are not a substitute for medical, psychological, psychiatric or emergency care. If you are managing a clinical condition, please continue working with your qualified healthcare provider.",
+                    ar: "لا. صُمِّمت خدمات التوجيه والعافية في أوايكند لدعم التطوير الشخصي والرفاهية وأهداف نمط الحياة، وليست بديلاً عن الرعاية الطبية أو النفسية أو الطارئة. إذا كنت تتعامل مع حالة سريرية، يرجى مواصلة المتابعة مع مقدم الرعاية الصحية المؤهل.",
                   },
                 },
                 {
                   q: {
-                    en: "How does the private advisory process work, from first contact to ongoing coaching?",
-                    ar: "كيف تسير عملية الاستشارة الخاصة، من أول تواصل وحتى التدريب المستمر؟",
+                    en: "How does the private advisory process work?",
+                    ar: "كيف تسير عملية الاستشارة الخاصة؟",
                   },
                   a: {
-                    en: "It begins with a dedicated Coaching Needs & Matching Session — a focused one-on-one paid consultation to clarify your goals, evaluate coaching requirements, and match you with the ideal advisor. From there, your advisor designs a personalised programme tailored to your pace and aspirations. Sessions are conducted with complete discretion, and your programme evolves as you do — with ongoing support between sessions as needed.",
-                    ar: "تبدأ العملية بجلسة تحديد الاحتياجات التدريبية والمواءمة — استشارة فردية مدفوعة ومركزة لتوضيح أهدافكم وفهم متطلباتكم بدقة ومواءمتكم مع المستشار الأنسب. بعد ذلك، يصمم مستشارك برنامجاً شخصياً مخصصاً لأهدافكم وإيقاعكم وتفضيلاتكم. تُجرى الجلسات بسرية تامة، ويتطور برنامجك بتطورك — مع دعم مستمر بين الجلسات عند الحاجة.",
+                    en: "It starts with a free 15-minute discovery call (informational only). Next, you complete our intake and book a paid 90-minute Coaching Needs Assessment & Matching Session (QAR 1,747), where we evaluate your stated priorities and provide a Top-3 advisor shortlist. From there, you choose single sessions or an optional package at your own pace.",
+                    ar: "تبدأ العملية بمكالمة استكشافية مجانية مدتها 15 دقيقة (تعريفية فقط). بعد ذلك تكمل الاستمارة وتحجز جلسة مدفوعة لتقييم احتياجات التوجيه والمواءمة لمدة 90 دقيقة (1,747 ر.ق)، لنقدم لك قائمة مختصرة بأفضل 3 مستشارين وفق أولوياتك المعلنة. ومن ثم تختار الجلسات الفردية أو باقة اختيارية بإيقاعك الخاص.",
                   },
                 },
               ].map((item, i, arr) => (
@@ -1312,10 +1067,7 @@ export function HomePage() {
                   margin: 0,
                 }}
               >
-                {t(
-                  "ℹ️ Medical Disclaimer: Awakened provides lifestyle advisory, holistic coaching, and transformational wellbeing programmes. We do not provide medical diagnosis, clinical treatment, or psychological therapy. In emergencies, please call 999.",
-                  "ℹ️ إخلاء مسؤولية طبي: تقدم أوايكند برامج التوجيه المتكامل والاستشارات ونمط الحياة والعافية. خدماتنا ليست بديلاً عن الرعاية الطبية أو التشخيص السريري أو العلاج النفسي. في حالات الطوارئ يرجى الاتصال بالرقم 999.",
-                )}
+                {t(MEDICAL_DISCLAIMER.en, MEDICAL_DISCLAIMER.ar)}
               </p>
             </div>
           </div>
@@ -1673,269 +1425,6 @@ export function HomePage() {
             </Reveal>
           </div>
         </section>
-        {/* OUR TEAM: Hidden for now. Remove {false &&} to show. */}
-        {false && (
-        <section
-          style={{
-            background: "var(--brand-cream-mid)",
-            padding: "112px 32px",
-            borderTop: "1px solid var(--brand-cream-warm)",
-          }}
-        >
-          <div
-            style={{
-              maxWidth: 1152,
-              margin: "0 auto",
-            }}
-          >
-            <Reveal>
-              <div
-                style={{
-                  textAlign: "center",
-                  maxWidth: 640,
-                  margin: "0 auto 64px",
-                  direction: isAr ? "rtl" : "ltr",
-                }}
-              >
-                <p
-                  style={{
-                    fontFamily: fontBody,
-                    fontSize: "0.62rem",
-                    letterSpacing: isAr ? 0 : "0.32em",
-                    textTransform: isAr ? "none" : "uppercase",
-                    color: "var(--brand-gold-dark)",
-                    marginBottom: 20,
-                  }}
-                >
-                  {t(team.eyebrow.en, team.eyebrow.ar)}
-                </p>
-                <h2
-                  style={{
-                    fontFamily: fontHead,
-                    fontSize: "clamp(2.2rem,4vw,3.4rem)",
-                    color: "var(--brand-forest)",
-                    fontWeight: 400,
-                    lineHeight: 1.1,
-                    marginBottom: 20,
-                    fontStyle: isAr ? "normal" : "italic",
-                  }}
-                >
-                  {isAr ? (
-                    <span
-                      style={{
-                        whiteSpace: "pre-line",
-                      }}
-                    >
-                      {team.headingLine1.ar}
-                    </span>
-                  ) : (
-                    <>
-                      {team.headingLine1.en}{" "}
-                      <span
-                        style={{
-                          whiteSpace: "pre-line",
-                          color: "var(--brand-sage-mid)",
-                        }}
-                      >
-                        {team.headingLine2.en}
-                      </span>
-                    </>
-                  )}
-                </h2>
-                <p
-                  style={{
-                    fontFamily: fontBody,
-                    fontSize: "0.95rem",
-                    color: "var(--brand-forest-mid)",
-                    lineHeight: 1.85,
-                  }}
-                >
-                  {t(team.body.en, team.body.ar)}
-                </p>
-                <div
-                  style={{
-                    height: 1,
-                    background: "var(--brand-sage-light)",
-                    opacity: 0.4,
-                    marginTop: 40,
-                  }}
-                />
-              </div>
-            </Reveal>
-            <div
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-              style={{
-                direction: isAr ? "rtl" : "ltr",
-              }}
-            >
-              {team.advisors.map((advisor, i) => (
-                <Reveal key={advisor.id} delay={i * 0.04}>
-                  <div
-                    className="flex flex-col h-full p-7"
-                    style={{
-                      background: "var(--brand-cream)",
-                      border: "1px solid var(--brand-border-subtle)",
-                    }}
-                  >
-                    <div
-                      className="w-8 h-px mb-5"
-                      style={{
-                        background: "var(--brand-gold)",
-                      }}
-                    />
-                    <h3
-                      style={{
-                        fontFamily: fontHead,
-                        fontSize: "1.15rem",
-                        color: "var(--brand-forest)",
-                        fontWeight: 600,
-                        lineHeight: 1.2,
-                        marginBottom: "0.3rem",
-                      }}
-                    >
-                      {t(advisor.nameEn, advisor.nameAr)}
-                    </h3>
-                    <p
-                      className="mb-4"
-                      style={{
-                        fontFamily: fontBody,
-                        fontSize: "0.72rem",
-                        color: "var(--brand-sage)",
-                        letterSpacing: isAr ? 0 : "0.1em",
-                        textTransform: isAr ? "none" : "uppercase",
-                      }}
-                    >
-                      {t(advisor.specEn, advisor.specAr)}
-                    </p>
-                    <div className="flex flex-col gap-2 mt-auto">
-                      <Link
-                        to="/book#top"
-                        className="w-full py-3 text-center text-xs tracking-[0.18em] uppercase transition-all duration-300"
-                        style={{
-                          fontFamily: fontBody,
-                          background: "transparent",
-                          color: "var(--brand-gold)",
-                          textDecoration: "none",
-                          display: "block",
-                          border: "1px solid var(--brand-gold)",
-                        }}
-                        onMouseEnter={(e) => {
-                          e.currentTarget.style.background = "rgba(201,168,76,0.08)";
-                        }}
-                        onMouseLeave={(e) => {
-                          e.currentTarget.style.background = "transparent";
-                        }}
-                      >
-                        {t("Book a Session", "احجز جلسة")}
-                      </Link>
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-            <Reveal delay={0.35}>
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "center",
-                  marginTop: 48,
-                }}
-              >
-                <Link
-                  to="/experts"
-                  className="inline-flex items-center justify-center px-10 py-4 text-xs tracking-[0.2em] uppercase transition-all duration-300"
-                  style={{
-                    fontFamily: fontBody,
-                    background: "var(--brand-forest-mid)",
-                    color: "var(--brand-cream)",
-                    textDecoration: "none",
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.background = "var(--brand-forest)";
-                    e.currentTarget.style.boxShadow = "0 8px 30px rgba(74,122,80,0.3)";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.background = "var(--brand-forest-mid)";
-                    e.currentTarget.style.boxShadow = "none";
-                  }}
-                >
-                  {t(team.cta.en, team.cta.ar)}
-                </Link>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-        )}
-        {/* PARTNERS: Hidden until real partner logos/names confirmed. Remove {false &&} to show. */}
-        {false && (
-        <section
-          style={{
-            background: "var(--brand-cream-warm)",
-            padding: "80px 32px",
-            borderTop: "1px solid var(--brand-cream-mid)",
-          }}
-        >
-          <div
-            style={{
-              maxWidth: 1152,
-              margin: "0 auto",
-            }}
-          >
-            <Reveal>
-              <p
-                style={{
-                  fontFamily: fontBody,
-                  fontSize: "0.62rem",
-                  letterSpacing: isAr ? 0 : "0.32em",
-                  textTransform: isAr ? "none" : "uppercase",
-                  color: "var(--brand-gold-dark)",
-                  textAlign: "center",
-                  marginBottom: 40,
-                }}
-              >
-                {t("Our Partners", "شركاؤنا")}
-              </p>
-            </Reveal>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {Array.from({
-                length: 8,
-              }).map((_, i) => (
-                <Reveal key={i} delay={i * 0.06}>
-                  <div
-                    className="flex items-center justify-center aspect-[3/2] transition-all duration-300"
-                    style={{
-                      background: "var(--brand-cream)",
-                      border: "1px solid var(--brand-border-subtle)",
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.borderColor = "var(--brand-sage-light)";
-                      e.currentTarget.style.boxShadow = "0 4px 20px rgba(107,153,112,0.12)";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.borderColor = "var(--brand-border-subtle)";
-                      e.currentTarget.style.boxShadow = "none";
-                    }}
-                  >
-                    <p
-                      style={{
-                        fontFamily: "var(--font-sans)",
-                        fontSize: "0.72rem",
-                        letterSpacing: "0.15em",
-                        textTransform: "uppercase",
-                        color: "var(--brand-sage-mid)",
-                        textAlign: "center",
-                        padding: "0 12px",
-                      }}
-                    >
-                      Partner Logo
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-        )}
         <section
           style={{
             background: "var(--brand-forest)",
@@ -1945,7 +1434,7 @@ export function HomePage() {
         >
           <div
             style={{
-              maxWidth: 700,
+              maxWidth: 780,
               margin: "0 auto",
               textAlign: "center",
             }}
@@ -1971,50 +1460,87 @@ export function HomePage() {
                   fontSize: isAr ? "1.05rem" : "1rem",
                   color: "var(--brand-sage-pale)",
                   lineHeight: isAr ? 2 : 1.75,
-                  maxWidth: 520,
-                  margin: "0 auto 16px",
+                  maxWidth: 560,
+                  margin: "0 auto 36px",
                 }}
               >
                 {t(
-                  "Whether for yourself, your team, or your organization, tell us a little about what you're looking for and we'll be in touch — privately and discreetly.",
-                  "سواء كان ذلك لنفسك أو لفريقك أو لمؤسستك، أخبرنا قليلاً عما تبحث عنه وسنتواصل معك — بخصوصية تامة وتقدير",
+                  "Whether for your organisation, individual coaching, or a curated retreat, tell us what you are looking for and our team will respond with discretion.",
+                  "سواء لمؤسستك أو للتوجيه الفردي أو لرحلة عافية مختارة، أخبرنا عما تبحث عنه وسيتواصل معك فريقنا بتقدير وسرية.",
                 )}
               </p>
-              <p
+              <div
                 style={{
-                  fontFamily: fontBody,
-                  fontSize: isAr ? "0.88rem" : "0.82rem",
-                  color: "var(--brand-sage-pale)",
-                  fontStyle: isAr ? "normal" : "italic",
-                  marginBottom: 36,
+                  display: "flex",
+                  gap: 14,
+                  justifyContent: "center",
+                  flexWrap: "wrap",
                 }}
               >
-                {t(
-                  "We work with a small number of clients at a time. Availability is limited.",
-                  "نعمل مع عدد محدود من العملاء في كل مرة. الأماكن المتاحة محدودة.",
-                )}
-              </p>
-              <Link
-                to="/contact?interest=discovery"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  background: "var(--brand-gold)",
-                  padding: "16px 44px",
-                  fontFamily: fontBody,
-                  fontSize: isAr ? "0.95rem" : "0.72rem",
-                  letterSpacing: isAr ? 0 : "0.2em",
-                  textTransform: isAr ? "none" : "uppercase",
-                  color: "var(--brand-forest)",
-                  textDecoration: "none",
-                  fontWeight: isAr ? 600 : 400,
-                  transition: "opacity 0.3s",
-                }}
-                onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.88")}
-                onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
-              >
-                {t("Book a Free Discovery Call", "احجز مكالمة اكتشاف مجانية")}
-              </Link>
+                <Link
+                  to="/contact?category=corporate"
+                  data-ga-event="bottom_corporate_enquiry"
+                  data-ga-category="home_bottom"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    background: "var(--brand-gold)",
+                    padding: "14px 28px",
+                    fontFamily: fontBody,
+                    fontSize: isAr ? "0.9rem" : "0.7rem",
+                    letterSpacing: isAr ? 0 : "0.16em",
+                    textTransform: isAr ? "none" : "uppercase",
+                    color: "var(--brand-forest)",
+                    textDecoration: "none",
+                    fontWeight: 600,
+                    transition: "opacity 0.3s",
+                  }}
+                >
+                  {t("Corporate Enquiry", "استفسار مؤسسي")}
+                </Link>
+                <Link
+                  to="/contact?category=coaching"
+                  data-ga-event="bottom_private_consultation"
+                  data-ga-category="home_bottom"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    border: "1px solid var(--brand-gold)",
+                    padding: "14px 28px",
+                    fontFamily: fontBody,
+                    fontSize: isAr ? "0.9rem" : "0.7rem",
+                    letterSpacing: isAr ? 0 : "0.16em",
+                    textTransform: isAr ? "none" : "uppercase",
+                    color: "var(--brand-gold)",
+                    textDecoration: "none",
+                    fontWeight: 600,
+                    transition: "opacity 0.3s",
+                  }}
+                >
+                  {t("Private Consultation", "استشارة خاصة")}
+                </Link>
+                <Link
+                  to="/contact?category=retreat"
+                  data-ga-event="bottom_retreat_enquiry"
+                  data-ga-category="home_bottom"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    border: "1px solid var(--brand-sage-mid)",
+                    padding: "14px 28px",
+                    fontFamily: fontBody,
+                    fontSize: isAr ? "0.9rem" : "0.7rem",
+                    letterSpacing: isAr ? 0 : "0.16em",
+                    textTransform: isAr ? "none" : "uppercase",
+                    color: "var(--brand-sage-pale)",
+                    textDecoration: "none",
+                    fontWeight: 500,
+                    transition: "opacity 0.3s",
+                  }}
+                >
+                  {t("Retreat Enquiry", "استفسار رحلات")}
+                </Link>
+              </div>
             </Reveal>
           </div>
         </section>

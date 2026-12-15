@@ -5,6 +5,7 @@ import { Seo } from "../components/Seo";
 import { useLanguage } from "../i18n/LanguageContext";
 import { LeafSilhouette } from "../components/LeafSilhouette";
 import { PhoneInputWithCountry } from "../components/PhoneInputWithCountry";
+import { submitLead, trackButtonEvent } from "../lib/analytics";
 
 function Reveal({ children, delay = 0, className }) {
   const ref = useRef(null);
@@ -180,24 +181,24 @@ function Field({
 const partners = [
   {
     number: "01",
-    en: "Luxury Hospitality & Venue Partners",
-    ar: "شركاء الضيافة الفاخرة والأماكن",
+    en: "Hospitality & Venue Partners",
+    ar: "شركاء الضيافة والأماكن",
     descEn:
-      "Our retreat and event experiences are hosted exclusively at properties that share our commitment to privacy, excellence, and intentional design. Each venue is personally vetted by the Awakened team.",
+      "Our curated retreat and event experiences are hosted at selected properties that share our commitment to privacy, quality, and intentional design. Each venue is reviewed by the Awakened team.",
     descAr:
-      "تُقام رحلات العافية والرفاهية وفعالياتنا حصريًا في أماكن تشاركنا التزامنا بالخصوصية والتميز والتصميم المدروس. يتم التحقق من كل مكان شخصيًا من قِبَل فريق أوايكند",
+      "تُقام رحلات العافية وفعالياتنا المختارة في أماكن منتقاة تشاركنا التزامنا بالخصوصية والجودة والتصميم المدروس. تتم مراجعة كل مكان من قِبَل فريق أوايكند",
     qualities: [
       {
-        en: "Five-star resorts in Qatar and internationally",
-        ar: "منتجعات خمس نجوم داخل قطر وخارجها",
+        en: "Curated resorts and retreat venues in Qatar and internationally",
+        ar: "منتجعات وأماكن رحلات مختارة داخل قطر وخارجها",
       },
       {
-        en: "Full privacy and end-to-end event management",
-        ar: "خصوصية تامة وإدارة شاملة للفعاليات",
+        en: "Discretion and end-to-end event coordination",
+        ar: "الخصوصية والتنسيق الشامل للفعاليات",
       },
       {
-        en: "Aligned with the Awakened aesthetic and ethos",
-        ar: "متوافقة مع هوية أوايكند وقيمها",
+        en: "Aligned with Awakened standards and ethos",
+        ar: "متوافقة مع معايير أوايكند وقيمها",
       },
     ],
   },
@@ -206,44 +207,44 @@ const partners = [
     en: "Specialist Practitioners",
     ar: "الممارسون المتخصصون",
     descEn:
-      "For clients requiring specialist input — whether in functional medicine, physiotherapy, psychology, or sleep science — we work with a trusted network of practitioners who share our evidence-informed, whole-person approach.",
+      "For clients seeking specialist coaching or lifestyle support — whether in nutrition, movement, mindfulness, or sleep routines — we coordinate with a trusted professional network of practitioners reviewed for qualifications, experience, and ethical practice.",
     descAr:
-      "للعملاء الذين يحتاجون إلى دعم متخصص — سواء في الطب الوظيفي أو العلاج الطبيعي أو علم النفس أو علم النوم — نعمل مع شبكة موثوقة من الممارسين الذين يشاركوننا نهجنا الشامل المستند إلى الأدلة",
+      "للعملاء الباحثين عن تدريب متخصص أو دعم نمط الحياة — سواء في التغذية أو الحركة أو اليقظة الذهنية أو روتين النوم — ننسّق مع شبكة مهنية موثوقة من الممارسين المراجَعين من حيث المؤهلات والخبرة والممارسة الأخلاقية",
     qualities: [
       {
-        en: "Functional medicine and integrative health",
-        ar: "الطب الوظيفي والصحة التكاملية",
+        en: "Wellbeing advisory and lifestyle coaching",
+        ar: "استشارات العافية وتدريب نمط الحياة",
       },
       {
-        en: "Sleep science and recovery specialists",
-        ar: "متخصصو علم النوم والتعافي",
+        en: "Sleep routines and sustainable performance coaching",
+        ar: "تدريب روتين النوم والأداء المستدام",
       },
       {
-        en: "Psychology and emotional wellbeing support",
-        ar: "دعم علم النفس والصحة العاطفية",
+        en: "Personal development and emotional wellbeing guidance",
+        ar: "التطوير الشخصي وإرشاد العافية العاطفية",
       },
     ],
   },
   {
     number: "03",
-    en: "Nutrition & Meal Partners",
-    ar: "شركاء التغذية والوجبات",
+    en: "Meal-Prep & Catering Partners",
+    ar: "شركاء إعداد الوجبات والتموين",
     descEn:
-      "We collaborate with carefully selected nutrition providers and ready-made meal services that meet the Awakened standard — whole ingredients, mindful preparation, and alignment with each client’s personalised wellness plan.",
+      "We coordinate with partner meal-prep and catering companies to provide healthy food and meal subscription options aligned with client goals — fresh ingredients, thoughtful preparation, and dependable delivery.",
     descAr:
-      "نتعاون مع مزودي تغذية ومطابخ وجبات جاهزة مختارين بعناية وفق معايير أوايكند — مكونات طبيعية، وإعداد واعٍ، وتوافق مع خطة العافية الشخصية لكل عميل",
+      "ننسّق مع شركات شريكة متخصصة في إعداد الوجبات والتموين لتوفير خيارات غذائية صحية واشتراكات وجبات تتماشى مع أهداف العملاء — مكونات طازجة، وإعداد مدروس، وتوصيل موثوق",
     qualities: [
       {
-        en: "Whole-food, nutrient-dense menus",
-        ar: "قوائم طعام غنية بالمغذيات من مكونات طبيعية",
+        en: "Healthy food and tailored meal subscription options",
+        ar: "خيارات طعام صحي واشتراكات وجبات مخصصة",
       },
       {
-        en: "Customised to individual dietary needs",
-        ar: "مخصصة وفق الاحتياجات الغذائية الفردية",
+        en: "Aligned with individual and retreat dietary preferences",
+        ar: "متوافقة مع التفضيلات الغذائية للأفراد والرحلات",
       },
       {
-        en: "Delivered with discretion and care",
-        ar: "تُسلَّم بتحفظ واهتمام",
+        en: "Coordinated discreetly through trusted local providers",
+        ar: "تُنسّق بخصوصية عبر مزودين محليين موثوقين",
       },
     ],
   },
@@ -252,21 +253,21 @@ const partners = [
     en: "Corporate & Organisational Partners",
     ar: "الشركاء المؤسسيون والتنظيميون",
     descEn:
-      "We partner with forward-thinking organisations in Qatar and globally to deliver bespoke corporate wellbeing programmes, leadership retreats, and long-term wellness strategies for their teams.",
+      "We partner with organisations in Qatar and globally to deliver tailored corporate wellbeing programmes, leadership retreats, and structured wellbeing strategies for their teams.",
     descAr:
-      "نتشارك مع مؤسسات رائدة في قطر وعالمياً لتقديم برامج عافية مؤسسية مخصصة، ورحلات عافية ورفاهية قيادية، واستراتيجيات عافية طويلة الأمد لفرقهم",
+      "نتشارك مع مؤسسات في قطر وعالمياً لتقديم برامج عافية مؤسسية مخصصة، ورحلات عافية قيادية، واستراتيجيات عافية منظمة لفرقهم",
     qualities: [
       {
-        en: "Tailored wellbeing programmes for leadership teams",
-        ar: "برامج عافية مخصصة لفرق القيادة",
+        en: "Tailored wellbeing programmes for organisations and leadership teams",
+        ar: "برامج عافية مخصصة للمؤسسات وفرق القيادة",
       },
       {
-        en: "Confidential and professionally managed",
-        ar: "سرية وتُدار باحترافية",
+        en: "Confidential coordination with aggregated reporting only",
+        ar: "تنسيق سري مع تقارير إجمالية فقط",
       },
       {
-        en: "Measurable outcomes and ongoing support",
-        ar: "نتائج قابلة للقياس ودعم مستمر",
+        en: "Structured delivery and periodic programme feedback",
+        ar: "تقديم منظم وتقارير دورية لمتابعة البرنامج",
       },
     ],
   },
@@ -274,12 +275,12 @@ const partners = [
 
 const partnerTypes = [
   {
-    en: "Nutrition & Meal Services",
-    ar: "خدمات التغذية والوجبات",
+    en: "Meal-Prep & Catering Partners",
+    ar: "شركاء إعداد الوجبات والتموين",
   },
   {
-    en: "Luxury Hospitality & Venues",
-    ar: "الضيافة الفاخرة والأماكن",
+    en: "Hospitality & Venues",
+    ar: "الضيافة والأماكن",
   },
   {
     en: "Specialist Practitioner",
@@ -393,50 +394,30 @@ export function PartnersPage() {
     }
     setSubmitting(true);
     try {
-      const adminApiBase =
-        import.meta.env.VITE_ADMIN_API_URL ||
-        "https://awakened-admin.vercel.app";
-      const messageContent = [
-        form.message,
-        form.organisation ? `Organisation: ${form.organisation}` : null,
-        form.type ? `Category: ${form.type}` : null,
-      ]
-        .filter(Boolean)
-        .join("\n\n");
-
-      const res = await fetch(`${adminApiBase}/api/inquiries`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          full_name: form.name,
-          email: form.email,
-          phone: form.phone || undefined,
-          inquiry_type: "partnership",
-          subject: `Partnership Inquiry: ${form.organisation || form.type || "General"}`,
-          message: messageContent || undefined,
-          source_page: "/partners",
-          referrer: document.referrer || undefined,
-        }),
+      trackButtonEvent("partner_enquiry_submit", {
+        category: "Corporate",
+        partner_type: form.type || "general",
       });
-      if (!res.ok) {
-        const body = await res.json().catch(() => ({}));
-        throw new Error(body?.error || `Server error ${res.status}`);
-      }
+      await submitLead({
+        category: "corporate",
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        organisation: form.organisation,
+        interest: `Partnership: ${form.type || "General"}`,
+        subject: `Partnership Inquiry: ${form.organisation || form.type || "General"}`,
+        message: [
+          form.message,
+          form.organisation ? `Organisation: ${form.organisation}` : null,
+          form.type ? `Category: ${form.type}` : null,
+        ]
+          .filter(Boolean)
+          .join("\n\n"),
+        sourcePage: "/partners",
+      });
     } catch (err) {
       console.error("[Awakened] Partner inquiry submission error:", err);
     }
-    // Auto-reply confirmation email to client
-    fetch("/api/enquiry/reply", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: form.name,
-        email: form.email,
-        phone: form.phone || undefined,
-        interest: `Partnership: ${form.type || "General"}`,
-        message: form.message || undefined,
-      }),
-    }).catch(() => {});
     setSubmitting(false);
     setSubmitted(true);
   };
@@ -534,8 +515,8 @@ export function PartnersPage() {
             }}
           >
             <BiBlock
-              en="Every partner in the Awakened network is selected with the same rigour we apply to our clients' wellbeing — aligned in values, exceptional in quality, and committed to absolute discretion."
-              ar="كل شريك في شبكة أوايكند مختار بنفس الدقة التي نطبقها على عافية عملائنا — متوافق في القيم، متميز في الجودة، وملتزم بالسرية التامة."
+              en="Every partner in the Awakened network is selected with the same rigour we apply to our clients' wellbeing — aligned in values, dependable in quality, and committed to strict discretion."
+              ar="كل شريك في شبكة أوايكند مختار بنفس الدقة التي نطبقها على عافية عملائنا — متوافق في القيم، وموثوق في الجودة، وملتزم بالسرية والخصوصية."
               size="1.05rem"
               enColor="#2E4A32"
               arColor="#4A6B4E"
@@ -957,8 +938,8 @@ export function PartnersPage() {
                     }}
                   >
                     <BiBlock
-                      en="All partnership enquiries are reviewed personally and treated with complete confidentiality"
-                      ar="تُراجَع جميع استفسارات الشراكة بشكل شخصي وتُعامَل بسرية تامة"
+                      en="All partnership enquiries are reviewed carefully and handled with strict discretion."
+                      ar="تُراجَع جميع استفسارات الشراكة بعناية وتُعامَل بخصوصية تامة."
                       size="0.8rem"
                       enColor="#2E4A32"
                       arColor="#4A6B4E"

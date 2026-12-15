@@ -1,17 +1,19 @@
+import { AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { book } from "../content/pages";
 import { useLanguage } from "../i18n/LanguageContext";
 import { Seo } from "../components/Seo";
 import { CheckoutModal } from "../components/CheckoutModal";
+import { RetreatEnquiryModal } from "../components/RetreatEnquiryModal";
 import { startOneTimeCommerceCheckout } from "../lib/commerce";
+import { trackButtonEvent } from "../lib/analytics";
 
-const SINGLE_SESSION_PRICE = 174700;
+const PRIMARY_SESSION_SKU = "019dce10-primary-session-1747qar";
 
-const SINGLE_SESSION_USD = 480;
-
-function toUSD(qar) {
-  return `$${Math.round(qar / 100 / 3.64).toLocaleString("en-US")}`;
+function toUSDIndicative(qarHalalas, isAr = false) {
+  const usd = Math.round(qarHalalas / 100 / 3.64).toLocaleString("en-US");
+  return isAr ? `~$${usd} دولار (تقديري)` : `~$${usd} USD (indicative)`;
 }
 
 const packages = [
@@ -23,22 +25,13 @@ const packages = [
     sessionsAr: "٣ جلسات",
     price: 494700,
     descEn:
-      "Includes one coaching needs assessment & advisor matching session, followed by two personalised coaching sessions. The ideal starting point for those beginning their wellbeing journey with Awakened.",
+      "Includes one 90-minute Coaching Needs Assessment & Advisor Matching session, followed by two personalised coaching sessions.",
     descAr:
-      "يتضمن جلسة تحديد الاحتياجات التدريبية والمواءمة مع المستشار، تليها جلستا تدريب مخصصتان. نقطة البداية المثالية لمن يشرع في رحلة العافية مع أوايكند",
+      "يتضمن جلسة تقييم احتياجات التوجيه والمواءمة (90 دقيقة)، تليها جلستا توجيه مخصصتان.",
     features: [
-      {
-        en: "1 coaching needs assessment & advisor matching session (included)",
-        ar: "جلسة تحديد الاحتياجات التدريبية والمواءمة مع المستشار (مشمولة)",
-      },
-      {
-        en: "2 personalised coaching sessions",
-        ar: "جلستا تدريب مخصصتان",
-      },
-      {
-        en: "Personalised wellness recommendations",
-        ar: "توصيات عافية مصممة خصيصاً لك",
-      },
+      { en: "1 × 90-min Coaching Needs Assessment & Matching (included)", ar: "جلسة تقييم الاحتياجات والمواءمة (90 دقيقة · مشمولة)" },
+      { en: "2 personalised coaching sessions", ar: "جلستا توجيه مخصصتان" },
+      { en: "Personalised coded email address & Top-3 shortlist", ar: "بريد إلكتروني شخصي مرمّز وقائمة بأفضل 3 مستشارين" },
     ],
     highlight: false,
   },
@@ -50,56 +43,31 @@ const packages = [
     sessionsAr: "٦ جلسات",
     price: 969700,
     descEn:
-      "Our primary advisory programme. Includes one coaching needs assessment & advisor matching session, plus five personalised coaching sessions and a transformation roadmap.",
-    descAr: "برنامجنا الاستشاري الأساسي. يتضمن جلسة تحديد الاحتياجات التدريبية والمواءمة مع المستشار، بالإضافة إلى خمس جلسات تدريب مخصصة وخارطة طريق تحول",
+      "Includes one 90-minute Coaching Needs Assessment & Matching session, plus five personalised coaching sessions at a lower per-session rate.",
+    descAr:
+      "يتضمن جلسة تقييم الاحتياجات والمواءمة (90 دقيقة)، بالإضافة إلى خمس جلسات توجيه مخصصة بتكلفة أقل للجلسة.",
     features: [
-      {
-        en: "1 coaching needs assessment & advisor matching session (included)",
-        ar: "جلسة تحديد الاحتياجات التدريبية والمواءمة مع المستشار (مشمولة)",
-      },
-      {
-        en: "5 personalised coaching sessions",
-        ar: "٥ جلسات تدريب مخصصة",
-      },
-      {
-        en: "Personalised transformation roadmap",
-        ar: "خارطة طريق تحول مصممة لك",
-      },
+      { en: "1 × 90-min Coaching Needs Assessment & Matching (included)", ar: "جلسة تقييم الاحتياجات والمواءمة (90 دقيقة · مشمولة)" },
+      { en: "5 personalised coaching sessions", ar: "٥ جلسات توجيه مخصصة" },
+      { en: "Structured personal wellbeing roadmap", ar: "خارطة طريق شخصية منظمة للعافية" },
     ],
     highlight: true,
   },
   {
     skuId: "019dce10-d42f-737d-bd6d-dce6efe7d464",
     tier: "Immersive",
-    tierAr: "الغامرة",
+    tierAr: "المكثفة",
     sessions: "12 Sessions",
     sessionsAr: "١٢ جلسة",
     price: 1879700,
     descEn:
-      "Our most comprehensive advisory offering. Includes one coaching needs assessment & advisor matching session, plus eleven personalised coaching sessions over three months, a full-spectrum lifestyle roadmap, priority access, and ongoing accountability support.",
+      "Includes one 90-minute Coaching Needs Assessment & Matching session, plus eleven coaching sessions over four months.",
     descAr:
-      "عرضنا الأكثر شمولاً. يتضمن جلسة تحديد الاحتياجات التدريبية والمواءمة مع المستشار، بالإضافة إلى إحدى عشرة جلسة تدريب مخصصة على مدى ثلاثة أشهر، وخارطة طريق شاملة للعافية، وأولوية الوصول، ودعم مستمر للمتابعة",
+      "يتضمن جلسة تقييم الاحتياجات والمواءمة (90 دقيقة)، بالإضافة إلى إحدى عشرة جلسة توجيه خلال أربعة أشهر.",
     features: [
-      {
-        en: "1 coaching needs assessment & advisor matching session (included)",
-        ar: "جلسة تحديد الاحتياجات التدريبية والمواءمة مع المستشار (مشمولة)",
-      },
-      {
-        en: "11 personalised coaching sessions over 3 months",
-        ar: "١١ جلسة تدريب مخصصة على مدى ٣ أشهر",
-      },
-      {
-        en: "Full-spectrum transformation roadmap",
-        ar: "خارطة طريق تحول شاملة",
-      },
-      {
-        en: "Priority access & scheduling",
-        ar: "أولوية الوصول والجدولة",
-      },
-      {
-        en: "Ongoing accountability support",
-        ar: "دعم مستمر للمتابعة والمساءلة",
-      },
+      { en: "1 × 90-min Coaching Needs Assessment & Matching (included)", ar: "جلسة تقييم الاحتياجات والمواءمة (90 دقيقة · مشمولة)" },
+      { en: "11 personalised coaching sessions", ar: "١١ جلسة توجيه مخصصة" },
+      { en: "Priority scheduling & ongoing check-in support", ar: "أولوية الجدولة ومتابعة مستمرة" },
     ],
     highlight: false,
   },
@@ -107,122 +75,66 @@ const packages = [
 
 const retreats = [
   {
-    skuId: "019dce10-f342-70af-8712-c61979038e28",
     number: "01",
-    en: "Private Wellness Retreat",
-    ar: "رحلة العافية والرفاهية الخاصة",
-    tagEn: "Fully Bespoke",
-    tagAr: "مخصص بالكامل",
+    en: "Private Curated Retreat",
+    ar: "رحلة عافية خاصة ومختارة",
+    tagEn: "Enquire Only",
+    tagAr: "بالاستفسار",
     price: 755e3,
-    depositNote: "Reservation deposit — full programme priced upon consultation",
-    depositNoteAr: "وديعة الحجز — يُحدد سعر البرنامج الكامل عند الاستشارة",
-    descEn:
-      "A completely private retreat designed entirely around you. Held at luxury resorts in Qatar and internationally. Your itinerary, your pace, your transformation.",
-    descAr:
-      "رحلة عافية ورفاهية خاصة تماماً، مصممة بالكامل حول احتياجاتك الشخصية والقيادية. تُقام في منتجعات راقية داخل قطر وخارجها. برنامجك، إيقاعك، تحولك الحقيقي",
+    priceNoteEn: "Indicative starting guide — confirmed per itinerary & partner venue",
+    priceNoteAr: "تقدير مبدئي — يُؤكَّد حسب البرنامج والموقع الشريك",
     features: [
-      {
-        en: "Fully bespoke itinerary — no two retreats are the same",
-        ar: "برنامج مخصص بالكامل — تجارب رحلات عافية متفردة",
-      },
-      {
-        en: "Luxury resort partnerships in Qatar and internationally",
-        ar: "شراكات مع منتجعات راقية في قطر وخارجها",
-      },
-      {
-        en: "Holistic therapies and personal consultancy sessions",
-        ar: "علاجات شاملة وجلسات استشارة شخصية",
-      },
-      {
-        en: "Absolute privacy and discretion throughout",
-        ar: "خصوصية مطلقة وتقدير تام طوال الرحلة",
-      },
+      { en: "Coordinated with partner venues in Qatar and internationally", ar: "بالتنسيق مع مواقع شريكة في قطر وخارجها" },
+      { en: "Personal consultancy sessions & bespoke schedule", ar: "جلسات استشارة شخصية وبرنامج مخصص" },
+      { en: "Optional healthy food & meal-prep catering coordination", ar: "تنسيق اختياري لوجبات صحية مع شركات التجهيز الشريكة" },
     ],
     dark: true,
   },
   {
-    skuId: "019dce10-fdbb-74cb-a2fb-99c738dc0d5e",
     number: "02",
-    en: "Group Wellness Retreat",
-    ar: "رحلة العافية والرفاهية الجماعية",
-    tagEn: "Limited Spaces",
-    tagAr: "أماكن محدودة",
+    en: "Small-Group Curated Retreat",
+    ar: "رحلة عافية جماعية محدودة العدد",
+    tagEn: "Max 8–12 · Enquire",
+    tagAr: "٨–١٢ بحد أقصى · استفسر",
     price: 35e4,
-    depositNote: "Per person — spot reservation",
-    depositNoteAr: "للشخص الواحد — حجز مكان",
-    descEn:
-      "Open to individuals from all walks of life, united by a shared intention for wellness. Intimate group sizes, luxury venues, carefully facilitated to honour each person’s pace.",
-    descAr:
-      "مفتوحة لكل من يحمل نية صادقة نحو العافية. مجموعات صغيرة، أماكن راقية، ميسّرة بعناية لتكريم إيقاع كل شخص",
+    priceNoteEn: "Indicative per person — confirmed once cohort dates open",
+    priceNoteAr: "تقدير للشخص — يُؤكَّد عند فتح التسجيل للدفعة",
     features: [
-      {
-        en: "Open to all — no prior wellness experience required",
-        ar: "مفتوحة للجميع — لا يُشترط خبرة سابقة",
-      },
-      {
-        en: "Intimate group sizes, never crowded",
-        ar: "مجموعات صغيرة، لا ازدحام ولا ضجيج",
-      },
-      {
-        en: "Luxury venues in Qatar and internationally",
-        ar: "أماكن راقية في قطر وخارجها",
-      },
-      {
-        en: "Facilitated to honour each person's pace",
-        ar: "ميسّرة لتكريم إيقاع كل شخص",
-      },
+      { en: "Small-group experience (8–12 max)", ar: "تجربة جماعية محدودة العدد (٨–١٢ بحد أقصى)" },
+      { en: "Facilitated workshops & personal consultancy touchpoints", ar: "ورش عمل ميسّرة ونقاط استشارة شخصية" },
+      { en: "Partner hospitality & healthy meal options", ar: "ضيافة شريكة وخيارات وجبات صحية" },
     ],
     dark: false,
   },
   {
-    skuId: "019dce11-0687-736f-91e7-73f13ccc783c",
     number: "03",
     en: "Corporate Retreat",
-    ar: "رحلة العافية والرفاهية المؤسسية",
-    tagEn: "Teams & Organisations",
-    tagAr: "الفرق والمؤسسات",
-    price: 15e5,
-    depositNote: "Planning deposit — full programme priced upon consultation",
-    depositNoteAr: "وديعة التخطيط — يُحدد سعر البرنامج الكامل عند الاستشارة",
-    descEn:
-      "A powerful extension of corporate wellness. Curated at luxury venues in Qatar and internationally, combining structured wellbeing programming with space for reflection, connection, and renewal.",
-    descAr:
-      "امتداد قوي لبرامج العافية المؤسسية. مختارة في أماكن راقية داخل قطر وخارجها، تجمع بين برامج عافية منظمة ومساحة للتأمل والتواصل والتجدد",
+    ar: "رحلة عافية مؤسسية",
+    tagEn: "Proposal-First",
+    tagAr: "بعرض عمل مخصص",
+    price: null,
+    priceNoteEn: "Scoped and priced in a tailored Corporate Proposal",
+    priceNoteAr: "يُحدَّد السعر في عرض العمل المؤسسي المخصص",
     features: [
-      {
-        en: "Curated at luxury resorts in Qatar and internationally",
-        ar: "مختارة في منتجعات راقية داخل قطر وخارجها",
-      },
-      {
-        en: "Leadership resilience and energy management",
-        ar: "مرونة القيادة وإدارة الطاقة",
-      },
-      {
-        en: "Structured wellbeing and team connection sessions",
-        ar: "جلسات عافية منظمة وتواصل الفريق",
-      },
-      {
-        en: "Full confidentiality and end-to-end planning",
-        ar: "سرية تامة وتخطيط شامل من البداية إلى النهاية",
-      },
+      { en: "Tailored for leadership or cross-functional teams", ar: "مصممة للقيادات أو فرق العمل" },
+      { en: "Partner venues in Qatar and worldwide", ar: "مواقع شريكة في قطر وحول العالم" },
+      { en: "Aggregated feedback summary — individual privacy protected", ar: "ملخص تغذية راجعة مجمّع — مع حماية الخصوصية الفردية" },
     ],
     dark: false,
   },
 ];
 
+// Uses EventsPage pricing as confirmed; Art of Rest rescheduled to March 2027.
 const events = [
   {
     skuId: "019dce11-2788-749a-ac80-a3d248c38fa7",
     en: "The Art of Rest",
     ar: "فن الراحة",
     typeEn: "Masterclass",
-    typeAr: "درس رئيسي",
-    date: "December 2026",
-    dateAr: "ديسمبر ٢٠٢٦",
-    price: 85e3,
-    descEn:
-      "A deep dive into the science and practice of restorative rest — sleep, recovery, and the art of doing nothing well.",
-    descAr: "غوص عميق في علم الراحة التصالحية وممارستها — النوم والتعافي وفن التوقف بإتقان",
+    typeAr: "ماستركلاس",
+    date: "March 2027",
+    dateAr: "مارس ٢٠٢٧",
+    price: 67500,
     location: "Doha, Qatar",
     locationAr: "الدوحة، قطر",
   },
@@ -231,141 +143,36 @@ const events = [
     en: "Stillness in Motion",
     ar: "السكون في الحركة",
     typeEn: "Weekend Retreat",
-    typeAr: "رحلة نهاية الأسبوع للعافية والرفاهية",
+    typeAr: "رحلة نهاية الأسبوع",
     date: "22–23 January 2027",
     dateAr: "٢٢–٢٣ يناير ٢٠٢٧",
-    price: 22e4,
-    descEn:
-      "Movement, breathwork, and mindful presence. A two-day experience limited to 8 participants.",
-    descAr: "حركة وتنفس واعٍ وحضور حقيقي. تجربة يومين لا تتجاوز ٨ مشاركين",
+    price: 162e3,
     location: "Qatar",
     locationAr: "قطر",
   },
   {
     skuId: "019dce11-4118-74ac-ab8d-120ae0d02f1b",
     en: "Leadership & Longevity",
-    ar: "القيادة وطول العمر",
+    ar: "القيادة والاستدامة الشخصية",
     typeEn: "Workshop",
     typeAr: "ورشة عمل",
     date: "February 2027",
     dateAr: "فبراير ٢٠٢٧",
-    price: 12e4,
-    descEn:
-      "Sustainable performance for senior leaders. A half-day workshop on energy management and long-term vitality.",
-    descAr:
-      "أداء مستدام للقادة الذين يفكرون بعيداً. ورشة نصف يوم حول إدارة الطاقة والحيوية طويلة الأمد",
+    price: 85500,
     location: "Doha, Qatar",
     locationAr: "الدوحة، قطر",
   },
-];
-
-const PRIMARY_SESSION_SKU = "019dce10-primary-session-1747qar";
-
-const corporateTiers = [
   {
-    skuId: "019dce10-c3f0-7669-ac04-e245507ba5c0",
-    // reuse existing SKU for deposit flow
-    sizeEn: "Small Team",
-    sizeAr: "فريق صغير",
-    rangeEn: "Up to 15 people",
-    rangeAr: "حتى ١٥ شخصاً",
-    deposit: 797e3,
-    descEn:
-      "Ideal for small leadership teams or departments seeking focused wellbeing programming and team cohesion.",
-    descAr:
-      "مثالي للفرق القيادية الصغيرة أو الأقسام التي تسعى إلى برامج عافية مركّزة وتماسك الفريق",
-    features: [
-      {
-        en: "Bespoke half-day or full-day programme",
-        ar: "برنامج مخصص لنصف يوم أو يوم كامل",
-      },
-      {
-        en: "Wellbeing assessment for each participant",
-        ar: "تقييم عافية لكل مشارك",
-      },
-      {
-        en: "Leadership resilience workshop",
-        ar: "ورشة مرونة القيادة",
-      },
-      {
-        en: "Full confidentiality & end-to-end planning",
-        ar: "سرية تامة وتخطيط شامل",
-      },
-    ],
-    highlight: false,
-  },
-  {
-    skuId: "019dce10-cd64-7799-ae81-3b479a68c7b4",
-    sizeEn: "Mid-Size Organisation",
-    sizeAr: "مؤسسة متوسطة",
-    rangeEn: "16 – 50 people",
-    rangeAr: "١٦ – ٥٠ شخصاً",
-    deposit: 1497e3,
-    descEn:
-      "A structured multi-day retreat combining wellbeing programming, team connection sessions, and individual advisory touchpoints.",
-    descAr: "برنامج رحلة عافية ورفاهية متعدد الأيام يجمع بين برامج العافية وجلسات تواصل الفريق والاستشارات الفردية",
-    features: [
-      {
-        en: "Multi-day structured retreat programme",
-        ar: "برنامج رحلة عافية متعدد الأيام",
-      },
-      {
-        en: "Group & individual wellbeing sessions",
-        ar: "جلسات عافية جماعية وفردية",
-      },
-      {
-        en: "Energy management & performance workshops",
-        ar: "ورش إدارة الطاقة والأداء",
-      },
-      {
-        en: "Luxury venue in Qatar or internationally",
-        ar: "مكان راقٍ في قطر أو خارجها",
-      },
-      {
-        en: "Full confidentiality & end-to-end planning",
-        ar: "سرية تامة وتخطيط شامل",
-      },
-    ],
-    highlight: true,
-  },
-  {
-    skuId: "019dce10-d42f-737d-bd6d-dce6efe7d464",
-    sizeEn: "Large Enterprise",
-    sizeAr: "مؤسسة كبيرة",
-    rangeEn: "51+ people",
-    rangeAr: "٥١ شخصاً فأكثر",
-    deposit: 2997e3,
-    descEn:
-      "A fully bespoke enterprise wellness retreat. Designed from the ground up for large organisations with complex needs and high standards.",
-    descAr:
-      "رحلة عافية ورفاهية مؤسسية مخصصة بالكامل. مصممة بمعايير تنفيذية رفيعة للمؤسسات الكبرى",
-    features: [
-      {
-        en: "Fully bespoke multi-day enterprise programme",
-        ar: "برنامج مؤسسي متعدد الأيام مخصص بالكامل",
-      },
-      {
-        en: "Dedicated Awakened programme director",
-        ar: "مدير برنامج أوايكند مخصص",
-      },
-      {
-        en: "Multiple practitioner specialists on-site",
-        ar: "متخصصون متعددون في الموقع",
-      },
-      {
-        en: "Executive 1:1 advisory sessions",
-        ar: "جلسات استشارية فردية للمديرين التنفيذيين",
-      },
-      {
-        en: "Post-retreat follow-up & reporting",
-        ar: "متابعة وتقارير ما بعد رحلة العافية",
-      },
-      {
-        en: "Full confidentiality & end-to-end planning",
-        ar: "سرية تامة وتخطيط شامل",
-      },
-    ],
-    highlight: false,
+    skuId: "019dce5f-300a-73da-9b2f-50ac3c32c546",
+    en: "Curated Book Club",
+    ar: "نادي الكتاب المختار",
+    typeEn: "Book Club",
+    typeAr: "نادي الكتاب",
+    date: "Monthly (2026–2027)",
+    dateAr: "شهرياً (٢٠٢٦–٢٠٢٧)",
+    price: 45e3,
+    location: "Doha, Qatar",
+    locationAr: "الدوحة، قطر",
   },
 ];
 
@@ -373,10 +180,13 @@ export function BookPage() {
   const [checkoutItem, setCheckoutItem] = useState(null);
   const [checkoutLoading, setCheckoutLoading] = useState(false);
   const [checkoutError, setCheckoutError] = useState("");
+  const [assessmentConsent, setAssessmentConsent] = useState(false);
+  const [assessmentConsentErr, setAssessmentConsentErr] = useState(false);
+  const [enquiryModal, setEnquiryModal] = useState(null);
   const { t, lang } = useLanguage();
   const isAr = lang === "ar";
-  const fontBody = lang === "ar" ? "var(--font-arabic)" : "var(--font-sans)";
-  const fontHead = lang === "ar" ? "var(--font-heading)" : "var(--font-heading)";
+  const fontBody = isAr ? "var(--font-arabic)" : "var(--font-sans)";
+  const fontHead = isAr ? "var(--font-arabic)" : "var(--font-heading)";
   const location = useLocation();
 
   useEffect(() => {
@@ -384,14 +194,7 @@ export function BookPage() {
       const id = location.hash.replace("#", "");
       const el = document.getElementById(id);
       if (el) {
-        setTimeout(
-          () =>
-            el.scrollIntoView({
-              behavior: "smooth",
-              block: "start",
-            }),
-          120,
-        );
+        setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
       }
     }
   }, [location.hash]);
@@ -414,192 +217,85 @@ export function BookPage() {
       setCheckoutError(
         result.error ||
           t(
-            "Unable to connect to payment gateway. Please verify your internet connection or contact info@gotawakened.com",
-            "تعذر الاتصال ببوابة الدفع. يرجى التحقق من الاتصال أو التواصل معنا عبر info@gotawakened.com",
+            "Unable to connect to payment gateway. Please contact info@gotawakened.com",
+            "تعذر الاتصال ببوابة الدفع. يرجى التواصل معنا عبر info@gotawakened.com",
           ),
       );
     } catch (err) {
-      setCheckoutError(
-        err instanceof Error
-          ? err.message
-          : t(
-              "Checkout connection failed. Please try again.",
-              "فشلت عملية الدفع. يرجى المحاولة مرة أخرى.",
-            ),
-      );
+      setCheckoutError(err instanceof Error ? err.message : t("Checkout failed.", "فشل الدفع."));
     } finally {
       setCheckoutLoading(false);
     }
   };
+
+  const openAssessmentCheckout = (item) => {
+    if (!assessmentConsent) {
+      setAssessmentConsentErr(true);
+      const box = document.getElementById("book-consent-box");
+      if (box) box.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    setAssessmentConsentErr(false);
+    trackButtonEvent("book_checkout_open", { item: item.titleEn });
+    setCheckoutItem(item);
+  };
+
   return (
-    <div
-      style={{
-        direction: lang === "ar" ? "rtl" : "ltr",
-      }}
-    >
+    <div style={{ direction: isAr ? "rtl" : "ltr" }}>
       <Seo
         path="/book"
         title={t(
-          "Book — Awakened | Coaching Needs Assessment & Advisor Matching",
-          "الحجز — أوايكند | تحديد الاحتياجات التدريبية والمواءمة مع المستشار",
+          "Pricing & Booking | Coaching Assessment, Packages & Retreats | Awakened Qatar",
+          "الأسعار والحجز | تقييم التوجيه والباقات والرحلات | أوايكند قطر",
         )}
         description={t(
-          "Book your primary coaching needs assessment and advisor matching session (paid consultation), bespoke advisory packages, wellness retreats, or corporate programmes with Awakened. Based in Qatar, serving clients worldwide.",
-          "احجز جلستك الأولى لتحديد الاحتياجات التدريبية والمواءمة مع المستشار (جلسة استشارية مدفوعة)، أو الباقات الاستشارية، أو رحلات العافية والرفاهية، أو البرامج المؤسسية مع أوايكند. مقرنا قطر ونخدم عملاء حول العالم.",
+          "Transparent QAR pricing and indicative USD equivalents for Awakened's 90-minute Coaching Needs Assessment (QAR 1,747), advisory packages, corporate proposals and retreats.",
+          "أسعار واضحة بالريال القطري وتقديرات بالدولار لجلسة تقييم احتياجات التوجيه (90 دقيقة · 1,747 ر.ق) والباقات الاستشارية وبرامج الشركات والرحلات.",
         )}
       />
-      <section
-        id="top"
-        className="relative overflow-hidden"
-        style={{
-          background: "#1A2B1C",
-          scrollMarginTop: "80px",
-        }}
-      >
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse at 60% 40%, rgba(107,153,112,0.12) 0%, transparent 65%)",
-          }}
-        />
+
+      {/* HERO */}
+      <section id="top" className="relative overflow-hidden" style={{ background: "#1A2B1C", scrollMarginTop: "80px" }}>
         <div className="relative max-w-7xl mx-auto px-8 pt-40 pb-20">
-          <div className="flex items-center gap-3 mb-6">
-            <div
-              className="w-8 h-px"
-              style={{
-                background: "#C9A84C",
-              }}
-            />
-            <p
-              className="text-[10px] tracking-[0.35em] uppercase"
-              style={{
-                fontFamily: fontBody,
-                color: "#C9A84C",
-              }}
-            >
-              {t("Awakened", "أوايكند")}
-            </p>
-          </div>
+          <p className="text-[10px] tracking-[0.35em] uppercase mb-4" style={{ fontFamily: fontBody, color: "#C9A84C" }}>
+            {t(book.hero.eyebrow.en, book.hero.eyebrow.ar)}
+          </p>
           <h1
             style={{
               fontFamily: fontHead,
-              fontSize: "clamp(2.8rem, 6vw, 5rem)",
+              fontSize: "clamp(2.6rem, 5.5vw, 4.6rem)",
               color: "#F7F4EE",
               fontWeight: 400,
-              lineHeight: 1,
-              letterSpacing: isAr ? 0 : "-0.02em",
-              marginBottom: "1.5rem",
+              lineHeight: 1.05,
+              marginBottom: "1.25rem",
             }}
           >
-            {t(
-              <>
-                <span>Book</span>
-                {" & "}
-                <span
-                  style={{
-                    color: "#CBE2C6",
-                    fontStyle: "italic",
-                  }}
-                >
-                  Reserve
-                </span>
-              </>,
-              <>
-                <span>الحجز</span>{" "}
-                <span
-                  style={{
-                    color: "#CBE2C6",
-                  }}
-                >
-                  والاستفسار
-                </span>
-              </>,
-            )}
+            {t(book.hero.heading.en, book.hero.heading.ar)}
           </h1>
+          <p className="max-w-2xl mb-8" style={{ fontFamily: fontBody, fontSize: "0.95rem", color: "#D4E7CF", lineHeight: 1.75 }}>
+            {t(
+              "All prices are fixed in QAR and shown before you commit. USD equivalents are indicative (1 USD = 3.64 QAR). Corporate programmes and retreats start with a proposal or enquiry.",
+              "جميع الأسعار محددة بالريال القطري وتُعرض قبل الالتزام، والمبالغ بالدولار الأمريكي تقديرية (1 دولار = 3.64 ر.ق). تبدأ البرامج المؤسسية والرحلات بطلب عرض أو استفسار.",
+            )}
+          </p>
           <div className="flex flex-wrap gap-3">
-            {[
-              {
-                href: "#matching",
-                en: "Coaching Needs & Matching",
-                ar: "تحديد الاحتياجات والمواءمة",
-              },
-              {
-                href: "#sessions",
-                en: "Advisory Sessions",
-                ar: "الجلسات الاستشارية",
-              },
-              {
-                href: "#corporate",
-                en: "Corporate Wellness",
-                ar: "العافية المؤسسية",
-              },
-              {
-                href: "#retreats",
-                en: "Wellness Retreats",
-                ar: "رحلات العافية والرفاهية",
-              },
-              {
-                href: "#events",
-                en: "Events",
-                ar: "الفعاليات",
-              },
-              {
-                href: "#membership",
-                en: "Community Membership",
-                ar: "عضوية المجتمع",
-              },
-            ].map((a) => (
+            {book.hero.anchors.map((a) => (
               <a
-                key={a.href}
-                href={a.href}
-                className="px-5 py-2 text-[10px] tracking-[0.2em] uppercase transition-all duration-300"
-                style={{
-                  fontFamily: fontBody,
-                  border: "1px solid rgba(203,226,198,0.45)",
-                  color: "#D4E7CF",
-                  textDecoration: "none",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = "rgba(168,197,160,0.15)";
-                  e.currentTarget.style.borderColor = "#CBE2C6";
-                  e.currentTarget.style.color = "#FFFFFF";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = "transparent";
-                  e.currentTarget.style.borderColor = "rgba(203,226,198,0.45)";
-                  e.currentTarget.style.color = "#D4E7CF";
-                }}
+                key={a.id}
+                href={`#${a.id}`}
+                className="px-5 py-2 text-[10px] tracking-[0.18em] uppercase no-underline"
+                style={{ fontFamily: fontBody, border: "1px solid rgba(203,226,198,0.45)", color: "#D4E7CF" }}
               >
                 {t(a.en, a.ar)}
               </a>
             ))}
           </div>
         </div>
-        <div
-          className="w-full h-px"
-          style={{
-            background:
-              "linear-gradient(90deg, transparent 0%, rgba(201,168,76,0.4) 40%, rgba(168,197,160,0.3) 70%, transparent 100%)",
-          }}
-        />
       </section>
-      <section
-        id="matching"
-        style={{
-          background: "var(--brand-cream)",
-          padding: "72px 24px",
-          scrollMarginTop: 80,
-        }}
-      >
-        <div
-          style={{
-            maxWidth: 760,
-            margin: "0 auto",
-            textAlign: "center",
-            direction: lang === "ar" ? "rtl" : "ltr",
-          }}
-        >
+
+      {/* PAID 90-MIN ASSESSMENT + CONSENT CHECKBOX BEFORE PAYMENT */}
+      <section id="matching" style={{ background: "var(--brand-cream)", padding: "72px 24px", scrollMarginTop: 80 }}>
+        <div style={{ maxWidth: 780, margin: "0 auto", textAlign: "center" }}>
           <p
             style={{
               fontFamily: fontBody,
@@ -608,7 +304,7 @@ export function BookPage() {
               textTransform: isAr ? "none" : "uppercase",
               color: "#284D2D",
               fontWeight: 600,
-              marginBottom: 16,
+              marginBottom: 14,
             }}
           >
             {t(book.discovery.eyebrow.en, book.discovery.eyebrow.ar)}
@@ -616,1372 +312,487 @@ export function BookPage() {
           <h2
             style={{
               fontFamily: fontHead,
-              fontSize: isAr ? "clamp(1.8rem,4.5vw,3rem)" : "clamp(2rem,4.5vw,3.2rem)",
+              fontSize: isAr ? "clamp(1.8rem,4.5vw,2.8rem)" : "clamp(2rem,4.5vw,3rem)",
               fontWeight: 400,
               color: "var(--brand-forest)",
-              lineHeight: isAr ? 1.5 : 1.15,
               marginBottom: 16,
             }}
           >
             {t(book.discovery.heading.en, book.discovery.heading.ar)}
           </h2>
-          <p
-            style={{
-              fontFamily: fontBody,
-              fontSize: isAr ? "1rem" : "0.95rem",
-              color: "var(--brand-forest-mid)",
-              lineHeight: isAr ? 2.1 : 1.8,
-              maxWidth: 560,
-              margin: "0 auto 12px",
-            }}
-          >
+          <p style={{ fontFamily: fontBody, fontSize: "0.96rem", color: "var(--brand-forest-mid)", lineHeight: 1.85, maxWidth: 640, margin: "0 auto 14px" }}>
             {t(book.discovery.body.en, book.discovery.body.ar)}
           </p>
-          <p
-            style={{
-              fontFamily: fontBody,
-              fontSize: isAr ? "0.88rem" : "0.82rem",
-              color: "#2E4A32",
-              fontStyle: isAr ? "normal" : "italic",
-              marginBottom: 32,
-            }}
-          >
+          <p style={{ fontFamily: fontBody, fontSize: "0.84rem", color: "#2E4A32", fontStyle: isAr ? "normal" : "italic", marginBottom: 28 }}>
             {t(book.discovery.note.en, book.discovery.note.ar)}
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-4">
+
+          {/* Pre-payment Consent Checkbox */}
+          <div
+            id="book-consent-box"
+            className="p-5 rounded text-start mb-6"
+            style={{
+              background: "#FFFFFF",
+              border: assessmentConsentErr ? "2px solid #C0392B" : "1px solid #C9A84C",
+            }}
+          >
+            <label className="flex items-start gap-3 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                checked={assessmentConsent}
+                onChange={(e) => {
+                  setAssessmentConsent(e.target.checked);
+                  if (e.target.checked) setAssessmentConsentErr(false);
+                }}
+                className="mt-1 w-4 h-4 accent-[#1A2B1C] shrink-0"
+              />
+              <span style={{ fontFamily: fontBody, fontSize: "0.82rem", color: "#1A2B1C", lineHeight: 1.7 }}>
+                {t(
+                  "I confirm my consent prior to payment: sessions are held on Microsoft Teams and recorded for legal, safety and quality records; health information I choose to share is used only for safe matching and coaching; optional anonymised research consent can be chosen at checkout; and I agree to the ",
+                  "أؤكد موافقتي قبل الدفع: تُعقد الجلسات عبر Microsoft Teams وتُسجَّل لأغراض السجلات القانونية والسلامة والجودة؛ وتُستخدم المعلومات الصحية التي أختار مشاركتها للمواءمة والتوجيه الآمن فقط؛ مع خيار الموافقة الاختيارية للأبحاث مجهولة الهوية عند الدفع؛ وأوافق على ",
+                )}
+                <Link to="/privacy" target="_blank" className="underline font-semibold" style={{ color: "#1A2B1C" }}>
+                  {t("Privacy Policy", "سياسة الخصوصية")}
+                </Link>
+                ,{" "}
+                <Link to="/terms" target="_blank" className="underline font-semibold" style={{ color: "#1A2B1C" }}>
+                  {t("Terms", "الشروط")}
+                </Link>{" "}
+                {t("and ", "و")}
+                <Link to="/refund-policy" target="_blank" className="underline font-semibold" style={{ color: "#1A2B1C" }}>
+                  {t("Refund Policy", "سياسة الاسترداد")}
+                </Link>
+                .
+              </span>
+            </label>
+            {assessmentConsentErr && (
+              <p className="mt-2 text-xs font-semibold" style={{ color: "#C0392B", fontFamily: fontBody }}>
+                {t("Please check the consent box above before proceeding to payment.", "يرجى تحديد مربع الموافقة أعلاه قبل المتابعة للدفع.")}
+              </p>
+            )}
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-5">
             <button
+              type="button"
               onClick={() =>
-                setCheckoutItem({
+                openAssessmentCheckout({
                   skuId: PRIMARY_SESSION_SKU,
-                  title: "Primary Coaching Needs Assessment & Matching",
-                  titleEn: "Primary Coaching Needs Assessment & Matching",
-                  titleAr: "جلسة تحديد الاحتياجات التدريبية والمواءمة مع المستشار",
-                  name: "Primary Coaching Needs Assessment & Matching",
-                  nameEn: "Primary Coaching Needs Assessment & Matching",
-                  nameAr: "جلسة تحديد الاحتياجات التدريبية والمواءمة مع المستشار",
-                  subtitleEn: "Paid 1:1 Consultation · 60 minutes · In-person or virtual",
-                  subtitleAr: "جلسة استشارية فردية مدفوعة · ٦٠ دقيقة · حضورياً أو عن بعد",
+                  title: "Coaching Needs Assessment & Matching (90 min)",
+                  titleEn: "Coaching Needs Assessment & Matching (90 min)",
+                  titleAr: "جلسة تقييم احتياجات التوجيه والمواءمة (٩٠ دقيقة)",
+                  name: "Coaching Needs Assessment & Matching (90 min)",
+                  nameEn: "Coaching Needs Assessment & Matching (90 min)",
+                  nameAr: "جلسة تقييم احتياجات التوجيه والمواءمة (٩٠ دقيقة)",
+                  subtitleEn: "Paid 1:1 session · 90 minutes · Top-3 advisor shortlist",
+                  subtitleAr: "جلسة فردية مدفوعة · ٩٠ دقيقة · قائمة بأفضل ٣ مستشارين",
                   priceQAR: "QAR 1,747",
-                  priceUSD: "$480 USD",
+                  priceUSD: toUSDIndicative(174700, isAr),
                   priceQar: 1747,
                   amountQar: 1747,
                   price: 174700,
                 })
               }
-              className="inline-flex items-center justify-center px-8 py-3.5 transition-all duration-300"
-              style={{
-                fontFamily: fontBody,
-                fontSize: isAr ? "0.9rem" : "0.75rem",
-                letterSpacing: isAr ? 0 : "0.15em",
-                textTransform: isAr ? "none" : "uppercase",
-                color: "#FFFFFF",
-                background: "var(--brand-forest)",
-                border: "none",
-                cursor: "pointer",
-                fontWeight: 600,
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.background = "var(--brand-forest-mid)")}
-              onMouseLeave={(e) => (e.currentTarget.style.background = "var(--brand-forest)")}
+              className="px-8 py-3.5 text-xs tracking-[0.15em] uppercase font-semibold border-none cursor-pointer"
+              style={{ fontFamily: fontBody, background: "var(--brand-forest)", color: "#FFFFFF" }}
             >
-              {t("Book Primary Session — QAR 1,747 ($480 USD)", "حجز الجلسة الأولى — ١٬٧٤٧ ر.ق ($480 دولار)")}
+              {t("Book Assessment — QAR 1,747 (~$480 USD indicative)", "حجز جلسة التقييم — ١٬٧٤٧ ر.ق (~480 دولار تقديري)")}
             </button>
-            <a
-              href="#sessions"
-              className="inline-flex items-center justify-center px-6 py-3.5 transition-all duration-300 text-xs uppercase tracking-wider font-medium"
-              style={{
-                fontFamily: fontBody,
-                color: "var(--brand-forest)",
-                border: "1.5px solid #2E4A32",
-                textDecoration: "none",
-              }}
-            >
-              {t("Explore Advisory Packages", "استعراض باقات الاستشارات")}
-            </a>
-          </div>
-          <p
-            style={{
-              fontFamily: fontBody,
-              fontSize: isAr ? "0.9rem" : "0.82rem",
-              color: "var(--brand-forest-mid)",
-              marginTop: 16,
-              marginBottom: 4,
-            }}
-          >
-            {t(
-              "Unsure where to begin or which programme is right for you?",
-              "غير متأكد من أين تبدأ أو أي برنامج يناسبك؟",
-            )}
-            {" "}
             <Link
-              to="/contact?interest=discovery"
-              style={{
-                color: "var(--brand-forest)",
-                fontWeight: 600,
-                textDecoration: "underline",
-                textUnderlineOffset: "3px",
-              }}
+              to="/contact?category=coaching"
+              className="px-6 py-3.5 text-xs tracking-[0.15em] uppercase font-semibold no-underline"
+              style={{ fontFamily: fontBody, color: "var(--brand-forest)", border: "1.5px solid #2E4A32" }}
             >
-              {t("Book a Free Discovery Call →", "احجز مكالمة استكشافية مجانية ←")}
+              {t("Free 15-Min Discovery Call", "مكالمة استكشافية مجانية (١٥ دقيقة)")}
             </Link>
-          </p>
-          <p
-            style={{
-              fontFamily: fontBody,
-              fontSize: isAr ? "0.82rem" : "0.75rem",
-              color: "#2E4A32",
-              marginTop: 16,
-            }}
-          >
+          </div>
+
+          <p style={{ fontFamily: fontBody, fontSize: "0.78rem", color: "#2E4A32" }}>
             {t(book.discovery.emailNote.en, book.discovery.emailNote.ar)}
           </p>
         </div>
       </section>
-      <section
-        id="sessions"
-        style={{
-          background: "#FAF7F2",
-          scrollMarginTop: "80px",
-        }}
-      >
+
+      {/* SECTION 01: ADVISORY PACKAGES */}
+      <section id="sessions" style={{ background: "#FAF7F2", scrollMarginTop: "80px" }}>
         <div className="max-w-7xl mx-auto px-8 pt-20 pb-12">
-          <div className="flex items-center gap-4 mb-4">
-            <div
-              className="w-10 h-px"
-              style={{
-                background: "#3D5C42",
-              }}
-            />
-            <p
-              className="text-[10px] tracking-[0.35em] uppercase"
-              style={{
-                fontFamily: fontBody,
-                color: "#2E4A32",
-              }}
-            >
-              {t("Section 01", "القسم ٠١")}
-            </p>
-          </div>
-          <h2
-            style={{
-              fontFamily: fontHead,
-              fontSize: "clamp(1.8rem, 3.5vw, 3rem)",
-              color: "#1A2B1C",
-              fontWeight: 400,
-              lineHeight: 1.1,
-              letterSpacing: isAr ? 0 : "-0.01em",
-            }}
-          >
-            {t("Advisory Sessions", "الجلسات الاستشارية")}
+          <p className="text-[10px] tracking-[0.35em] uppercase mb-3" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
+            {t("Section 01", "القسم ٠١")}
+          </p>
+          <h2 style={{ fontFamily: fontHead, fontSize: "clamp(1.8rem, 3.5vw, 3rem)", color: "#1A2B1C", fontWeight: 400 }}>
+            {t("Optional Advisory Packages", "الباقات الاستشارية الاختيارية")}
           </h2>
+          <p className="mt-3 max-w-2xl text-sm" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
+            {t(
+              "Packages are optional and priced lower per session than single bookings. Your 90-minute Coaching Needs Assessment (QAR 1,747) is included.",
+              "الباقات اختيارية وتُقدَّم بسعر أقل للجلسة مقارنةً بالحجز الفردي، وتشمل جلسة تقييم الاحتياجات (90 دقيقة · 1,747 ر.ق).",
+            )}
+          </p>
         </div>
-        <div className="max-w-7xl mx-auto px-8 pb-10">
+        <div className="max-w-7xl mx-auto px-8 pb-16">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {packages.map((pkg) => (
               <div
                 key={pkg.skuId}
-                className="relative flex flex-col overflow-hidden"
+                className="flex flex-col p-8"
                 style={{
                   background: pkg.highlight ? "#1A2B1C" : "#FFFFFF",
                   border: pkg.highlight ? "none" : "1px solid #E0D9CE",
-                  boxShadow: pkg.highlight
-                    ? "0 8px 40px rgba(26,43,28,0.18)"
-                    : "0 2px 12px rgba(0,0,0,0.04)",
                 }}
               >
-                {pkg.highlight && (
-                  <div
-                    className="absolute top-0 left-0 right-0 h-0.5"
-                    style={{
-                      background: "#6B9970",
-                    }}
-                  />
-                )}
-                <div className="p-8 flex flex-col flex-1">
-                  <div className="flex items-center justify-between mb-6">
-                    <span
-                      className="text-xs tracking-[0.2em] uppercase px-3 py-1 font-medium"
-                      style={{
-                        fontFamily: fontBody,
-                        background: pkg.highlight ? "rgba(201,168,76,0.2)" : "#E6EFE5",
-                        color: pkg.highlight ? "#F0D58A" : "#1B4221",
-                      }}
-                    >
-                      {t(pkg.tier, pkg.tierAr)}
-                    </span>
-                    <span
-                      className="text-sm font-medium"
-                      style={{
-                        fontFamily: fontBody,
-                        color: pkg.highlight ? "#D4E7CF" : "#2E4A32",
-                      }}
-                    >
-                      {t(pkg.sessions, pkg.sessionsAr)}
-                    </span>
-                  </div>
-                  <div className="mb-6">
-                    <p
-                      className="text-3xl font-light"
-                      style={{
-                        fontFamily: fontHead,
-                        color: pkg.highlight ? "#F7F4EE" : "#1A2B1C",
-                      }}
-                    >
-                      {"QAR "}
-                      {(pkg.price / 100).toLocaleString("en-QA")}
-                    </p>
-                    <p
-                      className="text-sm mt-1 font-medium"
-                      style={{
-                        fontFamily: fontBody,
-                        color: pkg.highlight ? "#D4E7CF" : "#244528",
-                      }}
-                    >
-                      {toUSD(pkg.price)}
-                      {" USD"}
-                    </p>
-                  </div>
-                  <ul className="flex flex-col gap-2.5 mb-8 flex-1">
-                    {pkg.features.map((f, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <span
-                          style={{
-                            color: pkg.highlight ? "#C9A84C" : "#244528",
-                            marginTop: 2,
-                            fontWeight: "bold",
-                          }}
-                        >
-                          —
-                        </span>
-                        <span
-                          className="text-xs"
-                          style={{
-                            fontFamily: fontBody,
-                            color: pkg.highlight ? "#F0F5EE" : "#1B3320",
-                            lineHeight: 1.6,
-                          }}
-                        >
-                          {t(f.en, f.ar)}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                  <button
-                    onClick={() => {
-                      const amountQar = pkg.price / 100;
-                      setCheckoutItem({
-                        skuId: pkg.skuId,
-                        title: `${pkg.tier} Advisory Package (${pkg.sessions})`,
-                        titleEn: `${pkg.tier} Advisory Package (${pkg.sessions})`,
-                        titleAr: `باقة ${pkg.tierAr} (${pkg.sessionsAr})`,
-                        name: `${pkg.tier} Advisory Package (${pkg.sessions})`,
-                        nameEn: `${pkg.tier} Advisory Package (${pkg.sessions})`,
-                        nameAr: `باقة ${pkg.tierAr} (${pkg.sessionsAr})`,
-                        subtitleEn: "Includes Coaching Needs Assessment & Matching",
-                        subtitleAr: "تشمل جلسة تحديد الاحتياجات التدريبية والمواءمة",
-                        priceQAR: `QAR ${amountQar.toLocaleString("en-QA")}`,
-                        priceUSD: `${toUSD(pkg.price)} USD`,
-                        priceQar: amountQar,
-                        amountQar: amountQar,
-                        price: pkg.price,
-                        tier: pkg.tier,
-                        tierAr: pkg.tierAr,
-                        sessions: pkg.sessions,
-                        sessionsAr: pkg.sessionsAr,
-                      });
-                    }}
-                    className="w-full py-3.5 text-sm tracking-[0.1em] font-semibold transition-all duration-300"
+                <div className="flex items-center justify-between mb-6">
+                  <span
+                    className="text-xs tracking-[0.2em] uppercase px-3 py-1 font-medium"
                     style={{
                       fontFamily: fontBody,
-                      background: pkg.highlight ? "#C9A84C" : "#141F15",
-                      color: pkg.highlight ? "#141F15" : "#FFFFFF",
-                      border: "none",
-                      cursor: "pointer",
+                      background: pkg.highlight ? "rgba(201,168,76,0.2)" : "#E6EFE5",
+                      color: pkg.highlight ? "#F0D58A" : "#1B4221",
                     }}
                   >
-                    {t("Reserve Your Spot", "احجز مكانك")}
-                  </button>
+                    {t(pkg.tier, pkg.tierAr)}
+                  </span>
+                  <span className="text-sm font-medium" style={{ fontFamily: fontBody, color: pkg.highlight ? "#D4E7CF" : "#2E4A32" }}>
+                    {t(pkg.sessions, pkg.sessionsAr)}
+                  </span>
                 </div>
+                <p className="text-3xl font-light" style={{ fontFamily: fontHead, color: pkg.highlight ? "#F7F4EE" : "#1A2B1C" }}>
+                  QAR {(pkg.price / 100).toLocaleString("en-QA")}
+                </p>
+                <p className="text-xs mt-1 mb-6 font-medium" style={{ fontFamily: fontBody, color: pkg.highlight ? "#D4E7CF" : "#244528" }}>
+                  {toUSDIndicative(pkg.price, isAr)}
+                </p>
+                <ul className="flex flex-col gap-2.5 mb-8 flex-1">
+                  {pkg.features.map((f, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <span style={{ color: pkg.highlight ? "#C9A84C" : "#244528", fontWeight: "bold" }}>—</span>
+                      <span className="text-xs" style={{ fontFamily: fontBody, color: pkg.highlight ? "#F0F5EE" : "#1B3320", lineHeight: 1.6 }}>
+                        {t(f.en, f.ar)}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const amountQar = pkg.price / 100;
+                    openAssessmentCheckout({
+                      skuId: pkg.skuId,
+                      title: `${pkg.tier} Advisory Package (${pkg.sessions})`,
+                      titleEn: `${pkg.tier} Advisory Package (${pkg.sessions})`,
+                      titleAr: `باقة ${pkg.tierAr} (${pkg.sessionsAr})`,
+                      name: `${pkg.tier} Advisory Package (${pkg.sessions})`,
+                      nameEn: `${pkg.tier} Advisory Package (${pkg.sessions})`,
+                      nameAr: `باقة ${pkg.tierAr} (${pkg.sessionsAr})`,
+                      subtitleEn: "Includes 90-min Coaching Needs Assessment & Matching",
+                      subtitleAr: "تشمل جلسة تقييم الاحتياجات والمواءمة (٩٠ دقيقة)",
+                      priceQAR: `QAR ${amountQar.toLocaleString("en-QA")}`,
+                      priceUSD: toUSDIndicative(pkg.price, isAr),
+                      priceQar: amountQar,
+                      amountQar,
+                      price: pkg.price,
+                    });
+                  }}
+                  className="w-full py-3.5 text-xs tracking-[0.14em] uppercase font-semibold border-none cursor-pointer"
+                  style={{
+                    fontFamily: fontBody,
+                    background: pkg.highlight ? "#C9A84C" : "#141F15",
+                    color: pkg.highlight ? "#141F15" : "#FFFFFF",
+                  }}
+                >
+                  {t("Select Package", "اختر الباقة")}
+                </button>
               </div>
             ))}
           </div>
         </div>
       </section>
-      <section
-        id="corporate"
-        style={{
-          background: "#1A2B1C",
-          scrollMarginTop: "80px",
-        }}
-      >
-        <div
-          className="max-w-7xl mx-auto px-8 pt-20 pb-12"
-          style={{
-            borderTop: "1px solid rgba(168,197,160,0.2)",
-          }}
-        >
-          <div className="flex items-center gap-4 mb-4">
-            <div
-              className="w-10 h-px"
-              style={{
-                background: "#C9A84C",
-              }}
-            />
-            <p
-              className="text-[10px] tracking-[0.35em] uppercase"
-              style={{
-                fontFamily: fontBody,
-                color: "#C9A84C",
-              }}
-            >
-              {t("Section 02", "القسم ٠٢")}
-            </p>
-          </div>
-          <h2
-            style={{
-              fontFamily: fontHead,
-              fontSize: "clamp(1.8rem, 3.5vw, 3rem)",
-              color: "#F7F4EE",
-              fontWeight: 400,
-              lineHeight: 1.1,
-              letterSpacing: isAr ? 0 : "-0.01em",
-            }}
-          >
-            {t("Corporate Wellness", "العافية المؤسسية")}
+
+      {/* SECTION 02: CORPORATE WELLNESS (PROPOSAL-FIRST FLOW) */}
+      <section id="corporate" style={{ background: "#1A2B1C", scrollMarginTop: "80px" }}>
+        <div className="max-w-7xl mx-auto px-8 py-20">
+          <p className="text-[10px] tracking-[0.35em] uppercase mb-3" style={{ fontFamily: fontBody, color: "#C9A84C" }}>
+            {t("Section 02 · Proposal-First Flow", "القسم ٠٢ · عرض عمل مخصص أولاً")}
+          </p>
+          <h2 style={{ fontFamily: fontHead, fontSize: "clamp(1.8rem, 3.5vw, 3rem)", color: "#F7F4EE", fontWeight: 400, marginBottom: 16 }}>
+            {t("Corporate Wellness & Employee Wellbeing", "العافية المؤسسية ورفاهية الموظفين")}
           </h2>
-          <p
-            className="mt-4 max-w-2xl"
-            style={{
-              fontFamily: fontBody,
-              fontSize: "0.95rem",
-              color: "#D6E8D2",
-              lineHeight: 1.85,
-            }}
-          >
+          <p className="max-w-2xl mb-10" style={{ fontFamily: fontBody, fontSize: "0.95rem", color: "#D6E8D2", lineHeight: 1.85 }}>
             {t(
-              "Bespoke wellness retreats and programmes designed for teams and organisations. Every engagement is built around your people, your culture, and your goals. A planning deposit secures your dates — the full programme is priced upon consultation.",
-              "رحلات وبرامج عافية ورفاهية مخصصة للفرق والمؤسسات. كل مشاركة تُبنى حول موظفيكم وثقافتكم وأهدافكم. تضمن وديعة التخطيط تواريخكم — ويُحدد سعر البرنامج الكامل عند الاستشارة.",
+              "We do not collect upfront corporate deposits online before scoping. Share your organisation's participant size, objectives and timeframe to receive a tailored Corporate Proposal (Essentials, Annual Partnership, or Executive & Leadership).",
+              "لا نطلب أي ودائع مؤسسية عبر الإنترنت قبل تحديد نطاق العمل. شاركنا عدد المشاركين والأهداف والإطار الزمني لنرسل لكم عرض عمل مؤسسي مخصص (الباقة الأساسية، الشراكة السنوية، أو باقة القيادة).",
+            )}
+          </p>
+          <div className="flex flex-wrap gap-4">
+            <Link
+              to="/organizations#corporate-proposal"
+              data-ga-event="book_corporate_proposal"
+              data-ga-category="book_corporate"
+              className="px-8 py-3.5 text-xs tracking-[0.16em] uppercase font-semibold no-underline"
+              style={{ fontFamily: fontBody, background: "#C9A84C", color: "#141F15" }}
+            >
+              {t("Request a Corporate Proposal", "طلب عرض عمل مؤسسي")}
+            </Link>
+            <Link
+              to="/organizations"
+              className="px-8 py-3.5 text-xs tracking-[0.16em] uppercase font-semibold no-underline"
+              style={{ fontFamily: fontBody, border: "1px solid #C9A84C", color: "#C9A84C" }}
+            >
+              {t("View Corporate Package Outlines", "عرض هياكل الباقات المؤسسية")}
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 03: CURATED RETREATS (ENQUIRE ONLY + CLEAR REFUND TERMS) */}
+      <section id="retreats" style={{ background: "#F5F1EA", scrollMarginTop: "80px" }}>
+        <div className="max-w-7xl mx-auto px-8 pt-20 pb-12">
+          <p className="text-[10px] tracking-[0.35em] uppercase mb-3" style={{ fontFamily: fontBody, color: "#9E7E2E" }}>
+            {t("Section 03", "القسم ٠٣")}
+          </p>
+          <h2 style={{ fontFamily: fontHead, fontSize: "clamp(1.8rem, 3.5vw, 3rem)", color: "#1A2B1C", fontWeight: 400, marginBottom: 10 }}>
+            {t("Curated Retreats & Experiences", "رحلات العافية والتجارب المختارة")}
+          </h2>
+          <p className="text-sm max-w-2xl" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
+            {t(
+              "Coordinated with partner venues and meal-prep/catering partners. Retreats are currently enquiry-only until availability is confirmed.",
+              "بالتنسيق مع المواقع الشريكة وشركات تجهيز الوجبات الصحية. الرحلات متاحة حالياً للاستفسار فقط حتى تأكيد التوافر.",
             )}
           </p>
         </div>
-        <div className="max-w-7xl mx-auto px-8 pb-10">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {corporateTiers.map((tier) => (
-              <div
-                key={tier.skuId + tier.sizeEn}
-                className="relative flex flex-col overflow-hidden"
-                style={{
-                  background: tier.highlight ? "#243D26" : "rgba(255,255,255,0.06)",
-                  border: tier.highlight ? "1px solid #C9A84C" : "1px solid rgba(168,197,160,0.3)",
-                  boxShadow: tier.highlight ? "0 8px 40px rgba(0,0,0,0.3)" : "none",
-                }}
-              >
-                {tier.highlight && (
-                  <div
-                    className="absolute top-0 left-0 right-0 h-0.5"
-                    style={{
-                      background: "#C9A84C",
-                    }}
-                  />
-                )}
-                <div className="p-8 flex flex-col flex-1">
-                  <div className="flex items-center justify-between mb-6">
-                    <span
-                      className="text-xs tracking-[0.2em] uppercase px-3 py-1 font-semibold"
-                      style={{
-                        fontFamily: fontBody,
-                        background: tier.highlight
-                          ? "rgba(201,168,76,0.2)"
-                          : "rgba(168,197,160,0.18)",
-                        color: tier.highlight ? "#F0D58A" : "#D4E7CF",
-                      }}
-                    >
-                      {t(tier.sizeEn, tier.sizeAr)}
-                    </span>
-                    <span
-                      className="text-xs font-medium"
-                      style={{
-                        fontFamily: fontBody,
-                        color: "#DDF0D8",
-                      }}
-                    >
-                      {t(tier.rangeEn, tier.rangeAr)}
-                    </span>
-                  </div>
-                  <p
-                    className="text-xs mb-1 font-medium"
-                    style={{
-                      fontFamily: fontBody,
-                      color: "#DDF0D8",
-                    }}
-                  >
-                    {t("Planning deposit from", "وديعة التخطيط من")}
-                  </p>
-                  <p
-                    className="text-3xl font-light mb-0.5"
-                    style={{
-                      fontFamily: fontHead,
-                      color: "#FFFFFF",
-                    }}
-                  >
-                    {"QAR "}
-                    {(tier.deposit / 100).toLocaleString()}
-                  </p>
-                  <p
-                    className="text-sm mb-1 font-medium"
-                    style={{
-                      fontFamily: fontBody,
-                      color: "#E2F0DE",
-                    }}
-                  >
-                    {toUSD(tier.deposit)}
-                    {" USD"}
-                  </p>
-                  <p
-                    className="text-xs mb-6"
-                    style={{
-                      fontFamily: fontBody,
-                      color: "#C8D8C4",
-                    }}
-                  >
-                    {t(
-                      "Full programme priced upon consultation",
-                      "يُحدد سعر البرنامج الكامل عند الاستشارة",
-                    )}
-                  </p>
-                  <p
-                    className="text-sm mb-6 flex-1"
-                    style={{
-                      fontFamily: fontBody,
-                      color: "#EDF5EC",
-                      lineHeight: 1.85,
-                    }}
-                  >
-                    {t(tier.descEn, tier.descAr)}
-                  </p>
-                  <ul className="flex flex-col gap-2.5 mb-8">
-                    {tier.features.map((f, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <span
-                          style={{
-                            color: "#C9A84C",
-                            marginTop: 2,
-                            flexShrink: 0,
-                            fontWeight: "bold",
-                          }}
-                        >
-                          —
-                        </span>
-                        <span
-                          className="text-xs"
-                          style={{
-                            fontFamily: fontBody,
-                            color: "#E6EFE4",
-                            lineHeight: 1.7,
-                          }}
-                        >
-                          {t(f.en, f.ar)}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                  <button
-                    onClick={() => {
-                      const depositQar = tier.deposit / 100;
-                      setCheckoutItem({
-                        skuId: tier.skuId,
-                        title: `Corporate Wellness — ${tier.sizeEn}`,
-                        titleEn: `Corporate Wellness — ${tier.sizeEn}`,
-                        titleAr: `العافية المؤسسية — ${tier.sizeAr}`,
-                        name: `Corporate Wellness — ${tier.sizeEn}`,
-                        nameEn: `Corporate Wellness — ${tier.sizeEn}`,
-                        nameAr: `العافية المؤسسية — ${tier.sizeAr}`,
-                        subtitleEn: `Planning Deposit (${tier.rangeEn})`,
-                        subtitleAr: `وديعة التخطيط (${tier.rangeAr})`,
-                        priceQAR: `QAR ${depositQar.toLocaleString()}`,
-                        priceUSD: `${toUSD(tier.deposit)} USD`,
-                        priceQar: depositQar,
-                        amountQar: depositQar,
-                        price: tier.deposit,
-                        isCorporate: true,
-                      });
-                    }}
-                    className="w-full py-3.5 text-xs tracking-[0.15em] uppercase font-semibold transition-all duration-300"
-                    style={{
-                      fontFamily: fontBody,
-                      background: tier.highlight ? "#C9A84C" : "#2E5E35",
-                      color: tier.highlight ? "#141F15" : "#FFFFFF",
-                      border: "none",
-                      cursor: "pointer",
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.opacity = "0.9";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.opacity = "1";
-                    }}
-                  >
-                    {t("Pay Deposit & Reserve", "ادفع الوديعة واحجز")}
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="max-w-7xl mx-auto px-8 pb-20">
-          <div className="max-w-2xl mx-auto text-center">
-            <p
-              className="text-xs leading-relaxed"
-              style={{
-                fontFamily: fontBody,
-                color: "#D2E5D0",
-                lineHeight: 1.85,
-              }}
-            >
-              {t(
-                "Deposits are applied toward your final programme cost. All corporate enquiries are handled with complete confidentiality. To discuss your organisation's needs before committing, contact us at info@gotawakened.com",
-                "تُطبَّق الودائع على تكلفة برنامجك النهائي. تُعالج جميع الاستفسارات المؤسسية بسرية تامة. للتحدث عن احتياجات مؤسستك قبل الالتزام، تواصل معنا على info@gotawakened.com",
-              )}
-            </p>
-          </div>
-        </div>
-      </section>
-      <section
-        id="retreats"
-        style={{
-          background: "#F5F1EA",
-          scrollMarginTop: "80px",
-        }}
-      >
-        <div
-          className="max-w-7xl mx-auto px-8 pt-20 pb-12"
-          style={{
-            borderTop: "1px solid #E0D9CE",
-          }}
-        >
-          <div className="flex items-center gap-4 mb-4">
+
+        <div className="max-w-7xl mx-auto px-8 pb-10 flex flex-col gap-6">
+          {retreats.map((retreat) => (
             <div
-              className="w-10 h-px"
+              key={retreat.number}
+              id={`retreat-${retreat.number}`}
+              className="p-8 md:p-10 grid grid-cols-1 md:grid-cols-3 gap-8"
               style={{
-                background: "#C9A84C",
-              }}
-            />
-            <p
-              className="text-[10px] tracking-[0.35em] uppercase"
-              style={{
-                fontFamily: fontBody,
-                color: "#C9A84C",
+                background: retreat.dark ? "#1A2B1C" : "#FFFFFF",
+                border: retreat.dark ? "none" : "1px solid #E0D9CE",
               }}
             >
-              {t("Section 03", "القسم ٠٣")}
-            </p>
-          </div>
-          <h2
-            style={{
-              fontFamily: fontHead,
-              fontSize: "clamp(1.8rem, 3.5vw, 3rem)",
-              color: "var(--brand-forest)",
-              fontWeight: 400,
-              lineHeight: 1.1,
-              letterSpacing: isAr ? 0 : "-0.01em",
-            }}
-          >
-            {t("Wellness Retreats", "رحلات العافية والرفاهية")}
-          </h2>
-        </div>
-        <div className="max-w-7xl mx-auto px-8 pb-10">
-          <div className="flex flex-col gap-6">
-            {retreats.map((retreat) => (
-              <div
-                key={retreat.skuId}
-                id={`retreat-${retreat.number}`}
-                className="overflow-hidden"
-                style={{
-                  scrollMarginTop: "100px",
-                  background: retreat.dark ? "#1A2B1C" : "#FFFFFF",
-                  border: retreat.dark ? "none" : "1px solid #E0D9CE",
-                  boxShadow: retreat.dark
-                    ? "0 8px 40px rgba(26,43,28,0.18)"
-                    : "0 2px 12px rgba(0,0,0,0.04)",
-                }}
-              >
-                <div className="p-8 md:p-10 grid grid-cols-1 md:grid-cols-3 gap-8">
-                  <div className="md:col-span-2">
-                    <div className="flex items-center gap-3 mb-4">
-                      <span
-                        className="text-xs tracking-[0.2em]"
-                        style={{
-                          fontFamily: fontBody,
-                          color: retreat.dark ? "#D4E7CF" : "#1E3F23",
-                        }}
-                      >
-                        {retreat.number}
-                      </span>
-                      <span
-                        className="text-xs tracking-[0.15em] uppercase px-3 py-1 font-semibold"
-                        style={{
-                          fontFamily: fontBody,
-                          background: retreat.dark ? "rgba(201,168,76,0.2)" : "#E6EFE5",
-                          color: retreat.dark ? "#F0D58A" : "#18381D",
-                        }}
-                      >
-                        {t(retreat.tagEn, retreat.tagAr)}
-                      </span>
-                    </div>
-                    <h3
-                      className="text-2xl md:text-3xl mb-5"
-                      style={{
-                        fontFamily: fontHead,
-                        color: retreat.dark ? "#F7F4EE" : "#1A2B1C",
-                      }}
-                    >
-                      {t(retreat.en, retreat.ar)}
-                    </h3>
-                    <ul className="flex flex-col gap-2.5">
-                      {retreat.features.map((f, i) => (
-                        <li key={i} className="flex items-start gap-2">
-                          <span
-                            style={{
-                              color: retreat.dark ? "#C9A84C" : "#244528",
-                              marginTop: 2,
-                              fontWeight: "bold",
-                            }}
-                          >
-                            —
-                          </span>
-                          <span
-                            className="text-xs"
-                            style={{
-                              fontFamily: fontBody,
-                              color: retreat.dark ? "#F0F5EE" : "#1B3320",
-                              lineHeight: 1.6,
-                            }}
-                          >
-                            {t(f.en, f.ar)}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="flex flex-col justify-between">
-                    <div>
-                      <p
-                        className="text-xs mb-1 font-medium"
-                        style={{
-                          fontFamily: fontBody,
-                          color: retreat.dark ? "#D4E7CF" : "#2E4A32",
-                        }}
-                      >
-                        {t("Deposit from", "الوديعة من")}
-                      </p>
-                      <p
-                        className="text-3xl font-light mb-0.5"
-                        style={{
-                          fontFamily: fontHead,
-                          color: retreat.dark ? "#F7F4EE" : "#1A2B1C",
-                        }}
-                      >
-                        {"QAR "}
-                        {(retreat.price / 100).toLocaleString()}
-                      </p>
-                      <p
-                        className="text-sm mb-1 font-medium"
-                        style={{
-                          fontFamily: fontBody,
-                          color: retreat.dark ? "#D4E7CF" : "#244528",
-                        }}
-                      >
-                        {toUSD(retreat.price)}
-                        {" USD"}
-                      </p>
-                      <p
-                        className="text-xs leading-relaxed mb-6 font-medium"
-                        style={{
-                          fontFamily: fontBody,
-                          color: retreat.dark ? "#D4E7CF" : "#243E28",
-                        }}
-                      >
-                        {t(retreat.depositNote, retreat.depositNoteAr)}
-                      </p>
-                    </div>
-                    <button
-                      onClick={() => {
-                        const retreatQar = retreat.price / 100;
-                        setCheckoutItem({
-                          skuId: retreat.skuId,
-                          title: `Wellness Retreat Deposit — ${retreat.en}`,
-                          titleEn: `Wellness Retreat Deposit — ${retreat.en}`,
-                          titleAr: `وديعة رحلة العافية — ${retreat.ar}`,
-                          name: `Wellness Retreat Deposit — ${retreat.en}`,
-                          nameEn: `Wellness Retreat Deposit — ${retreat.en}`,
-                          nameAr: `وديعة رحلة العافية — ${retreat.ar}`,
-                          subtitleEn: `${retreat.number} · ${retreat.tagEn}`,
-                          subtitleAr: `${retreat.number} · ${retreat.tagAr}`,
-                          priceQAR: `QAR ${retreatQar.toLocaleString()}`,
-                          priceUSD: `${toUSD(retreat.price)} USD`,
-                          priceQar: retreatQar,
-                          amountQar: retreatQar,
-                          price: retreat.price,
-                        });
-                      }}
-                      className="w-full py-3.5 text-sm tracking-[0.1em] font-semibold transition-all duration-300"
-                      style={{
-                        fontFamily: fontBody,
-                        background: retreat.dark ? "#C9A84C" : "#141F15",
-                        color: retreat.dark ? "#141F15" : "#FFFFFF",
-                        border: "none",
-                        cursor: "pointer",
-                      }}
-                    >
-                      {t("Reserve Your Spot", "احجز مكانك")}
-                    </button>
-                  </div>
-                </div>
+              <div className="md:col-span-2">
+                <span
+                  className="text-xs tracking-[0.15em] uppercase px-3 py-1 font-semibold inline-block mb-4"
+                  style={{
+                    fontFamily: fontBody,
+                    background: retreat.dark ? "rgba(201,168,76,0.2)" : "#E6EFE5",
+                    color: retreat.dark ? "#F0D58A" : "#18381D",
+                  }}
+                >
+                  {retreat.number} · {t(retreat.tagEn, retreat.tagAr)}
+                </span>
+                <h3 className="text-2xl mb-4" style={{ fontFamily: fontHead, color: retreat.dark ? "#F7F4EE" : "#1A2B1C" }}>
+                  {t(retreat.en, retreat.ar)}
+                </h3>
+                <ul className="flex flex-col gap-2">
+                  {retreat.features.map((f, idx) => (
+                    <li key={idx} className="flex items-start gap-2 text-xs" style={{ fontFamily: fontBody, color: retreat.dark ? "#F0F5EE" : "#1B3320" }}>
+                      <span style={{ color: "#C9A84C" }}>—</span>
+                      <span>{t(f.en, f.ar)}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            ))}
-          </div>
-          <div className="max-w-xl mx-auto mt-10 text-center">
-            <p
-              className="text-xs leading-relaxed"
-              style={{
-                fontFamily: fontBody,
-                color: "#1E3B24",
-                lineHeight: 1.85,
-              }}
-            >
-              {t(
-                "All retreat reservations are handled with complete confidentiality. Deposits are applied toward your final programme cost",
-                "تُعالج جميع حجوزات رحلات العافية والرفاهية بسرية تامة. تُطبَّق الودائع على تكلفة برنامجك النهائي.",
-              )}
-            </p>
-          </div>
+              <div className="flex flex-col justify-between">
+                <div>
+                  {retreat.price ? (
+                    <>
+                      <p className="text-2xl font-light" style={{ fontFamily: fontHead, color: retreat.dark ? "#F7F4EE" : "#1A2B1C" }}>
+                        {t("From ", "ابتداءً من ")}QAR {(retreat.price / 100).toLocaleString()}
+                      </p>
+                      <p className="text-xs mt-1 mb-2" style={{ fontFamily: fontBody, color: retreat.dark ? "#D4E7CF" : "#244528" }}>
+                        {toUSDIndicative(retreat.price, isAr)}
+                      </p>
+                    </>
+                  ) : (
+                    <p className="text-lg font-medium mb-2" style={{ fontFamily: fontHead, color: "#1A2B1C" }}>
+                      {t("Custom Proposal", "عرض سعر مخصص")}
+                    </p>
+                  )}
+                  <p className="text-xs mb-6" style={{ fontFamily: fontBody, color: retreat.dark ? "#D4E7CF" : "#2E4A32" }}>
+                    {t(retreat.priceNoteEn, retreat.priceNoteAr)}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setEnquiryModal({ en: retreat.en, ar: retreat.ar })}
+                  className="w-full py-3.5 text-xs tracking-[0.14em] uppercase font-semibold border-none cursor-pointer"
+                  style={{
+                    fontFamily: fontBody,
+                    background: retreat.dark ? "#C9A84C" : "#141F15",
+                    color: retreat.dark ? "#141F15" : "#FFFFFF",
+                  }}
+                >
+                  {t("Enquire", "استفسر")}
+                </button>
+              </div>
+            </div>
+          ))}
         </div>
-        <div className="max-w-7xl mx-auto px-8 pb-20 mt-8">
-          <div
-            className="max-w-3xl"
-            style={{
-              borderTop: "1px solid #D6CFC4",
-              paddingTop: "2.5rem",
-            }}
-          >
-            <div
-              className="w-8 h-px mb-6"
-              style={{
-                background: "#2E4A32",
-              }}
-            />
-            <p
-              className="text-xs tracking-[0.3em] uppercase mb-3 font-semibold"
-              style={{
-                fontFamily: fontBody,
-                color: "#2E4A32",
-              }}
-            >
-              {t("Cancellation & Refund Policy", "سياسة الإلغاء والاسترداد")}
+
+        {/* REWRITTEN CLEAR REFUND & CANCELLATION BLOCK */}
+        <div className="max-w-4xl mx-auto px-8 pb-20 pt-8">
+          <div className="pt-8" style={{ borderTop: "1px solid #D6CFC4" }}>
+            <p className="text-xs tracking-[0.26em] uppercase mb-2 font-semibold" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
+              {t("Cancellation & Refund Terms", "شروط الإلغاء والاسترداد")}
             </p>
-            <h3
-              className="mb-6"
-              style={{
-                fontFamily: fontHead,
-                fontSize: "clamp(1.2rem, 2vw, 1.6rem)",
-                color: "#1A2B1C",
-                fontWeight: 400,
-                fontStyle: lang === "ar" ? "normal" : "italic",
-              }}
-            >
-              {t("Retreat Refund Policy", "سياسة استرداد رحلات العافية والرفاهية")}
+            <h3 className="mb-6" style={{ fontFamily: fontHead, fontSize: "1.6rem", color: "#1A2B1C" }}>
+              {t("Clear Terms for Sessions, Private & Corporate Retreats", "شروط واضحة للجلسات والرحلات الخاصة والمؤسسية")}
             </h3>
             <div className="flex flex-col gap-4">
-              <div
-                className="p-6"
-                style={{
-                  background: "#FAF7F2",
-                  borderLeft: "2px solid #2E4A32",
-                }}
-              >
-                <div className="flex items-center justify-between mb-3">
-                  <p
-                    className="text-xs tracking-[0.2em] uppercase font-semibold"
-                    style={{
-                      fontFamily: fontBody,
-                      color: "#2E4A32",
-                      margin: 0,
-                    }}
-                  >
-                    {t("Group Retreats", "رحلات العافية والرفاهية الجماعية")}
-                  </p>
-                  <Link
-                    to="/refund-policy"
-                    className="text-[11px] underline font-medium"
-                    style={{
-                      fontFamily: fontBody,
-                      color: "var(--brand-forest)",
-                    }}
-                  >
-                    {t("View Full Refund Policy →", "عرض سياسة الاسترداد الكاملة ←")}
+              <div className="p-6" style={{ background: "#FAF7F2", borderInlineStart: "2px solid #2E4A32" }}>
+                <p className="text-xs tracking-[0.18em] uppercase font-semibold mb-2" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
+                  {t("Advisory Sessions & Packages", "الجلسات الاستشارية والباقات")}
+                </p>
+                <p className="text-sm leading-relaxed m-0" style={{ fontFamily: fontBody, color: "#1D3320" }}>
+                  {t(
+                    "Reschedule or cancel at least 24 hours before for a free reschedule or full refund. Cancellations between 4–24 hours receive a 50% refund; under 4 hours or no-show is non-refundable. Once the 90-minute assessment has taken place, it is non-refundable (one complimentary re-match is offered if needed). Packages are valid for 4 months; unused sessions may be refunded pro-rata minus delivered sessions at the single-session rate.",
+                    "يمكن إعادة الجدولة مجاناً أو استرداد كامل المبلغ قبل الموعد بـ 24 ساعة على الأقل. الإلغاء بين 4 و24 ساعة يسترد 50%، وأقل من 4 ساعات أو عدم الحضور غير مسترد. بعد انعقاد جلسة التقييم (90 دقيقة) لا يُسترد رسمها (مع إعادة مواءمة واحدة مجانية عند الحاجة). الباقات صالحة لمدة 4 أشهر.",
+                  )}
+                </p>
+              </div>
+              <div className="p-6" style={{ background: "#FAF7F2", borderInlineStart: "2px solid #2E4A32" }}>
+                <p className="text-xs tracking-[0.18em] uppercase font-semibold mb-2" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
+                  {t("Private & Group Retreats", "رحلات العافية الخاصة والجماعية")}
+                </p>
+                <p className="text-sm leading-relaxed m-0" style={{ fontFamily: fontBody, color: "#1D3320" }}>
+                  {t(
+                    "More than 60 days before start: full refund minus a 20% non-refundable planning deposit (plus any non-recoverable third-party venue reservations explicitly disclosed in your quote). Between 30–60 days: 50% refund. Fewer than 30 days or no-show: non-refundable; places may be transferred to another attendee with 7 days' written notice.",
+                    "أكثر من 60 يوماً قبل البدء: استرداد كامل بعد خصم عربون تخطيط غير مسترد بنسبة 20% (وأي حجوزات مواقع غير مستردة مُفصح عنها في العرض). بين 30–60 يوماً: استرداد 50%. أقل من 30 يوماً أو عدم الحضور: غير مسترد مع إمكانية نقل المقعد بإشعار كتابي قبل 7 أيام.",
+                  )}
+                </p>
+              </div>
+              <div className="p-6" style={{ background: "#FAF7F2", borderInlineStart: "2px solid #2E4A32" }}>
+                <p className="text-xs tracking-[0.18em] uppercase font-semibold mb-2" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
+                  {t("Corporate Programmes & Retreats", "البرامج والرحلات المؤسسية")}
+                </p>
+                <p className="text-sm leading-relaxed m-0" style={{ fontFamily: fontBody, color: "#1D3320" }}>
+                  {t(
+                    "Governed by the written Corporate Agreement / Statement of Work (SOW). Written notice of at least 30 calendar days is required to reschedule a corporate workshop or retreat; non-recoverable third-party commitments disclosed in the SOW remain payable. Where an SOW is silent, the retreat and session schedules above apply.",
+                    "تخضع للاتفاقية المؤسسية المكتوبة / وثيقة نطاق العمل (SOW). يُشترط إشعار كتابي قبل 30 يوماً تقويمياً على الأقل لإعادة جدولة الفعالية المؤسسية. وفي حال عدم وجود نص خاص، تسري جداول الجلسات والرحلات أعلاه.",
+                  )}{" "}
+                  <Link to="/refund-policy" className="underline font-semibold" style={{ color: "#1A2B1C" }}>
+                    {t("Read full Refund Policy →", "عرض سياسة الاسترداد الكاملة ←")}
                   </Link>
-                </div>
-                <div
-                  className="text-sm leading-relaxed"
-                  style={{
-                    fontFamily: fontBody,
-                    color: "#1D3320",
-                    lineHeight: 1.85,
-                  }}
-                >
-                  <ul className="list-disc pl-5 pr-5 space-y-1 my-2">
-                    <li>
-                      <strong>{t("More than 60 days before start:", "قبل بدء البرنامج بأكثر من 60 يوماً:")}</strong>{" "}
-                      {t("Full refund (minus 20% non-refundable deposit).", "استرداد كامل (بعد خصم 20% عربون غير قابل للاسترداد).")}
-                    </li>
-                    <li>
-                      <strong>{t("30–60 days before start:", "بين 30–60 يوماً قبل البدء:")}</strong>{" "}
-                      {t("50% refund.", "استرداد بنسبة 50%.")}
-                    </li>
-                    <li>
-                      <strong>{t("Fewer than 30 days before start:", "أقل من 30 يوماً قبل البدء:")}</strong>{" "}
-                      {t("Non-refundable; place may be transferred to another person with 7 days' notice.", "غير قابل للاسترداد؛ يمكن تحويل المقعد لشخص آخر بإشعار مدته 7 أيام.")}
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              <div
-                className="p-6"
-                style={{
-                  background: "#FAF7F2",
-                  borderLeft: "2px solid #2E4A32",
-                }}
-              >
-                <p
-                  className="text-xs tracking-[0.2em] uppercase mb-3 font-semibold"
-                  style={{
-                    fontFamily: fontBody,
-                    color: "#2E4A32",
-                  }}
-                >
-                  {t("Private & Corporate Retreats", "رحلات العافية والرفاهية الخاصة والمؤسسية")}
-                </p>
-                <p
-                  className="text-sm leading-relaxed"
-                  style={{
-                    fontFamily: fontBody,
-                    color: "#1D3320",
-                    lineHeight: 1.85,
-                  }}
-                >
-                  {t(
-                    "Due to the bespoke nature of private and corporate retreats — which involve significant advance planning, venue reservations, practitioner coordination, and logistical arrangements — refunds are assessed on a case-by-case basis",
-                    "نظراً للطابع المخصص لرحلات العافية والرفاهية الخاصة والمؤسسية — التي تتضمن تخطيطاً مسبقاً مكثفاً وحجوزات أماكن وتنسيقاً مع الممارسين — يُقيَّم الاسترداد في كل حالة على حدة.",
-                  )}
-                </p>
-              </div>
-              <div
-                className="p-4"
-                style={{
-                  border: "1px solid #D6CFC4",
-                  background: "#FAF7F2",
-                }}
-              >
-                <p
-                  className="text-xs leading-relaxed font-medium"
-                  style={{
-                    fontFamily: fontBody,
-                    color: "#1E3823",
-                    lineHeight: 1.8,
-                  }}
-                >
-                  {t(
-                    "All cancellation requests must be submitted in writing to info@gotawakened.com. Awakened reserves the right to apply this policy at its discretion",
-                    "يجب تقديم جميع طلبات الإلغاء كتابياً إلى info@gotawakened.com. تحتفظ أوايكند بالحق في تطبيق هذه السياسة وفق تقديرها",
-                  )}
                 </p>
               </div>
             </div>
           </div>
         </div>
       </section>
-      <section
-        id="events"
-        style={{
-          background: "#EDE8DF",
-          scrollMarginTop: "80px",
-        }}
-      >
-        <div
-          className="max-w-7xl mx-auto px-8 pt-20 pb-12"
-          style={{
-            borderTop: "1px solid #D6CFC4",
-          }}
-        >
-          <div className="flex items-center gap-4 mb-4">
-            <div
-              className="w-10 h-px"
-              style={{
-                background: "#3D5C42",
-              }}
-            />
-            <p
-              className="text-[10px] tracking-[0.35em] uppercase"
-              style={{
-                fontFamily: fontBody,
-                color: "#2E4A32",
-              }}
-            >
-              {t("Section 04", "القسم ٠٤")}
-            </p>
-          </div>
-          <h2
-            style={{
-              fontFamily: fontHead,
-              fontSize: "clamp(1.8rem, 3.5vw, 3rem)",
-              color: "#1A2B1C",
-              fontWeight: 400,
-              lineHeight: 1.1,
-              letterSpacing: isAr ? 0 : "-0.01em",
-            }}
-          >
-            {t("Events & Experiences", "الفعاليات والتجارب")}
+
+      {/* SECTION 04: EVENTS (EVENTSPAGE PRICING + ENQUIRE TO CONFIRM AVAILABILITY) */}
+      <section id="events" style={{ background: "#EDE8DF", scrollMarginTop: "80px" }}>
+        <div className="max-w-7xl mx-auto px-8 pt-20 pb-12">
+          <p className="text-[10px] tracking-[0.35em] uppercase mb-3" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
+            {t("Section 04", "القسم ٠٤")}
+          </p>
+          <h2 style={{ fontFamily: fontHead, fontSize: "clamp(1.8rem, 3.5vw, 3rem)", color: "#1A2B1C", fontWeight: 400 }}>
+            {t("Events & Workshops", "الفعاليات وورش العمل")}
           </h2>
         </div>
-        <div className="max-w-7xl mx-auto px-8 pb-20">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {events.map((ev) => (
-              <div
-                key={ev.skuId}
-                className="flex flex-col overflow-hidden"
-                style={{
-                  background: "#FFFFFF",
-                  border: "1px solid #E0D9CE",
-                  boxShadow: "0 2px 12px rgba(0,0,0,0.04)",
-                }}
-              >
-                <div className="p-8 flex flex-col flex-1">
-                  <div className="flex items-center justify-between mb-4">
-                    <span
-                      className="text-xs tracking-[0.15em] uppercase px-3 py-1 font-semibold"
-                      style={{
-                        fontFamily: fontBody,
-                        background: "rgba(30,64,36,0.12)",
-                        color: "#18381D",
-                      }}
-                    >
-                      {t(ev.typeEn, ev.typeAr)}
-                    </span>
-                    <span
-                      className="text-xs font-medium"
-                      style={{
-                        fontFamily: fontBody,
-                        color: "#1E3B24",
-                      }}
-                    >
-                      {t(ev.date, ev.dateAr)}
-                    </span>
-                  </div>
-                  <h3
-                    className="text-xl mb-4"
-                    style={{
-                      fontFamily: fontHead,
-                      color: "#1A2B1C",
-                      fontStyle: lang === "ar" ? "normal" : "italic",
-                    }}
-                  >
-                    {t(ev.en, ev.ar)}
-                  </h3>
-                  <div className="flex items-center gap-2 mb-6">
-                    <svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="#1E3B24"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                      <circle cx="12" cy="10" r="3" />
-                    </svg>
-                    <span
-                      className="text-xs font-medium"
-                      style={{
-                        fontFamily: fontBody,
-                        color: "#1E3B24",
-                      }}
-                    >
-                      {t(ev.location, ev.locationAr)}
-                    </span>
-                  </div>
-                  <div className="flex items-baseline gap-2 mb-1">
-                    <span
-                      className="text-2xl font-light"
-                      style={{
-                        fontFamily: fontHead,
-                        color: "#1A2B1C",
-                      }}
-                    >
-                      {"QAR "}
-                      {(ev.price / 100).toLocaleString()}
-                    </span>
-                    <span
-                      className="text-xs font-medium"
-                      style={{
-                        fontFamily: fontBody,
-                        color: "#2E4A32",
-                      }}
-                    >
-                      {t("per person", "للشخص")}
-                    </span>
-                  </div>
-                  <p
-                    className="text-xs mb-5 font-medium"
-                    style={{
-                      fontFamily: fontBody,
-                      color: "#244528",
-                    }}
-                  >
-                    {toUSD(ev.price)}
-                    {" USD"}
-                  </p>
-                  <button
-                    onClick={() => {
-                      const eventQar = ev.price / 100;
-                      setCheckoutItem({
-                        skuId: ev.skuId,
-                        title: ev.en,
-                        titleEn: ev.en,
-                        titleAr: ev.ar,
-                        name: ev.en,
-                        nameEn: ev.en,
-                        nameAr: ev.ar,
-                        subtitleEn: `${ev.typeEn} · ${ev.date} · ${ev.location}`,
-                        subtitleAr: `${ev.typeAr} · ${ev.dateAr} · ${ev.locationAr}`,
-                        priceQAR: `QAR ${eventQar.toLocaleString()}`,
-                        priceUSD: `${toUSD(ev.price)} USD`,
-                        priceQar: eventQar,
-                        amountQar: eventQar,
-                        price: ev.price,
-                      });
-                    }}
-                    className="w-full py-3.5 text-xs tracking-[0.15em] uppercase font-semibold transition-all duration-300"
-                    style={{
-                      fontFamily: fontBody,
-                      background: "#141F15",
-                      color: "#FFFFFF",
-                      border: "none",
-                      cursor: "pointer",
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.background = "#2E4A32";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.background = "#141F15";
-                    }}
-                  >
-                    {t("Reserve Your Spot", "احجز مكانك")}
-                  </button>
-                </div>
+        <div className="max-w-7xl mx-auto px-8 pb-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {events.map((ev) => (
+            <div key={ev.skuId} className="p-7 flex flex-col justify-between" style={{ background: "#FFFFFF", border: "1px solid #E0D9CE" }}>
+              <div>
+                <span className="text-xs uppercase px-2.5 py-1 inline-block mb-3 font-semibold" style={{ fontFamily: fontBody, background: "rgba(30,64,36,0.1)", color: "#18381D" }}>
+                  {t(ev.typeEn, ev.typeAr)}
+                </span>
+                <p className="text-xs font-medium mb-2" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
+                  {t(ev.date, ev.dateAr)} · {t(ev.location, ev.locationAr)}
+                </p>
+                <h3 className="text-xl mb-4" style={{ fontFamily: fontHead, color: "#1A2B1C" }}>
+                  {t(ev.en, ev.ar)}
+                </h3>
+                <p className="text-2xl font-light" style={{ fontFamily: fontHead, color: "#1A2B1C" }}>
+                  QAR {(ev.price / 100).toLocaleString()}
+                </p>
+                <p className="text-xs mb-6" style={{ fontFamily: fontBody, color: "#244528" }}>
+                  {toUSDIndicative(ev.price, isAr)}
+                </p>
               </div>
-            ))}
-          </div>
-          <div className="mt-10 text-center">
-            <p
-              className="text-xs mb-4 font-medium"
-              style={{
-                fontFamily: fontBody,
-                color: "#1E3B24",
-              }}
-            >
-              {t(
-                "More events announced throughout the year",
-                "المزيد من الفعاليات تُعلن على مدار العام",
-              )}
-            </p>
-            <Link
-              to="/events#top"
-              className="inline-flex items-center gap-2 px-6 py-3 text-xs tracking-[0.18em] uppercase font-semibold transition-all duration-300"
-              style={{
-                fontFamily: fontBody,
-                border: "1.5px solid #141F15",
-                color: "#141F15",
-                textDecoration: "none",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = "#141F15";
-                e.currentTarget.style.color = "#FFFFFF";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = "transparent";
-                e.currentTarget.style.color = "#141F15";
-              }}
-            >
-              {t("View Full Events Page →", "عرض صفحة الفعاليات الكاملة →")}
-            </Link>
-          </div>
+              <button
+                type="button"
+                onClick={() => setEnquiryModal({ en: `${ev.en} (${ev.date})`, ar: `${ev.ar} (${ev.dateAr})` })}
+                className="w-full py-3 text-xs tracking-[0.14em] uppercase font-semibold border-none cursor-pointer"
+                style={{ fontFamily: fontBody, background: "#141F15", color: "#FFFFFF" }}
+              >
+                {t("Enquire / Register Interest", "استفسر / سجّل اهتمامك")}
+              </button>
+            </div>
+          ))}
         </div>
       </section>
-      <section
-        id="membership"
-        style={{
-          background: "var(--brand-forest)",
-          scrollMarginTop: "80px",
-        }}
-      >
-        <div
-          className="max-w-7xl mx-auto px-8 pt-20 pb-12"
-          style={{
-            borderTop: "1px solid var(--brand-border-mid)",
-          }}
-        >
-          <div className="flex items-center gap-4 mb-4">
-            <div
-              className="w-10 h-px"
-              style={{
-                background: "var(--brand-gold)",
-              }}
-            />
-            <p
-              className="text-[10px] tracking-[0.35em] uppercase"
-              style={{
-                fontFamily: fontBody,
-                color: "var(--brand-gold)",
-              }}
-            >
-              {t(book.membership.eyebrow.en, book.membership.eyebrow.ar)}
-            </p>
-          </div>
-          <h2
-            style={{
-              fontFamily: fontHead,
-              fontSize: "clamp(1.8rem, 3.5vw, 3rem)",
-              color: "var(--brand-cream)",
-              fontWeight: 400,
-              lineHeight: 1.1,
-              letterSpacing: isAr ? 0 : "-0.01em",
-              marginBottom: 16,
-            }}
-          >
+
+      {/* SECTION 05: COMMUNITY MEMBERSHIP */}
+      <section id="membership" style={{ background: "var(--brand-forest)", scrollMarginTop: "80px" }}>
+        <div className="max-w-7xl mx-auto px-8 pt-20 pb-12">
+          <p className="text-[10px] tracking-[0.35em] uppercase mb-3" style={{ fontFamily: fontBody, color: "var(--brand-gold)" }}>
+            {t(book.membership.eyebrow.en, book.membership.eyebrow.ar)}
+          </p>
+          <h2 style={{ fontFamily: fontHead, fontSize: "clamp(1.8rem, 3.5vw, 3rem)", color: "var(--brand-cream)", fontWeight: 400, marginBottom: 14 }}>
             {t(book.membership.heading.en, book.membership.heading.ar)}
           </h2>
-          <p
-            style={{
-              fontFamily: fontBody,
-              fontSize: isAr ? "1rem" : "0.95rem",
-              color: "var(--brand-sage-pale)",
-              lineHeight: isAr ? 2 : 1.75,
-              maxWidth: 640,
-            }}
-          >
+          <p className="max-w-2xl" style={{ fontFamily: fontBody, fontSize: "0.95rem", color: "var(--brand-sage-pale)", lineHeight: 1.75 }}>
             {t(book.membership.body.en, book.membership.body.ar)}
           </p>
         </div>
         <div className="max-w-7xl mx-auto px-8 pb-20">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {book.membership.tiers.map((tier, ti) => {
-              const badge = tier.badge;
-              const priceLabel = tier.priceLabel;
-              return (
-                <div
-                  key={tier.id}
-                  className="flex flex-col"
+            {book.membership.tiers.map((tier) => (
+              <div
+                key={tier.id}
+                className="flex flex-col p-8"
+                style={{
+                  border: tier.highlight ? "1px solid var(--brand-gold)" : "1px solid var(--brand-border-mid)",
+                  background: tier.highlight ? "var(--brand-gold-bg)" : "var(--brand-overlay-card)",
+                }}
+              >
+                <p className="text-xs tracking-[0.2em] uppercase mb-2 font-semibold" style={{ fontFamily: fontBody, color: "var(--brand-gold)" }}>
+                  {t(tier.tier.en, tier.tier.ar)}
+                </p>
+                <p className="text-2xl mb-2" style={{ fontFamily: fontHead, color: "var(--brand-cream)" }}>
+                  {t(tier.name.en, tier.name.ar)}
+                </p>
+                <p className="text-sm mb-6 flex-1" style={{ fontFamily: fontBody, color: "#E2ECE0", lineHeight: 1.75 }}>
+                  {t(tier.desc.en, tier.desc.ar)}
+                </p>
+                <ul className="list-none p-0 m-0 mb-6 flex flex-col gap-2">
+                  {tier.features.map((feat) => (
+                    <li key={feat.id} className="text-xs flex gap-2" style={{ fontFamily: fontBody, color: "#EDF5EC" }}>
+                      <span style={{ color: "var(--brand-gold)" }}>◦</span>
+                      <span>{t(feat.en, feat.ar)}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-2xl" style={{ fontFamily: fontHead, color: tier.highlight ? "var(--brand-gold)" : "var(--brand-cream)" }}>
+                  {tier.priceQAR}
+                </p>
+                <p className="text-xs mb-6" style={{ fontFamily: fontBody, color: "#E2ECE0" }}>
+                  {tier.priceUSD}
+                </p>
+                <Link
+                  to="/community#membership"
+                  className="block text-center py-3 text-xs tracking-[0.16em] uppercase no-underline font-semibold"
                   style={{
-                    border: tier.highlight
-                      ? "1px solid var(--brand-gold)"
-                      : "1px solid var(--brand-border-mid)",
-                    background: tier.highlight
-                      ? "var(--brand-gold-bg)"
-                      : "var(--brand-overlay-card)",
-                    padding: "40px 32px",
-                    position: "relative",
+                    fontFamily: fontBody,
+                    background: tier.highlight ? "var(--brand-gold)" : "transparent",
+                    border: tier.highlight ? "none" : "1px solid var(--brand-gold)",
+                    color: tier.highlight ? "var(--brand-forest)" : "var(--brand-gold)",
                   }}
                 >
-                  {badge && (
-                    <div
-                      style={{
-                        position: "absolute",
-                        top: -1,
-                        left: "50%",
-                        transform: "translateX(-50%)",
-                        background: "var(--brand-gold)",
-                        padding: "4px 20px",
-                        fontFamily: fontBody,
-                        fontSize: isAr ? "0.72rem" : "0.58rem",
-                        letterSpacing: isAr ? 0 : "0.2em",
-                        textTransform: isAr ? "none" : "uppercase",
-                        color: "var(--brand-forest)",
-                        whiteSpace: "nowrap",
-                      }}
-                    >
-                      {t(badge.en, badge.ar)}
-                    </div>
-                  )}
-                  <p
-                    style={{
-                      fontFamily: fontBody,
-                      fontSize: isAr ? "0.78rem" : "0.62rem",
-                      letterSpacing: isAr ? 0 : "0.22em",
-                      textTransform: isAr ? "none" : "uppercase",
-                      color: tier.highlight ? "var(--brand-gold)" : "#CBE2C6",
-                      marginBottom: 12,
-                      fontWeight: 600,
-                    }}
-                  >
-                    {t(tier.tier.en, tier.tier.ar)}
-                  </p>
-                  <p
-                    style={{
-                      fontFamily: fontHead,
-                      fontSize: isAr ? "clamp(1.4rem,2.5vw,1.8rem)" : "clamp(1.5rem,2.5vw,2rem)",
-                      fontWeight: 400,
-                      color: "var(--brand-cream)",
-                      lineHeight: 1.2,
-                      marginBottom: 8,
-                    }}
-                  >
-                    {t(tier.name.en, tier.name.ar)}
-                  </p>
-                  <p
-                    style={{
-                      fontFamily: fontBody,
-                      fontSize: isAr ? "0.9rem" : "0.82rem",
-                      color: "#E2ECE0",
-                      lineHeight: isAr ? 2 : 1.7,
-                      marginBottom: 28,
-                      flexGrow: 1,
-                    }}
-                  >
-                    {t(tier.desc.en, tier.desc.ar)}
-                  </p>
-                  <ul
-                    style={{
-                      listStyle: "none",
-                      padding: 0,
-                      margin: "0 0 28px",
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: 12,
-                    }}
-                  >
-                    {tier.features.map((feat, fi) => (
-                      <li
-                        key={fi}
-                        style={{
-                          display: "flex",
-                          alignItems: "flex-start",
-                          gap: 10,
-                          direction: isAr ? "rtl" : "ltr",
-                        }}
-                      >
-                        <span
-                          style={{
-                            color: "var(--brand-gold)",
-                            marginTop: 2,
-                            flexShrink: 0,
-                            fontWeight: "bold",
-                          }}
-                        >
-                          ◦
-                        </span>
-                        <span
-                          style={{
-                            fontFamily: fontBody,
-                            fontSize: isAr ? "0.88rem" : "0.8rem",
-                            color: "#EDF5EC",
-                            lineHeight: isAr ? 1.9 : 1.6,
-                          }}
-                        >
-                          {t(feat.en, feat.ar)}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                  {priceLabel && (
-                    <p
-                      style={{
-                        fontFamily: fontBody,
-                        fontSize: isAr ? "0.75rem" : "0.62rem",
-                        letterSpacing: isAr ? 0 : "0.18em",
-                        textTransform: isAr ? "none" : "uppercase",
-                        color: "#D4E7CF",
-                        marginBottom: 6,
-                        fontWeight: 500,
-                      }}
-                    >
-                      {t(priceLabel.en, priceLabel.ar)}
-                    </p>
-                  )}
-                  <p
-                    style={{
-                      whiteSpace: "pre-line",
-                      fontFamily: fontHead,
-                      fontSize: "clamp(1.6rem,2.5vw,2.2rem)",
-                      fontWeight: 400,
-                      color: tier.highlight ? "var(--brand-gold)" : "var(--brand-cream)",
-                      marginBottom: 4,
-                    }}
-                  >
-                    {tier.priceQAR}
-                  </p>
-                  <p
-                    style={{
-                      whiteSpace: "pre-line",
-                      fontFamily: fontBody,
-                      fontSize: "0.85rem",
-                      color: "#E2ECE0",
-                      marginBottom: 24,
-                      fontWeight: 500,
-                    }}
-                  >
-                    {tier.priceUSD}
-                  </p>
-                  <a
-                    href="/community#membership"
-                    style={{
-                      display: "block",
-                      textAlign: "center",
-                      padding: "13px 24px",
-                      background: tier.highlight ? "var(--brand-gold)" : "transparent",
-                      border: tier.highlight ? "none" : "1px solid var(--brand-gold)",
-                      fontFamily: fontBody,
-                      fontSize: isAr ? "0.88rem" : "0.68rem",
-                      letterSpacing: isAr ? 0 : "0.18em",
-                      textTransform: isAr ? "none" : "uppercase",
-                      color: tier.highlight ? "var(--brand-forest)" : "var(--brand-gold)",
-                      textDecoration: "none",
-                      transition: tier.highlight ? "opacity 0.3s" : "background 0.3s, color 0.3s",
-                    }}
-                    onMouseEnter={(e) => {
-                      if (tier.highlight) {
-                        e.currentTarget.style.opacity = "0.88";
-                      } else {
-                        e.currentTarget.style.background = "var(--brand-gold)";
-                        e.currentTarget.style.color = "var(--brand-forest)";
-                      }
-                    }}
-                    onMouseLeave={(e) => {
-                      if (tier.highlight) {
-                        e.currentTarget.style.opacity = "1";
-                      } else {
-                        e.currentTarget.style.background = "transparent";
-                        e.currentTarget.style.color = "var(--brand-gold)";
-                      }
-                    }}
-                  >
-                    {t(tier.cta.en, tier.cta.ar)}
-                  </a>
-                </div>
-              );
-            })}
+                  {t(tier.cta.en, tier.cta.ar)}
+                </Link>
+              </div>
+            ))}
           </div>
-          <p
-            className="text-center mt-10 text-xs font-medium"
-            style={{
-              fontFamily: fontBody,
-              color: "#D4E7CF",
-            }}
-          >
+          <p className="text-center mt-8 text-xs" style={{ fontFamily: fontBody, color: "#D4E7CF" }}>
             {t(book.membership.footnote.en, book.membership.footnote.ar)}
           </p>
         </div>
       </section>
+
       <CheckoutModal
         isOpen={!!checkoutItem}
         onClose={() => {
@@ -1993,6 +804,16 @@ export function BookPage() {
         loading={checkoutLoading}
         error={checkoutError}
       />
+
+      <AnimatePresence>
+        {enquiryModal && (
+          <RetreatEnquiryModal
+            retreatEn={enquiryModal.en}
+            retreatAr={enquiryModal.ar}
+            onClose={() => setEnquiryModal(null)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }

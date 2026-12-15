@@ -66,7 +66,7 @@ write("404.html", page(notFound.head, notFound.html));
 console.log("prerendered 404");
 
 const today = new Date().toISOString().slice(0, 10);
-const urls = PRERENDER_PAGES.map(
+const urls = PRERENDER_PAGES.filter((p) => !p.noindex).map(
   ({ path: p, priority, changefreq }) =>
     `  <url>\n    <loc>${p === "/" ? SITE_URL + "/" : SITE_URL + p}</loc>\n    <lastmod>${today}</lastmod>\n` +
     `    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`,

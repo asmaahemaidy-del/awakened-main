@@ -90,8 +90,8 @@ export function RefundPolicyPage() {
 
           <p style={pStyle}>
             {t(
-              "Prices are in Qatari riyals (QAR) and shown before you pay. Payments are processed by SkipCash. Refunds go back to the original payment method. Decisions in brackets are for the business owner to confirm. Nothing here limits your rights under Qatar’s Consumer Protection Law (Law No. 8 of 2008) and its executive regulations.",
-              "الأسعار بالريال القطري (QAR) وتُعرض قبل الدفع. تُعالَج المدفوعات عبر سكيب كاش (SkipCash)، وتُعاد المبالغ المستردة إلى وسيلة الدفع الأصلية. القرارات الواردة بين أقواس مربعة متروكة لتأكيد المالك. ولا يقيّد أي شيء هنا حقوقكم بموجب قانون حماية المستهلك القطري (القانون رقم 8 لسنة 2008) ولائحته التنفيذية."
+              "Prices are in Qatari riyals (QAR) and shown before you pay. Payments are processed by SkipCash. Refunds go back to the original payment method. Nothing here limits your rights under Qatar’s Consumer Protection Law (Law No. 8 of 2008) and its executive regulations.",
+              "الأسعار بالريال القطري (QAR) وتُعرض قبل الدفع. تُعالَج المدفوعات عبر سكيب كاش (SkipCash)، وتُعاد المبالغ المستردة إلى وسيلة الدفع الأصلية. ولا يقيّد أي شيء هنا حقوقكم بموجب قانون حماية المستهلك القطري (القانون رقم 8 لسنة 2008) ولائحته التنفيذية."
             )}
           </p>
 
@@ -266,7 +266,7 @@ export function RefundPolicyPage() {
           </p>
 
           {/* B6 */}
-          <h2 style={h2Style}>{t("B6. Memberships and Recurring Payments [If Offered]", "ب6. العضويات والمدفوعات المتكررة [إن وُجدت فقط]")}</h2>
+          <h2 style={h2Style}>{t("B6. Memberships and Recurring Payments", "ب6. العضويات والمدفوعات المتكررة")}</h2>
           <p style={pStyle}>
             {t(
               <>

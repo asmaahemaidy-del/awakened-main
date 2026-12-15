@@ -1,74 +1,74 @@
 export const individuals = {
-  "PATHWAYS": [
+  PATHWAYS: [
     {
-      "id": "self",
-      "en": {
-        "title": "Self & Personal Transformation",
-        "sub": "Reconnect with who you are — and who you want to become",
-        "desc": "Work through identity, purpose, limiting beliefs, and life transitions with a dedicated advisor who sees the whole picture."
+      id: "self",
+      en: {
+        title: "Self & Personal Development",
+        sub: "Clarity, habits and personal direction",
+        desc: "Work on personal clarity, daily boundaries, identity and life transitions with a matched advisor.",
       },
-      "ar": {
-        "title": "الذات والتطور الشخصي",
-        "sub": "أعد التواصل مع ذاتك — ومع من تريد أن تكون",
-        "desc": "اعمل على الهوية والهدف والمعتقدات المقيِّدة ومراحل التحول في الحياة مع مستشار مخصص يرى الصورة كاملة."
+      ar: {
+        title: "الذات والتطور الشخصي",
+        sub: "الوضوح والعادات والتوجه الشخصي",
+        desc: "العمل على الوضوح الشخصي والحدود اليومية والانتقالات الحياتية مع مستشار مواءم لاحتياجاتك.",
       },
-      "icon": "◎"
+      icon: "◎",
     },
     {
-      "id": "health",
-      "en": {
-        "title": "Holistic Health & Lifestyle",
-        "sub": "Your body, your energy, your daily rhythm",
-        "desc": "Nutrition, sleep, movement, stress — addressed together, not in isolation. Because your physical state shapes everything else."
+      id: "health",
+      en: {
+        title: "Health & Daily Habits",
+        sub: "Sleep, energy and daily routines",
+        desc: "Practical lifestyle support for sleep routines, stress habits, sustainable energy and coordination with partner meal-prep options where helpful.",
       },
-      "ar": {
-        "title": "الصحة الشاملة ونمط الحياة",
-        "sub": "جسدك وطاقتك وإيقاعك اليومي",
-        "desc": "التغذية والنوم والحركة والتوتر — تُعالَج معًا لا بمعزل عن بعضها. لأن حالتك الجسدية تُشكّل كل شيء آخر."
+      ar: {
+        title: "الصحة والعادات اليومية",
+        sub: "النوم والطاقة والروتين اليومي",
+        desc: "دعم عملي لنمط الحياة يشمل روتين النوم وإدارة الضغوط والطاقة المستدامة، مع إمكانية تنسيق خيارات الوجبات الصحية الشريكة.",
       },
-      "icon": "◈"
+      icon: "◈",
     },
     {
-      "id": "career",
-      "en": {
-        "title": "Career & Purpose",
-        "sub": "Clarity on what you do — and why it matters",
-        "desc": "Navigate career crossroads, build meaningful work, and align your professional life with your deeper values and strengths."
+      id: "career",
+      en: {
+        title: "Career & Purpose",
+        sub: "Sustainable performance and direction",
+        desc: "Navigate leadership demands, career crossroads and meaningful goals with structured coaching support.",
       },
-      "ar": {
-        "title": "المسار المهني والهدف",
-        "sub": "وضوح فيما تفعله — ولماذا يهم",
-        "desc": "تجاوز مفترقات المسار المهني وبناء عمل ذي معنى ومواءمة حياتك المهنية مع قيمك ونقاط قوتك الأعمق."
+      ar: {
+        title: "المسار المهني والهدف",
+        sub: "الأداء المستدام وتوضيح المسار",
+        desc: "مواجهة متطلبات القيادة ومفترقات المسار المهني وبناء أهداف واضحة بدعم توجيهي منظم.",
       },
-      "icon": "◇"
+      icon: "◇",
     },
     {
-      "id": "family",
-      "en": {
-        "title": "Parent & Family Guidance",
-        "sub": "Raising children with intention — and staying whole yourself",
-        "desc": "Parenting approaches, family dynamics, and the balance between nurturing others and maintaining your own wellbeing."
+      id: "family",
+      en: {
+        title: "Parent & Family Guidance",
+        sub: "Intentional family life and balance",
+        desc: "Practical coaching on parenting dynamics, communication at home and balancing family responsibilities with personal wellbeing.",
       },
-      "ar": {
-        "title": "توجيه الوالدين والأسرة",
-        "sub": "تربية الأبناء بوعي — مع الحفاظ على اكتمالك أنت",
-        "desc": "أساليب التربية وديناميكيات الأسرة والتوازن بين رعاية الآخرين والحفاظ على رفاهيتك الشخصية."
+      ar: {
+        title: "توجيه الوالدين والأسرة",
+        sub: "حياة أسرية متوازنة وواعية",
+        desc: "توجيه عملي حول أساليب التربية والتواصل الأسري والتوازن بين مسؤوليات الأسرة وعافيتك الشخصية.",
       },
-      "icon": "◉"
+      icon: "◉",
     },
     {
-      "id": "movement",
-      "en": {
-        "title": "Movement & Fitness",
-        "sub": "Move in a way that actually fits your life",
-        "desc": "Sustainable fitness, functional movement, and physical practices that support your energy — not deplete it."
+      id: "movement",
+      en: {
+        title: "Movement & Fitness",
+        sub: "Consistent routines that fit your schedule",
+        desc: "Sustainable movement and physical activity habits built around your daily schedule rather than rigid extremes.",
       },
-      "ar": {
-        "title": "الحركة واللياقة",
-        "sub": "تحرّك بطريقة تناسب حياتك فعلًا",
-        "desc": "لياقة مستدامة وحركة وظيفية وممارسات جسدية تدعم طاقتك — لا تستنزفها."
+      ar: {
+        title: "الحركة واللياقة",
+        sub: "روتين مستدام يلائم جدولك اليومي",
+        desc: "عادات حركة ونشاط بدني مستدامة تتكامل مع جدولك اليومي دون تطرّف أو إرهاق.",
       },
-      "icon": "◐"
-    }
-  ]
+      icon: "◐",
+    },
+  ],
 };

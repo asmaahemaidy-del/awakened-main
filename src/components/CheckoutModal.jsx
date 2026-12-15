@@ -477,12 +477,22 @@ export function CheckoutModal({
                       <div className="flex items-baseline gap-1.5">
                         <span className="text-[#C9A84C] font-bold shrink-0">✓</span>
                         <span>
-                          {isAr ? "الموافقة على معالجة البيانات وفق القانون القطري رقم 13 لسنة 2016 و" : "Data processing under Qatar Law No. 13 of 2016 & "}
+                          {isAr ? "الموافقة على معالجة البيانات والمعلومات الصحية التي تختار مشاركتها وفق القانون القطري رقم 13 لسنة 2016 و" : "Data & health information you choose to share processed under Qatar Law No. 13 of 2016 & "}
                           <Link to="/privacy" target="_blank" rel="noopener noreferrer" className="underline font-bold text-[#141F15] hover:text-[#9E7E2E]">
                             {isAr ? "سياسة الخصوصية" : "Privacy Policy"}
                           </Link>
                         </span>
                       </div>
+                      {!(item.isBooklet || item.itemType === "publication") && (
+                        <div className="flex items-baseline gap-1.5">
+                          <span className="text-[#C9A84C] font-bold shrink-0">✓</span>
+                          <span>
+                            {isAr
+                              ? "الموافقة على تسجيل الجلسات عبر Microsoft Teams لأغراض الحماية القانونية المتبادلة والسلامة والجودة"
+                              : "Consent to session recording (Microsoft Teams) for legal records, safety & quality"}
+                          </span>
+                        </div>
+                      )}
                       {item.isCorporate && (
                         <div className="flex items-baseline gap-1.5">
                           <span className="text-[#C9A84C] font-bold shrink-0">✓</span>
@@ -556,8 +566,8 @@ export function CheckoutModal({
                   className="text-xs cursor-pointer select-none leading-relaxed text-[#555E57]"
                 >
                   {t(
-                    "Keep me updated on upcoming Awakened retreats, workshops, and exclusive community events (Optional).",
-                    "أرغب في استلام تحديثات حول رحلات العافية القادمة وورش العمل وتجمعات المجتمع الحصرية (اختياري).",
+                    "Keep me updated on upcoming Awakened retreats, workshops, and curated community events (Optional).",
+                    "أرغب في استلام تحديثات حول رحلات العافية القادمة وورش العمل وتجمعات المجتمع المختارة (اختياري).",
                   )}
                 </label>
               </div>

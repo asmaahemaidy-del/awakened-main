@@ -1,9 +1,10 @@
-import { AnimatePresence, motion, useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { Link } from "react-router";
 import { organizations } from "../content/pages";
+import { PRIVACY_STATEMENT } from "../content/shared";
 import { Seo } from "../components/Seo";
 import { SITE_URL } from "../lib/site";
+import { submitLead, trackButtonEvent } from "../lib/analytics";
 import { useLanguage } from "../i18n/LanguageContext";
 import { LeafSilhouette } from "../components/LeafSilhouette";
 import { PhoneInputWithCountry } from "../components/PhoneInputWithCountry";
@@ -18,83 +19,152 @@ function Reveal({ children, delay = 0, className }) {
     <motion.div
       ref={ref}
       className={className}
-      initial={{
-        opacity: 0,
-        y: 24,
-      }}
-      animate={
-        inView
-          ? {
-              opacity: 1,
-              y: 0,
-            }
-          : {
-              opacity: 0,
-              y: 24,
-            }
-      }
-      transition={{
-        duration: 0.7,
-        delay,
-        ease: "easeOut",
-      }}
+      initial={{ opacity: 0, y: 24 }}
+      animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+      transition={{ duration: 0.7, delay, ease: "easeOut" }}
     >
       {children}
     </motion.div>
   );
 }
 
+const PROGRAMME_TYPES = [
+  { value: "Employee Wellbeing", en: "Employee Wellbeing", ar: "رفاهية الموظفين" },
+  { value: "Leadership Wellbeing", en: "Leadership Wellbeing", ar: "رفاهية القيادة" },
+  { value: "Organisational Programmes", en: "Organisational Programmes", ar: "البرامج المؤسسية" },
+  { value: "Corporate Retreats", en: "Corporate Retreats", ar: "رحلات العافية المؤسسية" },
+  { value: "Annual Partnership", en: "Annual Partnership (Preferred)", ar: "الشراكة السنوية (المفضلة)" },
+];
+
 export function OrganizationsPage() {
   const { lang, t } = useLanguage();
   const isAr = lang === "ar";
   const fontBody = isAr ? "var(--font-arabic)" : "var(--font-sans)";
   const fontHead = isAr ? "var(--font-arabic)" : "var(--font-heading)";
-  const [openFaq, setOpenFaq] = useState(null);
-  const [enquiryOpen, setEnquiryOpen] = useState(false);
-  const [enquirySubmitted, setEnquirySubmitted] = useState(false);
-  const [enquiryForm, setEnquiryForm] = useState({
-    name: "",
-    email: "",
-    designation: "",
-    isOfficialRepresentative: false,
-    phone: "",
+  const [openFaq, setOpenFaq] = useState(0);
+  const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [form, setForm] = useState({
     organisation: "",
-    message: "",
+    name: "",
+    role: "",
+    email: "",
+    phone: "",
+    participants: "",
+    programmeType: "Annual Partnership",
+    timeframe: "",
+    objectives: "",
+    isOfficialRepresentative: false,
   });
-  const [enquirySending, setEnquirySending] = useState(false);
+
+  const handleProposalSubmit = async (e) => {
+    e.preventDefault();
+    if (e.target.website?.value) {
+      setSubmitted(true);
+      return;
+    }
+    setSending(true);
+    try {
+      const compiledMessage = [
+        `Organisation: ${form.organisation}`,
+        `Contact & Role: ${form.name}${form.role ? ` — ${form.role}` : ""}`,
+        form.participants ? `Participants: ${form.participants}` : null,
+        `Programme Type: ${form.programmeType}`,
+        form.timeframe ? `Timeframe: ${form.timeframe}` : null,
+        `Official Representative: ${form.isOfficialRepresentative ? "Yes" : "No"}`,
+        form.objectives ? `Objectives:\n${form.objectives}` : null,
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      await submitLead({
+        category: "corporate",
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        organisation: form.organisation,
+        subject: `Corporate Proposal Request — ${form.organisation || form.name}`,
+        message: compiledMessage,
+        sourcePage: "/organizations",
+        language: lang,
+        extraFields: {
+          jobtitle: form.role,
+          participants_count: form.participants,
+          programme_type: form.programmeType,
+          timeframe: form.timeframe,
+        },
+      });
+      setSubmitted(true);
+      setForm({
+        organisation: "",
+        name: "",
+        role: "",
+        email: "",
+        phone: "",
+        participants: "",
+        programmeType: "Annual Partnership",
+        timeframe: "",
+        objectives: "",
+        isOfficialRepresentative: false,
+      });
+    } finally {
+      setSending(false);
+    }
+  };
+
+  const faqSchema = {
+    "@type": "FAQPage",
+    mainEntity: organizations.FAQ.map((item) => ({
+      "@type": "Question",
+      name: item.en.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.en.a,
+      },
+    })),
+  };
+
+  const inputStyle = {
+    background: "color-mix(in srgb, var(--brand-forest) 60%, transparent)",
+    border: "1px solid color-mix(in srgb, var(--brand-gold) 28%, transparent)",
+    padding: "11px 14px",
+    fontFamily: fontBody,
+    fontSize: "0.9rem",
+    color: "var(--brand-cream)",
+    outline: "none",
+    width: "100%",
+  };
+
   return (
     <>
       <Seo
         path="/organizations"
         title={t(
-          "Corporate Wellbeing & Leadership Coaching | Awakened Qatar",
-          "التوجيه القيادي ورفاهية المؤسسات | أوايكند قطر",
+          "Corporate Wellness Qatar | Employee & Leadership Wellbeing | Awakened.",
+          "العافية المؤسسية قطر | رفاهية الموظفين والقيادة | أوايكند.",
         )}
         description={t(
-          "Leadership coaching, team wellness programmes, corporate retreats, and wellbeing strategy for organizations in Qatar and worldwide. Enquire about corporate programmes.",
-          "توجيه قيادي وبرامج عافية للفرق ورحلات العافية والرفاهية المؤسسية واستراتيجيات الرفاهية للمنظمات في قطر وحول العالم. استفسر عن البرامج المؤسسية.",
+          "Corporate wellness and employee wellbeing solutions, leadership wellbeing, organisational programmes and corporate retreats in Qatar and worldwide.",
+          "حلول العافية المؤسسية ورفاهية الموظفين، ورفاهية القيادة، والبرامج التنظيمية ورحلات العافية المؤسسية في قطر وحول العالم.",
         )}
         jsonLd={{
           "@context": "https://schema.org",
-          "@graph": organizations.OFFERINGS.map((o) => ({
-            "@type": "Service",
-            name: o.en.title,
-            description: o.en.desc,
-            provider: {
-              "@type": "Organization",
-              name: "Awakened",
-              url: `${SITE_URL}/`,
-            },
-            areaServed: "Qatar and worldwide",
-            url: `${SITE_URL}/organizations`,
-          })),
+          "@graph": [
+            ...organizations.OFFERINGS.map((o) => ({
+              "@type": "Service",
+              name: o.en.title,
+              description: o.en.desc,
+              provider: { "@type": "Organization", name: "Awakened", url: `${SITE_URL}/` },
+              areaServed: "Qatar and worldwide",
+              url: `${SITE_URL}/organizations`,
+            })),
+            faqSchema,
+          ],
         }}
       />
-      <div
-        style={{
-          direction: isAr ? "rtl" : "ltr",
-        }}
-      >
+
+      <div style={{ direction: isAr ? "rtl" : "ltr" }}>
+        {/* HERO */}
         <section
           style={{
             background: "var(--brand-forest)",
@@ -104,13 +174,7 @@ export function OrganizationsPage() {
             paddingRight: 24,
           }}
         >
-          <div
-            style={{
-              maxWidth: 760,
-              margin: "0 auto",
-              textAlign: "center",
-            }}
-          >
+          <div style={{ maxWidth: 800, margin: "0 auto", textAlign: "center" }}>
             <Reveal>
               <p
                 style={{
@@ -122,7 +186,7 @@ export function OrganizationsPage() {
                   marginBottom: 20,
                 }}
               >
-                {t("For Organisations", "للمؤسسات")}
+                {t("Primary Division · For Organisations", "القسم الرئيسي · للمؤسسات")}
               </p>
               <h1
                 style={{
@@ -131,12 +195,12 @@ export function OrganizationsPage() {
                   fontWeight: 400,
                   color: "var(--brand-cream)",
                   lineHeight: isAr ? 1.5 : 1.15,
-                  marginBottom: 16,
+                  marginBottom: 18,
                 }}
               >
                 {t(
-                  "Wellbeing is part of how people work, live and lead",
-                  "الرفاهية جزء من طريقة عمل الناس وحياتهم وقيادتهم",
+                  "Corporate Wellness & Employee Wellbeing Solutions.",
+                  "حلول العافية المؤسسية ورفاهية الموظفين.",
                 )}
               </h1>
               <p
@@ -144,172 +208,82 @@ export function OrganizationsPage() {
                   fontFamily: fontBody,
                   fontSize: isAr ? "1.05rem" : "1rem",
                   color: "var(--brand-sage-pale)",
-                  lineHeight: isAr ? 2 : 1.75,
-                  maxWidth: 600,
-                  margin: "0 auto 28px",
-                }}
-              >
-                {t(
-                  "We partner with organisations to build cultures where people can genuinely thrive — not just perform.",
-                  "نتشارك مع المؤسسات لبناء ثقافات يستطيع فيها الناس الازدهار الحقيقي — لا مجرد الأداء.",
-                )}
-              </p>
-              <p
-                style={{
-                  fontFamily: fontHead,
-                  fontSize: isAr ? "clamp(1.2rem,2.5vw,1.6rem)" : "clamp(1.1rem,2.5vw,1.5rem)",
-                  fontWeight: 400,
-                  color: "var(--brand-gold)",
-                  lineHeight: isAr ? 1.6 : 1.3,
-                  maxWidth: 560,
+                  lineHeight: isAr ? 2 : 1.8,
+                  maxWidth: 640,
                   margin: "0 auto 32px",
-                  letterSpacing: isAr ? 0 : "0.02em",
                 }}
               >
                 {t(
-                  "Healthier People. Stronger Teams. Better Work.",
-                  "أشخاص أكثر صحة. فرق أقوى. عمل أفضل.",
+                  "We partner with organisations in Qatar and internationally to design and coordinate structured employee wellbeing, leadership support and off-site corporate programmes — scoped around your people and objectives.",
+                  "نتعاون مع المؤسسات في قطر وحول العالم لتصميم وتنسيق برامج منظمة لرفاهية الموظفين، ودعم القيادات، وبرامج الشركات خارج المقر — بما يلائم فرقكم وأهدافكم.",
                 )}
               </p>
-              <div
-                style={{
-                  maxWidth: 600,
-                  margin: "0 auto",
-                  textAlign: isAr ? "right" : "left",
-                  marginBottom: 36,
-                }}
-              >
-                <p
-                  style={{
-                    fontFamily: fontBody,
-                    fontSize: isAr ? "1rem" : "0.95rem",
-                    color: "var(--brand-sage-pale)",
-                    lineHeight: isAr ? 2 : 1.8,
-                    marginBottom: 16,
-                    fontWeight: isAr ? 600 : 500,
-                  }}
-                >
-                  {t(
-                    "People don't leave their lives at the office door.",
-                    "الناس لا يتركون حياتهم خارج باب المكتب.",
-                  )}
-                </p>
-                <p
-                  style={{
-                    fontFamily: fontBody,
-                    fontSize: isAr ? "1rem" : "0.95rem",
-                    color: "var(--brand-sage-pale)",
-                    lineHeight: isAr ? 2 : 1.8,
-                    marginBottom: 16,
-                  }}
-                >
-                  {t(
-                    "Their energy, wellbeing, relationships, responsibilities and personal challenges can all influence the way they work and lead.",
-                    "طاقتهم وعافيتهم وعلاقاتهم ومسؤولياتهم وتحدياتهم الشخصية — كل ذلك يؤثر في طريقة عملهم وقيادتهم.",
-                  )}
-                </p>
-                <p
-                  style={{
-                    fontFamily: fontBody,
-                    fontSize: isAr ? "1rem" : "0.95rem",
-                    color: "var(--brand-sage-pale)",
-                    lineHeight: isAr ? 2 : 1.8,
-                  }}
-                >
-                  {t(
-                    "Awakened partners with organizations to create meaningful wellbeing experiences for employees and teams.",
-                    "تتشارك أوايكند مع المؤسسات لخلق تجارب عافية ذات معنى للموظفين والفرق.",
-                  )}
-                </p>
-              </div>
-              <div
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: 16,
-                  justifyContent: "center",
-                  alignItems: "center",
-                }}
-              >
-                <button
-                  onClick={() => {
-                    setEnquiryOpen(true);
-                    setEnquirySubmitted(false);
-                  }}
+              <div className="flex flex-wrap gap-4 justify-center">
+                <a
+                  href="#corporate-proposal"
+                  data-ga-event="org_request_proposal"
+                  data-ga-category="organizations_hero"
+                  onClick={() => trackButtonEvent("org_request_proposal")}
                   style={{
                     display: "inline-flex",
                     alignItems: "center",
-                    justifyContent: "center",
-                    textAlign: "center",
-                    cursor: "pointer",
-                    border: "1px solid var(--brand-gold)",
-                    padding: "12px 32px",
-                    fontFamily: fontBody,
-                    fontSize: isAr ? "0.9rem" : "0.7rem",
-                    letterSpacing: isAr ? 0 : "0.18em",
-                    textTransform: isAr ? "none" : "uppercase",
-                    color: "var(--brand-gold)",
-                    background: "transparent",
-                    transition: "background 0.4s, color 0.4s",
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.background = "var(--brand-gold)";
-                    e.currentTarget.style.color = "var(--brand-forest)";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.background = "transparent";
-                    e.currentTarget.style.color = "var(--brand-gold)";
-                  }}
-                >
-                  {t("Enquire About Corporate Programmes", "استفسر عن البرامج المؤسسية")}
-                </button>
-                <Link
-                  to="/book#corporate"
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    textAlign: "center",
-                    cursor: "pointer",
                     background: "var(--brand-gold)",
-                    padding: "12px 32px",
+                    padding: "13px 32px",
                     fontFamily: fontBody,
                     fontSize: isAr ? "0.9rem" : "0.7rem",
                     letterSpacing: isAr ? 0 : "0.18em",
                     textTransform: isAr ? "none" : "uppercase",
                     color: "var(--brand-forest)",
                     textDecoration: "none",
-                    transition: "background 0.4s, color 0.4s",
-                    border: "1px solid var(--brand-gold)",
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.background = "transparent";
-                    e.currentTarget.style.color = "var(--brand-gold)";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.background = "var(--brand-gold)";
-                    e.currentTarget.style.color = "var(--brand-forest)";
+                    fontWeight: 600,
                   }}
                 >
-                  {t("Pay Deposit & Reserve", "ادفع العربون واحجز")}
-                </Link>
+                  {t("Request a Corporate Proposal", "طلب عرض عمل مؤسسي")}
+                </a>
+                <a
+                  href="https://wa.me/97477106177?text=Hello%20Awakened%2C%20I%20would%20like%20to%20request%20a%20corporate%20wellness%20proposal"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-ga-event="org_whatsapp_click"
+                  data-ga-category="organizations_hero"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    border: "1px solid var(--brand-gold)",
+                    padding: "13px 28px",
+                    fontFamily: fontBody,
+                    fontSize: isAr ? "0.9rem" : "0.7rem",
+                    letterSpacing: isAr ? 0 : "0.16em",
+                    textTransform: isAr ? "none" : "uppercase",
+                    color: "var(--brand-gold)",
+                    textDecoration: "none",
+                    fontWeight: 600,
+                  }}
+                >
+                  {t("WhatsApp Corporate Desk", "تواصل عبر واتساب للشركات")}
+                </a>
               </div>
             </Reveal>
           </div>
         </section>
-        <section
-          style={{
-            background: "var(--brand-cream)",
-            padding: "80px 24px",
-          }}
-        >
-          <div
-            style={{
-              maxWidth: 900,
-              margin: "0 auto",
-            }}
-          >
+
+        {/* FOUR-CATEGORY STRUCTURE */}
+        <section style={{ background: "var(--brand-cream)", padding: "80px 24px" }}>
+          <div style={{ maxWidth: 960, margin: "0 auto" }}>
             <Reveal>
+              <p
+                style={{
+                  fontFamily: fontBody,
+                  fontSize: isAr ? "0.82rem" : "0.65rem",
+                  letterSpacing: isAr ? 0 : "0.24em",
+                  textTransform: isAr ? "none" : "uppercase",
+                  color: "var(--brand-gold-dark)",
+                  textAlign: "center",
+                  marginBottom: 12,
+                }}
+              >
+                {t("Four Core Pillars", "أربع فئات رئيسية")}
+              </p>
               <h2
                 style={{
                   fontFamily: fontHead,
@@ -320,7 +294,7 @@ export function OrganizationsPage() {
                   marginBottom: 48,
                 }}
               >
-                {t("What we offer", "ما نقدمه")}
+                {t("What we deliver for organisations", "ما نقدمه للمؤسسات")}
               </h2>
             </Reveal>
             <div
@@ -334,25 +308,22 @@ export function OrganizationsPage() {
               {organizations.OFFERINGS.map((o, i) => {
                 const content = isAr ? o.ar : o.en;
                 return (
-                  <Reveal key={i} delay={i * 0.08}>
+                  <Reveal key={o.id} delay={i * 0.08}>
                     <div
                       style={{
+                        height: "100%",
                         padding: "32px 28px",
                         background: "var(--brand-cream-mid)",
                         border: "1px solid var(--brand-border-subtle)",
                       }}
                     >
-                      <div
-                        style={{
-                          marginBottom: 16,
-                        }}
-                      >
+                      <div style={{ marginBottom: 16 }}>
                         <LeafSilhouette variant="ginkgo" size={28} color="var(--brand-sage)" />
                       </div>
                       <h3
                         style={{
                           fontFamily: fontHead,
-                          fontSize: isAr ? "1.15rem" : "1.1rem",
+                          fontSize: isAr ? "1.15rem" : "1.15rem",
                           fontWeight: 600,
                           color: "var(--brand-forest)",
                           marginBottom: 12,
@@ -364,9 +335,9 @@ export function OrganizationsPage() {
                       <p
                         style={{
                           fontFamily: fontBody,
-                          fontSize: isAr ? "0.9rem" : "0.85rem",
+                          fontSize: isAr ? "0.9rem" : "0.86rem",
                           color: "var(--brand-forest-mid)",
-                          lineHeight: isAr ? 2 : 1.7,
+                          lineHeight: isAr ? 2 : 1.75,
                         }}
                       >
                         {content.desc}
@@ -378,18 +349,261 @@ export function OrganizationsPage() {
             </div>
           </div>
         </section>
-        <section
-          style={{
-            background: "var(--brand-forest)",
-            padding: "80px 24px",
-          }}
-        >
-          <div
-            style={{
-              maxWidth: 760,
-              margin: "0 auto",
-            }}
-          >
+
+        {/* DELIVERY PROCESS */}
+        <section style={{ background: "var(--brand-cream-warm)", padding: "76px 24px", borderTop: "1px solid var(--brand-cream-mid)" }}>
+          <div style={{ maxWidth: 1000, margin: "0 auto" }}>
+            <Reveal>
+              <p
+                style={{
+                  fontFamily: fontBody,
+                  fontSize: isAr ? "0.82rem" : "0.65rem",
+                  letterSpacing: isAr ? 0 : "0.24em",
+                  textTransform: isAr ? "none" : "uppercase",
+                  color: "var(--brand-gold-dark)",
+                  textAlign: "center",
+                  marginBottom: 12,
+                }}
+              >
+                {t("Delivery Process", "آلية التنفيذ")}
+              </p>
+              <h2
+                style={{
+                  fontFamily: fontHead,
+                  fontSize: isAr ? "clamp(1.5rem,3.5vw,2.2rem)" : "clamp(1.7rem,3.5vw,2.4rem)",
+                  fontWeight: 400,
+                  color: "var(--brand-forest)",
+                  textAlign: "center",
+                  marginBottom: 40,
+                }}
+              >
+                {t("From scoping to periodic reporting", "من تقييم الاحتياجات إلى التقارير الدورية")}
+              </h2>
+            </Reveal>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
+                gap: 14,
+              }}
+            >
+              {organizations.DELIVERY_PROCESS.map((stage, i) => (
+                <Reveal key={stage.step} delay={i * 0.05}>
+                  <div
+                    style={{
+                      padding: "22px 16px",
+                      background: "var(--brand-cream)",
+                      border: "1px solid var(--brand-border-subtle)",
+                      textAlign: "center",
+                    }}
+                  >
+                    <p style={{ fontFamily: fontHead, fontSize: "1.2rem", color: "var(--brand-gold-dark)", marginBottom: 6 }}>
+                      {stage.step}
+                    </p>
+                    <p style={{ fontFamily: fontBody, fontSize: "0.88rem", color: "var(--brand-forest)", fontWeight: 600, margin: 0 }}>
+                      {t(stage.en, stage.ar)}
+                    </p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* PACKAGE STRUCTURES (NO PRICES) */}
+        <section style={{ background: "var(--brand-forest)", padding: "88px 24px" }}>
+          <div style={{ maxWidth: 1020, margin: "0 auto" }}>
+            <Reveal>
+              <p
+                style={{
+                  fontFamily: fontBody,
+                  fontSize: isAr ? "0.82rem" : "0.65rem",
+                  letterSpacing: isAr ? 0 : "0.24em",
+                  textTransform: isAr ? "none" : "uppercase",
+                  color: "var(--brand-gold)",
+                  textAlign: "center",
+                  marginBottom: 12,
+                }}
+              >
+                {t("Programme Outlines", "هياكل الباقات المؤسسية")}
+              </p>
+              <h2
+                style={{
+                  fontFamily: fontHead,
+                  fontSize: isAr ? "clamp(1.6rem,4vw,2.4rem)" : "clamp(1.8rem,4vw,2.6rem)",
+                  fontWeight: 400,
+                  color: "var(--brand-cream)",
+                  textAlign: "center",
+                  marginBottom: 14,
+                }}
+              >
+                {t("Three Corporate Package Structures", "ثلاثة هياكل للبرامج المؤسسية")}
+              </h2>
+              <p
+                style={{
+                  fontFamily: fontBody,
+                  fontSize: "0.92rem",
+                  color: "var(--brand-sage-pale)",
+                  textAlign: "center",
+                  maxWidth: 620,
+                  margin: "0 auto 48px",
+                  lineHeight: 1.75,
+                }}
+              >
+                {t(
+                  "All corporate engagements are scoped and priced individually via a tailored proposal. Our annual Partnership structure is our preferred model for sustained workplace wellbeing.",
+                  "تُحدَّد جميع البرامج المؤسسية وأسعارها عبر عرض عمل مخصص. وتُعد باقة الشراكة السنوية خيارنا المفضّل لبرامج العافية المستدامة.",
+                )}
+              </p>
+            </Reveal>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {organizations.PACKAGES.map((pkg, i) => (
+                <Reveal key={pkg.id} delay={i * 0.08}>
+                  <div
+                    className="flex flex-col h-full p-8"
+                    style={{
+                      background: pkg.highlight ? "#243D26" : "rgba(255,255,255,0.04)",
+                      border: pkg.highlight ? "1px solid var(--brand-gold)" : "1px solid var(--brand-border-mid)",
+                    }}
+                  >
+                    <p
+                      className="text-xs tracking-[0.18em] uppercase mb-3 font-semibold"
+                      style={{ fontFamily: fontBody, color: "var(--brand-gold)" }}
+                    >
+                      {t(pkg.badgeEn, pkg.badgeAr)}
+                    </p>
+                    <h3
+                      className="mb-3"
+                      style={{
+                        fontFamily: fontHead,
+                        fontSize: "1.5rem",
+                        color: "var(--brand-cream)",
+                        fontWeight: 400,
+                      }}
+                    >
+                      {t(pkg.tierEn, pkg.tierAr)}
+                    </h3>
+                    <p
+                      className="mb-6"
+                      style={{
+                        fontFamily: fontBody,
+                        fontSize: "0.88rem",
+                        color: "var(--brand-sage-pale)",
+                        lineHeight: 1.75,
+                      }}
+                    >
+                      {t(pkg.descEn, pkg.descAr)}
+                    </p>
+                    <ul className="flex flex-col gap-2.5 mb-8 flex-1">
+                      {pkg.items.map((it, idx) => (
+                        <li key={idx} className="flex items-start gap-2">
+                          <span style={{ color: "var(--brand-gold)", fontWeight: "bold" }}>—</span>
+                          <span style={{ fontFamily: fontBody, fontSize: "0.82rem", color: "#E6EFE4", lineHeight: 1.65 }}>
+                            {t(it.en, it.ar)}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                    <a
+                      href="#corporate-proposal"
+                      onClick={() => {
+                        setForm((f) => ({
+                          ...f,
+                          programmeType:
+                            pkg.id === "partnership"
+                              ? "Annual Partnership"
+                              : pkg.id === "executive-leadership"
+                                ? "Leadership Wellbeing"
+                                : "Employee Wellbeing",
+                        }));
+                        trackButtonEvent("package_outline_select", { package: pkg.id });
+                      }}
+                      className="block text-center py-3 text-xs tracking-[0.16em] uppercase font-semibold no-underline"
+                      style={{
+                        fontFamily: fontBody,
+                        background: pkg.highlight ? "var(--brand-gold)" : "transparent",
+                        color: pkg.highlight ? "var(--brand-forest)" : "var(--brand-gold)",
+                        border: "1px solid var(--brand-gold)",
+                      }}
+                    >
+                      {t("Request a Corporate Proposal", "طلب عرض عمل مؤسسي")}
+                    </a>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CONFIDENTIALITY & PRIVACY BLOCK */}
+        <section style={{ background: "var(--brand-cream)", padding: "72px 24px", borderBottom: "1px solid var(--brand-cream-mid)" }}>
+          <div style={{ maxWidth: 780, margin: "0 auto", textAlign: "center" }}>
+            <Reveal>
+              <p
+                style={{
+                  fontFamily: fontBody,
+                  fontSize: isAr ? "0.82rem" : "0.65rem",
+                  letterSpacing: isAr ? 0 : "0.24em",
+                  textTransform: isAr ? "none" : "uppercase",
+                  color: "var(--brand-gold-dark)",
+                  marginBottom: 12,
+                }}
+              >
+                {t("Corporate & Individual Confidentiality", "سرية المؤسسات والأفراد")}
+              </p>
+              <h2
+                style={{
+                  fontFamily: fontHead,
+                  fontSize: isAr ? "clamp(1.5rem,3.5vw,2.1rem)" : "clamp(1.6rem,3.5vw,2.3rem)",
+                  color: "var(--brand-forest)",
+                  fontStyle: isAr ? "normal" : "italic",
+                  marginBottom: 16,
+                }}
+              >
+                {t(PRIVACY_STATEMENT.title.en, PRIVACY_STATEMENT.title.ar)}
+              </h2>
+              <p
+                style={{
+                  fontFamily: fontBody,
+                  fontSize: "0.94rem",
+                  color: "var(--brand-forest-mid)",
+                  lineHeight: 1.85,
+                  marginBottom: 18,
+                }}
+              >
+                {t(PRIVACY_STATEMENT.text.en, PRIVACY_STATEMENT.text.ar)}
+              </p>
+              <div
+                className="p-5 rounded"
+                style={{
+                  background: "var(--brand-cream-warm)",
+                  border: "1px solid var(--brand-border-subtle)",
+                }}
+              >
+                <p
+                  style={{
+                    fontFamily: fontBody,
+                    fontSize: "0.92rem",
+                    color: "var(--brand-forest)",
+                    fontWeight: 600,
+                    margin: 0,
+                    lineHeight: 1.75,
+                  }}
+                >
+                  {t(
+                    "Corporate Reporting Boundary: Companies receive aggregated participation and feedback only, never individual coaching details.",
+                    "حدود التقارير المؤسسية: تتلقى الشركات تقارير مجمّعة عن المشاركة والتغذية الراجعة فقط، ولا تحصل إطلاقاً على تفاصيل التوجيه الفردي.",
+                  )}
+                </p>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* FAQ (ALL ANSWERS RENDERED IN STATIC HTML) */}
+        <section style={{ background: "var(--brand-forest)", padding: "80px 24px" }}>
+          <div style={{ maxWidth: 760, margin: "0 auto" }}>
             <Reveal>
               <p
                 style={{
@@ -411,19 +625,13 @@ export function OrganizationsPage() {
                   fontWeight: 400,
                   color: "var(--brand-cream)",
                   textAlign: "center",
-                  marginBottom: 56,
+                  marginBottom: 48,
                 }}
               >
                 {t("Questions About Corporate Wellbeing", "أسئلة حول الرفاهية المؤسسية")}
               </h2>
             </Reveal>
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: 0,
-              }}
-            >
+            <div style={{ display: "flex", flexDirection: "column" }}>
               {organizations.FAQ.map((item, i) => {
                 const isOpen = openFaq === i;
                 const isLast = i === organizations.FAQ.length - 1;
@@ -436,6 +644,7 @@ export function OrganizationsPage() {
                     }}
                   >
                     <button
+                      type="button"
                       onClick={() => setOpenFaq(isOpen ? null : i)}
                       aria-expanded={isOpen}
                       style={{
@@ -455,14 +664,11 @@ export function OrganizationsPage() {
                       <span
                         style={{
                           fontFamily: fontHead,
-                          fontSize: isAr
-                            ? "clamp(1rem,2.5vw,1.15rem)"
-                            : "clamp(0.95rem,2vw,1.05rem)",
+                          fontSize: isAr ? "clamp(1rem,2.5vw,1.15rem)" : "clamp(0.95rem,2vw,1.05rem)",
                           fontWeight: 400,
                           fontStyle: isAr ? "normal" : "italic",
                           color: isOpen ? "var(--brand-gold)" : "var(--brand-cream)",
                           lineHeight: isAr ? 1.7 : 1.4,
-                          transition: "color 0.3s",
                           flex: 1,
                         }}
                       >
@@ -488,583 +694,282 @@ export function OrganizationsPage() {
                         <polyline points="6 9 12 15 18 9" />
                       </svg>
                     </button>
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          key={"answer"}
-                          initial={{
-                            height: 0,
-                            opacity: 0,
-                          }}
-                          animate={{
-                            height: "auto",
-                            opacity: 1,
-                          }}
-                          exit={{
-                            height: 0,
-                            opacity: 0,
-                          }}
-                          transition={{
-                            duration: 0.35,
-                            ease: "easeInOut",
-                          }}
-                          style={{
-                            overflow: "hidden",
-                          }}
-                        >
-                          <p
-                            style={{
-                              fontFamily: fontBody,
-                              fontSize: isAr ? "0.95rem" : "0.88rem",
-                              color: "var(--brand-sage-pale)",
-                              lineHeight: isAr ? 2 : 1.8,
-                              paddingBottom: 24,
-                              paddingInlineEnd: 32,
-                            }}
-                          >
-                            {isAr ? item.ar.a : item.en.a}
-                          </p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                    <div style={{ display: isOpen ? "block" : "none" }}>
+                      <p
+                        style={{
+                          fontFamily: fontBody,
+                          fontSize: isAr ? "0.95rem" : "0.88rem",
+                          color: "var(--brand-sage-pale)",
+                          lineHeight: isAr ? 2 : 1.8,
+                          paddingBottom: 24,
+                          paddingInlineEnd: 32,
+                          margin: 0,
+                        }}
+                      >
+                        {isAr ? item.ar.a : item.en.a}
+                      </p>
+                    </div>
                   </div>
                 );
               })}
             </div>
           </div>
         </section>
+
+        {/* CORPORATE PROPOSAL FORM */}
         <section
+          id="corporate-proposal"
           style={{
             background: "var(--brand-forest)",
-            padding: "72px 24px",
-            textAlign: "center",
+            padding: "80px 24px 96px",
+            borderTop: "1px solid var(--brand-forest-mid)",
+            scrollMarginTop: 80,
           }}
         >
-          <Reveal>
-            <div
-              style={{
-                maxWidth: 600,
-                margin: "0 auto",
-              }}
-            >
+          <div style={{ maxWidth: 680, margin: "0 auto" }}>
+            <Reveal>
+              <p
+                style={{
+                  fontFamily: fontBody,
+                  fontSize: "0.65rem",
+                  letterSpacing: isAr ? 0 : "0.22em",
+                  textTransform: isAr ? "none" : "uppercase",
+                  color: "var(--brand-gold)",
+                  textAlign: "center",
+                  marginBottom: 12,
+                }}
+              >
+                {t("Corporate Enquiry", "استفسار مؤسسي")}
+              </p>
               <h2
                 style={{
                   fontFamily: fontHead,
-                  fontSize: isAr ? "clamp(1.4rem,3.5vw,2rem)" : "clamp(1.6rem,3.5vw,2.2rem)",
+                  fontSize: isAr ? "clamp(1.6rem,3.5vw,2.2rem)" : "clamp(1.8rem,3.5vw,2.4rem)",
                   fontWeight: 400,
+                  fontStyle: isAr ? "normal" : "italic",
                   color: "var(--brand-cream)",
-                  marginBottom: 16,
+                  textAlign: "center",
+                  marginBottom: 12,
                 }}
               >
-                {t("Tailored to your organisation", "مُصمَّم لمؤسستك")}
+                {t("Request a Corporate Proposal", "طلب عرض عمل مؤسسي")}
               </h2>
               <p
                 style={{
                   fontFamily: fontBody,
-                  fontSize: isAr ? "1rem" : "0.95rem",
+                  fontSize: "0.9rem",
                   color: "var(--brand-sage-pale)",
-                  lineHeight: isAr ? 2 : 1.75,
-                  marginBottom: 32,
+                  textAlign: "center",
+                  lineHeight: 1.75,
+                  marginBottom: 36,
                 }}
               >
                 {t(
-                  "Corporate programmes are scoped and priced based on team size, duration, and objectives. Reach out to start a conversation.",
-                  "تُحدَّد البرامج المؤسسية وأسعارها بناءً على حجم الفريق والمدة والأهداف. تواصل معنا لبدء المحادثة.",
+                  "Share your organisation's details and objectives. We prepare a scoped proposal prior to any commitment.",
+                  "شاركنا تفاصيل مؤسستك وأهدافها. سنُعد عرض عمل مخصصاً قبل أي التزام.",
                 )}
               </p>
-              <Link
-                to="/contact"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  border: "1px solid var(--brand-gold)",
-                  padding: "12px 32px",
-                  fontFamily: fontBody,
-                  fontSize: isAr ? "0.9rem" : "0.7rem",
-                  letterSpacing: isAr ? 0 : "0.18em",
-                  textTransform: isAr ? "none" : "uppercase",
-                  color: "var(--brand-gold)",
-                  textDecoration: "none",
-                  transition: "background 0.4s, color 0.4s",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = "var(--brand-gold)";
-                  e.currentTarget.style.color = "var(--brand-forest)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = "transparent";
-                  e.currentTarget.style.color = "var(--brand-gold)";
-                }}
+            </Reveal>
+
+            {submitted ? (
+              <div
+                className="p-10 text-center"
+                style={{ border: "1px solid var(--brand-gold)", background: "rgba(255,255,255,0.03)" }}
               >
-                {t("Get in Touch", "تواصل معنا")}
-              </Link>
-            </div>
-          </Reveal>
-        </section>
-      </div>
-      <AnimatePresence>
-        {enquiryOpen && (
-          <motion.div
-            key={"enquiry-backdrop"}
-            initial={{
-              opacity: 0,
-            }}
-            animate={{
-              opacity: 1,
-            }}
-            exit={{
-              opacity: 0,
-            }}
-            transition={{
-              duration: 0.3,
-            }}
-            onClick={() => setEnquiryOpen(false)}
-            style={{
-              position: "fixed",
-              inset: 0,
-              zIndex: 9e3,
-              backgroundColor: "color-mix(in srgb, var(--brand-forest) 88%, transparent)",
-              backdropFilter: "blur(6px)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              padding: "24px",
-            }}
-          >
-            <motion.div
-              key={"enquiry-box"}
-              initial={{
-                opacity: 0,
-                y: 32,
-                scale: 0.97,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-                scale: 1,
-              }}
-              exit={{
-                opacity: 0,
-                y: 24,
-                scale: 0.97,
-              }}
-              transition={{
-                duration: 0.4,
-                ease: "easeOut",
-              }}
-              onClick={(e) => e.stopPropagation()}
-              style={{
-                background: "var(--brand-forest)",
-                border: "1px solid color-mix(in srgb, var(--brand-gold) 28%, transparent)",
-                maxWidth: 520,
-                width: "100%",
-                maxHeight: "90vh",
-                overflowY: "auto",
-                padding: "48px 40px",
-                position: "relative",
-                direction: isAr ? "rtl" : "ltr",
-              }}
-            >
-              <button
-                onClick={() => setEnquiryOpen(false)}
-                aria-label="Close"
-                style={{
-                  position: "absolute",
-                  top: 18,
-                  right: isAr ? "auto" : 18,
-                  left: isAr ? 18 : "auto",
-                  background: "none",
-                  border: "none",
-                  cursor: "pointer",
-                  color: "var(--brand-sage-pale)",
-                  fontSize: "1.3rem",
-                  lineHeight: 1,
-                }}
+                <p style={{ fontFamily: fontHead, fontSize: "1.8rem", color: "var(--brand-cream)", marginBottom: 12 }}>
+                  {t("Proposal request received", "تم استلام طلب العرض")}
+                </p>
+                <p style={{ fontFamily: fontBody, fontSize: "0.92rem", color: "var(--brand-sage-pale)", lineHeight: 1.8 }}>
+                  {t(
+                    "Thank you. Our corporate advisory team will review your requirements and follow up discreetly.",
+                    "شكراً لكم. سيراجع فريقنا متطلباتكم ويتواصل معكم بتقدير وسرية.",
+                  )}
+                </p>
+              </div>
+            ) : (
+              <form
+                onSubmit={handleProposalSubmit}
+                className="p-8 flex flex-col gap-5"
+                style={{ border: "1px solid var(--brand-border-mid)", background: "rgba(255,255,255,0.03)" }}
               >
-                ✕
-              </button>
-              {enquirySubmitted ? (
-                <div
+                <input
+                  type="text"
+                  name="website"
+                  autoComplete="off"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }}
+                />
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label style={{ display: "block", fontFamily: fontBody, fontSize: "0.72rem", color: "var(--brand-sage-pale)", marginBottom: 6 }}>
+                      {t("Organisation *", "اسم المؤسسة *")}
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={form.organisation}
+                      onChange={(e) => setForm((f) => ({ ...f, organisation: e.target.value }))}
+                      style={inputStyle}
+                    />
+                  </div>
+                  <div>
+                    <label style={{ display: "block", fontFamily: fontBody, fontSize: "0.72rem", color: "var(--brand-sage-pale)", marginBottom: 6 }}>
+                      {t("Contact Name *", "اسم جهة الاتصال *")}
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={form.name}
+                      onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+                      style={inputStyle}
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label style={{ display: "block", fontFamily: fontBody, fontSize: "0.72rem", color: "var(--brand-sage-pale)", marginBottom: 6 }}>
+                      {t("Role / Designation *", "المسمى الوظيفي *")}
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={form.role}
+                      onChange={(e) => setForm((f) => ({ ...f, role: e.target.value }))}
+                      style={inputStyle}
+                    />
+                  </div>
+                  <div>
+                    <label style={{ display: "block", fontFamily: fontBody, fontSize: "0.72rem", color: "var(--brand-sage-pale)", marginBottom: 6 }}>
+                      {t("Work Email *", "البريد الإلكتروني *")}
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      value={form.email}
+                      onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+                      style={inputStyle}
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label style={{ display: "block", fontFamily: fontBody, fontSize: "0.72rem", color: "var(--brand-sage-pale)", marginBottom: 6 }}>
+                      {t("Phone / WhatsApp", "الهاتف / واتساب")}
+                    </label>
+                    <PhoneInputWithCountry
+                      value={form.phone}
+                      onChange={(val) => setForm((f) => ({ ...f, phone: val }))}
+                      variant="dark"
+                    />
+                  </div>
+                  <div>
+                    <label style={{ display: "block", fontFamily: fontBody, fontSize: "0.72rem", color: "var(--brand-sage-pale)", marginBottom: 6 }}>
+                      {t("Estimated Participants", "عدد المشاركين التقريبي")}
+                    </label>
+                    <input
+                      type="text"
+                      placeholder={t("e.g. 25–50 employees", "مثال: ٢٥–٥٠ موظفاً")}
+                      value={form.participants}
+                      onChange={(e) => setForm((f) => ({ ...f, participants: e.target.value }))}
+                      style={inputStyle}
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label style={{ display: "block", fontFamily: fontBody, fontSize: "0.72rem", color: "var(--brand-sage-pale)", marginBottom: 6 }}>
+                      {t("Programme Type", "نوع البرنامج")}
+                    </label>
+                    <select
+                      value={form.programmeType}
+                      onChange={(e) => setForm((f) => ({ ...f, programmeType: e.target.value }))}
+                      style={{ ...inputStyle, background: "#141F15" }}
+                    >
+                      {PROGRAMME_TYPES.map((pt) => (
+                        <option key={pt.value} value={pt.value}>
+                          {t(pt.en, pt.ar)}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label style={{ display: "block", fontFamily: fontBody, fontSize: "0.72rem", color: "var(--brand-sage-pale)", marginBottom: 6 }}>
+                      {t("Preferred Timeframe", "الإطار الزمني المفضل")}
+                    </label>
+                    <input
+                      type="text"
+                      placeholder={t("e.g. Q1 2027", "مثال: الربع الأول ٢٠٢٧")}
+                      value={form.timeframe}
+                      onChange={(e) => setForm((f) => ({ ...f, timeframe: e.target.value }))}
+                      style={inputStyle}
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label style={{ display: "block", fontFamily: fontBody, fontSize: "0.72rem", color: "var(--brand-sage-pale)", marginBottom: 6 }}>
+                    {t("Objectives & Context *", "الأهداف والسياق *")}
+                  </label>
+                  <textarea
+                    rows={4}
+                    required
+                    value={form.objectives}
+                    onChange={(e) => setForm((f) => ({ ...f, objectives: e.target.value }))}
+                    placeholder={t(
+                      "Share your goals, team needs, or whether you are interested in an annual partnership...",
+                      "شاركنا أهدافكم أو احتياجات الفريق أو اهتمامكم بالشراكة السنوية...",
+                    )}
+                    style={{ ...inputStyle, resize: "vertical" }}
+                  />
+                </div>
+
+                <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={form.isOfficialRepresentative}
+                    onChange={(e) => setForm((f) => ({ ...f, isOfficialRepresentative: e.target.checked }))}
+                    style={{ marginTop: 3, width: 16, height: 16, accentColor: "var(--brand-gold)" }}
+                  />
+                  <span style={{ fontFamily: fontBody, fontSize: "0.82rem", color: "var(--brand-sage-pale)", lineHeight: 1.5 }}>
+                    {t(
+                      "I am representing my organisation officially for this corporate enquiry.",
+                      "أمثل مؤسستي بشكل رسمي في هذا الاستفسار المؤسسي.",
+                    )}
+                  </span>
+                </label>
+
+                <button
+                  type="submit"
+                  disabled={sending}
+                  data-ga-event="corporate_proposal_submit"
+                  data-ga-category="corporate_form"
                   style={{
-                    textAlign: "center",
-                    padding: "24px 0",
+                    marginTop: 6,
+                    padding: "14px 32px",
+                    cursor: sending ? "wait" : "pointer",
+                    background: "var(--brand-gold)",
+                    border: "none",
+                    fontFamily: fontBody,
+                    fontSize: "0.75rem",
+                    letterSpacing: isAr ? 0 : "0.16em",
+                    textTransform: isAr ? "none" : "uppercase",
+                    color: "var(--brand-forest)",
+                    fontWeight: 600,
+                    alignSelf: isAr ? "flex-end" : "flex-start",
                   }}
                 >
-                  <p
-                    style={{
-                      fontFamily: fontHead,
-                      fontSize: "1.8rem",
-                      fontWeight: 400,
-                      fontStyle: isAr ? "normal" : "italic",
-                      color: "var(--brand-cream)",
-                      marginBottom: 16,
-                    }}
-                  >
-                    {t("Thank you", "شكراً لك")}
-                  </p>
-                  <p
-                    style={{
-                      fontFamily: fontBody,
-                      fontSize: "0.9rem",
-                      color: "var(--brand-sage-pale)",
-                      lineHeight: 1.8,
-                    }}
-                  >
-                    {t(
-                      "We've received your enquiry and will be in touch shortly.",
-                      "لقد استلمنا استفساركم وسنتواصل معكم قريباً",
-                    )}
-                  </p>
-                </div>
-              ) : (
-                <>
-                  <p
-                    style={{
-                      fontFamily: fontBody,
-                      fontSize: "0.65rem",
-                      letterSpacing: isAr ? 0 : "0.2em",
-                      textTransform: isAr ? "none" : "uppercase",
-                      color: "var(--brand-gold)",
-                      marginBottom: 12,
-                    }}
-                  >
-                    {t("Corporate Enquiry", "استفسار مؤسسي")}
-                  </p>
-                  <h2
-                    style={{
-                      fontFamily: fontHead,
-                      fontSize: "clamp(1.5rem,3vw,2rem)",
-                      fontWeight: 400,
-                      fontStyle: isAr ? "normal" : "italic",
-                      color: "var(--brand-cream)",
-                      marginBottom: 8,
-                      lineHeight: 1.2,
-                    }}
-                  >
-                    {t("Tell us about your organisation", "أخبرنا عن مؤسستك")}
-                  </h2>
-                  <p
-                    style={{
-                      fontFamily: fontBody,
-                      fontSize: "0.85rem",
-                      color: "var(--brand-sage-pale)",
-                      lineHeight: 1.75,
-                      marginBottom: 32,
-                    }}
-                  >
-                    {t(
-                      "Share a few details and we'll be in touch — privately and discreetly.",
-                      "شاركنا بعض التفاصيل وسنتواصل معكم — بخصوصية تامة وتقدير",
-                    )}
-                  </p>
-                  <form
-                    onSubmit={async (e) => {
-                      e.preventDefault();
-                      setEnquirySending(true);
-                      try {
-                        const adminApiBase =
-                          import.meta.env.VITE_ADMIN_API_URL ||
-                          "https://awakened-admin.vercel.app";
-                        // Log to admin panel
-                        await fetch(`${adminApiBase}/api/inquiries`, {
-                          method: "POST",
-                          headers: { "Content-Type": "application/json" },
-                          body: JSON.stringify({
-                            full_name: enquiryForm.name,
-                            email: enquiryForm.email,
-                            phone: enquiryForm.phone || undefined,
-                            inquiry_type: "partnership",
-                            subject: "Corporate Programme Enquiry",
-                            message: [
-                              enquiryForm.message,
-                              enquiryForm.designation ? `Designation: ${enquiryForm.designation}` : null,
-                              `Official Representative: ${enquiryForm.isOfficialRepresentative ? "Yes" : "No"}`,
-                              enquiryForm.organisation ? `Organisation: ${enquiryForm.organisation}` : null,
-                            ].filter(Boolean).join("\n\n") || undefined,
-                            source_page: "/organizations",
-                          }),
-                        }).catch(() => {});
-
-                        await fetch("/api/contact", {
-                          method: "POST",
-                          headers: {
-                            "Content-Type": "application/json",
-                          },
-                          body: JSON.stringify({
-                            ...enquiryForm,
-                            interest: "Corporate Programme Enquiry",
-                          }),
-                        });
-                        setEnquiryForm({
-                          name: "",
-                          email: "",
-                          designation: "",
-                          isOfficialRepresentative: false,
-                          phone: "",
-                          organisation: "",
-                          message: "",
-                        });
-                        setEnquirySubmitted(true);
-                      } finally {
-                        setEnquirySending(false);
-                      }
-                    }}
-                    style={{
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: 16,
-                    }}
-                  >
-                    {[
-                      {
-                        key: "name",
-                        label: t("Your name", "اسمك"),
-                        type: "text",
-                        required: true,
-                      },
-                      {
-                        key: "email",
-                        label: t("Email address", "البريد الإلكتروني"),
-                        type: "email",
-                        required: true,
-                      },
-                      {
-                        key: "designation",
-                        label: t("Designation", "المسمى الوظيفي"),
-                        type: "text",
-                        required: false,
-                      },
-                      {
-                        key: "isOfficialRepresentative",
-                        label: t(
-                          "Are you representing your company officially?",
-                          "هل تمثل شركتك بشكل رسمي؟",
-                        ),
-                        type: "checkbox",
-                        required: false,
-                      },
-                      {
-                        key: "phone",
-                        label: t("Phone / WhatsApp", "الهاتف / واتساب"),
-                        type: "tel",
-                        required: false,
-                      },
-                      {
-                        key: "organisation",
-                        label: t("Organisation", "المؤسسة"),
-                        type: "text",
-                        required: false,
-                      },
-                    ].map((field) =>
-                      field.type === "checkbox" ? (
-                        <label
-                          key={field.key}
-                          htmlFor={`corporate-${field.key}`}
-                          style={{
-                            display: "flex",
-                            alignItems: "flex-start",
-                            gap: 10,
-                            cursor: "pointer",
-                            userSelect: "none",
-                            paddingTop: 2,
-                            paddingBottom: 2,
-                          }}
-                        >
-                          <input
-                            id={`corporate-${field.key}`}
-                            type="checkbox"
-                            checked={Boolean(enquiryForm[field.key])}
-                            onChange={(e) =>
-                              setEnquiryForm((f) => ({
-                                ...f,
-                                [field.key]: e.target.checked,
-                              }))
-                            }
-                            style={{
-                              marginTop: 3,
-                              width: 16,
-                              height: 16,
-                              accentColor: "var(--brand-gold)",
-                              cursor: "pointer",
-                              flexShrink: 0,
-                            }}
-                          />
-                          <span
-                            style={{
-                              fontFamily: fontBody,
-                              fontSize: isAr ? "0.86rem" : "0.8rem",
-                              color: "var(--brand-sage-pale)",
-                              lineHeight: 1.5,
-                            }}
-                          >
-                            {field.label}
-                          </span>
-                        </label>
-                      ) : (
-                        <div
-                          key={field.key}
-                          style={{
-                            display: "flex",
-                            flexDirection: "column",
-                            gap: 6,
-                          }}
-                        >
-                          <label
-                            style={{
-                              fontFamily: fontBody,
-                              fontSize: "0.7rem",
-                              letterSpacing: isAr ? 0 : "0.12em",
-                              textTransform: isAr ? "none" : "uppercase",
-                              color: "var(--brand-sage-pale)",
-                            }}
-                          >
-                            {field.label}
-                            {field.required && (
-                              <span
-                                style={{
-                                  color: "var(--brand-gold)",
-                                  marginInlineStart: 4,
-                                }}
-                              >
-                                *
-                              </span>
-                            )}
-                          </label>
-                          {field.key === "phone" ? (
-                            <PhoneInputWithCountry
-                              value={enquiryForm.phone}
-                              onChange={(val) =>
-                                setEnquiryForm((f) => ({
-                                  ...f,
-                                  phone: val,
-                                }))
-                              }
-                              variant="dark"
-                            />
-                          ) : (
-                            <input
-                              type={field.type}
-                              required={field.required}
-                              value={enquiryForm[field.key]}
-                              onChange={(e) =>
-                                setEnquiryForm((f) => ({
-                                  ...f,
-                                  [field.key]: e.target.value,
-                                }))
-                              }
-                              style={{
-                                background: "color-mix(in srgb, var(--brand-forest) 60%, transparent)",
-                                border:
-                                  "1px solid color-mix(in srgb, var(--brand-gold) 25%, transparent)",
-                                padding: "10px 14px",
-                                fontFamily: fontBody,
-                                fontSize: "0.9rem",
-                                color: "var(--brand-cream)",
-                                outline: "none",
-                                transition: "border-color 0.3s",
-                              }}
-                              onFocus={(e) => {
-                                e.currentTarget.style.borderColor =
-                                  "color-mix(in srgb, var(--brand-gold) 65%, transparent)";
-                              }}
-                              onBlur={(e) => {
-                                e.currentTarget.style.borderColor =
-                                  "color-mix(in srgb, var(--brand-gold) 25%, transparent)";
-                              }}
-                            />
-                          )}
-                        </div>
-                      ),
-                    )}
-                    <div
-                      style={{
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: 6,
-                      }}
-                    >
-                      <label
-                        style={{
-                          fontFamily: fontBody,
-                          fontSize: "0.7rem",
-                          letterSpacing: isAr ? 0 : "0.12em",
-                          textTransform: isAr ? "none" : "uppercase",
-                          color: "var(--brand-sage-pale)",
-                        }}
-                      >
-                        {t("How can we help?", "كيف يمكننا المساعدة؟")}
-                      </label>
-                      <textarea
-                        rows={4}
-                        value={enquiryForm.message}
-                        onChange={(e) =>
-                          setEnquiryForm((f) => ({
-                            ...f,
-                            message: e.target.value,
-                          }))
-                        }
-                        style={{
-                          background: "color-mix(in srgb, var(--brand-forest) 60%, transparent)",
-                          border:
-                            "1px solid color-mix(in srgb, var(--brand-gold) 25%, transparent)",
-                          padding: "10px 14px",
-                          fontFamily: fontBody,
-                          fontSize: "0.9rem",
-                          color: "var(--brand-cream)",
-                          outline: "none",
-                          resize: "vertical",
-                          transition: "border-color 0.3s",
-                        }}
-                        onFocus={(e) => {
-                          e.currentTarget.style.borderColor =
-                            "color-mix(in srgb, var(--brand-gold) 65%, transparent)";
-                        }}
-                        onBlur={(e) => {
-                          e.currentTarget.style.borderColor =
-                            "color-mix(in srgb, var(--brand-gold) 25%, transparent)";
-                        }}
-                      />
-                    </div>
-                    <button
-                      type="submit"
-                      disabled={enquirySending}
-                      style={{
-                        marginTop: 8,
-                        padding: "13px 32px",
-                        cursor: enquirySending ? "default" : "pointer",
-                        background: "transparent",
-                        border: "1px solid var(--brand-gold)",
-                        fontFamily: fontBody,
-                        fontSize: "0.7rem",
-                        letterSpacing: isAr ? 0 : "0.18em",
-                        textTransform: isAr ? "none" : "uppercase",
-                        color: "var(--brand-gold)",
-                        transition: "background 0.4s, color 0.4s",
-                        opacity: enquirySending ? 0.6 : 1,
-                        alignSelf: isAr ? "flex-end" : "flex-start",
-                      }}
-                      onMouseEnter={(e) => {
-                        if (!enquirySending) {
-                          e.currentTarget.style.background = "var(--brand-gold)";
-                          e.currentTarget.style.color = "var(--brand-forest)";
-                        }
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.background = "transparent";
-                        e.currentTarget.style.color = "var(--brand-gold)";
-                      }}
-                    >
-                      {enquirySending
-                        ? t("Sending…", "جارٍ الإرسال…")
-                        : t("Send Enquiry", "إرسال الاستفسار")}
-                    </button>
-                  </form>
-                </>
-              )}
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                  {sending ? t("Sending…", "جارٍ الإرسال…") : t("Request a Corporate Proposal", "طلب عرض عمل مؤسسي")}
+                </button>
+              </form>
+            )}
+          </div>
+        </section>
+      </div>
     </>
   );
 }

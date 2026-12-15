@@ -74,7 +74,7 @@ export const PRERENDER_PAGES = [
   { path: "/book", priority: "0.8", changefreq: "weekly" },
   { path: "/events", priority: "0.8", changefreq: "weekly" },
   { path: "/about", priority: "0.7", changefreq: "monthly" },
-  { path: "/experts", priority: "0.7", changefreq: "monthly" },
+  { path: "/experts", priority: "0.5", changefreq: "monthly", noindex: true },
   { path: "/community", priority: "0.6", changefreq: "monthly" },
   { path: "/partners", priority: "0.6", changefreq: "monthly" },
   { path: "/library", priority: "0.8", changefreq: "weekly" },

@@ -78,8 +78,8 @@ export function LibraryPage() {
     {
       id: "company-profile",
       title: t(
-        "Awakened — Whole-Person Coaching & Transformation",
-        "أوايكند — التوجيه الشامل والتحول الشخصي"
+        "Awakened — Corporate Wellness, Coaching & Curated Experiences",
+        "أوايكند — العافية المؤسسية والتوجيه الفردي والتجارب المختارة"
       ),
       subtitle: t(
         "Official Company Profile 2026 • Qatar & Worldwide (CR: 241070)",
@@ -90,8 +90,8 @@ export function LibraryPage() {
       price: t("Free Publication", "مطبوع مجاني"),
       priceFull: t("Free Download", "تحميل مجاني"),
       description: t(
-        "The comprehensive 2026 company profile detailing Awakened's whole-person coaching practice, individual wellbeing, private advisory, corporate & organizational programmes, retreats, our Four-Pillar Approach, and vetting standards.",
-        "الملف التعريفي الشامل لعام ٢٠٢٦؛ يوضح منهجية أوايكند للتوجيه المتكامل، ومسارات العافية الفردية، والاستشارات الخاصة، وبرامج العافية المؤسسية والتنفيذية، والملاذات، ونهج الركائز الأربع ومعايير الجودة والسرية."
+        "The 2026 company profile detailing Awakened's three divisions — Corporate Wellness & Employee Wellbeing, Confidential Individual Coaching & Matching, and Curated Retreats & Experiences — along with our 5-step process and vetting standards.",
+        "الملف التعريفي لعام ٢٠٢٦؛ يوضح أقسام أوايكند الثلاثة — العافية المؤسسية ورفاهية الموظفين، والتوجيه الفردي السري والمواءمة، والرحلات والتجارب المختارة — مع مسار العمل من 5 خطوات ومعايير الاختيار.",
       ),
       format: t(
         "Official 8-Page Publication • English & Arabic Editions • Vector PDF",
