@@ -39,7 +39,7 @@ const iconBtn = {
   },
 };
 
-function SocialIcon({ href, label, gaEvent, children, hoverOverrides }) {
+function SocialIcon({ href, label, gaEvent, children }) {
   const isLink = href && href !== "#";
   return (
     <a
@@ -52,11 +52,9 @@ function SocialIcon({ href, label, gaEvent, children, hoverOverrides }) {
       data-ga-event={gaEvent || "social_click"}
       data-ga-category="footer"
       aria-label={label}
-      style={{ ...iconBtn.base, cursor: isLink ? "pointer" : "default", ...hoverOverrides?.base }}
-      onMouseEnter={(e) => Object.assign(e.currentTarget.style, hoverOverrides?.hover ?? iconBtn.hover)}
-      onMouseLeave={(e) =>
-        Object.assign(e.currentTarget.style, hoverOverrides?.leave ?? { ...iconBtn.leave, ...(hoverOverrides?.base ?? {}) })
-      }
+      style={{ ...iconBtn.base, cursor: isLink ? "pointer" : "default" }}
+      onMouseEnter={(e) => Object.assign(e.currentTarget.style, iconBtn.hover)}
+      onMouseLeave={(e) => Object.assign(e.currentTarget.style, iconBtn.leave)}
     >
       {children}
     </a>
@@ -332,18 +330,6 @@ export function Footer() {
               <SocialIcon href={SOCIAL_LINKS.facebook} label="Awakened on Facebook" gaEvent="social_facebook"><FbIcon /></SocialIcon>
               <SocialIcon href={SOCIAL_LINKS.threads} label="Awakened on Threads" gaEvent="social_threads"><ThIcon /></SocialIcon>
               <SocialIcon href={SOCIAL_LINKS.linkedin} label="Awakened on LinkedIn" gaEvent="social_linkedin"><LiIcon /></SocialIcon>
-              <SocialIcon
-                href={SOCIAL_LINKS.whatsapp}
-                label="Awakened on WhatsApp"
-                gaEvent="social_whatsapp"
-                hoverOverrides={{
-                  base: { color: "#25D366" },
-                  hover: { backgroundColor: "rgba(37,211,102,0.15)", transform: "translateY(-2px)", borderColor: "#25D366" },
-                  leave: { backgroundColor: "transparent", transform: "translateY(0)", borderColor: "var(--brand-gold)", color: "#25D366" },
-                }}
-              >
-                <WaIcon />
-              </SocialIcon>
             </div>
           </div>
         </div>
