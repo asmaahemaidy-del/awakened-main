@@ -8,12 +8,12 @@ function LangSwitcher({ dark = true }) {
   const { lang, setLang } = useLanguage();
   const base = {
     fontFamily: "var(--font-sans)",
-    fontSize: "0.7rem",
-    letterSpacing: "0.12em",
+    fontSize: "0.78rem",
+    letterSpacing: "0.08em",
     cursor: "pointer",
     background: "none",
     border: "none",
-    padding: "2px 6px",
+    padding: "4px 6px",
     lineHeight: 1,
     transition: "color 0.3s",
   };
@@ -56,7 +56,7 @@ function LangSwitcher({ dark = true }) {
         style={{
           ...base,
           fontFamily: "var(--font-arabic)",
-          fontSize: "0.82rem",
+          fontSize: "0.92rem",
           letterSpacing: 0,
           color: lang === "ar" ? activeColor : inactiveColor,
           fontWeight: lang === "ar" ? 600 : 400,
@@ -109,7 +109,7 @@ export function Header() {
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth >= 1120) setIsMobileMenuOpen(false);
+      if (window.innerWidth >= 1240) setIsMobileMenuOpen(false);
     };
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
@@ -127,14 +127,14 @@ export function Header() {
   };
 
   const isMoreActive = moreDropItems.some((i) => isActive(i.href));
-  const navTextColor = (active) => (active ? "var(--brand-sage-light)" : "var(--brand-sage-pale)");
+  const navTextColor = (active) => (active ? "#FFFFFF" : "#DCE8DD");
 
   const labelStyle = {
     fontFamily: isAr ? "var(--font-arabic)" : "var(--font-sans)",
-    fontSize: isAr ? "0.75rem" : "0.56rem",
-    letterSpacing: isAr ? 0 : "0.1em",
-    textTransform: isAr ? "none" : "uppercase",
-    fontWeight: isAr ? 600 : 400,
+    fontSize: isAr ? "0.95rem" : "clamp(0.75rem, 0.88vw, 0.84rem)",
+    letterSpacing: isAr ? 0 : "0.02em",
+    textTransform: "none",
+    fontWeight: isAr ? 600 : 500,
   };
 
   const underlineStyle = (active) => ({
@@ -164,7 +164,7 @@ export function Header() {
         #hdr-desktop { display: none !important; }
         #hdr-mobile  { display: flex !important; }
         #hdr-drawer  { display: block; }
-        @media (min-width: 1120px) {
+        @media (min-width: 1240px) {
           #hdr-desktop { display: flex !important; }
           #hdr-mobile  { display: none !important; }
           #hdr-drawer  { display: none !important; }
@@ -222,7 +222,7 @@ export function Header() {
                 decoding="async"
                 alt="Awakened for Consultations and Reservations"
                 style={{
-                  height: 42,
+                  height: 38,
                   width: "auto",
                   aspectRatio: "1024 / 323",
                   objectFit: "contain",
@@ -237,7 +237,7 @@ export function Header() {
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: "clamp(8px, 0.95vw, 16px)",
+                gap: "clamp(8px, 0.85vw, 16px)",
                 flex: 1,
                 justifyContent: "center",
                 flexDirection: isAr ? "row-reverse" : "row",
@@ -326,11 +326,11 @@ export function Header() {
                         <span
                           style={{
                             fontFamily: isAr ? "var(--font-arabic)" : "var(--font-sans)",
-                            fontSize: isAr ? "0.85rem" : "0.7rem",
-                            letterSpacing: isAr ? 0 : "0.1em",
-                            textTransform: isAr ? "none" : "uppercase",
-                            fontWeight: isAr ? 500 : 400,
-                            color: isActive(s.href) ? "var(--brand-gold)" : "var(--brand-sage-light)",
+                            fontSize: isAr ? "0.98rem" : "0.86rem",
+                            letterSpacing: isAr ? 0 : "0.03em",
+                            textTransform: "none",
+                            fontWeight: 500,
+                            color: isActive(s.href) ? "var(--brand-gold)" : "#DCE8DD",
                             whiteSpace: "nowrap",
                           }}
                         >
@@ -357,13 +357,13 @@ export function Header() {
                 data-ga-event="header_corporate_enquiry"
                 data-ga-category="header"
                 style={{
-                  padding: "7px 12px",
+                  padding: "8px 12px",
                   background: "var(--brand-gold)",
                   color: "var(--brand-forest)",
                   fontFamily: isAr ? "var(--font-arabic)" : "var(--font-sans)",
-                  fontSize: isAr ? "0.75rem" : "0.55rem",
-                  letterSpacing: isAr ? 0 : "0.1em",
-                  textTransform: isAr ? "none" : "uppercase",
+                  fontSize: isAr ? "0.88rem" : "0.74rem",
+                  letterSpacing: isAr ? 0 : "0.04em",
+                  textTransform: "none",
                   fontWeight: 600,
                   textDecoration: "none",
                   whiteSpace: "nowrap",
@@ -378,13 +378,13 @@ export function Header() {
                 data-ga-event="header_private_consultation"
                 data-ga-category="header"
                 style={{
-                  padding: "7px 12px",
+                  padding: "8px 12px",
                   background: "transparent",
                   color: "var(--brand-gold)",
                   fontFamily: isAr ? "var(--font-arabic)" : "var(--font-sans)",
-                  fontSize: isAr ? "0.75rem" : "0.55rem",
-                  letterSpacing: isAr ? 0 : "0.1em",
-                  textTransform: isAr ? "none" : "uppercase",
+                  fontSize: isAr ? "0.88rem" : "0.74rem",
+                  letterSpacing: isAr ? 0 : "0.04em",
+                  textTransform: "none",
                   fontWeight: 600,
                   textDecoration: "none",
                   whiteSpace: "nowrap",
@@ -554,9 +554,9 @@ export function Header() {
                       className="mob-sub-label"
                       style={{
                         fontFamily: isAr ? "var(--font-arabic)" : "var(--font-sans)",
-                        fontSize: isAr ? "1rem" : "0.72rem",
-                        letterSpacing: isAr ? 0 : "0.18em",
-                        textTransform: isAr ? "none" : "uppercase",
+                        fontSize: isAr ? "1.08rem" : "0.94rem",
+                        letterSpacing: isAr ? 0 : "0.04em",
+                        textTransform: "none",
                         fontWeight: isAr ? 600 : 500,
                       }}
                     >
@@ -587,9 +587,9 @@ export function Header() {
                       className="mob-sub-label"
                       style={{
                         fontFamily: isAr ? "var(--font-arabic)" : "var(--font-sans)",
-                        fontSize: isAr ? "1rem" : "0.72rem",
-                        letterSpacing: isAr ? 0 : "0.18em",
-                        textTransform: isAr ? "none" : "uppercase",
+                        fontSize: isAr ? "1.08rem" : "0.94rem",
+                        letterSpacing: isAr ? 0 : "0.04em",
+                        textTransform: "none",
                         fontWeight: isAr ? 600 : 500,
                       }}
                     >
@@ -637,10 +637,10 @@ export function Header() {
                             className="mob-sub-label"
                             style={{
                               fontFamily: isAr ? "var(--font-arabic)" : "var(--font-sans)",
-                              fontSize: isAr ? "0.9rem" : "0.65rem",
-                              letterSpacing: isAr ? 0 : "0.15em",
-                              textTransform: isAr ? "none" : "uppercase",
-                              fontWeight: isAr ? 500 : 400,
+                              fontSize: isAr ? "0.98rem" : "0.86rem",
+                              letterSpacing: isAr ? 0 : "0.03em",
+                              textTransform: "none",
+                              fontWeight: 500,
                             }}
                           >
                             {t(item.en, item.ar)}
@@ -673,9 +673,9 @@ export function Header() {
                       padding: "13px 24px",
                       borderRadius: 4,
                       fontFamily: isAr ? "var(--font-arabic)" : "var(--font-sans)",
-                      fontSize: isAr ? "0.95rem" : "0.68rem",
-                      letterSpacing: isAr ? 0 : "0.16em",
-                      textTransform: isAr ? "none" : "uppercase",
+                      fontSize: isAr ? "1rem" : "0.84rem",
+                      letterSpacing: isAr ? 0 : "0.06em",
+                      textTransform: "none",
                       fontWeight: 600,
                       textDecoration: "none",
                     }}
@@ -694,9 +694,9 @@ export function Header() {
                       padding: "13px 24px",
                       borderRadius: 4,
                       fontFamily: isAr ? "var(--font-arabic)" : "var(--font-sans)",
-                      fontSize: isAr ? "0.95rem" : "0.68rem",
-                      letterSpacing: isAr ? 0 : "0.16em",
-                      textTransform: isAr ? "none" : "uppercase",
+                      fontSize: isAr ? "1rem" : "0.84rem",
+                      letterSpacing: isAr ? 0 : "0.06em",
+                      textTransform: "none",
                       color: "var(--brand-gold)",
                       fontWeight: 600,
                       textDecoration: "none",
