@@ -1,5 +1,5 @@
 import { motion, useInView } from "framer-motion";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { community } from "../content/pages";
 import { Seo } from "../components/Seo";
@@ -41,13 +41,19 @@ function Reveal({ children, delay = 0 }) {
   );
 }
 
-function CommunityJoinSection({ fontBody, fontHead, isAr, t }) {
+function CommunityJoinSection({ fontBody, fontHead, isAr, lang, selectedTier, onSelectTier, t }) {
   const [form, setForm] = useState({
     name: "",
     email: "",
+    tier: selectedTier || "Immersive — Full Community (QAR 5,500 / yr)",
     willingness: "",
     notify: false,
   });
+  useEffect(() => {
+    if (selectedTier) {
+      setForm((f) => ({ ...f, tier: selectedTier }));
+    }
+  }, [selectedTier]);
   const [status, setStatus] = useState("idle");
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -69,8 +75,8 @@ function CommunityJoinSection({ fontBody, fontHead, isAr, t }) {
           full_name: form.name,
           email: form.email,
           inquiry_type: "community",
-          subject: "Community Membership Application",
-          message: `Willingness to join: ${form.willingness}${form.notify ? "\n\nRequested: Notify me first for upcoming events and activities." : ""}`,
+          subject: `Community Membership Application — ${form.tier}`,
+          message: `Selected Tier: ${form.tier}\nWillingness to join: ${form.willingness}${form.notify ? "\n\nRequested: Notify me first for upcoming events and activities." : ""}`,
           source_page: "/community",
           referrer: document.referrer || undefined,
         }),
@@ -87,8 +93,9 @@ function CommunityJoinSection({ fontBody, fontHead, isAr, t }) {
         body: JSON.stringify({
           name: form.name,
           email: form.email,
-          interest: "Community Membership Application",
+          interest: `Community Membership (${form.tier})`,
           message: form.willingness || undefined,
+          language: lang,
         }),
       }).catch(() => {});
     }
@@ -96,9 +103,11 @@ function CommunityJoinSection({ fontBody, fontHead, isAr, t }) {
 
   return (
     <section
+      id="join-community"
       style={{
         background: "var(--brand-forest)",
         padding: "80px 24px",
+        scrollMarginTop: "80px",
       }}
     >
       <div
@@ -284,6 +293,50 @@ function CommunityJoinSection({ fontBody, fontHead, isAr, t }) {
                   onFocus={(e) => (e.currentTarget.style.borderColor = "var(--brand-gold)")}
                   onBlur={(e) => (e.currentTarget.style.borderColor = "var(--brand-gold-border)")}
                 />
+              </div>
+              <div>
+                <label
+                  style={{
+                    display: "block",
+                    fontFamily: fontBody,
+                    fontSize: isAr ? "0.78rem" : "0.65rem",
+                    letterSpacing: isAr ? 0 : "0.16em",
+                    textTransform: isAr ? "none" : "uppercase",
+                    color: "var(--brand-gold)",
+                    marginBottom: 8,
+                  }}
+                >
+                  {t("Selected Membership Tier", "الباقة السنوية المختارة")}
+                </label>
+                <select
+                  value={form.tier}
+                  onChange={(e) => {
+                    setForm((f) => ({ ...f, tier: e.target.value }));
+                    if (onSelectTier) onSelectTier(e.target.value);
+                  }}
+                  style={{
+                    width: "100%",
+                    boxSizing: "border-box",
+                    background: "var(--brand-forest-input)",
+                    border: "1px solid var(--brand-gold-border)",
+                    padding: "13px 16px",
+                    fontFamily: fontBody,
+                    fontSize: isAr ? "0.95rem" : "0.88rem",
+                    color: "var(--brand-cream)",
+                    outline: "none",
+                    direction: isAr ? "rtl" : "ltr",
+                  }}
+                >
+                  <option value="Essential — Community Access (QAR 2,400 / yr)">
+                    {t("Essential — Community Access (QAR 2,400 / year)", "الأساسية — الوصول إلى المجتمع (٢٬٤٠٠ ر.ق / سنوياً)")}
+                  </option>
+                  <option value="Immersive — Full Community (QAR 5,500 / yr)">
+                    {t("Immersive — Full Community (QAR 5,500 / year)", "المكثفة — المجتمع الكامل (٥٬٥٠٠ ر.ق / سنوياً)")}
+                  </option>
+                  <option value="Founding — Founding Member (QAR 9,800 / yr)">
+                    {t("Founding — Founding Member (QAR 9,800 / year)", "التأسيسية — العضو المؤسس (٩٬٨٠٠ ر.ق / سنوياً)")}
+                  </option>
+                </select>
               </div>
               <div>
                 <label
@@ -490,10 +543,22 @@ function CommunityJoinSection({ fontBody, fontHead, isAr, t }) {
 }
 
 export function CommunityPage() {
+  const [selectedTier, setSelectedTier] = useState("Immersive — Full Community (QAR 5,500 / yr)");
   const { lang, t } = useLanguage();
   const isAr = lang === "ar";
   const fontBody = isAr ? "var(--font-arabic)" : "var(--font-sans)";
   const fontHead = isAr ? "var(--font-arabic)" : "var(--font-heading)";
+
+  const handleChooseTier = (tierItem) => {
+    const labelMap = {
+      essential: "Essential — Community Access (QAR 2,400 / yr)",
+      immersive: "Immersive — Full Community (QAR 5,500 / yr)",
+      founding: "Founding — Founding Member (QAR 9,800 / yr)",
+    };
+    setSelectedTier(labelMap[tierItem.id] || tierItem.name.en);
+    const el = document.getElementById("join-community");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
   return (
     <>
       <Seo
@@ -625,8 +690,8 @@ export function CommunityPage() {
                     >
                       {t(item.desc.en, item.desc.ar)}
                     </p>
-                    <a
-                      href={item.link}
+                    <Link
+                      to={item.link}
                       style={{
                         fontFamily: fontBody,
                         fontSize: isAr ? "0.82rem" : "0.68rem",
@@ -639,7 +704,7 @@ export function CommunityPage() {
                       }}
                     >
                       {t("Learn more", "اعرف المزيد")}
-                    </a>
+                    </Link>
                   </div>
                 </Reveal>
               ))}
@@ -779,26 +844,59 @@ export function CommunityPage() {
                           fontSize: isAr ? "0.88rem" : "0.82rem",
                           color: "var(--brand-sage-pale)",
                           lineHeight: isAr ? 2 : 1.7,
-                          marginBottom: 24,
-                          flexGrow: 1,
+                          marginBottom: 16,
                         }}
                       >
                         {t(tier.desc.en, tier.desc.ar)}
                       </p>
+                      {tier.features && (
+                        <ul className="list-none p-0 m-0 mb-6 flex flex-col gap-2 flex-grow">
+                          {tier.features.map((feat) => (
+                            <li key={feat.id} className="text-xs flex gap-2" style={{ fontFamily: fontBody, color: "#EDF5EC" }}>
+                              <span style={{ color: "var(--brand-gold)" }}>◦</span>
+                              <span>{t(feat.en, feat.ar)}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {priceLabel && (
+                        <p
+                          style={{
+                            fontFamily: fontBody,
+                            fontSize: isAr ? "0.75rem" : "0.68rem",
+                            color: "var(--brand-sage-pale)",
+                            marginBottom: 6,
+                          }}
+                        >
+                          {t(priceLabel.en, priceLabel.ar)}
+                        </p>
+                      )}
+                      <p
+                        style={{
+                          fontFamily: fontHead,
+                          fontSize: "1.6rem",
+                          color: tier.highlight ? "var(--brand-gold)" : "var(--brand-cream)",
+                          marginBottom: 2,
+                        }}
+                      >
+                        {tier.priceQAR}
+                      </p>
                       <p
                         style={{
                           fontFamily: fontBody,
-                          fontSize: isAr ? "0.78rem" : "0.68rem",
-                          color: "var(--brand-gold)",
+                          fontSize: isAr ? "0.78rem" : "0.72rem",
+                          color: "var(--brand-sage-pale)",
                           marginBottom: 20,
                         }}
                       >
-                        {t("See annual pricing on our Book page", "اطّلع على الأسعار السنوية في صفحة الحجز")}
+                        {tier.priceUSD}
                       </p>
-                      <a
-                        href="/book#membership"
+                      <button
+                        type="button"
+                        onClick={() => handleChooseTier(tier)}
                         style={{
                           display: "block",
+                          width: "100%",
                           textAlign: "center",
                           padding: "12px 20px",
                           background: tier.highlight ? "var(--brand-gold)" : "transparent",
@@ -808,14 +906,14 @@ export function CommunityPage() {
                           letterSpacing: isAr ? 0 : "0.18em",
                           textTransform: isAr ? "none" : "uppercase",
                           color: tier.highlight ? "var(--brand-forest)" : "var(--brand-gold)",
-                          textDecoration: "none",
+                          cursor: "pointer",
                           transition: tier.highlight
                             ? "opacity 0.3s"
                             : "background 0.3s, color 0.3s",
                         }}
                       >
-                        {t("View Pricing & Apply", "عرض السعر والتقديم")}
-                      </a>
+                        {t(tier.cta.en, tier.cta.ar)}
+                      </button>
                     </div>
                   </Reveal>
                 );
@@ -823,7 +921,15 @@ export function CommunityPage() {
             </div>
           </div>
         </section>
-        <CommunityJoinSection fontBody={fontBody} fontHead={fontHead} isAr={isAr} t={t} />
+        <CommunityJoinSection
+          fontBody={fontBody}
+          fontHead={fontHead}
+          isAr={isAr}
+          lang={lang}
+          selectedTier={selectedTier}
+          onSelectTier={setSelectedTier}
+          t={t}
+        />
       </div>
     </>
   );

@@ -127,58 +127,6 @@ const retreats = [
   },
 ];
 
-// Uses EventsPage pricing as confirmed; Art of Rest rescheduled to March 2027.
-const events = [
-  {
-    skuId: "019dce11-2788-749a-ac80-a3d248c38fa7",
-    en: "The Art of Rest",
-    ar: "فن الراحة",
-    typeEn: "Masterclass",
-    typeAr: "ماستركلاس",
-    date: "March 2027",
-    dateAr: "مارس ٢٠٢٧",
-    price: 67500,
-    location: "Doha, Qatar",
-    locationAr: "الدوحة، قطر",
-  },
-  {
-    skuId: "019dce11-33ea-74f8-938f-5c60c3ac7dee",
-    en: "Stillness in Motion",
-    ar: "السكون في الحركة",
-    typeEn: "Weekend Retreat",
-    typeAr: "رحلة نهاية الأسبوع",
-    date: "22–23 January 2027",
-    dateAr: "٢٢–٢٣ يناير ٢٠٢٧",
-    price: 162e3,
-    location: "Qatar",
-    locationAr: "قطر",
-  },
-  {
-    skuId: "019dce11-4118-74ac-ab8d-120ae0d02f1b",
-    en: "Leadership & Longevity",
-    ar: "القيادة والاستدامة الشخصية",
-    typeEn: "Workshop",
-    typeAr: "ورشة عمل",
-    date: "February 2027",
-    dateAr: "فبراير ٢٠٢٧",
-    price: 85500,
-    location: "Doha, Qatar",
-    locationAr: "الدوحة، قطر",
-  },
-  {
-    skuId: "019dce5f-300a-73da-9b2f-50ac3c32c546",
-    en: "Curated Book Club",
-    ar: "نادي الكتاب المختار",
-    typeEn: "Book Club",
-    typeAr: "نادي الكتاب",
-    date: "Monthly (2026–2027)",
-    dateAr: "شهرياً (٢٠٢٦–٢٠٢٧)",
-    price: 45e3,
-    location: "Doha, Qatar",
-    locationAr: "الدوحة، قطر",
-  },
-];
-
 export function BookPage() {
   const [checkoutItem, setCheckoutItem] = useState(null);
   const [checkoutLoading, setCheckoutLoading] = useState(false);
@@ -296,8 +244,44 @@ export function BookPage() {
         </div>
       </section>
 
-      {/* PAID 90-MIN ASSESSMENT + CONSENT CHECKBOX BEFORE PAYMENT */}
-      <section id="matching" style={{ background: "var(--brand-cream)", padding: "72px 24px", scrollMarginTop: 80 }}>
+      {/* SECTION 01: CORPORATE WELLNESS (PRIMARY DIVISION — PROPOSAL-FIRST FLOW) */}
+      <section id="corporate" style={{ background: "#F5F1EA", scrollMarginTop: "80px" }}>
+        <div className="max-w-7xl mx-auto px-8 py-20">
+          <p className="text-[10px] tracking-[0.35em] uppercase mb-3 font-semibold" style={{ fontFamily: fontBody, color: "#284D2D" }}>
+            {t("Service 01 · Primary Division · Proposal-First Flow", "الخدمة ٠١ · القطاع الرئيسي · عرض عمل مخصص أولاً")}
+          </p>
+          <h2 style={{ fontFamily: fontHead, fontSize: "clamp(1.8rem, 3.5vw, 3rem)", color: "#1A2B1C", fontWeight: 400, marginBottom: 16 }}>
+            {t("Corporate Wellness & Employee Wellbeing", "العافية المؤسسية ورفاهية الموظفين")}
+          </h2>
+          <p className="max-w-2xl mb-10" style={{ fontFamily: fontBody, fontSize: "0.95rem", color: "#2E4A32", lineHeight: 1.85 }}>
+            {t(
+              "We do not collect upfront corporate deposits online before scoping. Share your organisation's participant size, objectives and timeframe to receive a tailored Corporate Proposal (Essentials, Annual Partnership, or Executive & Leadership) in QAR.",
+              "لا نطلب أي ودائع مؤسسية عبر الإنترنت قبل تحديد نطاق العمل. شاركنا عدد المشاركين والأهداف والإطار الزمني لنرسل لكم عرض عمل مؤسسي مخصص (الباقة الأساسية، الشراكة السنوية، أو باقة القيادة) بالريال القطري.",
+            )}
+          </p>
+          <div className="flex flex-wrap gap-4">
+            <Link
+              to="/organizations#corporate-proposal"
+              data-ga-event="book_corporate_proposal"
+              data-ga-category="book_corporate"
+              className="px-8 py-3.5 text-xs tracking-[0.16em] uppercase font-semibold no-underline"
+              style={{ fontFamily: fontBody, background: "#1A2B1C", color: "#C9A84C" }}
+            >
+              {t("Request a Corporate Proposal", "طلب عرض عمل مؤسسي")}
+            </Link>
+            <Link
+              to="/organizations"
+              className="px-8 py-3.5 text-xs tracking-[0.16em] uppercase font-semibold no-underline"
+              style={{ fontFamily: fontBody, border: "1.5px solid #1A2B1C", color: "#1A2B1C" }}
+            >
+              {t("View Corporate Package Outlines", "عرض هياكل الباقات المؤسسية")}
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 02: CONFIDENTIAL INDIVIDUAL COACHING & MATCHING */}
+      <section id="matching" style={{ background: "var(--brand-cream)", padding: "72px 24px", borderTop: "1px solid #DFD7C9", scrollMarginTop: 80 }}>
         <div style={{ maxWidth: 780, margin: "0 auto", textAlign: "center" }}>
           <p
             style={{
@@ -310,7 +294,7 @@ export function BookPage() {
               marginBottom: 14,
             }}
           >
-            {t(book.discovery.eyebrow.en, book.discovery.eyebrow.ar)}
+            {t("Service 02 · Step 02 · Paid 90-Minute Assessment", "الخدمة ٠٢ · الخطوة ٠٢ · جلسة تقييم مدفوعة (٩٠ دقيقة)")}
           </p>
           <h2
             style={{
@@ -416,15 +400,15 @@ export function BookPage() {
         </div>
       </section>
 
-      {/* SECTION 01: ADVISORY PACKAGES */}
+      {/* SECTION 02B: OPTIONAL COACHING PACKAGES */}
       <section id="sessions" style={{ background: "#FAF7F2", scrollMarginTop: "80px" }}>
-        <div className="max-w-7xl mx-auto px-8 pt-20 pb-12">
+        <div className="max-w-7xl mx-auto px-8 pt-12 pb-10">
           <p className="text-[10px] tracking-[0.35em] uppercase mb-3" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
-            {t("Section 01", "القسم ٠١")}
+            {t("Service 02 · Optional Coaching Packages", "الخدمة ٠٢ · الباقات الاستشارية الاختيارية")}
           </p>
-          <h2 style={{ fontFamily: fontHead, fontSize: "clamp(1.8rem, 3.5vw, 3rem)", color: "#1A2B1C", fontWeight: 400 }}>
+          <h3 style={{ fontFamily: fontHead, fontSize: "clamp(1.7rem, 3.2vw, 2.6rem)", color: "#1A2B1C", fontWeight: 400 }}>
             {t("Optional Advisory Packages", "الباقات الاستشارية الاختيارية")}
-          </h2>
+          </h3>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
             {t(
               "Each package combines 1 paid 90-minute Coaching Needs Assessment & Matching session (QAR 1,747) with follow-up coaching sessions delivered by your matched independent advisor (session duration confirmed per advisor match prior to booking). Validity is 4 months from purchase. If you book the standalone QAR 1,747 assessment first and later enrol in Core or Immersive, the assessment fee is credited in full toward that package (does not apply separately to Starter). If you choose follow-up single sessions after matching rather than a package, their standalone QAR rate is confirmed upfront upon match.",
@@ -513,47 +497,11 @@ export function BookPage() {
         </div>
       </section>
 
-      {/* SECTION 02: CORPORATE WELLNESS (PROPOSAL-FIRST FLOW) */}
-      <section id="corporate" style={{ background: "#1A2B1C", scrollMarginTop: "80px" }}>
-        <div className="max-w-7xl mx-auto px-8 py-20">
-          <p className="text-[10px] tracking-[0.35em] uppercase mb-3" style={{ fontFamily: fontBody, color: "#C9A84C" }}>
-            {t("Section 02 · Proposal-First Flow", "القسم ٠٢ · عرض عمل مخصص أولاً")}
-          </p>
-          <h2 style={{ fontFamily: fontHead, fontSize: "clamp(1.8rem, 3.5vw, 3rem)", color: "#F7F4EE", fontWeight: 400, marginBottom: 16 }}>
-            {t("Corporate Wellness & Employee Wellbeing", "العافية المؤسسية ورفاهية الموظفين")}
-          </h2>
-          <p className="max-w-2xl mb-10" style={{ fontFamily: fontBody, fontSize: "0.95rem", color: "#D6E8D2", lineHeight: 1.85 }}>
-            {t(
-              "We do not collect upfront corporate deposits online before scoping. Share your organisation's participant size, objectives and timeframe to receive a tailored Corporate Proposal (Essentials, Annual Partnership, or Executive & Leadership).",
-              "لا نطلب أي ودائع مؤسسية عبر الإنترنت قبل تحديد نطاق العمل. شاركنا عدد المشاركين والأهداف والإطار الزمني لنرسل لكم عرض عمل مؤسسي مخصص (الباقة الأساسية، الشراكة السنوية، أو باقة القيادة).",
-            )}
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <Link
-              to="/organizations#corporate-proposal"
-              data-ga-event="book_corporate_proposal"
-              data-ga-category="book_corporate"
-              className="px-8 py-3.5 text-xs tracking-[0.16em] uppercase font-semibold no-underline"
-              style={{ fontFamily: fontBody, background: "#C9A84C", color: "#141F15" }}
-            >
-              {t("Request a Corporate Proposal", "طلب عرض عمل مؤسسي")}
-            </Link>
-            <Link
-              to="/organizations"
-              className="px-8 py-3.5 text-xs tracking-[0.16em] uppercase font-semibold no-underline"
-              style={{ fontFamily: fontBody, border: "1px solid #C9A84C", color: "#C9A84C" }}
-            >
-              {t("View Corporate Package Outlines", "عرض هياكل الباقات المؤسسية")}
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 03: CURATED RETREATS (ENQUIRE ONLY + CLEAR REFUND TERMS) */}
+      {/* SECTION 03: CURATED RETREATS & EXPERIENCES (ENQUIRE ONLY + CLEAR REFUND TERMS) */}
       <section id="retreats" style={{ background: "#F5F1EA", scrollMarginTop: "80px" }}>
         <div className="max-w-7xl mx-auto px-8 pt-20 pb-12">
           <p className="text-[10px] tracking-[0.35em] uppercase mb-3" style={{ fontFamily: fontBody, color: "#9E7E2E" }}>
-            {t("Section 03", "القسم ٠٣")}
+            {t("Service 03 · Enquire First", "الخدمة ٠٣ · بالاستفسار أولاً")}
           </p>
           <h2 style={{ fontFamily: fontHead, fontSize: "clamp(1.8rem, 3.5vw, 3rem)", color: "#1A2B1C", fontWeight: 400, marginBottom: 10 }}>
             {t("Curated Retreats & Experiences", "رحلات العافية والتجارب المختارة")}
@@ -685,117 +633,6 @@ export function BookPage() {
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* SECTION 04: EVENTS (EVENTSPAGE PRICING + ENQUIRE TO CONFIRM AVAILABILITY) */}
-      <section id="events" style={{ background: "#EDE8DF", scrollMarginTop: "80px" }}>
-        <div className="max-w-7xl mx-auto px-8 pt-20 pb-12">
-          <p className="text-[10px] tracking-[0.35em] uppercase mb-3" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
-            {t("Section 04", "القسم ٠٤")}
-          </p>
-          <h2 style={{ fontFamily: fontHead, fontSize: "clamp(1.8rem, 3.5vw, 3rem)", color: "#1A2B1C", fontWeight: 400 }}>
-            {t("Events & Workshops", "الفعاليات وورش العمل")}
-          </h2>
-        </div>
-        <div className="max-w-7xl mx-auto px-8 pb-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {events.map((ev) => (
-            <div key={ev.skuId} className="p-7 flex flex-col justify-between" style={{ background: "#FFFFFF", border: "1px solid #E0D9CE" }}>
-              <div>
-                <span className="text-xs uppercase px-2.5 py-1 inline-block mb-3 font-semibold" style={{ fontFamily: fontBody, background: "rgba(30,64,36,0.1)", color: "#18381D" }}>
-                  {t(ev.typeEn, ev.typeAr)}
-                </span>
-                <p className="text-xs font-medium mb-2" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
-                  {t(ev.date, ev.dateAr)} · {t(ev.location, ev.locationAr)}
-                </p>
-                <h3 className="text-xl mb-4" style={{ fontFamily: fontHead, color: "#1A2B1C" }}>
-                  {t(ev.en, ev.ar)}
-                </h3>
-                <p className="text-2xl font-light" style={{ fontFamily: fontHead, color: "#1A2B1C" }}>
-                  QAR {(ev.price / 100).toLocaleString()}
-                </p>
-                <p className="text-xs mb-6" style={{ fontFamily: fontBody, color: "#244528" }}>
-                  {toUSDIndicative(ev.price, isAr)}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setEnquiryModal({ en: `${ev.en} (${ev.date})`, ar: `${ev.ar} (${ev.dateAr})` })}
-                className="w-full py-3 text-xs tracking-[0.14em] uppercase font-semibold border-none cursor-pointer"
-                style={{ fontFamily: fontBody, background: "#141F15", color: "#FFFFFF" }}
-              >
-                {t("Enquire / Register Interest", "استفسر / سجّل اهتمامك")}
-              </button>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* SECTION 05: COMMUNITY MEMBERSHIP */}
-      <section id="membership" style={{ background: "var(--brand-forest)", scrollMarginTop: "80px" }}>
-        <div className="max-w-7xl mx-auto px-8 pt-20 pb-12">
-          <p className="text-[10px] tracking-[0.35em] uppercase mb-3" style={{ fontFamily: fontBody, color: "var(--brand-gold)" }}>
-            {t(book.membership.eyebrow.en, book.membership.eyebrow.ar)}
-          </p>
-          <h2 style={{ fontFamily: fontHead, fontSize: "clamp(1.8rem, 3.5vw, 3rem)", color: "var(--brand-cream)", fontWeight: 400, marginBottom: 14 }}>
-            {t(book.membership.heading.en, book.membership.heading.ar)}
-          </h2>
-          <p className="max-w-2xl" style={{ fontFamily: fontBody, fontSize: "0.95rem", color: "var(--brand-sage-pale)", lineHeight: 1.75 }}>
-            {t(book.membership.body.en, book.membership.body.ar)}
-          </p>
-        </div>
-        <div className="max-w-7xl mx-auto px-8 pb-20">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {book.membership.tiers.map((tier) => (
-              <div
-                key={tier.id}
-                className="flex flex-col p-8"
-                style={{
-                  border: tier.highlight ? "1px solid var(--brand-gold)" : "1px solid var(--brand-border-mid)",
-                  background: tier.highlight ? "var(--brand-gold-bg)" : "var(--brand-overlay-card)",
-                }}
-              >
-                <p className="text-xs tracking-[0.2em] uppercase mb-2 font-semibold" style={{ fontFamily: fontBody, color: "var(--brand-gold)" }}>
-                  {t(tier.tier.en, tier.tier.ar)}
-                </p>
-                <p className="text-2xl mb-2" style={{ fontFamily: fontHead, color: "var(--brand-cream)" }}>
-                  {t(tier.name.en, tier.name.ar)}
-                </p>
-                <p className="text-sm mb-6 flex-1" style={{ fontFamily: fontBody, color: "#E2ECE0", lineHeight: 1.75 }}>
-                  {t(tier.desc.en, tier.desc.ar)}
-                </p>
-                <ul className="list-none p-0 m-0 mb-6 flex flex-col gap-2">
-                  {tier.features.map((feat) => (
-                    <li key={feat.id} className="text-xs flex gap-2" style={{ fontFamily: fontBody, color: "#EDF5EC" }}>
-                      <span style={{ color: "var(--brand-gold)" }}>◦</span>
-                      <span>{t(feat.en, feat.ar)}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="text-2xl" style={{ fontFamily: fontHead, color: tier.highlight ? "var(--brand-gold)" : "var(--brand-cream)" }}>
-                  {tier.priceQAR}
-                </p>
-                <p className="text-xs mb-6" style={{ fontFamily: fontBody, color: "#E2ECE0" }}>
-                  {tier.priceUSD}
-                </p>
-                <Link
-                  to="/community#membership"
-                  className="block text-center py-3 text-xs tracking-[0.16em] uppercase no-underline font-semibold"
-                  style={{
-                    fontFamily: fontBody,
-                    background: tier.highlight ? "var(--brand-gold)" : "transparent",
-                    border: tier.highlight ? "none" : "1px solid var(--brand-gold)",
-                    color: tier.highlight ? "var(--brand-forest)" : "var(--brand-gold)",
-                  }}
-                >
-                  {t(tier.cta.en, tier.cta.ar)}
-                </Link>
-              </div>
-            ))}
-          </div>
-          <p className="text-center mt-8 text-xs" style={{ fontFamily: fontBody, color: "#D4E7CF" }}>
-            {t(book.membership.footnote.en, book.membership.footnote.ar)}
-          </p>
         </div>
       </section>
 

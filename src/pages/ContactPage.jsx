@@ -568,8 +568,8 @@ export function ContactPage() {
                             <option value="Small-Group Curated Retreat">{t("Small-Group Curated Retreat", "رحلة عافية جماعية محدودة")}</option>
                             <option value="Private Curated Retreat">{t("Private Curated Retreat", "رحلة عافية خاصة")}</option>
                             <option value="Stillness in Motion (22–23 Jan 2027)">{t("Stillness in Motion (22–23 Jan 2027)", "السكون في الحركة (٢٢–٢٣ يناير ٢٠٢٧)")}</option>
-                            <option value="The Art of Rest (March 2027)">{t("The Art of Rest (March 2027)", "فن الراحة (مارس ٢٠٢٧)")}</option>
                             <option value="Leadership & Longevity (Feb 2027)">{t("Leadership & Longevity (Feb 2027)", "القيادة والاستدامة (فبراير ٢٠٢٧)")}</option>
+                            <option value="The Art of Rest (March 2027)">{t("The Art of Rest (March 2027)", "فن الراحة (مارس ٢٠٢٧)")}</option>
                           </select>
                         </div>
                       </div>

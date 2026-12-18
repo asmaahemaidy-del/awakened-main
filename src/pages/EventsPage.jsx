@@ -5,25 +5,13 @@ import { useLanguage } from "../i18n/LanguageContext";
 import { Seo } from "../components/Seo";
 import { RetreatEnquiryModal } from "../components/RetreatEnquiryModal";
 
+function toUSDIndicative(qarHalalas, isAr = false) {
+  const usd = Math.round(qarHalalas / 100 / 3.64).toLocaleString("en-US");
+  return isAr ? `~$${usd} دولار (تقديري)` : `~$${usd} USD (indicative)`;
+}
+
+// Chronological schedule: Jan 2027 -> Feb 2027 -> Mar 2027 -> Ongoing Monthly (2026–2027)
 const events = [
-  {
-    skuId: "019dce11-2788-749a-ac80-a3d248c38fa7",
-    month: "March",
-    monthAr: "مارس",
-    year: "2027",
-    type: "Masterclass",
-    typeAr: "ماستركلاس",
-    en: "The Art of Rest",
-    ar: "فن الراحة",
-    location: "Doha, Qatar",
-    locationAr: "الدوحة، قطر",
-    capacity: "Small-group format · Enquire for availability",
-    capacityAr: "مجموعة محدودة · استفسر عن التوافر",
-    descEn:
-      "A practical masterclass exploring restorative rest, daily rhythm, sleep habits and sustainable energy management.",
-    descAr:
-      "ماستركلاس عملي يستكشف الراحة التجددية والإيقاع اليومي وعادات النوم وإدارة الطاقة المستدامة.",
-  },
   {
     skuId: "019dce11-33ea-74f8-938f-5c60c3ac7dee",
     month: "22–23 January",
@@ -35,6 +23,7 @@ const events = [
     ar: "السكون في الحركة",
     location: "Qatar (Partner Venue)",
     locationAr: "قطر (موقع شريك)",
+    price: 162000,
     capacity: "Max 8 participants · 22–23 Jan 2027 · Enquire",
     capacityAr: "حد أقصى ٨ مشاركين · ٢٢–٢٣ يناير ٢٠٢٧ · استفسر",
     descEn:
@@ -53,12 +42,32 @@ const events = [
     ar: "القيادة والاستدامة الشخصية",
     location: "Doha, Qatar",
     locationAr: "الدوحة، قطر",
+    price: 85500,
     capacity: "Senior leaders · Enquire for seats",
     capacityAr: "للقادة التنفيذيين · استفسر عن المقاعد",
     descEn:
       "A half-day workshop for senior leaders on sustainable performance, energy management and practical wellbeing habits.",
     descAr:
       "ورشة عمل لنصف يوم للقادة الكبار حول الأداء المستدام وإدارة الطاقة وعادات العافية العملية.",
+  },
+  {
+    skuId: "019dce11-2788-749a-ac80-a3d248c38fa7",
+    month: "March",
+    monthAr: "مارس",
+    year: "2027",
+    type: "Masterclass",
+    typeAr: "ماستركلاس",
+    en: "The Art of Rest",
+    ar: "فن الراحة",
+    location: "Doha, Qatar",
+    locationAr: "الدوحة، قطر",
+    price: 67500,
+    capacity: "Small-group format · Enquire for availability",
+    capacityAr: "مجموعة محدودة · استفسر عن التوافر",
+    descEn:
+      "A practical masterclass exploring restorative rest, daily rhythm, sleep habits and sustainable energy management.",
+    descAr:
+      "ماستركلاس عملي يستكشف الراحة التجددية والإيقاع اليومي وعادات النوم وإدارة الطاقة المستدامة.",
   },
   {
     skuId: "019dce5f-300a-73da-9b2f-50ac3c32c546",
@@ -71,6 +80,7 @@ const events = [
     ar: "نادي الكتاب المختار",
     location: "Doha, Qatar",
     locationAr: "الدوحة، قطر",
+    price: 45000,
     capacity: "Max 12 members · Enquire",
     capacityAr: "حد أقصى ١٢ عضواً · استفسر",
     descEn:
@@ -131,8 +141,8 @@ export function EventsPage() {
                   "ورش عمل ودروس رئيسية وتجمعات مختارة تركز على التطور الشخصي والعافية المستدامة.",
                 )}
               </p>
-              <Link to="/book#events" className="inline-block mt-3 text-xs underline font-semibold" style={{ fontFamily: fontBody, color: "#1A2B1C" }}>
-                {t("View event pricing on Book page →", "عرض أسعار الفعاليات في صفحة الحجز ←")}
+              <Link to="/retreats" className="inline-block mt-3 text-xs underline font-semibold" style={{ fontFamily: fontBody, color: "#1A2B1C" }}>
+                {t("Explore Curated Retreats →", "استكشف الرحلات المختارة ←")}
               </Link>
             </div>
           </div>
@@ -143,7 +153,7 @@ export function EventsPage() {
         <div className="max-w-4xl mx-auto">
           <div className="mb-12 flex flex-col items-center text-center">
             <p className="text-xs tracking-[0.3em] uppercase mb-4" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
-              {t("Upcoming Schedule", "الجدول القادم")}
+              {t("Chronological Schedule", "الجدول الزمني المرتب")}
             </p>
             <div className="w-12 h-px" style={{ background: "#3D5C42" }} />
           </div>
@@ -198,7 +208,15 @@ export function EventsPage() {
                         {t(event.capacity, event.capacityAr)}
                       </p>
                     </div>
-                    <div className="flex flex-col gap-3">
+                    <div className="flex flex-col gap-2">
+                      <div className="mb-1 text-center md:text-start">
+                        <p className="text-2xl font-light m-0" style={{ fontFamily: fontHead, color: dark ? "#F7F4EE" : "#1A2B1C" }}>
+                          QAR {(event.price / 100).toLocaleString("en-QA")}
+                        </p>
+                        <p className="text-xs m-0" style={{ fontFamily: fontBody, color: dark ? "#C8D8C4" : "#2E4A32" }}>
+                          {toUSDIndicative(event.price, isAr)}
+                        </p>
+                      </div>
                       <button
                         type="button"
                         onClick={() => setEnquiryItem({ en: `${event.en} (${event.month} ${event.year})`, ar: `${event.ar} (${event.monthAr} ${event.year})` })}
@@ -209,25 +227,20 @@ export function EventsPage() {
                           color: dark ? "#1A2B1C" : "#FAF7F2",
                         }}
                       >
-                        {t("Enquire", "استفسر")}
+                        {t("Enquire / Register Interest", "استفسر / سجّل اهتمامك")}
                       </button>
-                      <Link
-                        to="/book#events"
-                        className="w-full py-2.5 text-center rounded-xl text-xs no-underline"
-                        style={{
-                          fontFamily: fontBody,
-                          border: dark ? "1px solid rgba(201,168,76,0.45)" : "1px solid #C0B8A8",
-                          color: dark ? "#E4C56B" : "#1A2B1C",
-                        }}
-                      >
-                        {t("See Pricing on Book", "عرض السعر في الحجز")}
-                      </Link>
                     </div>
                   </div>
                 </div>
               );
             })}
           </div>
+          <p className="text-center mt-8 text-xs" style={{ fontFamily: fontBody, color: "#3D5C42" }}>
+            {t(
+              "All prices and payments are denominated in Qatari Riyals (QAR). Any USD amount displayed is indicative only.",
+              "تُحدَّد جميع الأسعار والمدفوعات بالريال القطري (QAR)، وأي مبلغ بالدولار الأمريكي هو تحويل تقديري فقط.",
+            )}
+          </p>
         </div>
       </section>
 

@@ -64,8 +64,8 @@ export const community = {
       "ar": "اختر عضويتك"
     },
     "body": {
-      "en": "All memberships are annual. Priority booking, member pricing, and curated gatherings are included across every tier.",
-      "ar": "جميع العضويات سنوية. الحجز المبكر وأسعار الأعضاء والتجمعات المختارة مشمولة في كل المستويات."
+      "en": "All memberships are annual. All prices and payments are denominated in Qatari Riyals (QAR). Any USD amount displayed is an indicative conversion for convenience only. The applicable QAR price is the contractual amount payable.",
+      "ar": "جميع العضويات سنوية. تُحدَّد جميع الأسعار والمدفوعات بالريال القطري (QAR). وأي مبلغ يُعرض بالدولار الأمريكي هو تحويل تقديري لأغراض التيسير فقط، ويكون السعر بالريال القطري هو المبلغ التعاقدي المستحق للدفع."
     },
     "tiers": [
       {
@@ -79,8 +79,18 @@ export const community = {
           "ar": "الوصول إلى المجتمع"
         },
         "desc": {
-          "en": "Priority booking, member pricing on all events and workshops, monthly newsletter, and access to the Awakened digital library.",
-          "ar": "الحجز المبكر وأسعار الأعضاء على جميع الفعاليات وورش العمل والنشرة الشهرية والوصول إلى المكتبة الرقمية."
+          "en": "Access to community events and workshops at member pricing, plus our digital library.",
+          "ar": "الوصول إلى فعاليات المجتمع وورش العمل بأسعار الأعضاء، بالإضافة إلى المكتبة الرقمية."
+        },
+        "features": [
+          { "en": "Priority notice for community events", "ar": "إشعارات مبكرة لفعاليات المجتمع", "id": "mem-e-1" },
+          { "en": "Member pricing on workshops & masterclasses", "ar": "أسعار الأعضاء على ورش العمل", "id": "mem-e-2" },
+          { "en": "Monthly community newsletter", "ar": "النشرة الشهرية للمجتمع", "id": "mem-e-3" },
+          { "en": "Access to the Awakened digital library", "ar": "الوصول إلى المكتبة الرقمية", "id": "mem-e-4" }
+        ],
+        "priceLabel": {
+          "en": "Annual membership",
+          "ar": "العضوية السنوية"
         },
         "priceQAR": "QAR 2,400",
         "priceUSD": "~$660 USD / year (indicative)",
@@ -105,8 +115,19 @@ export const community = {
           "ar": "الأكثر طلباً"
         },
         "desc": {
-          "en": "Everything in Essential, plus curated quarterly gatherings, one complimentary advisory session, personal mid-year wellness check-in, early retreat access, and a dedicated member concierge.",
-          "ar": "كل ما في الأساسية، بالإضافة إلى تجمعات ربع سنوية مختارة وجلسة استشارية مجانية ومتابعة شخصية منتصف العام والوصول المبكر لرحلات العافية والرفاهية وخدمة كونسيرج مخصصة."
+          "en": "Full access to events and quarterly gatherings, plus one Coaching Needs Assessment & Matching session (QAR 1,747 value).",
+          "ar": "وصول كامل إلى الفعاليات والتجمعات الربع سنوية، بالإضافة إلى جلسة تقييم الاحتياجات والمواءمة (بقيمة ١٬٧٤٧ ر.ق)."
+        },
+        "features": [
+          { "en": "Everything in Essential", "ar": "كل ما في العضوية الأساسية", "id": "mem-i-1" },
+          { "en": "Quarterly member gatherings", "ar": "تجمعات ربع سنوية للأعضاء", "id": "mem-i-2" },
+          { "en": "One 90-minute assessment & matching session (QAR 1,747 value)", "ar": "جلسة تقييم ومواءمة لمدة 90 دقيقة (بقيمة ١٬٧٤٧ ر.ق)", "id": "mem-i-3" },
+          { "en": "Mid-year personal wellbeing check-in", "ar": "متابعة شخصية منتصف العام", "id": "mem-i-4" },
+          { "en": "Early notice for curated retreats", "ar": "أولوية الإشعار بالرحلات المختارة", "id": "mem-i-5" }
+        ],
+        "priceLabel": {
+          "en": "Annual membership",
+          "ar": "العضوية السنوية"
         },
         "priceQAR": "QAR 5,500",
         "priceUSD": "~$1,511 USD / year (indicative)",
@@ -127,9 +148,16 @@ export const community = {
           "ar": "العضو المؤسس"
         },
         "desc": {
-          "en": "Everything in Immersive, plus lifetime member pricing, a private founding circle with quarterly dinners, two complimentary advisory sessions per year, and named acknowledgement in Awakened publications. Limited to 20 members.",
-          "ar": "كل ما في المكثفة، بالإضافة إلى أسعار العضوية مدى الحياة ودائرة المؤسسين الخاصة مع عشاءات ربع سنوية وجلستين استشاريتين مجانيتين سنوياً والاعتراف باسمك في منشورات أوايكند. محدودة بـ ٢٠ عضواً."
+          "en": "Annual founding circle membership including quarterly gatherings and two advisory sessions per year.",
+          "ar": "عضوية الدائرة التأسيسية السنوية وتشمل اللقاءات الربع سنوية وجلستين استشاريتين سنوياً."
         },
+        "features": [
+          { "en": "Everything in Immersive", "ar": "كل ما في العضوية المكثفة", "id": "mem-f-1" },
+          { "en": "Founding member rate protection", "ar": "تثبيت أسعار العضو المؤسس", "id": "mem-f-2" },
+          { "en": "Quarterly founding circle gatherings", "ar": "لقاءات ربع سنوية للدائرة التأسيسية", "id": "mem-f-3" },
+          { "en": "Two advisory sessions per year", "ar": "جلستان استشاريتان سنوياً", "id": "mem-f-4" },
+          { "en": "Optional acknowledgement in Awakened publications", "ar": "تقدير اختياري في إصدارات أوايكند", "id": "mem-f-5" }
+        ],
         "priceLabel": {
           "en": "Annual · Limited to 20",
           "ar": "سنوية · محدودة بـ ٢٠"

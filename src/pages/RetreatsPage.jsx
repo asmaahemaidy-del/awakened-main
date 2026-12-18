@@ -165,6 +165,45 @@ const RETREAT_LISTINGS = [
   },
 ];
 
+const SCHEDULED_EXPERIENCES = [
+  {
+    en: "Stillness in Motion",
+    ar: "السكون في الحركة",
+    dateEn: "22–23 January 2027",
+    dateAr: "٢٢–٢٣ يناير ٢٠٢٧",
+    typeEn: "Weekend Retreat · Qatar",
+    typeAr: "رحلة نهاية الأسبوع · قطر",
+    priceQAR: "QAR 1,620",
+    priceUSD: "~$445 USD (indicative)",
+    spotsEn: "Max 8 participants · Enquire for availability",
+    spotsAr: "حد أقصى ٨ مشاركين · استفسر عن التوافر",
+  },
+  {
+    en: "Leadership & Longevity",
+    ar: "القيادة والاستدامة الشخصية",
+    dateEn: "February 2027",
+    dateAr: "فبراير ٢٠٢٧",
+    typeEn: "Half-Day Workshop · Doha",
+    typeAr: "ورشة عمل · الدوحة",
+    priceQAR: "QAR 855",
+    priceUSD: "~$235 USD (indicative)",
+    spotsEn: "Senior leaders · Enquire for seats",
+    spotsAr: "للقادة التنفيذيين · استفسر عن المقاعد",
+  },
+  {
+    en: "The Art of Rest",
+    ar: "فن الراحة",
+    dateEn: "March 2027",
+    dateAr: "مارس ٢٠٢٧",
+    typeEn: "Masterclass · Doha",
+    typeAr: "ماستركلاس · الدوحة",
+    priceQAR: "QAR 675",
+    priceUSD: "~$185 USD (indicative)",
+    spotsEn: "Small-group format · Enquire for availability",
+    spotsAr: "مجموعة محدودة · استفسر عن التوافر",
+  },
+];
+
 const RETREAT_BOOKING_STEPS = [
   { step: "01", en: "Enquiry & Preferences", ar: "الاستفسار والتفضيلات", descEn: "Share your preferred format, dates and goals — no upfront payment required.", descAr: "شاركنا الصيغة المفضلة والتواريخ والأهداف — دون أي دفع مسبق." },
   { step: "02", en: "Partner Availability Check", ar: "التحقق من توافر الشركاء", descEn: "Awakened confirms venue, facilitator and partner catering availability.", descAr: "تتحقق أوايكند من توافر الموقع الشريك والميسّرين وخيارات الضيافة الصحية." },
@@ -483,6 +522,61 @@ export function RetreatsPage() {
                   </div>
                 </div>
               </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* UPCOMING SCHEDULED EXPERIENCES (CHRONOLOGICAL ORDER) */}
+      <section id="scheduled-experiences" className="py-20 px-8" style={{ background: "#FAF7F2", scrollMarginTop: "80px" }}>
+        <div className="max-w-6xl mx-auto">
+          <Reveal>
+            <BiLabel en="Chronological Calendar · Q1 2027" ar="الجدول الزمني المرتب · الربع الأول ٢٠٢٧" />
+            <h2
+              className="text-center mt-4 mb-4"
+              style={{ fontFamily: fontHead, fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)", color: "#1A2B1C", fontWeight: 600 }}
+            >
+              {t("Upcoming Scheduled Experiences", "التجارب والرحلات المجدولة القادمة")}
+            </h2>
+            <p className="text-center max-w-2xl mx-auto mb-12" style={{ fontFamily: fontBody, fontSize: "0.9rem", color: "#2E4A32", lineHeight: 1.8 }}>
+              {t(
+                "Dates arranged chronologically. All prices are denominated in QAR (USD equivalents are indicative only).",
+                "التواريخ مرتبة زمنياً. تُحدَّد جميع الأسعار بالريال القطري (المبالغ بالدولار تقديرية فقط).",
+              )}
+            </p>
+          </Reveal>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {SCHEDULED_EXPERIENCES.map((exp) => (
+              <div key={exp.en} className="p-7 flex flex-col justify-between" style={{ background: "#FFFFFF", border: "1px solid #DFD7C9" }}>
+                <div>
+                  <p className="text-xs uppercase tracking-[0.16em] font-semibold mb-2" style={{ fontFamily: fontBody, color: "#4A7A50" }}>
+                    {t(exp.dateEn, exp.dateAr)}
+                  </p>
+                  <p className="text-xs mb-3" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
+                    {t(exp.typeEn, exp.typeAr)}
+                  </p>
+                  <h3 className="text-2xl mb-3" style={{ fontFamily: fontHead, color: "#1A2B1C", fontWeight: 600 }}>
+                    {t(exp.en, exp.ar)}
+                  </h3>
+                  <p className="text-xs italic mb-5" style={{ fontFamily: fontBody, color: "#3D5C42" }}>
+                    {t(exp.spotsEn, exp.spotsAr)}
+                  </p>
+                  <p className="text-2xl font-light m-0" style={{ fontFamily: fontHead, color: "#1A2B1C" }}>
+                    {exp.priceQAR}
+                  </p>
+                  <p className="text-xs mb-6" style={{ fontFamily: fontBody, color: "#244528" }}>
+                    {exp.priceUSD}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => openEnquiry({ en: `${exp.en} (${exp.dateEn})`, ar: `${exp.ar} (${exp.dateAr})` })}
+                  className="w-full py-3 text-xs tracking-[0.16em] uppercase font-semibold cursor-pointer border-none"
+                  style={{ fontFamily: fontBody, background: "#1A2B1C", color: "#C9A84C" }}
+                >
+                  {t("Enquire", "استفسر")}
+                </button>
+              </div>
             ))}
           </div>
         </div>

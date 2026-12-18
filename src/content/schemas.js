@@ -225,7 +225,7 @@ export const schemas = {
             highlight: z.boolean(),
           }),
         ),
-      }),
+      }).optional(),
     }),
     about: z.object({
       meta: z.object({
