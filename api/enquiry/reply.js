@@ -64,19 +64,19 @@ export default async function handler(req, res) {
     let ctaTextEn = "Explore Offerings";
     let ctaTextAr = "استكشف الخدمات";
 
-    if (combined.includes("retreat") || combined.includes("خلوة") || combined.includes("sanctuary")) {
+    if (combined.includes("retreat") || combined.includes("خلوة") || combined.includes("رحل") || combined.includes("sanctuary")) {
       topicType = "retreat";
-      emailHeadingEn = "Signature Retreat & Sanctuary Application";
-      emailHeadingAr = "طلب المشاركة في رحلات العافية الخاصة";
-      nextStep1En = "Our Sanctuary Retreat Committee reviews your dates and wellness intentions.";
-      nextStep1Ar = "تقوم لجنة رحلات العافية بمراجعة التواريخ المفضلة وتطلعاتكم الصحية.";
-      nextStep2En = "Our concierge coordinates a brief 15-minute alignment conversation.";
-      nextStep2Ar = "يرتب منسق الرحلات مكالمة مواءمة موجزة لمدة ١٥ دقيقة للإجابة عن تطلعاتكم.";
-      nextStep3En = "You receive exclusive encrypted booking access and itinerary dossier.";
-      nextStep3Ar = "تستلمون رابط الحجز الخاص ودليل المسار والملاذ المعتمد.";
+      emailHeadingEn = "Curated Retreat & Experience Enquiry";
+      emailHeadingAr = "استفسار الرحلات والتجارب المنسّقة";
+      nextStep1En = "Our Retreats & Experiences coordination team reviews your preferred dates, format and destination preferences.";
+      nextStep1Ar = "يراجع فريق تنسيق الرحلات والتجارب التواريخ والصيغة والوجهة المفضلة لديكم.";
+      nextStep2En = "A coordinator arranges a complimentary 15-minute discovery conversation to confirm partner availability.";
+      nextStep2Ar = "يرتّب المنسّق مكالمة استكشافية مجانية لمدة ١٥ دقيقة لتأكيد توفر الشركاء والمواعيد.";
+      nextStep3En = "You receive the itinerary brief, partner disclosures, QAR pricing and cancellation terms prior to any commitment.";
+      nextStep3Ar = "تستلمون ملخص البرنامج وتفاصيل الشركاء والأسعار بالريال القطري وشروط الإلغاء قبل أي التزام.";
       ctaUrl = "https://gotawakened.com/retreats";
-      ctaTextEn = "View Signature Retreats";
-      ctaTextAr = "استعراض رحلات العافية";
+      ctaTextEn = "Explore Curated Retreats";
+      ctaTextAr = "استعراض الرحلات والتجارب";
     } else if (
       combined.includes("corporate") ||
       combined.includes("organisation") ||
@@ -85,56 +85,56 @@ export default async function handler(req, res) {
       combined.includes("شركة")
     ) {
       topicType = "corporate";
-      emailHeadingEn = "Corporate & Institutional Leadership Advisory";
-      emailHeadingAr = "استفسار البرامج المؤسسية والقيادية";
-      nextStep1En = "Our Head of Institutional Practice conducts an executive needs review.";
-      nextStep1Ar = "يقوم رئيس قطاع البرامج المؤسسية بمراجعة احتياجات مؤسستكم.";
-      nextStep2En = "We schedule an exploratory discovery meeting and provide our institutional briefing.";
-      nextStep2Ar = "نرتب اجتماعاً استكشافياً موجزاً ونزودكم بملف القدرات المؤسسية.";
-      nextStep3En = "Mutual engagement framework, NDA, and tailored roadmap proposal.";
-      nextStep3Ar = "صياغة إطار العمل المشترك واتفاقية السرية والمقترح التنفيذي.";
+      emailHeadingEn = "Corporate Wellness & Employee Wellbeing Enquiry";
+      emailHeadingAr = "استفسار العافية المؤسسية ورفاهية الموظفين";
+      nextStep1En = "Our Corporate Wellness team reviews your organisational priorities, team size and timeframe.";
+      nextStep1Ar = "يراجع فريق العافية المؤسسية أولويات مؤسستكم وحجم الفريق والإطار الزمني.";
+      nextStep2En = "We schedule a corporate discovery conversation to scope employee, leadership or retreat options.";
+      nextStep2Ar = "نرتب محادثة استكشافية لتحديد نطاق البرامج المناسبة للموظفين أو القيادات.";
+      nextStep3En = "We prepare a tailored QAR corporate proposal and Scope of Work prior to any commitment.";
+      nextStep3Ar = "نُعد عرضاً مؤسسياً مخصصاً بالريال القطري ونطاق عمل واضحاً قبل أي التزام.";
       ctaUrl = "https://gotawakened.com/organizations";
-      ctaTextEn = "Review Corporate Programs";
-      ctaTextAr = "استعراض البرامج المؤسسية";
+      ctaTextEn = "Corporate Wellness Overview";
+      ctaTextAr = "برامج العافية المؤسسية";
     } else if (combined.includes("membership") || combined.includes("community") || combined.includes("عضوية")) {
       topicType = "membership";
-      emailHeadingEn = "Private Membership Circle Application";
-      emailHeadingAr = "طلب الانضمام إلى العضوية الخاصة";
-      nextStep1En = "Our Membership Admissions Council reviews your candidacy.";
-      nextStep1Ar = "يقوم مجلس قبول العضويات بمراجعة بياناتكم وتطلعاتكم الاستشارية.";
-      nextStep2En = "Our executive concierge arranges a private 20-minute alignment conversation.";
-      nextStep2Ar = "يتواصل معكم المنسق التنفيذي لترتيب مكالمة مواءمة مدتها ٢٠ دقيقة.";
-      nextStep3En = "Upon mutual alignment, you receive your membership prospectus and dossier.";
-      nextStep3Ar = "بعد استيفاء المواءمة، يتم إرسال ميثاق العضوية وملف التفعيل الخاص بكم.";
+      emailHeadingEn = "Community & Programmes Enquiry";
+      emailHeadingAr = "استفسار الفعاليات والبرامج المجتمعية";
+      nextStep1En = "Our coordination team reviews your enquiry and preferred programme format.";
+      nextStep1Ar = "يراجع فريق التنسيق طلبكم وصيغة البرنامج المفضلة.";
+      nextStep2En = "We coordinate a complimentary 15-minute discovery conversation if helpful.";
+      nextStep2Ar = "نرتّب مكالمة استكشافية مجانية لمدة ١٥ دقيقة عند الحاجة.";
+      nextStep3En = "You receive upcoming schedule details and confirmed participation terms.";
+      nextStep3Ar = "تستلمون تفاصيل المواعيد القادمة وشروط المشاركة المعتمدة.";
       ctaUrl = "https://gotawakened.com/community";
-      ctaTextEn = "Discover Membership Circle";
-      ctaTextAr = "استكشف العضوية الخاصة";
+      ctaTextEn = "Explore Community";
+      ctaTextAr = "استكشف المجتمع";
     } else if (combined.includes("partner") || combined.includes("alliance") || combined.includes("شراكة") || combined.includes("تعاون")) {
       topicType = "partnership";
-      emailHeadingEn = "Strategic Alliance & Partnership Inquiry";
-      emailHeadingAr = "استفسار الشراكات والتعاون الاستراتيجي";
-      nextStep1En = "Our Strategic Partnerships Directorate evaluates institutional synergy.";
-      nextStep1Ar = "تقوم إدارة الشراكات بتقييم مقترح التعاون ومدى توافقه الاستراتيجي.";
-      nextStep2En = "We schedule an introductory video conference or in-person briefing in Doha.";
-      nextStep2Ar = "نرتب اجتماعاً استكشافياً عبر الفيديو أو حضورياً في الدوحة خلال ٤٨ ساعة.";
-      nextStep3En = "Mutual NDA execution and joint Letter of Intent (LOI) formulation.";
-      nextStep3Ar = "توقيع اتفاقية الحفاظ على السرية وصياغة مذكرة تفاهم مشتركة.";
+      emailHeadingEn = "Professional Network & Partner Enquiry";
+      emailHeadingAr = "استفسار الشبكة المهنية والشراكات";
+      nextStep1En = "Our Network Quality team reviews your credentials, service scope and alignment.";
+      nextStep1Ar = "يراجع فريق جودة الشبكة مؤهلاتكم ونطاق خدماتكم وملاءمتها.";
+      nextStep2En = "We coordinate an introductory discussion in Doha or online.";
+      nextStep2Ar = "ننسق لقاءً تعريفياً في الدوحة أو عبر الإنترنت.";
+      nextStep3En = "Onboarding verification and partnership review checklist prior to collaboration.";
+      nextStep3Ar = "استيفاء إجراءات التحقق والاعتماد التعاقدي قبل بدء التعاون.";
       ctaUrl = "https://gotawakened.com/partners";
-      ctaTextEn = "Explore Alliances";
-      ctaTextAr = "استعراض مجالات الشراكة";
+      ctaTextEn = "View Partner Categories";
+      ctaTextAr = "استعراض فئات الشركاء";
     } else if (combined.includes("session") || combined.includes("coaching") || combined.includes("استشارة") || combined.includes("جلسة")) {
       topicType = "session";
-      emailHeadingEn = "Private Consultation & Mentorship Inquiry";
-      emailHeadingAr = "استفسار الجلسات والاستشارات الفردية";
-      nextStep1En = "A senior practitioner evaluates your schedule and focus areas.";
-      nextStep1Ar = "يراجع أحد كبار المستشارين تطلعاتكم ومواعيدكم المفضلة خلال ٢٤ ساعة عمل.";
-      nextStep2En = "Our concierge coordinates your session time (In-Person in Doha or Encrypted Virtual Video).";
-      nextStep2Ar = "ينسق مكتب الاستقبال موعدكم المناسب (حضورياً في الدوحة أو عبر الاتصال المرئي).";
-      nextStep3En = "You receive our foundational pre-session preparation guide.";
-      nextStep3Ar = "تستلمون دليل التحضير التمهيدي لضمان أقصى استفادة من جلستكم الأولى.";
-      ctaUrl = "https://gotawakened.com/book";
-      ctaTextEn = "Reserve Consultation Slot";
-      ctaTextAr = "حجز موعد الجلسة";
+      emailHeadingEn = "Confidential Individual Coaching & Matching Enquiry";
+      emailHeadingAr = "استفسار التوجيه الفردي والمطابقة المهنية";
+      nextStep1En = "Our coordination team reviews your goals and preferred consultation method.";
+      nextStep1Ar = "يراجع فريق التنسيق أهدافكم وطريقة التواصل المفضلة لديكم.";
+      nextStep2En = "We schedule your complimentary 15-minute discovery call (informational only) to confirm whether a 90-minute Coaching Needs Assessment (QAR 1,747) fits your needs.";
+      nextStep2Ar = "ننسق مكالمتكم الاستكشافية المجانية (١٥ دقيقة) لتوضيح مدى ملاءمة جلسة تقييم الاحتياجات والمطابقة (٩٠ دقيقة — ١,٧٤٧ ر.ق).";
+      nextStep3En = "Coaching sessions are coordinated with discretion and are not routinely recorded; individual coaching details are never shared with employers.";
+      nextStep3Ar = "تُنسَّق جلسات التوجيه بتقدير وخصوصية ولا تُسجَّل روتينياً، ولا تُشارك أي تفاصيل فردية مع جهات العمل.";
+      ctaUrl = "https://gotawakened.com/individuals";
+      ctaTextEn = "Explore 5-Step Process";
+      ctaTextAr = "استعراض خطوات التوجيه";
     }
 
     const emailSubject = isArabic
@@ -186,8 +186,8 @@ export default async function handler(req, res) {
               </h1>
               <p style="margin:0 0 14px;font-size:15px;color:#3D3D3D;line-height:1.7;">
                 ${isArabic
-                  ? "نشكركم على تواصلكم مع <strong>أوايكند للاستشارات والحجوزات</strong>. لقد تلقّينا استفساركم باهتمام وسرية تامة، وسيتواصل معكم فريقنا الاستشاري خلال <strong>٢٤ ساعة عمل</strong>."
-                  : "Thank you for reaching out to <strong>Awakened for Consultations and Reservations</strong>. We have received your inquiry with complete discretion, and our advisory circle will be in touch within <strong>24 business hours</strong>."}
+                  ? "نشكركم على تواصلكم مع <strong>أوايكند للاستشارات والحجوزات</strong>. لقد تلقّينا استفساركم ونتعامل معه بتقدير وخصوصية (دون مشاركة أي تفاصيل فردية مع جهات العمل)، وسيتواصل معكم فريقنا خلال <strong>٢٤ ساعة عمل</strong>."
+                  : "Thank you for reaching out to <strong>Awakened for Consultations and Reservations</strong>. We have received your enquiry and handle personal information with discretion, and our advisory team will be in touch within <strong>24 business hours</strong>."}
               </p>
               ${interest ? `
               <div style="background:#FAF7F2;border-left:3px solid #C9A84C;border-radius:4px;padding:14px 18px;margin:18px 0;">

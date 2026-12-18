@@ -66,11 +66,15 @@ export function ContactPage() {
     role: "",
     email: "",
     phone: "",
+    industry: "",
+    location: "Doha, Qatar",
     orgSize: "",
     participants: "",
     programmeType: "Annual Partnership",
     areasOfInterest: "Employee Wellbeing & Leadership Coaching",
+    budgetRange: "",
     timeframe: "",
+    sourceOfEnquiry: "",
     objectives: "",
     language: "en",
   });
@@ -134,11 +138,15 @@ export function ContactPage() {
           message: [
             `Organisation: ${corpForm.organisation}`,
             `Role: ${corpForm.role}`,
+            corpForm.industry ? `Industry: ${corpForm.industry}` : null,
+            corpForm.location ? `Location: ${corpForm.location}` : null,
             corpForm.orgSize ? `Organisation Size: ${corpForm.orgSize}` : null,
             corpForm.participants ? `Participants: ${corpForm.participants}` : null,
             `Programme Type: ${corpForm.programmeType}`,
             corpForm.areasOfInterest ? `Areas of Interest: ${corpForm.areasOfInterest}` : null,
+            corpForm.budgetRange ? `Indicative Budget (QAR): ${corpForm.budgetRange}` : null,
             corpForm.timeframe ? `Timeframe: ${corpForm.timeframe}` : null,
+            corpForm.sourceOfEnquiry ? `Source of Enquiry: ${corpForm.sourceOfEnquiry}` : null,
             corpForm.objectives,
           ]
             .filter(Boolean)
@@ -148,11 +156,15 @@ export function ContactPage() {
           language: lang,
           extraFields: {
             jobtitle: corpForm.role,
+            industry: corpForm.industry,
+            city: corpForm.location,
             org_size: corpForm.orgSize,
             participants_count: corpForm.participants,
             programme_type: corpForm.programmeType,
             areas_of_interest: corpForm.areasOfInterest,
+            budget_range: corpForm.budgetRange,
             timeframe: corpForm.timeframe,
+            enquiry_source: corpForm.sourceOfEnquiry,
           },
         });
       } else if (activeCategory === "coaching") {
@@ -416,6 +428,16 @@ export function ContactPage() {
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
+                          <label style={fieldLabelStyle}>{t("Industry Sector", "القطاع")}</label>
+                          <input value={corpForm.industry} onChange={(e) => setCorpForm((f) => ({ ...f, industry: e.target.value }))} placeholder={t("e.g. Energy, Finance, Education, Aviation", "مثال: الطاقة، البنوك، التعليم")} style={inputStyle} />
+                        </div>
+                        <div>
+                          <label style={fieldLabelStyle}>{t("Location", "الموقع")}</label>
+                          <input value={corpForm.location} onChange={(e) => setCorpForm((f) => ({ ...f, location: e.target.value }))} placeholder={t("e.g. Doha, Qatar / Multi-region", "مثال: الدوحة، قطر")} style={inputStyle} />
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
                           <label style={fieldLabelStyle}>{t("Estimated Participants", "عدد المشاركين المتوقع")}</label>
                           <input value={corpForm.participants} onChange={(e) => setCorpForm((f) => ({ ...f, participants: e.target.value }))} placeholder={t("e.g. 25–50", "مثال: ٢٥–٥٠")} style={inputStyle} />
                         </div>
@@ -440,8 +462,31 @@ export function ContactPage() {
                           <input value={corpForm.timeframe} onChange={(e) => setCorpForm((f) => ({ ...f, timeframe: e.target.value }))} placeholder={t("e.g. Q1 2027", "مثال: الربع الأول ٢٠٢٧")} style={inputStyle} />
                         </div>
                       </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label style={fieldLabelStyle}>{t("Indicative Budget Range (QAR — Optional)", "النطاق التقديري للميزانية (ريال قطري — اختياري)")}</label>
+                          <select value={corpForm.budgetRange} onChange={(e) => setCorpForm((f) => ({ ...f, budgetRange: e.target.value }))} style={inputStyle}>
+                            <option value="">{t("To be scoped via proposal", "يُحدد حسب العرض")}</option>
+                            <option value="Under QAR 25,000">{t("Under QAR 25,000", "أقل من ٢٥٬٠٠٠ ر.ق")}</option>
+                            <option value="QAR 25,000 – 75,000">{t("QAR 25,000 – 75,000", "٢٥٬٠٠٠ – ٧٥٬٠٠٠ ر.ق")}</option>
+                            <option value="QAR 75,000 – 150,000">{t("QAR 75,000 – 150,000", "٧٥٬٠٠٠ – ١٥٠٬٠٠٠ ر.ق")}</option>
+                            <option value="QAR 150,000+ (Annual Partnership)">{t("QAR 150,000+ (Annual Partnership)", "١٥٠٬٠٠٠+ ر.ق (شراكة سنوية)")}</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label style={fieldLabelStyle}>{t("How did you hear about Awakened?", "كيف تعرفتم على أوايكند؟")}</label>
+                          <select value={corpForm.sourceOfEnquiry} onChange={(e) => setCorpForm((f) => ({ ...f, sourceOfEnquiry: e.target.value }))} style={inputStyle}>
+                            <option value="">{t("Select (Optional)", "اختر (اختياري)")}</option>
+                            <option value="Search Engine / Website">{t("Search Engine / Website", "محرك بحث / الموقع")}</option>
+                            <option value="LinkedIn">{t("LinkedIn", "لينكدإن")}</option>
+                            <option value="Direct Referral">{t("Direct Referral", "توصية مباشرة")}</option>
+                            <option value="Event / Partner">{t("Event / Partner", "فعالية / شريك")}</option>
+                            <option value="Other">{t("Other", "أخرى")}</option>
+                          </select>
+                        </div>
+                      </div>
                       <div>
-                        <label style={fieldLabelStyle}>{t("Objectives *", "الأهداف *")}</label>
+                        <label style={fieldLabelStyle}>{t("Objectives (Do not include identifiable employee health data) *", "الأهداف (يرجى عدم تضمين بيانات صحية لموظفين محددي الهوية) *")}</label>
                         <textarea rows={4} required value={corpForm.objectives} onChange={(e) => setCorpForm((f) => ({ ...f, objectives: e.target.value }))} style={{ ...inputStyle, resize: "vertical" }} />
                       </div>
                     </>

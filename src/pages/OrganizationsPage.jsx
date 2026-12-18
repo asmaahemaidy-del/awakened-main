@@ -50,9 +50,14 @@ export function OrganizationsPage() {
     role: "",
     email: "",
     phone: "",
+    industry: "",
+    location: "Doha, Qatar",
+    orgSize: "",
     participants: "",
     programmeType: "Annual Partnership",
+    budgetRange: "",
     timeframe: "",
+    sourceOfEnquiry: "",
     objectives: "",
     isOfficialRepresentative: false,
   });
@@ -68,9 +73,14 @@ export function OrganizationsPage() {
       const compiledMessage = [
         `Organisation: ${form.organisation}`,
         `Contact & Role: ${form.name}${form.role ? ` — ${form.role}` : ""}`,
+        form.industry ? `Industry: ${form.industry}` : null,
+        form.location ? `Location: ${form.location}` : null,
+        form.orgSize ? `Organisation Size: ${form.orgSize}` : null,
         form.participants ? `Participants: ${form.participants}` : null,
         `Programme Type: ${form.programmeType}`,
+        form.budgetRange ? `Indicative Budget (QAR): ${form.budgetRange}` : null,
         form.timeframe ? `Timeframe: ${form.timeframe}` : null,
+        form.sourceOfEnquiry ? `Source of Enquiry: ${form.sourceOfEnquiry}` : null,
         `Official Representative: ${form.isOfficialRepresentative ? "Yes" : "No"}`,
         form.objectives ? `Objectives:\n${form.objectives}` : null,
       ]
@@ -89,9 +99,14 @@ export function OrganizationsPage() {
         language: lang,
         extraFields: {
           jobtitle: form.role,
+          industry: form.industry,
+          city: form.location,
+          org_size: form.orgSize,
           participants_count: form.participants,
           programme_type: form.programmeType,
+          budget_range: form.budgetRange,
           timeframe: form.timeframe,
+          enquiry_source: form.sourceOfEnquiry,
         },
       });
       setSubmitted(true);
@@ -101,9 +116,14 @@ export function OrganizationsPage() {
         role: "",
         email: "",
         phone: "",
+        industry: "",
+        location: "Doha, Qatar",
+        orgSize: "",
         participants: "",
         programmeType: "Annual Partnership",
+        budgetRange: "",
         timeframe: "",
+        sourceOfEnquiry: "",
         objectives: "",
         isOfficialRepresentative: false,
       });
@@ -1048,6 +1068,48 @@ export function OrganizationsPage() {
                   </div>
                   <div>
                     <label style={{ display: "block", fontFamily: fontBody, fontSize: "0.72rem", color: "var(--brand-sage-pale)", marginBottom: 6 }}>
+                      {t("Industry Sector", "القطاع")}
+                    </label>
+                    <input
+                      type="text"
+                      placeholder={t("e.g. Energy, Finance, Education", "مثال: الطاقة، البنوك، التعليم")}
+                      value={form.industry}
+                      onChange={(e) => setForm((f) => ({ ...f, industry: e.target.value }))}
+                      style={inputStyle}
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label style={{ display: "block", fontFamily: fontBody, fontSize: "0.72rem", color: "var(--brand-sage-pale)", marginBottom: 6 }}>
+                      {t("Location", "الموقع")}
+                    </label>
+                    <input
+                      type="text"
+                      placeholder={t("e.g. Doha, Qatar", "مثال: الدوحة، قطر")}
+                      value={form.location}
+                      onChange={(e) => setForm((f) => ({ ...f, location: e.target.value }))}
+                      style={inputStyle}
+                    />
+                  </div>
+                  <div>
+                    <label style={{ display: "block", fontFamily: fontBody, fontSize: "0.72rem", color: "var(--brand-sage-pale)", marginBottom: 6 }}>
+                      {t("Organisation Size (Optional)", "حجم المؤسسة (اختياري)")}
+                    </label>
+                    <input
+                      type="text"
+                      placeholder={t("e.g. 50–250 employees", "مثال: ٥٠–٢٥٠ موظفاً")}
+                      value={form.orgSize}
+                      onChange={(e) => setForm((f) => ({ ...f, orgSize: e.target.value }))}
+                      style={inputStyle}
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label style={{ display: "block", fontFamily: fontBody, fontSize: "0.72rem", color: "var(--brand-sage-pale)", marginBottom: 6 }}>
                       {t("Estimated Participants", "عدد المشاركين التقريبي")}
                     </label>
                     <input
@@ -1057,25 +1119,6 @@ export function OrganizationsPage() {
                       onChange={(e) => setForm((f) => ({ ...f, participants: e.target.value }))}
                       style={inputStyle}
                     />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label style={{ display: "block", fontFamily: fontBody, fontSize: "0.72rem", color: "var(--brand-sage-pale)", marginBottom: 6 }}>
-                      {t("Programme Type", "نوع البرنامج")}
-                    </label>
-                    <select
-                      value={form.programmeType}
-                      onChange={(e) => setForm((f) => ({ ...f, programmeType: e.target.value }))}
-                      style={{ ...inputStyle, background: "#141F15" }}
-                    >
-                      {PROGRAMME_TYPES.map((pt) => (
-                        <option key={pt.value} value={pt.value}>
-                          {t(pt.en, pt.ar)}
-                        </option>
-                      ))}
-                    </select>
                   </div>
                   <div>
                     <label style={{ display: "block", fontFamily: fontBody, fontSize: "0.72rem", color: "var(--brand-sage-pale)", marginBottom: 6 }}>
@@ -1093,7 +1136,60 @@ export function OrganizationsPage() {
 
                 <div>
                   <label style={{ display: "block", fontFamily: fontBody, fontSize: "0.72rem", color: "var(--brand-sage-pale)", marginBottom: 6 }}>
-                    {t("Objectives & Context *", "الأهداف والسياق *")}
+                    {t("Programme Type", "نوع البرنامج")}
+                  </label>
+                  <select
+                    value={form.programmeType}
+                    onChange={(e) => setForm((f) => ({ ...f, programmeType: e.target.value }))}
+                    style={{ ...inputStyle, background: "#141F15" }}
+                  >
+                    {PROGRAMME_TYPES.map((pt) => (
+                      <option key={pt.value} value={pt.value}>
+                        {t(pt.en, pt.ar)}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label style={{ display: "block", fontFamily: fontBody, fontSize: "0.72rem", color: "var(--brand-sage-pale)", marginBottom: 6 }}>
+                      {t("Indicative Budget Range (QAR — Optional)", "الميزانية التقديرية (ريال قطري — اختياري)")}
+                    </label>
+                    <select
+                      value={form.budgetRange}
+                      onChange={(e) => setForm((f) => ({ ...f, budgetRange: e.target.value }))}
+                      style={{ ...inputStyle, background: "#141F15" }}
+                    >
+                      <option value="">{t("To be scoped via proposal", "يُحدد حسب العرض")}</option>
+                      <option value="Under QAR 25,000">{t("Under QAR 25,000", "أقل من ٢٥٬٠٠٠ ر.ق")}</option>
+                      <option value="QAR 25,000 – 75,000">{t("QAR 25,000 – 75,000", "٢٥٬٠٠٠ – ٧٥٬٠٠٠ ر.ق")}</option>
+                      <option value="QAR 75,000 – 150,000">{t("QAR 75,000 – 150,000", "٧٥٬٠٠٠ – ١٥٠٬٠٠٠ ر.ق")}</option>
+                      <option value="QAR 150,000+ (Annual Partnership)">{t("QAR 150,000+ (Annual Partnership)", "١٥٠٬٠٠٠+ ر.ق (شراكة سنوية)")}</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label style={{ display: "block", fontFamily: fontBody, fontSize: "0.72rem", color: "var(--brand-sage-pale)", marginBottom: 6 }}>
+                      {t("How did you hear about Awakened?", "كيف تعرفتم على أوايكند؟")}
+                    </label>
+                    <select
+                      value={form.sourceOfEnquiry}
+                      onChange={(e) => setForm((f) => ({ ...f, sourceOfEnquiry: e.target.value }))}
+                      style={{ ...inputStyle, background: "#141F15" }}
+                    >
+                      <option value="">{t("Select (Optional)", "اختر (اختياري)")}</option>
+                      <option value="Search Engine / Website">{t("Search Engine / Website", "محرك بحث / الموقع")}</option>
+                      <option value="LinkedIn">{t("LinkedIn", "لينكدإن")}</option>
+                      <option value="Direct Referral">{t("Direct Referral", "توصية مباشرة")}</option>
+                      <option value="Event / Partner">{t("Event / Partner", "فعالية / شريك")}</option>
+                      <option value="Other">{t("Other", "أخرى")}</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label style={{ display: "block", fontFamily: fontBody, fontSize: "0.72rem", color: "var(--brand-sage-pale)", marginBottom: 6 }}>
+                    {t("Objectives & Context (Do not include identifiable employee health data) *", "الأهداف والسياق (يرجى عدم تضمين بيانات صحية لموظفين محددي الهوية) *")}
                   </label>
                   <textarea
                     rows={4}
