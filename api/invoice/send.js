@@ -228,8 +228,8 @@ export default async function handler(req, res) {
                         <td align="right" style="font-family: 'Courier New', monospace; font-size: 11px; color: #3D6B44; font-weight: bold; padding-bottom: 4px;">${transactionId}</td>
                       </tr>
                       <tr>
-                        <td style="font-size: 12px; color: #7B857E;">Currency Peg:</td>
-                        <td align="right" style="font-family: 'Arial', sans-serif; font-size: 11px; color: #9E7E2E; font-weight: 600;">1 USD = 3.64 QAR</td>
+                        <td style="font-size: 12px; color: #7B857E;">Contractual Currency:</td>
+                        <td align="right" style="font-family: 'Arial', sans-serif; font-size: 11px; color: #9E7E2E; font-weight: 600;">QAR (1 USD ≈ 3.64 QAR indicative)</td>
                       </tr>
                     </table>
                   </td>
@@ -305,7 +305,7 @@ export default async function handler(req, res) {
                       <tr>
                         <td></td>
                         <td align="right" style="font-size: 12px; color: #9E7E2E; font-weight: 600;">
-                          Fixed USD: $${Number(totalUsd).toLocaleString()} USD
+                          Indicative USD: ~$${Number(totalUsd).toLocaleString()} USD (convenience only)
                         </td>
                       </tr>
                     </table>
@@ -483,7 +483,7 @@ export default async function handler(req, res) {
             `• Customer: ${customerName} (${customerEmail})`,
             customer.phone ? `• Phone: ${customer.phone}` : null,
             customer.organization ? `• Company: ${customer.organization}` : null,
-            `• Amount Paid: ${totalQar} QAR (Fixed $${totalUsd} USD)`,
+            `• Amount Paid: ${totalQar} QAR (~$${totalUsd} USD indicative)`,
             `• Payment Gateway: ${paymentMethod}`,
             `• Date & Time: ${date} ${time} AST`,
             `• Email Dispatch Status: ${emailResult.sent ? "SENT" : "PENDING_KEY"}`,

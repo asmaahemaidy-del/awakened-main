@@ -61,8 +61,8 @@ export function LibraryPage() {
       ),
       badge: t("Parent Guide & Leaflets Series", "سلسلة مطويات ودليل الوالدين"),
       isPaid: true,
-      price: t("$3 USD · 11 QAR", "٣ دولارات · ١١ ريال"),
-      priceFull: t("$3 USD (11 QAR)", "٣ دولارات (١١ ريال قطري)"),
+      price: t("QAR 11 · ~$3 USD (indicative)", "١١ ر.ق · ~$3 تقديري"),
+      priceFull: t("QAR 11 (~$3 USD indicative)", "١١ ر.ق (~$3 دولار تقديري)"),
       description: t(
         "The official 3-leaflet publication folder published by Awakened for Consultations and Reservations. Features the complete Parent Guide, Family Digital-Safety Checklist & Wellness Agreement, and Cyberbullying & Grooming Response Guide.",
         "المجلد التوعوي الرسمي الصادر عن شركة أوايكند للاستشارات والحجوزات؛ يشمل دليل الوالدين، وقائمة التحقق من السلامة الرقمية وميثاق الأسرة، ودليل التعرّف على التنمّر والاستدراج وخطوات الاستجابة."
@@ -380,15 +380,15 @@ export function LibraryPage() {
                           name: doc.title,
                           nameEn: doc.title,
                           nameAr: doc.title,
-                          subtitleEn: "Official Publication Booklet • $3 USD (11 QAR)",
-                          subtitleAr: "الكتيب التوعوي الرسمي • ٣ دولارات (١١ ريال قطري)",
+                          subtitleEn: "Official Publication Booklet • QAR 11 (~$3 USD indicative)",
+                          subtitleAr: "الكتيب التوعوي الرسمي • ١١ ر.ق (~$3 دولار تقديري)",
                           description: doc.description,
-                          priceQAR: "11.00 QAR",
-                          priceUSD: "$3.00 USD",
+                          priceQAR: "QAR 11",
+                          priceUSD: isAr ? "~$3 دولار (تقديري)" : "~$3 USD (indicative)",
                           priceQar: 11.0,
                           amountQar: 11.0,
                           priceUsd: 3,
-                          price: 1100, // 1100 dirhams = 11.00 QAR (~$3 USD at 3.64 peg)
+                          price: 1100, // 1100 dirhams = 11.00 QAR (~$3 USD indicative)
                           isBooklet: true,
                           itemType: "publication",
                           downloadUrl: "https://gotawakened.com/documents/Awakened_Parent_Digital_Safety_Guide_Qatar.pdf",
@@ -417,7 +417,7 @@ export function LibraryPage() {
                         <rect x="1" y="4" width="22" height="16" rx="2" ry="2" />
                         <line x1="1" y1="10" x2="23" y2="10" />
                       </svg>
-                      {t("Purchase Booklet — $3 USD (11 QAR)", "شراء الكتيب — ٣ دولارات (١١ ريال)")}
+                      {t("Purchase Booklet — QAR 11 (~$3 USD indicative)", "شراء الكتيب — ١١ ر.ق (~$3 تقديري)")}
                     </button>
                   ) : doc.editions ? (
                     /* Free Publication with English & Arabic Editions */

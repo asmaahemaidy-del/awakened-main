@@ -66,7 +66,7 @@ const COACHING_STEPS = [
     en: "Support — Sessions, Action Plans & Follow-Up",
     ar: "الدعم — الجلسات وخطط العمل والمتابعة",
     enDesc:
-      "Continue with single sessions or optional packages (assessment fee credited in full toward eligible packages). After each session you receive a Personal Coaching Action Plan, confirm receipt, and can share feedback directly with Awakened.",
+      "Continue with follow-up single sessions (QAR rate confirmed upon advisor match) or optional packages (QAR 1,747 assessment fee credited in full toward Core or Immersive packages). After each session you receive a Personal Coaching Action Plan, confirm receipt, and can share feedback directly with Awakened.",
     arDesc:
       "تواصل بالجلسات الفردية أو الباقات الاختيارية (مع احتساب رسم التقييم كرصيد كامل). وبعد كل جلسة تستلم خطة عمل شخصية وتؤكد الاستلام مع إمكانية مشاركة ملاحظاتك لأوايكند.",
   },

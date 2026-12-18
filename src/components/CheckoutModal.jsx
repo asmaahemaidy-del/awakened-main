@@ -24,6 +24,7 @@ export function CheckoutModal({
 
   const [consents, setConsents] = useState({
     allRequired: false,
+    healthData: false,
     research: false,
     marketing: false,
   });
@@ -87,6 +88,7 @@ export function CheckoutModal({
           terms: consents.allRequired,
           nonMedical: consents.allRequired,
           privacy: consents.allRequired,
+          healthData: !(item.isBooklet || item.itemType === "publication") ? consents.healthData : undefined,
           corporateAuth: item.isCorporate ? consents.allRequired : false,
           research: consents.research,
           marketing: consents.marketing,
@@ -477,7 +479,7 @@ export function CheckoutModal({
                       <div className="flex items-baseline gap-1.5">
                         <span className="text-[#C9A84C] font-bold shrink-0">✓</span>
                         <span>
-                          {isAr ? "الموافقة على معالجة البيانات والمعلومات الصحية التي تختار مشاركتها وفق القانون القطري رقم 13 لسنة 2016 و" : "Data & health information you choose to share processed under Qatar Law No. 13 of 2016 & "}
+                          {isAr ? "الموافقة على معالجة البيانات العامة لتنفيذ الخدمة وفق " : "Service data processing consent under "}
                           <Link to="/privacy" target="_blank" rel="noopener noreferrer" className="underline font-bold text-[#141F15] hover:text-[#9E7E2E]">
                             {isAr ? "سياسة الخصوصية" : "Privacy Policy"}
                           </Link>
@@ -488,8 +490,8 @@ export function CheckoutModal({
                           <span className="text-[#C9A84C] font-bold shrink-0">✓</span>
                           <span>
                             {isAr
-                              ? "لا تُسجَّل الجلسات بشكل روتيني؛ تعتمد المتابعة على خطة العمل الشخصية وتقرير الجلسة المختصر وفق اتفاقية الخدمة"
-                              : "Sessions are not routinely recorded; follow-up uses Personal Coaching Action Plans & concise session reports per Service Agreement"}
+                              ? "لا تُسجَّل الجلسات بشكل روتيني ولا تُنشأ نصوص تفريغ؛ أي تسجيل استثنائي يتطلب موافقة منفصلة اختيارية مع توفر بديل غير مسجَّل دائماً"
+                              : "No routine audio/video recording or automatic transcripts; any exceptional recording requires a separate optional consent with a non-recorded alternative"}
                           </span>
                         </div>
                       )}
@@ -518,6 +520,40 @@ export function CheckoutModal({
                 )}
               </div>
 
+              {/* Explicit Health Information Consent (Separate & Optional for Service) */}
+              {!(item.isBooklet || item.itemType === "publication") && (
+                <div
+                  className="flex items-start gap-2.5 p-3 rounded-lg border border-[#E0D6C5]"
+                  style={{ background: "#FAF7F2" }}
+                >
+                  <input
+                    type="checkbox"
+                    id="modal-consent-health"
+                    checked={consents.healthData}
+                    onChange={(e) =>
+                      setConsents((c) => ({ ...c, healthData: e.target.checked }))
+                    }
+                    className="mt-0.5 w-4 h-4 cursor-pointer accent-[#18381D] shrink-0 rounded"
+                  />
+                  <label
+                    htmlFor="modal-consent-health"
+                    className="text-xs cursor-pointer select-none leading-relaxed"
+                    style={{ color: "#1E3B24" }}
+                  >
+                    <span className="font-semibold text-[#141F15]">
+                      {t(
+                        "Separate Consent — Optional Health Information (Qatar Law No. 13/2016): ",
+                        "موافقة منفصلة — المعلومات الصحية الاختيارية (قانون ١٣ لسنة ٢٠١٦): ",
+                      )}
+                    </span>
+                    {t(
+                      "If I choose to share relevant health or medication context during assessment/matching, I give explicit consent for Awakened and my matched advisor to use it solely for safe coordination (optional; you may skip health questions without affecting access).",
+                      "إذا اخترت مشاركة معلومات صحية أو دوائية أثناء التقييم والمواءمة، أمنح موافقة صريحة لاستخدامها في التنسيق والتدريب الآمن فقط (اختياري؛ يمكنك تخطي الأسئلة الصحية دون التأثير على الخدمة).",
+                    )}
+                  </label>
+                </div>
+              )}
+
               {/* Optional 1: Research Purpose (Clearly marked Optional) */}
               <div
                 className="flex items-start gap-2.5 p-3 rounded-lg border border-[#E8E0D2]"
@@ -539,13 +575,13 @@ export function CheckoutModal({
                 >
                   <span className="font-semibold text-[#141F15]">
                     {t(
-                      "Optional — Wellbeing Research & Methodology: ",
-                      "اختياري — أبحاث العافية وتطوير المنهجيات: ",
+                      "Optional — De-Identified Research & Service Improvement: ",
+                      "اختياري — الأبحاث مجهولة الهوية وتحسين الخدمة: ",
                     )}
                   </span>
                   {t(
-                    "I consent to the use of anonymized insights from my sessions for wellbeing research and practice development (declining does not affect your booking).",
-                    "أوافق على استخدام بيانات ورؤى مجهولة الهوية من جلساتي لأغراض أبحاث العافية وتطوير الممارسات (عدم الموافقة لا يؤثر مطلقاً على حصولكم على الخدمة).",
+                    "I consent to the use of de-identified assessment insights for wellbeing research (no transcripts or recordings; separate and independent of coaching access — declining has zero effect).",
+                    "أوافق على استخدام رؤى التقييم بعد إزالة الهوية للأبحاث وتحسين الخدمة (دون تسجيلات أو تفريغ نصي؛ منفصلة عن تلقي الخدمة ولا يؤثر رفضها مطلقاً).",
                   )}
                 </label>
               </div>

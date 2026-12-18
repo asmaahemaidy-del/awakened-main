@@ -38,7 +38,7 @@ export function TermsPage() {
         path="/terms"
         title="Terms of Service"
         titleAr="شروط الخدمة"
-        description="Terms of service governing individual coaching, wellbeing advisory, retreats, corporate services, fixed QAR & USD pricing, and payments for Awakened for Consultations and Reservations."
+        description="Terms of service governing corporate wellbeing advisory, individual coaching coordination, curated retreats, QAR pricing, and payments for Awakened for Consultations and Reservations."
       />
       <section
         style={{
@@ -123,14 +123,14 @@ export function TermsPage() {
           {/* 6 */}
           <h2 style={h2Style}>
             {t(
-              "6. Prices, Fixed Currencies (QAR & USD) & Payment",
-              "٦. الأسعار وتثبيت العملات (الريال القطري والدولار الأمريكي) والدفع"
+              "6. Prices, Contractual Currency (QAR) & Payment",
+              "٦. الأسعار وعملة التعاقد (الريال القطري) والدفع"
             )}
           </h2>
           <p style={pStyle}>
             {t(
-              "All service fees, consultations, coaching sessions, needs assessments, advisory packages, community memberships, retreat deposits, and corporate engagements are established and fixed in Qatari Riyals (QR / QAR) and United States Dollars (USD). Where prices or invoices are presented in both currencies, they reflect our fixed pricing schedule pegged to the official Qatar Central Bank exchange parity (1 USD = 3.64 QAR). Payment is required in advance via our authorized secure payment gateway SkipCash, major debit or credit cards, or approved corporate bank wire transfer. All cancellations and refund requests strictly follow our Refund Policy.",
-              "تُحدد وتثبَّت رسوم جميع الخدمات والاستشارات وجلسات التدريب وتقييم الاحتياجات وباقات الإرشاد وعضويات المجتمع وودائع رحلات العافية والتعاقدات المؤسسية بالريال القطري (ر.ق / QAR) وبالدولار الأمريكي (USD). وحيثما تُعرض الأسعار أو تُفوتر بكلتا العملتين، فإنها تعتمد جدول أسعارنا الثابت والمرتبط بسعر الصرف الرسمي المعتمد لمصرف قطر المركزي (1 دولار أمريكي = 3.64 ريال قطري). يُسدد الدفع مسبقًا وبشكل آمن عبر بوابة الدفع المعتمدة سكيب كاش (SkipCash)، أو بطاقات الخصم والائتمان الرئيسية، أو التحويلات البنكية المؤسسية المعتمدة. وتخضع جميع المدفوعات وسياسات الإلغاء والاسترداد لأحكام سياسة الاسترداد الخاصة بنا."
+              "All prices and payments are denominated in Qatari Riyals (QAR). Any USD amount displayed is an indicative conversion for convenience only. The applicable QAR price is the contractual amount payable. Where indicative USD conversions are shown, they use an approximate reference rate (1 USD ≈ 3.64 QAR) for convenience only. Payment is required in advance via our authorized payment gateway SkipCash, major debit or credit cards, or approved corporate bank wire transfer. All cancellations and refund requests follow our Refund Policy (subject to applicable Qatari consumer law).",
+              "تُحدَّد جميع الأسعار والمدفوعات بالريال القطري (QAR). وأي مبلغ يُعرض بالدولار الأمريكي هو تحويل تقديري استرشادي لأغراض التيسير فقط، ويكون السعر المعتمد بالريال القطري هو المبلغ التعاقدي المستحق للدفع. وحيثما تُعرض تقديرات بالدولار الأمريكي، فإنها تُحسب كمرجع استرشادي تقريبي (١ دولار ≈ ٣.٦٤ ر.ق) للتيسير فقط. يُسدد الدفع مسبقاً عبر بوابة الدفع المعتمدة سكيب كاش (SkipCash)، أو البطاقات البنكية الرئيسية، أو التحويل البنكي المؤسسي المعتمد. وتخضع جميع طلبات الإلغاء والاسترداد لسياسة الاسترداد الخاصة بنا."
             )}
           </p>
 
@@ -153,10 +153,10 @@ export function TermsPage() {
               )}
             </li>
             <li style={liStyle}>
-              <strong>{t("b. Fixed Corporate Pricing & Invoicing: ", "ب. الأسعار المؤسسية الثابتة والفوترة: ")}</strong>
+              <strong>{t("b. Corporate Pricing & Invoicing: ", "ب. التسعير المؤسسي والفوترة: ")}</strong>
               {t(
-                "Corporate fees, retainer rates, and planning deposits are fixed in QAR and USD as set out in the applicable SOW. Invoices are issued in accordance with agreed milestone terms (typically an initial planning deposit upon signing and the balance prior to delivery). Invoices are payable within the terms specified on the invoice.",
-                "تُحدد أتعاب البرامج المؤسسية وودائع التخطيط وتثبَّت بالريال القطري (QAR) والدولار الأمريكي (USD) وفق ما هو محدد في وثيقة نطاق العمل. وتُصدر الفواتير وفق جداول سداد مرحلية متفق عليها (عادةً وديعة تخطيط عند التوقيع والرصيد المتبقي قبل موعد التنفيذ). وتستحق الفواتير السداد وفق الآجال المحددة فيها."
+                "Corporate fees, retainer rates, and planning deposits are denominated in Qatari Riyals (QAR) as set out in the applicable SOW, unless Awakened explicitly approves a different contractual currency arrangement in writing. Any USD equivalent shown is indicative only. Invoices are issued in accordance with agreed milestone terms and are payable within the terms specified on the invoice.",
+                "تُحدَّد أتعاب البرامج المؤسسية وودائع التخطيط بالريال القطري (QAR) وفق ما يُذكر في وثيقة نطاق العمل، ما لم توافق أوايكند كتابياً وبصراحة على ترتيب عملة تعاقدي مختلف. وأي معادل بالدولار الأمريكي هو قيمة تقديرية استرشادية فقط. وتُصدر الفواتير وفق شروط المراحل المتفق عليها وتُستحق ضمن الآجال المحددة فيها."
               )}
             </li>
             <li style={liStyle}>
@@ -183,8 +183,8 @@ export function TermsPage() {
             <li style={liStyle}>
               <strong>{t("f. Corporate Rescheduling & Cancellation: ", "و. إعادة الجدولة والإلغاء المؤسسي: ")}</strong>
               {t(
-                "Written notice of at least thirty (30) calendar days is required to reschedule a corporate workshop or retreat. Rescheduling requests received fewer than 30 days prior to the start date, or any corporate cancellations, may incur administrative rebooking fees and pass-through costs for non-recoverable third-party commitments (such as partner venue hire, specialized catering, or accommodation). Full cancellation details are set out in the applicable SOW and our Refund Policy.",
-                "يلزم تقديم إشعار كتابي قبل ثلاثين (30) يومًا تقويميًا على الأقل لإعادة جدولة أي ورشة عمل أو رحلة عافية مؤسسية. والطلبات المقدمة خلال مدة تقل عن 30 يومًا من تاريخ البدء، أو حالات الإلغاء المؤسسي، قد تترتب عليها رسوم إعادة جدولة إدارية وتحميل التكاليف الفعلية غير القابلة للاسترداد للأطراف الخارجية (مثل حجز الأماكن الشريكة، أو خدمات الضيافة المتخصصة، أو الإقامة). وتُفصَّل أحكام الإلغاء في وثيقة نطاق العمل وسياسة الاسترداد الخاصة بنا."
+                "Corporate engagements and corporate retreats are governed first by the executed Statement of Work (SOW). Written notice of at least thirty (30) calendar days is required to reschedule a corporate workshop or retreat. Rescheduling requests received fewer than 30 days prior to the start date, or corporate cancellations, follow the signed SOW and may incur pass-through costs for disclosed non-recoverable third-party commitments (such as partner venue hire, specialised catering, or accommodation). Where an SOW is silent on a point, our general Refund Policy applies.",
+                "تخضع البرامج والرحلات المؤسسية أولاً لوثيقة نطاق العمل (SOW) الموقعة. ويلزم تقديم إشعار كتابي قبل ثلاثين (30) يوماً تقويمياً على الأقل لإعادة جدولة أي ورشة عمل أو رحلة مؤسسية. والطلبات المقدمة خلال أقل من 30 يوماً أو حالات الإلغاء المؤسسي تخضع لوثيقة نطاق العمل الموقعة وقد تشمل التكاليف غير المستردة المُفصح عنها للأطراف الثالثة. وإذا خلت وثيقة نطاق العمل من نص خاص، تسري سياسة الاسترداد العامة."
               )}
             </li>
             <li style={liStyle}>
@@ -209,8 +209,8 @@ export function TermsPage() {
           <h2 style={h2Style}>{t("9. Confidentiality", "٩. السرية")}</h2>
           <p style={pStyle}>
             {t(
-              "We keep what you share confidential, except as described in the Privacy Policy and where disclosure is required by law or where there is a serious, imminent risk to life or safety.",
-              "نحافظ على سرية ما تشاركونه، إلا بالقدر المبيَّن في سياسة الخصوصية وحيث يقتضي القانون الإفصاح أو يوجد خطر جسيم وداهم على الحياة أو السلامة."
+              "We handle personal information with discretion as set out in our Privacy Policy, sharing information only with your consent and as needed to coordinate your support, and never passing individual coaching details to employers. Awakened does not promise absolute confidentiality: narrow legal and safety exceptions apply where disclosure is required by Qatari law or court order or where there is a serious, imminent risk to life or safety.",
+              "نتعامل مع معلوماتكم الشخصية بتقدير وفق سياسة الخصوصية، ولا نشاركها إلا بموافقتكم وبالقدر اللازم لتنسيق دعمكم، ولا نمرر تفاصيل التوجيه الفردي لجهات العمل. ولا تعد أوايكند بسرية مطلقة، حيث تنطبق استثناءات قانونية وأمنية محددة متى فرض القانون القطري أو أمر قضائي الإفصاح أو عند وجود خطر جسيم وداهم على الحياة أو السلامة."
             )}
           </p>
 

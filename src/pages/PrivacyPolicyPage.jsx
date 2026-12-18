@@ -231,13 +231,13 @@ export function PrivacyPolicyPage() {
                 </tr>
                 <tr>
                   <td style={tableCellStyle}>{t("Research and service improvement, without identifiers", "البحث وتحسين الخدمة، دون أي معرّفات")}</td>
-                  <td style={tableCellStyle}>{t("De-identified assessment answers and notes or transcripts", "إجابات التقييم والملاحظات أو النصوص المفرّغة بعد إزالة هوية أصحابها")}</td>
-                  <td style={tableCellStyle}>{t("Your optional, separate consent", "موافقتكم الاختيارية المنفصلة")}</td>
+                  <td style={tableCellStyle}>{t("De-identified assessment answers and high-level service insights (no coaching transcripts)", "إجابات التقييم ورؤى الخدمة العامة بعد إزالة هوية أصحابها (دون أي تفريغ نصي للجلسات)")}</td>
+                  <td style={tableCellStyle}>{t("Your separate, optional consent (independent of coaching access)", "موافقتكم الاختيارية المنفصلة (مستقلة عن الحصول على الخدمة)")}</td>
                 </tr>
                 <tr>
                   <td style={tableCellStyle}>{t("Marketing messages", "الرسائل التسويقية")}</td>
-                  <td style={tableCellStyle}>{t("Contact", "بيانات الاتصال")}</td>
-                  <td style={tableCellStyle}>{t("Your optional, separate consent", "موافقتكم الاختيارية المنفصلة")}</td>
+                  <td style={tableCellStyle}>{t("Contact details", "بيانات الاتصال")}</td>
+                  <td style={tableCellStyle}>{t("Your separate, optional consent", "موافقتكم الاختيارية المنفصلة")}</td>
                 </tr>
                 <tr>
                   <td style={tableCellStyle}>{t("Security, preventing fraud, legal claims and obligations", "الأمن ومنع الاحتيال والمطالبات القانونية والالتزامات")}</td>
@@ -249,8 +249,8 @@ export function PrivacyPolicyPage() {
           </div>
           <p style={pStyle}>
             {t(
-              "We do not sell your data, coaching sessions are not routinely recorded, and we never use session records for marketing or social media. Analytics tools run only if you accept non-essential cookies, and never on assessment, consent, or booking-confirmation pages.",
-              "لا نبيع بياناتكم، ولا تُسجَّل جلسات التوجيه بشكل روتيني، ولا نستخدم سجلات الجلسات إطلاقاً في التسويق أو وسائل التواصل الاجتماعي. ولا تعمل أدوات التحليلات إلا إذا قبلتم ملفات تعريف الارتباط غير الأساسية، ولا تعمل أبدًا في صفحات التقييم أو الموافقة أو تأكيد الحجز."
+              "We do not sell your data, coaching sessions are not routinely audio- or video-recorded, no automatic transcription is performed, and we never use session records for marketing or social media or share individual coaching notes or action plans with employers. Analytics tools run only if you accept non-essential cookies, and never on checkout, payment, or invoice confirmation pages.",
+              "لا نبيع بياناتكم، ولا تُسجَّل جلسات التوجيه صوتياً أو مرئياً بشكل روتيني، ولا يُجرى أي تفريغ نصي آلي، ولا نستخدم سجلات الجلسات إطلاقاً للتسويق أو وسائل التواصل الاجتماعي ولا نشارك ملاحظات التوجيه أو خطط العمل الفردية مع جهات العمل. ولا تعمل أدوات التحليلات إلا إذا قبلتم ملفات تعريف الارتباط غير الأساسية، ولا تعمل أبدًا في صفحات الدفع أو الفواتير."
             )}
           </p>
 
@@ -258,14 +258,14 @@ export function PrivacyPolicyPage() {
           <h2 style={h2Style}>{t("A4. Session Documentation & Exceptional Recording Policy", "أ4. توثيق الجلسات وسياسة التسجيل الاستثنائي")}</h2>
           <p style={pStyle}>
             {t(
-              "Coaching sessions are not routinely recorded. Instead, Awakened operates a proportionate three-tier documentation structure designed around client privacy and continuity: (1) a client-facing Personal Coaching Action Plan shared after each session (agreed objectives, key takeaways, actions, responsibilities, target dates, and next-session focus) with an opportunity to confirm receipt or raise feedback; (2) an internal Confidential Coach Session Report completed by the independent coach (client reference code, coach reference, date, duration, attendance, broad focus, agreed objectives, general progress notes, and next steps — avoiding unnecessary personal details, subjective diagnoses, or verbatim transcripts); and (3) a separate, strictly restricted Incident, Complaint & Safeguarding Record held apart from ordinary coaching notes if a complaint, safety issue, conduct concern, or dispute arises. No report or action plan is represented as guaranteeing legal protection.",
-              "لا تُسجَّل جلسات التوجيه بشكل روتيني. وبدلاً من ذلك، تطبق أوايكند نظام توثيق متدرجاً ومتناسباً يوازن بين خصوصية العميل واستمرارية الخدمة: (1) خطة عمل شخصية للعميل تُرسل بعد كل جلسة (الأهداف المتفق عليها، والملخصات الرئيسية، والإجراءات، والمسؤوليات، والمواعيد المستهدفة، والترتيبات القادمة) مع إمكانية تأكيد الاستلام وتقديم الملاحظات؛ (2) تقرير جلسة سري داخلي يُعدّه المستشار المستقل (رمز العميل، ومرجع المستشار، والتاريخ، والمدة، والحضور، والمحور العام، والأهداف، وملاحظات التقدم العامة، والخطوات التالية — مع تجنّب التفاصيل الشخصية غير الضرورية أو التشخيصات الذاتية أو النصوص الحرفية)؛ و(3) سجل منفصل ومقيّد الوصول للحوادث والشكاوى والسلامة يُحفظ بعيداً عن ملاحظات التوجيه العادية عند نشوء شكوى أو مسألة سلامة أو سلوك مهني أو نزاع. ولا يُعد أي تقرير أو خطة عمل ضماناً للحماية القانونية."
+              "Coaching sessions are not routinely audio- or video-recorded, and ordinary coaching documentation is never a transcript. Instead, Awakened operates a proportionate three-tier documentation structure designed around client privacy and continuity: (1) a client-facing Personal Coaching Action Plan shared after each session (agreed objectives, key takeaways, actions, responsibilities, target dates, and next-session focus) with an opportunity to confirm receipt or raise feedback; (2) an internal Confidential Coach Session Report completed by the independent coach (client reference code, coach reference, date, duration, attendance, broad focus, agreed objectives, general progress notes, and next steps — avoiding unnecessary intimate details, subjective diagnoses, or verbatim transcripts); and (3) a separate, strictly restricted Incident, Complaint & Safeguarding Record held apart from ordinary coaching notes if a complaint, safety issue, conduct concern, or dispute arises. No report or action plan is represented as guaranteeing legal protection.",
+              "لا تُسجَّل جلسات التوجيه صوتياً أو مرئياً بشكل روتيني، ولا يُعد توثيق الجلسات تفريغاً نصياً للحوار. وبدلاً من ذلك، تطبق أوايكند نظام توثيق متدرجاً من ثلاثة مستويات: (1) خطة عمل شخصية للعميل تُرسل بعد كل جلسة (الأهداف المتفق عليها، والملخصات الرئيسية، والإجراءات، والمسؤوليات، والمواعيد المستهدفة، والترتيبات القادمة) مع إمكانية تأكيد الاستلام وتقديم الملاحظات؛ (2) تقرير جلسة سري داخلي يُعدّه المستشار المستقل (رمز العميل، ومرجع المستشار، والتاريخ، والمدة، والحضور، والمحور العام، والأهداف، وملاحظات التقدم العامة، والخطوات التالية — مع تجنّب التفاصيل الشخصية غير الضرورية أو التشخيصات الذاتية أو التفريغ النصي)؛ و(3) سجل منفصل ومقيّد الوصول للحوادث والشكاوى والسلامة يُحفظ بعيداً عن ملاحظات التوجيه العادية عند نشوء شكوى أو مسألة سلامة أو سلوك مهني أو نزاع. ولا يُعد أي تقرير أو خطة عمل ضماناً للحماية القانونية."
             )}
           </p>
           <p style={pStyle}>
             {t(
-              "Recording exceptions: Where recording is genuinely necessary for a specific legitimate purpose, Awakened obtains separate, explicit opt-in consent beforehand, explaining the purpose, who may access the recording, and retention/deletion arrangements, while always offering a non-recorded alternative. Routine recording is never a condition of receiving coaching.",
-              "الاستثناءات الخاصة بالتسجيل: في الحالات النادرة التي تكون فيها الحاجة إلى التسجيل ضرورية لغرض مشروع محدد، تطلب أوايكند موافقة صريحة منفصلة ومسبقة توضّح الغرض والجهات المصرح لها بالوصول وإجراءات الحفظ والحذف، مع توفير بديل غير مسجَّل دائماً. ولا يُشترط التسجيل الروتيني إطلاقاً للحصول على خدمات التوجيه."
+              "Recording exceptions & distinct consents: Awakened clearly separates (a) service and general data-processing consent, (b) explicit consent for optional sensitive health information you choose to share, (c) optional research consent, (d) optional marketing consent, and (e) exceptional recording consent. Where recording is ever genuinely necessary for a specific legitimate purpose, separate, purpose-specific, optional opt-in consent is requested beforehand explaining who may access it and when it will be deleted, with a non-recorded alternative always offered. Routine recording is never a condition of receiving coaching.",
+              "الاستثناءات الخاصة بالتسجيل وفصل الموافقات: تفصل أوايكند بوضوح بين (أ) موافقة الخدمة ومعالجة البيانات العامة، و(ب) الموافقة الصريحة للمعلومات الصحية الاختيارية، و(ج) الموافقة الاختيارية للبحث، و(د) الموافقة الاختيارية للتسويق، و(هـ) الموافقة الاستثنائية للتسجيل. وفي الحالات النادرة التي تكون فيها الحاجة إلى التسجيل ضرورية لغرض مشروع محدد، تُطلب موافقة صريحة منفصلة واختيارية توضّح الغرض والوصول وتاريخ الحذف مع توفير بديل غير مسجَّل دائماً."
             )}
           </p>
 
@@ -273,14 +273,14 @@ export function PrivacyPolicyPage() {
           <h2 style={h2Style}>{t("A5. Health Information and Research", "أ5. المعلومات الصحية والبحث")}</h2>
           <p style={pStyle}>
             {t(
-              "Health information is highly sensitive. You decide what to share, and you may skip any question. We use it only to coach you safely and to match you with an appropriate advisor. We do not share it with employers, family members, or insurers, and we contact your healthcare providers only if you ask us in writing.",
-              "المعلومات الصحية شديدة الحساسية. أنتم من يقرر ما تشاركونه، ويمكنكم تخطي أي سؤال. لا نستخدمها إلا لتدريبكم بأمان ولمطابقتكم مع المستشار المناسب. ولا نشاركها مع أصحاب العمل أو أفراد الأسرة أو شركات التأمين، ولا نتواصل مع مقدمي الرعاية الصحية لديكم إلا إذا طلبتم ذلك كتابةً."
+              "Health information is highly sensitive. You decide what to share, and you may skip any question. We use it only with your separate explicit consent to coach you safely and to match you with an appropriate advisor. We do not share it with employers, family members, or insurers, and we contact your healthcare providers only if you ask us in writing.",
+              "المعلومات الصحية شديدة الحساسية. أنتم من يقرر ما تشاركونه، ويمكنكم تخطي أي سؤال. لا نستخدمها إلا بموافقتكم الصريحة المنفصلة لتدريبكم بأمان ولمطابقتكم مع المستشار المناسب. ولا نشاركها مع أصحاب العمل أو أفراد الأسرة أو شركات التأمين، ولا نتواصل مع مقدمي الرعاية الصحية لديكم إلا إذا طلبتم ذلك كتابةً."
             )}
           </p>
           <p style={pStyle}>
             {t(
-              "Research is optional. If you agree, we may use information from your assessment and from session notes or transcripts, including health conditions and treatments you shared, only after removing identifiers: name, contact details, coded email, voice and image (audio and video are never used), exact dates, places, employers, and any unique detail. Results are grouped so no one can be singled out, we will not try to re-identify anyone, and publications contain summaries or statistics only. Saying no has no effect on your service. You can withdraw any time; we stop using your data from then on, but data already de-identified and combined into results cannot be traced back and so cannot be removed from them.",
-              "البحث اختياري. إذا وافقتم، فقد نستخدم معلومات من تقييمكم ومن ملاحظات الجلسات أو نصوصها المفرّغة، بما في ذلك الحالات الصحية والعلاجات التي شاركتموها، وذلك فقط بعد إزالة المعرّفات: الاسم وبيانات الاتصال والبريد الإلكتروني المرمّز والصوت والصورة (لا يُستخدم الصوت ولا الفيديو أبدًا) والتواريخ الدقيقة والأماكن وجهات العمل وأي تفصيل فريد. تُجمَّع النتائج بحيث لا يمكن تمييز أي شخص، ولن نحاول إعادة تحديد هوية أحد، ولا تتضمن المنشورات إلا ملخصات أو إحصاءات. رفضكم لا يؤثر في خدمتكم. ويمكنكم سحب موافقتكم في أي وقت؛ فنتوقف عن استخدام بياناتكم من ذلك الحين، غير أن البيانات التي أُزيلت هويتها وجُمعت في نتائج لا يمكن تتبعها إليكم، ولذلك لا يمكن إزالتها منها."
+              "Research is separate, optional, and independent of consent to receive coaching. If you opt in, we may use de-identified information from your assessment and high-level service insights (never audio/video recordings or session transcripts) only after removing identifiers: name, contact details, coded email, voice and image, exact dates, places, employers, and any unique detail. Results are grouped so no one can be singled out, we will not try to re-identify anyone, and we never use session records for marketing or social media. Declining research participation has zero effect on your access to services. You can withdraw any time; we stop using your data from then on, though data already de-identified and combined into aggregate results cannot be traced back or removed.",
+              "البحث اختياري ومنفصل ومستقل تماماً عن الموافقة على تلقي التوجيه. وإذا اخترتم المشاركة، فقد نستخدم معلومات من تقييمكم ورؤى خدمة عامة بعد إزالة الهوية بالكامل (دون أي تسجيلات صوتية أو مرئية أو نصوص جلسات) وبعد حذف الاسم وبيانات الاتصال والبريد المرمّز والتواريخ الدقيقة والأماكن وجهات العمل وأي تفصيل مميز. ولا نستخدم سجلات الجلسات إطلاقاً في التسويق أو وسائل التواصل الاجتماعي. ورفض المشاركة في البحث لا يؤثر نهائياً على حصولكم على الخدمة. ويمكنكم سحب موافقتكم في أي وقت لنتوقف عن استخدام بياناتكم مستقبلاً."
             )}
           </p>
 
@@ -311,8 +311,8 @@ export function PrivacyPolicyPage() {
             <li style={{ marginBottom: 10 }}>
               <strong>{t("Service providers (processors): ", "مزوّدو الخدمات (معالجو البيانات): ")}</strong>
               {t(
-                "SkipCash (card payments; we never receive your card number); Microsoft (Microsoft Teams / video meetings and Microsoft 365 for email and structured files); and Google (Google Analytics) and Meta (Meta Pixel) only if you accept non-essential cookies. Providers process data on our instructions under written agreements.",
-                "سكيب كاش (SkipCash لمعالجة مدفوعات البطاقات دون استلام رقم بطاقتكم)؛ ومايكروسوفت (Microsoft Teams للاجتماعات وMicrosoft 365 للبريد والملفات)؛ وأدوات التحليلات فقط في حال موافقتكم على ملفات تعريف الارتباط. يعالج المزوّدون البيانات بتعليماتنا وبموجب اتفاقيات مكتوبة."
+                "SkipCash (card payments; we never receive your card number); Microsoft (video meetings and email/files); HubSpot / Awakened Admin (enquiry and booking routing); Resend (transactional invoices & confirmations); and Google (Google Analytics) and Meta (Meta Pixel) only if you accept non-essential cookies.",
+                "سكيب كاش (SkipCash لمعالجة مدفوعات البطاقات دون استلام رقم بطاقتكم)؛ ومايكروسوفت (للاجتماعات والبريد الإلكتروني والملفات)؛ وأنظمة إدارة الاستفسارات والفواتير؛ وأدوات التحليلات والقياس فقط في حال موافقتكم على ملفات تعريف الارتباط."
               )}
             </li>
             <li style={{ marginBottom: 10 }}>
@@ -330,10 +330,10 @@ export function PrivacyPolicyPage() {
           <p style={pStyle}>
             {t(
               <>
-                Microsoft, Google, and Meta may store or process data outside Qatar. We transfer data only where there is a documented basis and safeguards that protect it to a comparable standard. We keep personal data away from analytics and advertising tools: they are not loaded on assessment, consent, or booking-confirmation pages, and run only after you accept cookies.
+                Microsoft, HubSpot, Resend, Google, and Meta may store or process data outside Qatar. We aim to transfer data only where a valid legal basis and appropriate safeguards apply (subject to ongoing Qatar legal review and processor verification). We keep personal data away from analytics and advertising tools: they are not loaded on checkout, payment, or invoice pages, and run only after you accept cookies.
               </>,
               <>
-                قد تخزّن مايكروسوفت وجوجل وميتا البيانات أو تعالجها خارج قطر. ولا ننقل البيانات إلا حيث يوجد أساس موثّق وضمانات تحميها بمستوى مماثل. ونُبقي البيانات الشخصية بعيدًا عن أدوات التحليلات والإعلانات: فلا تُحمَّل في صفحات التقييم أو الموافقة أو تأكيد الحجز، ولا تعمل إلا بعد قبولكم ملفات تعريف الارتباط.
+                قد تخزّن الجهات المزوّدة للخدمات السحابية والتحليلات البيانات أو تعالجها خارج قطر. ونسعى لنقل البيانات فقط عند توفر أساس قانوني وضمانات مناسبة (رهن التحقق المستمر والمراجعة القانونية في قطر). ونُبقي البيانات الشخصية بعيداً عن أدوات التحليلات والإعلانات: فلا تُحمَّل في صفحات الدفع أو الفواتير، ولا تعمل إلا بعد قبولكم ملفات تعريف الارتباط.
               </>
             )}
           </p>
@@ -342,57 +342,73 @@ export function PrivacyPolicyPage() {
           <h2 style={h2Style}>{t("A9. How Long We Keep Data", "أ9. مدة الاحتفاظ بالبيانات")}</h2>
           <p style={pStyle}>
             {t(
-              "The operational retention schedules below are working periods applied by Awakened and remain subject to final confirmation under applicable Qatari law.",
-              "الجداول الزمنية أدناه هي مدد تشغيلية معتمدة لدى أوايكند وتخضع للتأكيد النهائي وفق القوانين القطرية المطبقة."
+              "Retention periods are governed by Awakened’s Personal Data Retention & Secure Disposal Schedule and remain subject to formal legal confirmation under applicable Qatari law. We do not keep personal data longer than necessary for the purpose collected or statutory requirements.",
+              "تخضع مدد الاحتفاظ لجدول أوايكند للاحتفاظ بالبيانات الشخصية والإتلاف الآمن، وتظل رهناً بالتأكيد القانوني الرسمي وفق القوانين القطرية المطبقة. ولا نحتفظ بالبيانات الشخصية مدة أطول مما يلزم لتحقيق الغرض أو المتطلبات النظامية."
             )}
           </p>
           <div style={{ overflowX: "auto", marginBottom: 20 }}>
             <table style={{ width: "100%", borderCollapse: "collapse", border: "1px solid rgba(35, 62, 49, 0.12)", borderRadius: 4 }}>
               <thead>
                 <tr>
-                  <th style={tableHeaderStyle}>{t("Data", "البيانات")}</th>
-                  <th style={tableHeaderStyle}>{t("Retention", "مدة الاحتفاظ")}</th>
+                  <th style={tableHeaderStyle}>{t("Record Category", "فئة السجل")}</th>
+                  <th style={tableHeaderStyle}>{t("Retention Approach & Status", "سياسة الاحتفاظ والحالة")}</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td style={tableCellStyle}>{t("Enquiries that don’t become clients", "الاستفسارات التي لا تتحول إلى عملاء")}</td>
-                  <td style={tableCellStyle}>{t("Up to 12 months", "حتى 12 شهراً")}</td>
+                  <td style={tableCellStyle}>{t("Unconverted enquiries", "الاستفسارات التي لم تتحول إلى عملاء")}</td>
+                  <td style={tableCellStyle}>{t("Pending Qatar legal confirmation (scheduled periodic review and deletion when no longer needed)", "بانتظار التأكيد القانوني في قطر (مراجعة دورية وحذف عند انتفاء الحاجة)")}</td>
                 </tr>
                 <tr>
-                  <td style={tableCellStyle}>{t("Personal Coaching Action Plans & Coach Session Reports", "خطط العمل الشخصية وتقارير الجلسات")}</td>
-                  <td style={tableCellStyle}>{t("Retained for continuity during engagement and operational review period (subject to legal confirmation)", "تُحفظ لاستمرارية الخدمة وفترة المراجعة التشغيلية (رهن التأكيد القانوني)")}</td>
+                  <td style={tableCellStyle}>{t("Client intake and consent records", "استمارات استلام العميل والموافقة")}</td>
+                  <td style={tableCellStyle}>{t("Pending Qatar legal confirmation (retained for service accountability & statutory review)", "بانتظار التأكيد القانوني في قطر (تُحفظ للتحقق من الموافقة والمتطلبات النظامية)")}</td>
                 </tr>
                 <tr>
-                  <td style={tableCellStyle}>{t("Restricted incident, complaint & safeguarding records", "سجلات الحوادث والشكاوى والسلامة المقيّدة")}</td>
-                  <td style={tableCellStyle}>{t("Stored separately under restricted access for resolution and legal limitation periods", "تُحفظ بشكل منفصل ومقيّد الوصول حتى تمام المعالجة وطوال المدد النظامية")}</td>
+                  <td style={tableCellStyle}>{t("Personal Coaching Action Plans (client-facing)", "خطط العمل الشخصية للتوجيه (للعميل)")}</td>
+                  <td style={tableCellStyle}>{t("Pending Qatar legal confirmation (retained during active coaching continuity cycle, then securely disposed)", "بانتظار التأكيد القانوني في قطر (تُحفظ خلال فترة المتابعة النشطة ثم تُتلف بأمان)")}</td>
                 </tr>
                 <tr>
-                  <td style={tableCellStyle}>{t("Exceptional recordings (only where separately consented)", "التسجيلات الاستثنائية (عند الموافقة المنفصلة فقط)")}</td>
-                  <td style={tableCellStyle}>{t("Per the specific written consent notice, then deleted (never retained routinely)", "وفق إشعار الموافقة المحدد ثم تُحذف (ولا تُحتفظ بشكل روتيني)")}</td>
+                  <td style={tableCellStyle}>{t("Confidential Coach Session Reports (internal)", "تقارير جلسات التوجيه السرية (الداخلية)")}</td>
+                  <td style={tableCellStyle}>{t("Pending Qatar legal confirmation (held separately from action plans & excluded from employers)", "بانتظار التأكيد القانوني في قطر (تُحفظ منفصلة عن خطط العمل وممنوعة عن جهات العمل)")}</td>
+                </tr>
+                <tr>
+                  <td style={tableCellStyle}>{t("Incident, complaint & safeguarding reports", "تقارير الحوادث والشكاوى وسلامة المستفيدين")}</td>
+                  <td style={tableCellStyle}>{t("Restricted retention schedule — held in restricted access pending resolution and Qatar legal confirmation", "جدول حفظ مقيّد الوصول — يُحفظ في نطاق مقيّد لحين الإغلاق والتأكيد القانوني في قطر")}</td>
                 </tr>
                 <tr>
                   <td style={tableCellStyle}>{t("Payment and accounting records", "سجلات الدفع والمحاسبة")}</td>
-                  <td style={tableCellStyle}>{t("As required by law", "وفق ما يقتضيه القانون")}</td>
+                  <td style={tableCellStyle}>{t("Applicable Qatari commercial & tax statutory retention (Pending Qatar legal confirmation of exact statutory period)", "وفق المدد النظامية التجارية والضريبية المطبقة في قطر (بانتظار التأكيد القانوني للمدة الدقيقة)")}</td>
                 </tr>
                 <tr>
-                  <td style={tableCellStyle}>{t("Marketing contact", "بيانات الاتصال التسويقية")}</td>
-                  <td style={tableCellStyle}>{t("Until you unsubscribe", "حتى إلغاء اشتراككم")}</td>
+                  <td style={tableCellStyle}>{t("Exceptional recordings (only where separately consented)", "التسجيلات الاستثنائية (عند الموافقة الصريحة المنفصلة فقط)")}</td>
+                  <td style={tableCellStyle}>{t("Retained only per the specific written consent notice and deleted by the disclosed deletion date (routine sessions are never recorded)", "تُحفظ فقط وفق إشعار الموافقة المكتوب وتُحذف في التاريخ المحدد (لا توجد تسجيلات روتينية)")}</td>
                 </tr>
                 <tr>
-                  <td style={tableCellStyle}>{t("De-identified research data", "بيانات البحث بعد إزالة الهوية")}</td>
-                  <td style={tableCellStyle}>{t("Kept, as it cannot identify you", "تُحفظ، إذ لا يمكنها تحديد هويتكم")}</td>
+                  <td style={tableCellStyle}>{t("Professional network credentials & vetting records", "بيانات واعتمادات المختصين في الشبكة المهنية")}</td>
+                  <td style={tableCellStyle}>{t("Active network review schedule plus post-engagement period (Pending Qatar legal confirmation)", "جدول مراجعة دوري طوال العضوية بالإضافة إلى مدة ما بعد التعاقد (بانتظار التأكيد القانوني في قطر)")}</td>
+                </tr>
+                <tr>
+                  <td style={tableCellStyle}>{t("Corporate programme contracts & aggregate records", "عقود وتقارير البرامج المؤسسية المجمّعة")}</td>
+                  <td style={tableCellStyle}>{t("Contractual SOW term & statutory retention (Pending Qatar legal confirmation; contains no individual coaching notes)", "طوال مدة العقد والالتزام النظامي (بانتظار التأكيد القانوني في قطر؛ دون أي ملاحظات فردية)")}</td>
+                </tr>
+                <tr>
+                  <td style={tableCellStyle}>{t("Retreat participant logistics & consent records", "سجلات وموافقات مشاركي الرحلات")}</td>
+                  <td style={tableCellStyle}>{t("Contractual & legal retention (Pending Qatar legal confirmation; non-essential dietary notes purged after close)", "المدة التعاقدية والقانونية (بانتظار التأكيد القانوني في قطر؛ وتُحذف التفضيلات الغذائية غير الضرورية بعد انتهاء الرحلة)")}</td>
+                </tr>
+                <tr>
+                  <td style={tableCellStyle}>{t("Marketing contact & de-identified research summaries", "بيانات التسويق وملخصات البحث مجهولة الهوية")}</td>
+                  <td style={tableCellStyle}>{t("Marketing kept until you unsubscribe; de-identified aggregate summaries cannot identify any individual", "بيانات التسويق حتى إلغاء الاشتراك؛ وتُحفظ الملخصات مجهولة الهوية لعدم إمكانية ربطها بأي فرد")}</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
           {/* A10 */}
-          <h2 style={h2Style}>{t("A10. Security", "أ10. الأمن")}</h2>
+          <h2 style={h2Style}>{t("A10. Technical & Organisational Safeguards", "أ10. الضوابط الأمنية والتنظيمية")}</h2>
           <p style={pStyle}>
             {t(
-              "We use encryption, access controls with multi-factor login, activity logging, staff confidentiality undertakings, and regular reviews. We carry out data protection impact assessments for high-risk processing. If a breach is likely to cause serious damage, we will notify the authority and the people affected as the law requires.",
-              "نستخدم التشفير وضوابط الوصول مع تسجيل الدخول متعدد العوامل وتسجيل الأنشطة وتعهدات السرية للموظفين ومراجعات دورية. ونجري تقييمات لأثر حماية البيانات للمعالجة عالية المخاطر. وإذا كان من المرجح أن يتسبب اختراق في ضرر جسيم، فسنُخطر الجهة المختصة والأشخاص المتضررين وفق ما يقتضيه القانون."
+              "Website connections use HTTPS/TLS transport security, card numbers are handled exclusively by our third-party payment gateway SkipCash (never seen or stored by Awakened), and analytics/advertising scripts do not load without consent or on checkout, payment, or invoice pages. Internal access controls, data-processor agreements, impact reviews, and retention/disposal procedures are governed by our Data Access & Confidentiality Procedure and remain subject to ongoing technical verification and Qatar legal review. If a personal data breach occurs that is likely to result in harm, we will follow applicable Qatari notification obligations as advised by legal counsel.",
+              "تُحمى اتصالات الموقع ببروتوكول التشفير أثناء النقل (HTTPS/TLS)، وتُعالج أرقام البطاقات حصرياً عبر بوابة الدفع المعتمدة SkipCash دون أن تطلع عليها أوايكند أو تحفظها، ولا تُحمَّل أدوات التحليل أو الإعلانات دون موافقة أو في صفحات الدفع والفواتير. وتخضع ضوابط الوصول الداخلية، واتفاقيات معالجي البيانات، ومراجعات الأثر، وإجراءات الحفظ والإتلاف لإجراء أوايكند للوصول للبيانات والسرية وتخضع للتحقق الفني المستمر والمراجعة القانونية في قطر. وفي حال وقوع خرق بيانات يحتمل أن يسبب ضرراً، نلتزم بإجراءات الإخطار وفق القانون القطري."
             )}
           </p>
 

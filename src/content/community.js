@@ -83,7 +83,7 @@ export const community = {
           "ar": "الحجز المبكر وأسعار الأعضاء على جميع الفعاليات وورش العمل والنشرة الشهرية والوصول إلى المكتبة الرقمية."
         },
         "priceQAR": "QAR 2,400",
-        "priceUSD": "$660 USD / year",
+        "priceUSD": "~$660 USD / year (indicative)",
         "cta": {
           "en": "Apply for Membership",
           "ar": "التقدم للعضوية"
@@ -109,7 +109,7 @@ export const community = {
           "ar": "كل ما في الأساسية، بالإضافة إلى تجمعات ربع سنوية مختارة وجلسة استشارية مجانية ومتابعة شخصية منتصف العام والوصول المبكر لرحلات العافية والرفاهية وخدمة كونسيرج مخصصة."
         },
         "priceQAR": "QAR 5,500",
-        "priceUSD": "$1,511 USD / year",
+        "priceUSD": "~$1,511 USD / year (indicative)",
         "cta": {
           "en": "Apply for Membership",
           "ar": "التقدم للعضوية"
@@ -135,7 +135,7 @@ export const community = {
           "ar": "سنوية · محدودة بـ ٢٠"
         },
         "priceQAR": "QAR 9,800",
-        "priceUSD": "$2,692 USD / year",
+        "priceUSD": "~$2,692 USD / year (indicative)",
         "cta": {
           "en": "Enquire About Founding",
           "ar": "الاستفسار عن التأسيسية"

@@ -343,8 +343,8 @@ export function InvoicePage() {
                     <dd className="font-mono font-bold" style={{ color: "#3D6B44" }}>{invoice.transactionId}</dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt style={{ color: "#556057" }}>{t("Currency Peg (QCB):", "سعر الصرف الرسمي:")}</dt>
-                    <dd className="font-medium" style={{ color: "#7C5F1E" }}>1 USD = 3.64 QAR</dd>
+                    <dt style={{ color: "#556057" }}>{t("Contractual Currency:", "عملة التعاقد:")}</dt>
+                    <dd className="font-medium" style={{ color: "#7C5F1E" }}>{t("QAR (1 USD ≈ 3.64 QAR indicative)", "ر.ق (١ دولار ≈ ٣.٦٤ ر.ق تقديري)")}</dd>
                   </div>
                 </dl>
               </div>
@@ -397,11 +397,11 @@ export function InvoicePage() {
                         </td>
                         <td className="py-4 px-4 text-sm text-right align-top whitespace-nowrap" style={{ color: "#141F15" }}>
                           <span className="font-semibold">{item.priceQar.toLocaleString()} QAR</span>
-                          <div className="text-[11px]" style={{ color: "#556057" }}>${item.priceUsd.toLocaleString()} USD</div>
+                          <div className="text-[11px]" style={{ color: "#556057" }}>~${item.priceUsd.toLocaleString()} USD ({t("indicative", "تقديري")})</div>
                         </td>
                         <td className="py-4 px-4 text-sm text-right align-top whitespace-nowrap" style={{ color: "#141F15" }}>
                           <span className="font-bold">{(item.priceQar * item.quantity).toLocaleString()} QAR</span>
-                          <div className="text-[11px]" style={{ color: "#556057" }}>${(item.priceUsd * item.quantity).toLocaleString()} USD</div>
+                          <div className="text-[11px]" style={{ color: "#556057" }}>~${(item.priceUsd * item.quantity).toLocaleString()} USD ({t("indicative", "تقديري")})</div>
                         </td>
                       </tr>
                     ))}
@@ -458,7 +458,7 @@ export function InvoicePage() {
                         {invoice.totalQar.toLocaleString()} QAR
                       </span>
                       <div className="text-xs font-semibold" style={{ color: "#7C5F1E" }}>
-                        {t("Fixed USD:", "المعادل بالدولار:")} ${invoice.totalUsd.toLocaleString()} USD
+                        {t("Indicative USD (convenience only):", "المعادل التقديري بالدولار:")} ~${invoice.totalUsd.toLocaleString()} USD
                       </div>
                     </div>
                   </div>
@@ -513,7 +513,10 @@ export function InvoicePage() {
                   : t("LEGAL TERMS & REGULATORY COMPLIANCE &bull; الشروط والامتثال القانوني", "الشروط والامتثال القانوني")}
               </div>
               <p>
-                &bull; <strong>{t("Data Protection:", "حماية البيانات الشخصية:")}</strong> {t("Processed strictly in compliance with Qatar Law No. 13 of 2016 Concerning Personal Data Protection. Client confidentiality is inviolable.", "تُعالج البيانات وفقاً لأحكام القانون رقم (١٣) لسنة ٢٠١٦ بشأن حماية خصوصية البيانات الشخصية في دولة قطر.")}
+                &bull; <strong>{t("Data Protection:", "حماية البيانات الشخصية:")}</strong> {t("Processed under Qatar Law No. 13 of 2016 Concerning Personal Data Protection and our Privacy Policy (with narrow legal and safety exceptions as disclosed).", "تُعالج البيانات وفقاً لأحكام القانون رقم (١٣) لسنة ٢٠١٦ بشأن حماية خصوصية البيانات الشخصية في دولة قطر وسياسة الخصوصية.")}
+              </p>
+              <p>
+                &bull; <strong>{t("Contractual Currency:", "عملة التعاقد:")}</strong> {t("All prices and payments are denominated in Qatari Riyals (QAR). Any USD amount displayed is an indicative conversion for convenience only. The applicable QAR price is the contractual amount payable.", "تُحدَّد جميع الأسعار والمدفوعات بالريال القطري (QAR). وأي مبلغ يُعرض بالدولار الأمريكي هو تحويل تقديري لأغراض التيسير فقط، ويكون السعر المعتمد بالريال القطري هو المبلغ التعاقدي المستحق للدفع.")}
               </p>
               {invoice.isBooklet ? (
                 <>

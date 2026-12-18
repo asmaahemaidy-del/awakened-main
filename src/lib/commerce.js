@@ -77,12 +77,12 @@ export async function syncCustomerToAdmin(checkoutData) {
     item.subtitleEn ||
     item.sessions ||
     item.tagEn ||
-    (isPublication ? "Official Publication Booklet • $3 USD (11 QAR)" : "Direct Consultation");
+    (isPublication ? "Official Publication Booklet • QAR 11 (~$3 USD indicative)" : "Direct Consultation");
 
   const invoiceNum = checkoutData.invoiceNumber || `INV-${new Date().getFullYear()}-${Math.floor(10000 + Math.random() * 90000)}`;
 
   const priceQar = item.price ? (item.price / 100).toLocaleString() : (item.priceQar ? item.priceQar.toLocaleString() : "—");
-  const priceUsd = item.priceUsd ? item.priceUsd.toLocaleString() : "—";
+  const priceUsd = item.priceUsd ? item.priceUsd.toLocaleString() : (item.priceQar ? Math.max(1, Math.round(item.priceQar / 3.64)).toLocaleString() : "—");
 
   const messageLines = [
     `═══════════════════════════════════════════`,
@@ -97,16 +97,17 @@ export async function syncCustomerToAdmin(checkoutData) {
     `ITEM & BILLING DETAILS:`,
     `• Item Name: ${itemTitle}`,
     `• Scope: ${itemScope}`,
-    `• Amount (Fixed QAR): ${priceQar} QAR`,
-    `• Amount (Fixed USD): $${priceUsd} USD (Peg 1 USD = 3.64 QAR)`,
+    `• Contractual Amount (QAR): ${priceQar} QAR`,
+    `• Indicative USD Equivalent (Convenience Only): ~$${priceUsd} USD (approx. 1 USD = 3.64 QAR)`,
     ``,
     `LEGAL & PRIVACY CONSENTS RECORD:`,
-    `• Terms & Refund Policy: ${consents.terms ? "ACCEPTED [Yes]" : "NOT ACCEPTED"}`,
-    `• Non-Medical / Digital Delivery Acknowledgment: ${consents.nonMedical ? "ACKNOWLEDGED [Yes]" : "NOT ACKNOWLEDGED"}`,
-    `• Qatar Law No. 13/2016 Privacy: ${consents.privacy ? "CONSENTED [Yes]" : "NOT CONSENTED"}`,
+    `• Service Terms & General Data Processing: ${consents.terms ? "ACCEPTED [Yes]" : "NOT ACCEPTED"}`,
+    `• Non-Medical / Documentation Acknowledgment: ${consents.nonMedical ? "ACKNOWLEDGED [Yes]" : "NOT ACKNOWLEDGED"}`,
+    `• Qatar Law No. 13/2016 Privacy Policy: ${consents.privacy ? "CONSENTED [Yes]" : "NOT CONSENTED"}`,
+    consents.healthData !== undefined ? `• Optional Health Information Explicit Consent: ${consents.healthData ? "CONSENTED [Yes]" : "NOT SHARED / DECLINED [No]"}` : null,
     item.isCorporate ? `• Corporate Authorization: ${consents.corporateAuth ? "CONFIRMED [Yes]" : "NO"}` : null,
-    `• Wellbeing Research & Methodology Development: ${consents.research ? "OPTED IN [Yes]" : "DECLINED [No]"}`,
-    `• Marketing & Executive Updates: ${consents.marketing ? "SUBSCRIBED [Yes]" : "DECLINED [No]"}`,
+    `• Wellbeing Research & Methodology Development (Optional): ${consents.research ? "OPTED IN [Yes]" : "DECLINED [No]"}`,
+    `• Marketing & Executive Updates (Optional): ${consents.marketing ? "SUBSCRIBED [Yes]" : "DECLINED [No]"}`,
     ``,
     `• Timestamp: ${new Date().toLocaleString("en-GB", { timeZone: "Asia/Qatar" })} AST`,
     `• Source Page: ${isPublication ? "/library" : "/book"}`,

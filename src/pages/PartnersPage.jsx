@@ -181,70 +181,70 @@ function Field({
 const partners = [
   {
     number: "01",
-    en: "Hospitality & Venue Partners",
-    ar: "شركاء الضيافة والأماكن",
+    en: "Wellness Professionals & Coaches",
+    ar: "المختصون والمستشارون في العافية",
     descEn:
-      "Our curated retreat and event experiences are hosted at selected properties that share our commitment to privacy, quality, and intentional design. Each venue is reviewed by the Awakened team.",
+      "For clients seeking personal coaching or lifestyle support — across self-development, habits, career, family, or movement — we coordinate with vetted independent professionals reviewed for qualifications, experience, and ethical practice.",
     descAr:
-      "تُقام رحلات العافية وفعالياتنا المختارة في أماكن منتقاة تشاركنا التزامنا بالخصوصية والجودة والتصميم المدروس. تتم مراجعة كل مكان من قِبَل فريق أوايكند",
+      "للعملاء الباحثين عن توجيه شخصي أو دعم لنمط الحياة — في التطوير الذاتي أو العادات أو المسار المهني أو الأسرة أو الحركة — ننسّق مع مختصين مستقلين مراجَعين من حيث المؤهلات والخبرة والممارسة الأخلاقية.",
     qualities: [
       {
-        en: "Curated resorts and retreat venues in Qatar and internationally",
-        ar: "منتجعات وأماكن رحلات مختارة داخل قطر وخارجها",
+        en: "Independent vetted professionals (not Awakened employees)",
+        ar: "مختصون مستقلون معتمدون (وليسوا موظفين لدى أوايكند)",
       },
       {
-        en: "Discretion and end-to-end event coordination",
-        ar: "الخصوصية والتنسيق الشامل للفعاليات",
+        en: "Non-clinical coaching, sleep routines & sustainable performance",
+        ar: "توجيه غير سريري لروتين النوم والأداء المستدام",
       },
       {
-        en: "Aligned with Awakened standards and ethos",
-        ar: "متوافقة مع معايير أوايكند وقيمها",
+        en: "Matched per engagement to client goals & language preferences",
+        ar: "تُجرى المواءمة حسب متطلبات كل عميل وتفضيلات اللغة",
       },
     ],
   },
   {
     number: "02",
-    en: "Specialist Practitioners",
-    ar: "الممارسون المتخصصون",
+    en: "Hospitality & Retreat Venues",
+    ar: "شركاء الضيافة ومواقع الرحلات",
     descEn:
-      "For clients seeking specialist coaching or lifestyle support — whether in nutrition, movement, mindfulness, or sleep routines — we coordinate with a trusted professional network of practitioners reviewed for qualifications, experience, and ethical practice.",
+      "Our curated retreat and event experiences are hosted at selected venues reviewed for privacy, quality, and operational suitability. Venue partnerships are confirmed according to the requirements of each private, small-group, or corporate engagement.",
     descAr:
-      "للعملاء الباحثين عن تدريب متخصص أو دعم نمط الحياة — سواء في التغذية أو الحركة أو اليقظة الذهنية أو روتين النوم — ننسّق مع شبكة مهنية موثوقة من الممارسين المراجَعين من حيث المؤهلات والخبرة والممارسة الأخلاقية",
+      "تُقام رحلاتنا وفعالياتنا المختارة في مواقع ضيافة منتقاة تُراجع من حيث الخصوصية والجودة والملاءمة التشغيلية، وتُفعَّل الشراكات حسب احتياجات كل برنامج خاص أو جماعي أو مؤسسي.",
     qualities: [
       {
-        en: "Wellbeing advisory and lifestyle coaching",
-        ar: "استشارات العافية وتدريب نمط الحياة",
+        en: "Selected venues and hospitality properties in Qatar and internationally",
+        ar: "مواقع ومنشآت ضيافة مختارة في قطر ودولياً",
       },
       {
-        en: "Sleep routines and sustainable performance coaching",
-        ar: "تدريب روتين النوم والأداء المستدام",
+        en: "Independent site safety, accommodation & venue operations",
+        ar: "تشغيل مستقل للمرافق والإقامة وسلامة الموقع",
       },
       {
-        en: "Personal development and emotional wellbeing guidance",
-        ar: "التطوير الشخصي وإرشاد العافية العاطفية",
+        en: "Coordinated end-to-end by Awakened",
+        ar: "تنسيق شامل للبرنامج عبر أوايكند",
       },
     ],
   },
   {
     number: "03",
-    en: "Meal-Prep & Catering Partners",
-    ar: "شركاء إعداد الوجبات والتموين",
+    en: "Nutrition, Catering & Meal Preparation Partners",
+    ar: "شركاء التغذية والتموين وإعداد الوجبات",
     descEn:
-      "We coordinate with partner meal-prep and catering companies to provide healthy food and meal subscription options aligned with client goals — fresh ingredients, thoughtful preparation, and dependable delivery.",
+      "Where healthy food or structured meal options support a retreat, corporate workshop, or individual routine, Awakened coordinates with external meal-preparation and catering companies selected per engagement.",
     descAr:
-      "ننسّق مع شركات شريكة متخصصة في إعداد الوجبات والتموين لتوفير خيارات غذائية صحية واشتراكات وجبات تتماشى مع أهداف العملاء — مكونات طازجة، وإعداد مدروس، وتوصيل موثوق",
+      "عند الحاجة إلى خيارات غذائية صحية أو وجبات منظمة في الرحلات أو برامج الشركات أو للأفراد، تنسّق أوايكند مع شركات خارجية لإعداد الوجبات والتموين حسب متطلبات كل طلب.",
     qualities: [
       {
-        en: "Healthy food and tailored meal subscription options",
-        ar: "خيارات طعام صحي واشتراكات وجبات مخصصة",
+        en: "Healthy food and meal subscription options via external partners",
+        ar: "خيارات طعام صحي واشتراكات وجبات عبر شركاء خارجيين",
       },
       {
-        en: "Aligned with individual and retreat dietary preferences",
-        ar: "متوافقة مع التفضيلات الغذائية للأفراد والرحلات",
+        en: "Aligned with disclosed participant dietary requirements",
+        ar: "متوافقة مع المتطلبات الغذائية المُفصح عنها للمشاركين",
       },
       {
-        en: "Coordinated discreetly through trusted local providers",
-        ar: "تُنسّق بخصوصية عبر مزودين محليين موثوقين",
+        en: "Prepared and licensed independently by each catering provider",
+        ar: "إعداد وترخيص مستقل من قِبل كل مزوّد تموين",
       },
     ],
   },
@@ -253,23 +253,50 @@ const partners = [
     en: "Corporate & Organisational Partners",
     ar: "الشركاء المؤسسيون والتنظيميون",
     descEn:
-      "We partner with organisations in Qatar and globally to deliver tailored corporate wellbeing programmes, leadership retreats, and structured wellbeing strategies for their teams.",
+      "We collaborate with businesses, institutions, and corporate health/HR leaders in Qatar and worldwide to design scoped corporate wellbeing programmes, workshops, and leadership retreats.",
     descAr:
-      "نتشارك مع مؤسسات في قطر وعالمياً لتقديم برامج عافية مؤسسية مخصصة، ورحلات عافية قيادية، واستراتيجيات عافية منظمة لفرقهم",
+      "نتعاون مع الشركات والمؤسسات وقيادات الموارد البشرية والعافية في قطر وحول العالم لتصميم برامج عافية مؤسسية وورش عمل ورحلات قيادية محددة النطاق.",
     qualities: [
       {
-        en: "Tailored wellbeing programmes for organisations and leadership teams",
-        ar: "برامج عافية مخصصة للمؤسسات وفرق القيادة",
+        en: "Scoped corporate proposals & formal Statements of Work (SOW)",
+        ar: "مقترحات مؤسسية مخصصة ووثائق نطاق عمل رسمية",
       },
       {
-        en: "Confidential coordination with aggregated reporting only",
-        ar: "تنسيق سري مع تقارير إجمالية فقط",
+        en: "Strict confidentiality firewall with aggregated reporting only",
+        ar: "فصل تام للسرية مع تقارير إجمالية فقط دون أي بيانات فردية",
       },
       {
-        en: "Structured delivery and periodic programme feedback",
-        ar: "تقديم منظم وتقارير دورية لمتابعة البرنامج",
+        en: "Tailored multi-month and annual wellbeing coordination",
+        ar: "تنسيق برامج ممتدة وسنوية للعافية المؤسسية",
       },
     ],
+  },
+];
+
+const networkDistinctions = [
+  {
+    labelEn: "01 · Confirmed Partners",
+    labelAr: "٠١ · الشركاء المعتمدون",
+    bodyEn: "Named partner logos or public case collaborations appear here only after a formal agreement and explicit publication permission are completed.",
+    bodyAr: "لا تُعرض أسماء أو شعارات الشركاء إلا بعد إبرام اتفاقية رسمية والحصول على موافقة خطية صريحة بالنشر.",
+  },
+  {
+    labelEn: "02 · Independent Network Professionals",
+    labelAr: "٠٢ · المختصون المستقلون في الشبكة",
+    bodyEn: "Vetted coaches and workshop specialists operate independently under their own qualifications and licences — coordinated by Awakened rather than employed as clinical staff.",
+    bodyAr: "يعمل المستشارون ومقدّمو الورش باستقلال تام تحت مؤهلاتهم وتراخيصهم الخاصة، وتنسّق أوايكند المواءمة دون أن يكونوا موظفين سريريين.",
+  },
+  {
+    labelEn: "03 · Illustrative Network Profiles",
+    labelAr: "٠٣ · ملفات الشبكة التوضيحية",
+    bodyEn: "Anonymized examples on our Network page illustrate typical advisory specialisms only and are never presented as named endorsements or contracted profiles.",
+    bodyAr: "الأمثلة مجهولة الهوية في صفحة شبكتنا هي توضيح للتخصصات المتاحة فقط ولا تُقدَّم كملفات متعاقدين فعليين.",
+  },
+  {
+    labelEn: "04 · Prospective Partner Engagement",
+    labelAr: "٠٤ · بناء الشراكات الجديدة",
+    bodyEn: "Awakened develops relationships with qualified providers as required for specific client programmes, retreats, and catering requests.",
+    bodyAr: "تبني أوايكند شراكاتها مع المزوّدين المؤهلين وفق متطلبات كل برنامج مؤسسي أو رحلة أو خدمة تغذية.",
   },
 ];
 
@@ -585,44 +612,59 @@ export function PartnersPage() {
         <div className="max-w-7xl mx-auto">
           <Reveal>
             <p
-              className="text-xs tracking-[0.3em] uppercase text-center mb-8"
+              className="text-xs tracking-[0.3em] uppercase text-center mb-3"
               style={{
                 fontFamily: fontBody,
                 color: "#2E4A32",
               }}
             >
-              {t("Our Partners", "شركاؤنا")}
+              {t("Partner Transparency & Network Structure", "شفافية الشراكات وهيكل الشبكة")}
+            </p>
+            <p
+              className="text-center max-w-2xl mx-auto mb-10 text-sm"
+              style={{
+                fontFamily: fontBody,
+                color: "#2E4A32",
+                lineHeight: 1.8,
+              }}
+            >
+              {t(
+                "Awakened develops relationships with selected independent professionals and service providers according to the requirements of each engagement. Partner names and brand assets are displayed only once formal publication permission is confirmed.",
+                "تطوّر أوايكند علاقاتها مع مختصين مستقلين ومزوّدي خدمات مختارين وفق متطلبات كل برنامج أو رحلة. ولا تُنشر أسماء الشركاء أو شعاراتهم إلا بعد توثيق الموافقة الرسمية على النشر.",
+              )}
             </p>
           </Reveal>
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 gap-4">
-            {Array.from({
-              length: 8,
-            }).map((_, i) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {networkDistinctions.map((item, i) => (
               <Reveal key={i} delay={i * 0.06}>
                 <div
-                  className="flex items-center justify-center aspect-[3/2] transition-all duration-300"
+                  className="p-6 h-full flex flex-col justify-between"
                   style={{
                     background: "#FAF7F2",
                     border: "1px solid #D6CFC4",
                   }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.borderColor = "#A8C5A0";
-                    e.currentTarget.style.boxShadow = "0 4px 20px rgba(107,153,112,0.12)";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.borderColor = "#D6CFC4";
-                    e.currentTarget.style.boxShadow = "none";
-                  }}
                 >
-                  <p
-                    className="text-xs tracking-[0.15em] uppercase text-center px-3"
-                    style={{
-                      fontFamily: "var(--font-sans)",
-                      color: "#4A7A50",
-                    }}
-                  >
-                    Partner Logo
-                  </p>
+                  <div>
+                    <p
+                      className="text-xs tracking-[0.12em] uppercase font-semibold mb-3"
+                      style={{
+                        fontFamily: fontBody,
+                        color: "#7C5F1E",
+                      }}
+                    >
+                      {t(item.labelEn, item.labelAr)}
+                    </p>
+                    <p
+                      className="text-xs leading-relaxed"
+                      style={{
+                        fontFamily: fontBody,
+                        color: "#2E4A32",
+                        lineHeight: 1.75,
+                      }}
+                    >
+                      {t(item.bodyEn, item.bodyAr)}
+                    </p>
+                  </div>
                 </div>
               </Reveal>
             ))}
@@ -691,8 +733,8 @@ export function PartnersPage() {
             <Reveal delay={0.1}>
               <div className="mt-8 max-w-xl">
                 <BiBlock
-                  en="If your organisation shares our commitment to excellence, privacy, and genuine wellbeing transformation, we welcome a conversation. Complete the form and a member of our team will be in touch."
-                  ar="إذا كانت مؤسستك تشاركنا التزامنا بالتميز والخصوصية والتحول الحقيقي في العافية، فنرحب بالتواصل. أكمل النموذج وسيتواصل معك أحد أعضاء فريقنا."
+                  en="If your organisation shares our commitment to quality, privacy, and responsible wellbeing support, we welcome a conversation. Complete the form and a member of our team will be in touch."
+                  ar="إذا كانت مؤسستك تشاركنا التزامنا بالجودة والخصوصية والدعم المسؤول للعافية، فنرحب بالتواصل. أكمل النموذج وسيتواصل معك أحد أعضاء فريقنا."
                   size="0.9rem"
                   enColor="#2E4A32"
                   arColor="#4A6B4E"

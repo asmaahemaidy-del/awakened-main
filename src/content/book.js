@@ -27,8 +27,8 @@ export const book = {
       ar: "تقييم احتياجات التوجيه والمواءمة مع المستشار",
     },
     body: {
-      en: "Your paid assessment begins with a dedicated 90-minute one-on-one session (QAR 1,747 / ~$480 USD indicative) led by Awakened's matching team. Included: structured intake review, 90-minute priorities evaluation, written needs summary, and a scored Top-3 independent advisor shortlist. Credited in full toward Core or Immersive packages; free reschedule or refund with 24h+ notice (non-refundable once delivered, with one complimentary re-match if needed). No VAT currently applies in Qatar and there are no hidden surcharges.",
-      ar: "تبدأ جلسة التقييم المدفوعة بلقاء فردي لمدة 90 دقيقة (1,747 ر.ق / ~480 دولار أمريكي تقديري) مع فريق المواءمة في أوايكند. تشمل: مراجعة الاستمارة، وتقييم الأولويات، وملخصاً مكتوباً، وقائمة بأفضل 3 مستشارين مستقلين. تُحتسب الرسوم كاملةً كرصيد في الباقات الاستشارية المؤهلة، وتتوفر إعادة الجدولة أو الاسترداد قبل 24 ساعة على الأقل (غير مستردة بعد التنفيذ مع إعادة مواءمة واحدة مجانية عند الحاجة). ولا توجد ضريبة قيمة مضافة حالياً في قطر أو رسوم خفية.",
+      en: "Your paid assessment is a dedicated 90-minute one-on-one session (QAR 1,747 / ~$480 USD indicative) led by Awakened's matching team. Included: structured intake review, 90-minute priorities evaluation, written needs summary, and a scored Top-3 independent advisor shortlist. If you later enrol in the Core or Immersive package, the QAR 1,747 assessment fee is credited in full toward that package (see Booking & Refund Policy for Starter package structure). Free reschedule or full refund with 24h+ notice; non-refundable once delivered, with one complimentary re-match if needed.",
+      ar: "جلسة التقييم المدفوعة هي لقاء فردي مخصص لمدة 90 دقيقة (١٬٧٤٧ ر.ق / ~$480 دولار تقديري) مع فريق المواءمة في أوايكند. تشمل: مراجعة الاستمارة، وتقييم الأولويات، وملخصاً مكتوباً، وقائمة بأفضل 3 مستشارين مستقلين. عند الاشتراك لاحقاً في الباقة الأساسية (Core) أو المكثفة (Immersive)، يُحتسب رسم التقييم كاملاً كرصيد مخصوم. تتوفر إعادة الجدولة أو الاسترداد قبل 24 ساعة على الأقل (غير مستردة بعد التنفيذ مع إعادة مواءمة واحدة مجانية عند الحاجة).",
     },
     note: {
       en: "Paid 1:1 session · 90 minutes · Virtual worldwide or in person in Doha. Not ready to book? Start with a free 15-minute discovery call (informational only).",
@@ -57,8 +57,8 @@ export const book = {
       ar: "انضم إلى مجتمع أوايكند للوصول إلى الفعاليات المختارة وورش العمل ونادي الكتاب والمكتبة الرقمية على مدار العام.",
     },
     footnote: {
-      en: "All memberships are annual. USD amounts are indicative (1 USD = 3.64 QAR).",
-      ar: "جميع العضويات سنوية. المبالغ بالدولار الأمريكي تقديرية (1 دولار = 3.64 ر.ق).",
+      en: "All memberships are annual. All prices and payments are denominated in Qatari Riyals (QAR). Any USD amount displayed is an indicative conversion for convenience only. The applicable QAR price is the contractual amount payable.",
+      ar: "جميع العضويات سنوية. تُحدَّد جميع الأسعار والمدفوعات بالريال القطري (QAR). وأي مبلغ يُعرض بالدولار الأمريكي هو تحويل تقديري لأغراض التيسير فقط، ويكون السعر بالريال القطري هو المبلغ التعاقدي المستحق للدفع.",
     },
     tiers: [
       {

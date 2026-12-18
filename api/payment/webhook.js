@@ -163,7 +163,7 @@ export default async function handler(req, res) {
             `• Customer: ${name} (${email})`,
             phone ? `• Phone: ${phone}` : null,
             organization ? `• Organization: ${organization}` : null,
-            `• Amount: ${totalQar} QAR (Pegged $${totalUsd} USD)`,
+            `• Amount: ${totalQar} QAR (~$${totalUsd} USD indicative)`,
             `• Status: SETTLED & INVOICE EMAILED`,
           ].filter(Boolean).join("\n"),
           source_page: isBooklet ? "/library" : "/api/payment/webhook",

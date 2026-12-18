@@ -1,11 +1,7 @@
 /**
- * Awakened for Consultations — Official Luxury Invoice & Email Generator
- * Matches brand identity:
- * - Brand Forest: #141F15
- * - Brand Gold: #C9A84C / #DFC07A / #9E7E2E
- * - Brand Cream: #FAF7F2 / #F5F0E8
- * - Brand Sage: #3D6B44
- * Qatar Central Bank Peg: 1 USD = 3.64 QAR
+ * Awakened for Consultations — Official Invoice & Email Generator
+ * Contractual Currency: Qatari Riyals (QAR)
+ * Indicative Reference Rate (convenience only): 1 USD ≈ 3.64 QAR
  */
 
 export const COMPANY_INFO = {
@@ -66,11 +62,11 @@ export function generateInvoiceEmailHtml(invoice) {
         </td>
         <td style="padding: 16px 12px; font-family: 'Arial', sans-serif; font-size: 13px; color: #141F15; text-align: right; vertical-align: top; white-space: nowrap;">
           <strong>${item.priceQar?.toLocaleString()} QAR</strong>
-          <div style="font-size: 11px; color: #7B857E;">$${item.priceUsd?.toLocaleString()} USD</div>
+          <div style="font-size: 11px; color: #7B857E;">~$${item.priceUsd?.toLocaleString()} USD (indicative)</div>
         </td>
         <td style="padding: 16px 12px; font-family: 'Arial', sans-serif; font-size: 14px; color: #141F15; text-align: right; vertical-align: top; white-space: nowrap;">
           <strong style="color: #141F15;">${((item.priceQar || 0) * (item.quantity || 1)).toLocaleString()} QAR</strong>
-          <div style="font-size: 11px; color: #7B857E;">$${((item.priceUsd || 0) * (item.quantity || 1)).toLocaleString()} USD</div>
+          <div style="font-size: 11px; color: #7B857E;">~$${((item.priceUsd || 0) * (item.quantity || 1)).toLocaleString()} USD (indicative)</div>
         </td>
       </tr>
     `).join("")
@@ -93,15 +89,15 @@ export function generateInvoiceEmailHtml(invoice) {
       : `
       <tr style="border-bottom: 1px solid #EAE3D6;">
         <td style="padding: 16px 12px; font-family: 'Georgia', serif; font-size: 14px; color: #141F15;">
-          <strong>Foundational Awakening Consultation</strong>
-          <div style="font-size: 12px; color: #5C8A62;">جلسة استشارية تشخيصية استراتيجية (٩٠ دقيقة)</div>
+          <strong>Coaching Needs Assessment &amp; Advisor Matching</strong>
+          <div style="font-size: 12px; color: #5C8A62;">جلسة تقييم احتياجات التوجيه والمواءمة (٩٠ دقيقة)</div>
         </td>
         <td style="padding: 16px 12px; font-family: 'Arial', sans-serif; font-size: 13px; color: #141F15; text-align: center;">1</td>
         <td style="padding: 16px 12px; font-family: 'Arial', sans-serif; font-size: 13px; color: #141F15; text-align: right;">
-          <strong>1,747 QAR</strong><div style="font-size: 11px; color: #7B857E;">$480 USD</div>
+          <strong>1,747 QAR</strong><div style="font-size: 11px; color: #7B857E;">~$480 USD (indicative)</div>
         </td>
         <td style="padding: 16px 12px; font-family: 'Arial', sans-serif; font-size: 14px; color: #141F15; text-align: right;">
-          <strong>1,747 QAR</strong><div style="font-size: 11px; color: #7B857E;">$480 USD</div>
+          <strong>1,747 QAR</strong><div style="font-size: 11px; color: #7B857E;">~$480 USD (indicative)</div>
         </td>
       </tr>
     `);
@@ -228,8 +224,8 @@ export function generateInvoiceEmailHtml(invoice) {
                         <td align="right" style="font-family: 'Courier New', monospace; font-size: 11px; color: #3D6B44; font-weight: bold; padding-bottom: 4px;">${transactionId}</td>
                       </tr>
                       <tr>
-                        <td style="font-size: 12px; color: #7B857E;">Currency Peg:</td>
-                        <td align="right" style="font-family: 'Arial', sans-serif; font-size: 11px; color: #9E7E2E; font-weight: 600;">1 USD = 3.64 QAR</td>
+                        <td style="font-size: 12px; color: #7B857E;">Contractual Currency:</td>
+                        <td align="right" style="font-family: 'Arial', sans-serif; font-size: 11px; color: #9E7E2E; font-weight: 600;">QAR (1 USD ≈ 3.64 QAR indicative)</td>
                       </tr>
                     </table>
                   </td>
@@ -308,7 +304,7 @@ export function generateInvoiceEmailHtml(invoice) {
                       <tr>
                         <td></td>
                         <td align="right" style="font-size: 12px; color: #9E7E2E; font-weight: 600;">
-                          Fixed USD: $${totalUsd.toLocaleString()} USD
+                          Indicative USD: ~$${totalUsd.toLocaleString()} USD (convenience only)
                         </td>
                       </tr>
                     </table>
@@ -346,10 +342,10 @@ export function generateInvoiceEmailHtml(invoice) {
                 &bull; <strong>Non-Medical Disclaimer:</strong> Services provided by Awakened for Consultations and Reservations are educational, strategic, and wellness-focused, and do not constitute clinical psychological or medical treatment.
               </p>
               <p style="margin: 0 0 6px; font-size: 11px; color: #667068; line-height: 1.5;">
-                &bull; <strong>Rescheduling Policy:</strong> Private sessions may be rescheduled with at least 72 hours prior notice. Corporate services are governed by the agreed Statement of Work (SOW).
+                &bull; <strong>Rescheduling Policy:</strong> Sessions may be rescheduled or cancelled with at least 24 hours' prior notice per our Refund Policy. Corporate services are governed by the executed Statement of Work (SOW).
               </p>
               <p style="margin: 0; font-size: 11px; color: #667068; line-height: 1.5;">
-                &bull; <strong>Qatar Central Bank Exchange Peg:</strong> All payments settled in QAR and USD are bound to the official parity rate of 1 USD = 3.64 QAR.
+                &bull; <strong>Contractual Currency:</strong> All prices and payments are denominated in Qatari Riyals (QAR). Any USD amount displayed is an indicative conversion for convenience only. The applicable QAR price is the contractual amount payable.
               </p>
             </td>
           </tr>

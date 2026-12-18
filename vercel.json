@@ -13,6 +13,8 @@
       "permanent": true
     },
     { "source": "/reserve", "destination": "/events", "permanent": true },
+    { "source": "/privacy-policy", "destination": "/privacy", "permanent": true },
+    { "source": "/terms-of-service", "destination": "/terms", "permanent": true },
     {
       "source": "/whatsapp",
       "destination": "https://wa.me/97477106177?text=Hello%20Awakened%2C%20I%20would%20like%20to%20know%20more",

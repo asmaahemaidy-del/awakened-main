@@ -21,17 +21,18 @@ const packages = [
     skuId: "019dce10-c3f0-7669-ac04-e245507ba5c0",
     tier: "Starter",
     tierAr: "البداية",
-    sessions: "3 Sessions",
-    sessionsAr: "٣ جلسات",
+    sessions: "Assessment + 2 Sessions (3 Total)",
+    sessionsAr: "تقييم + جلستان (٣ مواعيد)",
     price: 494700,
     descEn:
-      "Includes one 90-minute Coaching Needs Assessment & Advisor Matching session, followed by two personalised coaching sessions.",
+      "Includes 1 Coaching Needs Assessment (90 min) plus 2 personalised coaching sessions (3 appointments total).",
     descAr:
-      "يتضمن جلسة تقييم احتياجات التوجيه والمواءمة (90 دقيقة)، تليها جلستا توجيه مخصصتان.",
+      "تتضمن جلسة تقييم الاحتياجات والمواءمة (90 دقيقة) بالإضافة إلى جلستي توجيه مخصصتين (إجمالي ٣ مواعيد).",
     features: [
-      { en: "1 × 90-min Coaching Needs Assessment & Matching (included)", ar: "جلسة تقييم الاحتياجات والمواءمة (90 دقيقة · مشمولة)" },
-      { en: "2 personalised coaching sessions", ar: "جلستا توجيه مخصصتان" },
-      { en: "Personalised coded email address & Top-3 shortlist", ar: "بريد إلكتروني شخصي مرمّز وقائمة بأفضل 3 مستشارين" },
+      { en: "1 × Coaching Needs Assessment & Top-3 Shortlist (90 min)", ar: "١ × جلسة تقييم الاحتياجات وقائمة بأفضل ٣ مستشارين (٩٠ دقيقة)" },
+      { en: "2 personalised coaching sessions (3 total appointments)", ar: "٢ × جلستا توجيه مخصصتان (إجمالي ٣ مواعيد)" },
+      { en: "Validity: 4 months · 24h+ free reschedule · Pro-rata unused rules apply", ar: "الصلاحية: ٤ أشهر · إعادة جدولة قبل ٢٤+ ساعة · شروط الجلسات غير المستخدمة" },
+      { en: "Assessment already included (upgrade credit rule applies to Core/Immersive)", ar: "التقييم مشمول في الباقة (رصيد الترقية ينطبق على الأساسية والمكثفة)" },
     ],
     highlight: false,
   },
@@ -39,17 +40,18 @@ const packages = [
     skuId: "019dce10-cd64-7799-ae81-3b479a68c7b4",
     tier: "Core",
     tierAr: "الأساسية",
-    sessions: "6 Sessions",
-    sessionsAr: "٦ جلسات",
+    sessions: "Assessment + 5 Sessions (6 Total)",
+    sessionsAr: "تقييم + ٥ جلسات (٦ مواعيد)",
     price: 969700,
     descEn:
-      "Includes one 90-minute Coaching Needs Assessment & Matching session, plus five personalised coaching sessions at a lower per-session rate.",
+      "Includes 1 Coaching Needs Assessment (90 min) plus 5 personalised coaching sessions (6 appointments total). Standalone assessment fee credited in full.",
     descAr:
-      "يتضمن جلسة تقييم الاحتياجات والمواءمة (90 دقيقة)، بالإضافة إلى خمس جلسات توجيه مخصصة بتكلفة أقل للجلسة.",
+      "تتضمن جلسة تقييم الاحتياجات والمواءمة (90 دقيقة) بالإضافة إلى ٥ جلسات توجيه مخصصة (إجمالي ٦ مواعيد). يُحتسب رسم التقييم المنفرد كاملاً كرصيد مخصوم.",
     features: [
-      { en: "1 × 90-min Coaching Needs Assessment & Matching (included)", ar: "جلسة تقييم الاحتياجات والمواءمة (90 دقيقة · مشمولة)" },
-      { en: "5 personalised coaching sessions", ar: "٥ جلسات توجيه مخصصة" },
-      { en: "Structured personal wellbeing roadmap", ar: "خارطة طريق شخصية منظمة للعافية" },
+      { en: "1 × Coaching Needs Assessment & Top-3 Shortlist (90 min)", ar: "١ × جلسة تقييم الاحتياجات وقائمة بأفضل ٣ مستشارين (٩٠ دقيقة)" },
+      { en: "5 personalised coaching sessions (6 total appointments)", ar: "٥ × جلسات توجيه مخصصة (إجمالي ٦ مواعيد)" },
+      { en: "Assessment credit: QAR 1,747 credited in full if upgrading after assessment", ar: "رصيد التقييم: يُخصم ١٬٧٤٧ ر.ق بالكامل عند الترقية بعد جلسة التقييم" },
+      { en: "Validity: 4 months · 24h+ free reschedule · Pro-rata unused rules apply", ar: "الصلاحية: ٤ أشهر · إعادة جدولة قبل ٢٤+ ساعة · شروط الجلسات غير المستخدمة" },
     ],
     highlight: true,
   },
@@ -57,17 +59,18 @@ const packages = [
     skuId: "019dce10-d42f-737d-bd6d-dce6efe7d464",
     tier: "Immersive",
     tierAr: "المكثفة",
-    sessions: "12 Sessions",
-    sessionsAr: "١٢ جلسة",
+    sessions: "Assessment + 11 Sessions (12 Total)",
+    sessionsAr: "تقييم + ١١ جلسة (١٢ موعداً)",
     price: 1879700,
     descEn:
-      "Includes one 90-minute Coaching Needs Assessment & Matching session, plus eleven coaching sessions over four months.",
+      "Includes 1 Coaching Needs Assessment (90 min) plus 11 personalised coaching sessions (12 appointments total). Standalone assessment fee credited in full.",
     descAr:
-      "يتضمن جلسة تقييم الاحتياجات والمواءمة (90 دقيقة)، بالإضافة إلى إحدى عشرة جلسة توجيه خلال أربعة أشهر.",
+      "تتضمن جلسة تقييم الاحتياجات والمواءمة (90 دقيقة) بالإضافة إلى ١١ جلسة توجيه مخصصة (إجمالي ١٢ موعداً). يُحتسب رسم التقييم المنفرد كاملاً كرصيد مخصوم.",
     features: [
-      { en: "1 × 90-min Coaching Needs Assessment & Matching (included)", ar: "جلسة تقييم الاحتياجات والمواءمة (90 دقيقة · مشمولة)" },
-      { en: "11 personalised coaching sessions", ar: "١١ جلسة توجيه مخصصة" },
-      { en: "Priority scheduling & ongoing check-in support", ar: "أولوية الجدولة ومتابعة مستمرة" },
+      { en: "1 × Coaching Needs Assessment & Top-3 Shortlist (90 min)", ar: "١ × جلسة تقييم الاحتياجات وقائمة بأفضل ٣ مستشارين (٩٠ دقيقة)" },
+      { en: "11 personalised coaching sessions (12 total appointments)", ar: "١١ × جلسة توجيه مخصصة (إجمالي ١٢ موعداً)" },
+      { en: "Assessment credit: QAR 1,747 credited in full if upgrading after assessment", ar: "رصيد التقييم: يُخصم ١٬٧٤٧ ر.ق بالكامل عند الترقية بعد جلسة التقييم" },
+      { en: "Validity: 4 months · 24h+ free reschedule · Pro-rata unused rules apply", ar: "الصلاحية: ٤ أشهر · إعادة جدولة قبل ٢٤+ ساعة · شروط الجلسات غير المستخدمة" },
     ],
     highlight: false,
   },
@@ -274,8 +277,8 @@ export function BookPage() {
           </h1>
           <p className="max-w-2xl mb-8" style={{ fontFamily: fontBody, fontSize: "0.95rem", color: "#D4E7CF", lineHeight: 1.75 }}>
             {t(
-              "All prices are fixed in QAR and shown before you commit. USD equivalents are indicative (1 USD = 3.64 QAR). Corporate programmes and retreats start with a proposal or enquiry.",
-              "جميع الأسعار محددة بالريال القطري وتُعرض قبل الالتزام، والمبالغ بالدولار الأمريكي تقديرية (1 دولار = 3.64 ر.ق). تبدأ البرامج المؤسسية والرحلات بطلب عرض أو استفسار.",
+              "All prices and payments are denominated in Qatari Riyals (QAR). Any USD amount displayed is an indicative conversion for convenience only. The applicable QAR price is the contractual amount payable. Corporate programmes and retreats start with a proposal or enquiry.",
+              "تُحدَّد جميع الأسعار والمدفوعات بالريال القطري (QAR). وأي مبلغ يُعرض بالدولار الأمريكي هو تحويل تقديري لأغراض التيسير فقط، ويكون السعر المعتمد بالريال القطري هو المبلغ التعاقدي المستحق للدفع. وتبدأ البرامج المؤسسية والرحلات بطلب عرض أو استفسار.",
             )}
           </p>
           <div className="flex flex-wrap gap-3">
@@ -348,8 +351,8 @@ export function BookPage() {
               />
               <span style={{ fontFamily: fontBody, fontSize: "0.82rem", color: "#1A2B1C", lineHeight: 1.7 }}>
                 {t(
-                  "I confirm my consent prior to payment: coaching sessions are delivered by independent vetted professionals coordinated by Awakened and are not routinely recorded (follow-up uses a Personal Coaching Action Plan and concise session report); health information I choose to share is used only for safe matching and coaching; optional research consent can be chosen at checkout; and I agree to the ",
-                  "أؤكد موافقتي قبل الدفع: يُقدَّم التوجيه عبر مختصين مستقلين معتمدين بتنسيق من أوايكند ولا تُسجَّل الجلسات بشكل روتيني (تعتمد المتابعة على خطة عمل شخصية وتقرير جلسة موجز)؛ وتُستخدم المعلومات الصحية التي أختار مشاركتها للمواءمة والتوجيه الآمن فقط؛ ويمكن اختيار الموافقة الاختيارية للأبحاث عند الدفع؛ وأوافق على ",
+                  "I confirm my service consent prior to payment: coaching sessions are delivered by independent vetted professionals coordinated by Awakened and are not routinely recorded (no automatic transcripts; continuity uses a Personal Coaching Action Plan and concise session report); separate explicit consent applies for any optional health context I choose to share (additional research and marketing options appear cleanly at checkout); and I agree to the ",
+                  "أؤكد موافقتي على الخدمة قبل الدفع: يُقدَّم التوجيه عبر مختصين مستقلين معتمدين بتنسيق من أوايكند ولا تُسجَّل الجلسات روتينياً (ولا تُنشأ نصوص تفريغ؛ تعتمد المتابعة على خطة العمل الشخصية وتقرير الجلسة الموجز)؛ وتنطبق موافقة صريحة منفصلة لأي معلومات صحية أختار مشاركتها (مع خيارات البحث والتسويق المنفصلة في نافذة الدفع)؛ وأوافق على ",
                 )}
                 <Link to="/privacy" target="_blank" className="underline font-semibold" style={{ color: "#1A2B1C" }}>
                   {t("Privacy Policy", "سياسة الخصوصية")}
@@ -422,10 +425,10 @@ export function BookPage() {
           <h2 style={{ fontFamily: fontHead, fontSize: "clamp(1.8rem, 3.5vw, 3rem)", color: "#1A2B1C", fontWeight: 400 }}>
             {t("Optional Advisory Packages", "الباقات الاستشارية الاختيارية")}
           </h2>
-          <p className="mt-3 max-w-2xl text-sm" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
             {t(
-              "Packages are optional and priced lower per session than single bookings. Your 90-minute Coaching Needs Assessment (QAR 1,747) is included.",
-              "الباقات اختيارية وتُقدَّم بسعر أقل للجلسة مقارنةً بالحجز الفردي، وتشمل جلسة تقييم الاحتياجات (90 دقيقة · 1,747 ر.ق).",
+              "Each package combines 1 paid 90-minute Coaching Needs Assessment & Matching session (QAR 1,747) with follow-up coaching sessions delivered by your matched independent advisor (session duration confirmed per advisor match prior to booking). Validity is 4 months from purchase. If you book the standalone QAR 1,747 assessment first and later enrol in Core or Immersive, the assessment fee is credited in full toward that package (does not apply separately to Starter). If you choose follow-up single sessions after matching rather than a package, their standalone QAR rate is confirmed upfront upon match.",
+              "تجمع كل باقة بين جلسة تقييم الاحتياجات والمواءمة (90 دقيقة · ١٬٧٤٧ ر.ق) وجلسات توجيه متابعة مع المستشار المستقل المختار (وتُؤكد مدة جلسات المتابعة عند المواءمة وقبل الالتزام). صلاحية الباقات ٤ أشهر من تاريخ الشراء. وعند حجز جلسة التقييم أولاً ثم الاشتراك لاحقاً في الباقة الأساسية (Core) أو المكثفة (Immersive)، يُخصم رسم التقييم كاملاً من قيمة الباقة. وفي حال اختيار جلسات متابعة منفردة بعد المواءمة، يُوضَّح سعرها بالريال القطري قبل الحجز.",
             )}
           </p>
         </div>
@@ -440,7 +443,7 @@ export function BookPage() {
                   border: pkg.highlight ? "none" : "1px solid #E0D9CE",
                 }}
               >
-                <div className="flex items-center justify-between mb-6">
+                <div className="flex items-center justify-between gap-2 mb-6">
                   <span
                     className="text-xs tracking-[0.2em] uppercase px-3 py-1 font-medium"
                     style={{
@@ -451,15 +454,18 @@ export function BookPage() {
                   >
                     {t(pkg.tier, pkg.tierAr)}
                   </span>
-                  <span className="text-sm font-medium" style={{ fontFamily: fontBody, color: pkg.highlight ? "#D4E7CF" : "#2E4A32" }}>
+                  <span className="text-xs font-medium text-end" style={{ fontFamily: fontBody, color: pkg.highlight ? "#D4E7CF" : "#2E4A32" }}>
                     {t(pkg.sessions, pkg.sessionsAr)}
                   </span>
                 </div>
                 <p className="text-3xl font-light" style={{ fontFamily: fontHead, color: pkg.highlight ? "#F7F4EE" : "#1A2B1C" }}>
                   QAR {(pkg.price / 100).toLocaleString("en-QA")}
                 </p>
-                <p className="text-xs mt-1 mb-6 font-medium" style={{ fontFamily: fontBody, color: pkg.highlight ? "#D4E7CF" : "#244528" }}>
+                <p className="text-xs mt-1 mb-4 font-medium" style={{ fontFamily: fontBody, color: pkg.highlight ? "#D4E7CF" : "#244528" }}>
                   {toUSDIndicative(pkg.price, isAr)}
+                </p>
+                <p className="text-xs mb-5" style={{ fontFamily: fontBody, color: pkg.highlight ? "#D4E7CF" : "#2E4A32", lineHeight: 1.65 }}>
+                  {t(pkg.descEn, pkg.descAr)}
                 </p>
                 <ul className="flex flex-col gap-2.5 mb-8 flex-1">
                   {pkg.features.map((f, i) => (
@@ -647,8 +653,8 @@ export function BookPage() {
                 </p>
                 <p className="text-sm leading-relaxed m-0" style={{ fontFamily: fontBody, color: "#1D3320" }}>
                   {t(
-                    "Reschedule or cancel at least 24 hours before for a free reschedule or full refund. Cancellations between 4–24 hours receive a 50% refund; under 4 hours or no-show is non-refundable. Once the 90-minute assessment has taken place, it is non-refundable (one complimentary re-match is offered if needed). Packages are valid for 4 months; unused sessions may be refunded pro-rata minus delivered sessions at the single-session rate.",
-                    "يمكن إعادة الجدولة مجاناً أو استرداد كامل المبلغ قبل الموعد بـ 24 ساعة على الأقل. الإلغاء بين 4 و24 ساعة يسترد 50%، وأقل من 4 ساعات أو عدم الحضور غير مسترد. بعد انعقاد جلسة التقييم (90 دقيقة) لا يُسترد رسمها (مع إعادة مواءمة واحدة مجانية عند الحاجة). الباقات صالحة لمدة 4 أشهر.",
+                    "Reschedule or cancel at least 24 hours before for a free reschedule or full refund. Cancellations between 4–24 hours receive a 50% refund; under 4 hours or no-show is non-refundable. Once the 90-minute assessment has taken place, it is non-refundable (one complimentary re-match is offered if needed). Packages are valid for 4 months; within 14 days if unused you receive a full refund, or after the first session unused sessions may be refunded pro-rata minus delivered sessions at the standard single-session rate (expired sessions after 4 months are non-refundable).",
+                    "يمكن إعادة الجدولة مجاناً أو استرداد كامل المبلغ قبل الموعد بـ 24 ساعة على الأقل. الإلغاء بين 4 و24 ساعة يسترد 50%، وأقل من 4 ساعات أو عدم الحضور غير مسترد. بعد انعقاد جلسة التقييم (90 دقيقة) لا يُسترد رسمها (مع إعادة مواءمة واحدة مجانية عند الحاجة). الباقات صالحة لمدة 4 أشهر؛ وخلال 14 يوماً دون استخدام يُسترد المبلغ كاملاً، أو بعد الجلسة الأولى تُسترد الجلسات المتبقية بخصم الجلسات المنفذة بالسعر الفردي (الجلسات المنتهية بعد ٤ أشهر غير مستردة).",
                   )}
                 </p>
               </div>
@@ -658,8 +664,8 @@ export function BookPage() {
                 </p>
                 <p className="text-sm leading-relaxed m-0" style={{ fontFamily: fontBody, color: "#1D3320" }}>
                   {t(
-                    "More than 60 days before start: full refund minus a 20% non-refundable planning deposit (plus any non-recoverable third-party venue reservations explicitly disclosed in your quote). Between 30–60 days: 50% refund. Fewer than 30 days or no-show: non-refundable; places may be transferred to another attendee with 7 days' written notice.",
-                    "أكثر من 60 يوماً قبل البدء: استرداد كامل بعد خصم عربون تخطيط غير مسترد بنسبة 20% (وأي حجوزات مواقع غير مستردة مُفصح عنها في العرض). بين 30–60 يوماً: استرداد 50%. أقل من 30 يوماً أو عدم الحضور: غير مسترد مع إمكانية نقل المقعد بإشعار كتابي قبل 7 أيام.",
+                    "Before booking, Awakened discloses total QAR price, deposit amount (20% planning deposit covering retreat curation, partner coordination and reservation administration), refund eligibility, cancellation deadlines, payment recipient (Awakened vs. external venue partner), and any third-party non-recoverable expenses. More than 60 days before start: the refundable amount is the amount paid, less the disclosed 20% non-refundable planning deposit and any specifically disclosed non-recoverable third-party costs, subject to the applicable cancellation period and terms. Between 30–60 days before start: 50% refund. Fewer than 30 days or no-show: non-refundable; you may transfer your place to another attendee with 7 days' written notice. Refunds for sums paid to Awakened are processed via the original payment method.",
+                    "قبل تأكيد الحجز، تفصح أوايكند عن السعر الإجمالي بالريال القطري، وقيمة العربون التخطيطي (20% لتغطية الإعداد والتنسيق الإداري وحجوزات الشركاء)، وأهلية الاسترداد، ومهل الإلغاء، والجهة المستلمة للدفع، وأي تكاليف غير مستردة لأطراف ثالثة. أكثر من 60 يوماً قبل البدء: المبلغ القابل للاسترداد هو المبلغ المدفوع مخصوماً منه عربون التخطيط غير المسترد البالغ 20% وأي تكاليف غير مستردة لأطراف ثالثة مُفصح عنها تحديداً، وذلك وفقاً لفترة الإلغاء وشروطه المطبقة. بين 30 و60 يوماً: استرداد 50%. أقل من 30 يوماً أو عدم الحضور: غير مسترد، مع إمكانية نقل المقعد لشخص آخر بإشعار كتابي قبل 7 أيام. تُعالج المبالغ المدفوعة لأوايكند عبر وسيلة الدفع الأصلية.",
                   )}
                 </p>
               </div>
@@ -669,8 +675,8 @@ export function BookPage() {
                 </p>
                 <p className="text-sm leading-relaxed m-0" style={{ fontFamily: fontBody, color: "#1D3320" }}>
                   {t(
-                    "Governed by the written Corporate Agreement / Statement of Work (SOW). Written notice of at least 30 calendar days is required to reschedule a corporate workshop or retreat; non-recoverable third-party commitments disclosed in the SOW remain payable. Where an SOW is silent, the retreat and session schedules above apply.",
-                    "تخضع للاتفاقية المؤسسية المكتوبة / وثيقة نطاق العمل (SOW). يُشترط إشعار كتابي قبل 30 يوماً تقويمياً على الأقل لإعادة جدولة الفعالية المؤسسية. وفي حال عدم وجود نص خاص، تسري جداول الجلسات والرحلات أعلاه.",
+                    "Corporate workshops and corporate retreats follow the signed Corporate Agreement / Statement of Work (SOW), which governs deposit allocation, 30-day rescheduling notice, and third-party commitments. Only where the executed SOW is silent do the general Refund Policy schedules apply.",
+                    "تخضع البرامج والرحلات المؤسسية للاتفاقية المكتوبة / وثيقة نطاق العمل (SOW) الموقعة، التي تحدد أحكام العربون وإشعار إعادة الجدولة (30 يوماً) والتزامات الأطراف الثالثة. ولا تُطبق الجداول العامة في سياسة الاسترداد إلا إذا خلت وثيقة نطاق العمل من نص خاص.",
                   )}{" "}
                   <Link to="/refund-policy" className="underline font-semibold" style={{ color: "#1A2B1C" }}>
                     {t("Read full Refund Policy →", "عرض سياسة الاسترداد الكاملة ←")}
