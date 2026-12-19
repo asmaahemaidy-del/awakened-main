@@ -76,6 +76,39 @@ const packages = [
   },
 ];
 
+const STANDING_RATE_BANDS = [
+  {
+    levelEn: "Level 1 · Established Network Professional",
+    levelAr: "المستوى ١ · مختص معتمد في الشبكة",
+    focusedEn: "QAR 600–750",
+    focusedAr: "٦٠٠–٧٥٠ ر.ق",
+    integratedEn: "QAR 850–950",
+    integratedAr: "٨٥٠–٩٥٠ ر.ق",
+    noteEn: "Verified qualifications, defined scope & practical experience",
+    noteAr: "مؤهلات موثقة ونطاق واضح وخبرة عملية",
+  },
+  {
+    levelEn: "Level 2 · Advanced Specialist",
+    levelAr: "المستوى ٢ · مختص متقدّم",
+    focusedEn: "QAR 750–950",
+    focusedAr: "٧٥٠–٩٥٠ ر.ق",
+    integratedEn: "QAR 950–1,150",
+    integratedAr: "٩٥٠–١٬١٥٠ ر.ق",
+    noteEn: "Substantial field depth, specialist training & complex needs",
+    noteAr: "خبرة معمّقة وتأهيل تخصصي وتجارب متقدمة",
+  },
+  {
+    levelEn: "Level 3 · Signature Professional",
+    levelAr: "المستوى ٣ · مختص نخبة (Signature)",
+    focusedEn: "QAR 1,200–1,450+",
+    focusedAr: "١٬٢٠٠–١٬٤٥٠+ ر.ق",
+    integratedEn: "QAR 1,200–1,500+",
+    integratedAr: "١٬٢٠٠–١٬٥٠٠+ ر.ق",
+    noteEn: "Recognised domain authority & senior track record (Awakened-approved)",
+    noteAr: "سجل مهني راسخ وخبرة قيادية متميزة باعتماد أوايكند",
+  },
+];
+
 const retreats = [
   {
     number: "01",
@@ -407,14 +440,63 @@ export function BookPage() {
             {t("Service 02 · Optional Coaching Packages", "الخدمة ٠٢ · الباقات الاستشارية الاختيارية")}
           </p>
           <h3 style={{ fontFamily: fontHead, fontSize: "clamp(1.7rem, 3.2vw, 2.6rem)", color: "#1A2B1C", fontWeight: 400 }}>
-            {t("Optional Advisory Packages", "الباقات الاستشارية الاختيارية")}
+            {t("Session Rates & Optional Advisory Packages", "نطاقات أسعار الجلسات والباقات الاستشارية الاختيارية")}
           </h3>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
             {t(
-              "Each package combines 1 paid 90-minute Coaching Needs Assessment & Matching session (QAR 1,747) with follow-up coaching sessions delivered by your matched independent advisor (session duration confirmed per advisor match prior to booking). Validity is 4 months from purchase. If you book the standalone QAR 1,747 assessment first and later enrol in Core or Immersive, the assessment fee is credited in full toward that package (does not apply separately to Starter). If you choose follow-up single sessions after matching rather than a package, their standalone QAR rate is confirmed upfront upon match.",
-              "تجمع كل باقة بين جلسة تقييم الاحتياجات والمواءمة (90 دقيقة · ١٬٧٤٧ ر.ق) وجلسات توجيه متابعة مع المستشار المستقل المختار (وتُؤكد مدة جلسات المتابعة عند المواءمة وقبل الالتزام). صلاحية الباقات ٤ أشهر من تاريخ الشراء. وعند حجز جلسة التقييم أولاً ثم الاشتراك لاحقاً في الباقة الأساسية (Core) أو المكثفة (Immersive)، يُخصم رسم التقييم كاملاً من قيمة الباقة. وفي حال اختيار جلسات متابعة منفردة بعد المواءمة، يُوضَّح سعرها بالريال القطري قبل الحجز.",
+              "Each coaching package includes 1 initial Awakened Needs Assessment & Matching session (90 min · led by Awakened), professional matching, 2, 5, or 11 60-minute coaching sessions delivered by your chosen independent coach, coordination, and client-facing Personal Coaching Action Plans. The Awakened assessment is separate from coach-delivered sessions. Packages are valid for 4 months, and standalone QAR 1,747 assessment fees are credited in full toward Core or Immersive (does not apply separately to Starter).",
+              "تتضمن كل باقة جلسة تقييم الاحتياجات والمواءمة الأولى (٩٠ دقيقة · تُقدَّم عبر فريق أوايكند)، والمواءمة المهنية، وجلسات التوجيه (٢ أو ٥ أو ١١ جلسة · مدة كل منها ٦٠ دقيقة) مع المستشار المستقل المختار، بالإضافة إلى التنسيق وخطط العمل الشخصية. وجلسة التقييم مستقلة عن جلسات المدرب. صلاحية الباقات ٤ أشهر، ويُحتسب رسم التقييم المنفرد (١٬٧٤٧ ر.ق) كاملاً كرصيد مخصوم عند الاشتراك في الباقة الأساسية (Core) أو المكثفة (Immersive).",
             )}
           </p>
+
+          {/* Indicative 60-Minute Session Rate Bands by Classification */}
+          <div className="mt-8 p-6 md:p-7" style={{ background: "#FFFFFF", border: "1px solid #DFD7C9" }}>
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-2 mb-5">
+              <div>
+                <p className="text-[10px] tracking-[0.22em] uppercase mb-1 font-semibold" style={{ fontFamily: fontBody, color: "#9E7E2E" }}>
+                  {t("Indicative 60-Minute Single-Session Rate Bands", "النطاقات الاسترشادية لأسعار الجلسة الفردية (٦٠ دقيقة)")}
+                </p>
+                <p className="text-xs m-0" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
+                  {t(
+                    "Confirmed upfront upon your Top-3 advisor shortlist — we match for client suitability and objectives, never price alone.",
+                    "يُؤكَّد السعر الدقيق قبل الالتزام ضمن قائمة الترشيح الثلاثية — وتُجرى المواءمة وفق أهداف العميل وملاءمته لا السعر وحده.",
+                  )}
+                </p>
+              </div>
+              <Link to="/experts" className="text-xs underline font-semibold shrink-0" style={{ fontFamily: fontBody, color: "#1A2B1C" }}>
+                {t("View Network Classification Framework →", "عرض إطار تصنيف الشبكة المهنية ←")}
+              </Link>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-start border-collapse" style={{ fontFamily: fontBody, fontSize: "0.82rem" }}>
+                <thead>
+                  <tr style={{ background: "#1A2B1C", color: "#F7F4EE" }}>
+                    <th className="p-3 font-semibold">{t("Professional Standing", "المستوى المهني")}</th>
+                    <th className="p-3 font-semibold">{t("Focused Expertise (60 min)", "التخصص المركّز (٦٠ دقيقة)")}</th>
+                    <th className="p-3 font-semibold">{t("Integrated Expertise (60 min)", "الخبرة المتكاملة (٦٠ دقيقة)")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {STANDING_RATE_BANDS.map((band, i) => (
+                    <tr key={band.levelEn} style={{ background: i % 2 === 0 ? "#FAF7F2" : "#FFFFFF", borderBottom: "1px solid #E6E0D5" }}>
+                      <td className="p-3 align-top">
+                        <div className="font-semibold" style={{ color: "#1A2B1C" }}>{t(band.levelEn, band.levelAr)}</div>
+                        <div className="text-[11px] mt-0.5" style={{ color: "#4A6B4E" }}>{t(band.noteEn, band.noteAr)}</div>
+                      </td>
+                      <td className="p-3 font-medium align-top" style={{ color: "#1A2B1C" }}>{t(band.focusedEn, band.focusedAr)}</td>
+                      <td className="p-3 font-medium align-top" style={{ color: "#1A2B1C" }}>{t(band.integratedEn, band.integratedAr)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-[11px] mt-3 mb-0" style={{ fontFamily: fontBody, color: "#4A6B4E", lineHeight: 1.65 }}>
+              {t(
+                "Note: These are indicative retail QAR price bands, not guaranteed rates. Actual pricing reflects the matched professional's agreed rate and coordination scope. A specialist with one deep expertise may carry a higher fee than a generalist — breadth alone never determines price. Multi-month Long-Term Mentoring (6–12+ months with Advanced Specialist or Signature mentors) is scoped in QAR upfront after your Needs Assessment.",
+                "ملاحظة: هذه نطاقات أسعار استرشادية بالريال القطري وليست أسعاراً مضمونة؛ ويُحدَّد السعر الفعلي وفق رسوم المختص المختار ونطاق التنسيق. ولا يُحدِّد اتساع المجالات وحده قيمة الجلسة. كما تُحدَّد تكلفة الإرشاد طويل الأمد (٦–١٢+ شهراً مع مختص متقدّم أو نخبة) بالريال القطري بعد جلسة التقييم.",
+              )}
+            </p>
+          </div>
         </div>
         <div className="max-w-7xl mx-auto px-8 pb-16">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

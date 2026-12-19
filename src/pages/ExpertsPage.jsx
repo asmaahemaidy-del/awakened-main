@@ -24,42 +24,162 @@ function Reveal({ children, delay = 0 }) {
   );
 }
 
+const EXPERTISE_CATEGORIES = [
+  {
+    code: "Category A",
+    codeAr: "الفئة أ",
+    en: "Focused Expertise",
+    ar: "التخصص المركّز",
+    defEn: "Professionals whose practice is primarily concentrated in one clearly defined area of expertise.",
+    defAr: "مختصون تتركز ممارستهم المهنية بصورة أساسية في مجال تخصص واحد محدد بوضوح.",
+    examplesEn: [
+      "Career coaching and professional development",
+      "Personal growth and confidence",
+      "Fitness and lifestyle guidance",
+      "Parenting and family guidance",
+      "Leadership coaching",
+      "Communication and interpersonal development",
+    ],
+    examplesAr: [
+      "التوجيه المهني والتطوير الوظيفي",
+      "النمو الشخصي وبناء الثقة",
+      "إرشاد اللياقة ونمط الحياة",
+      "التوجيه الأسري والوالدية",
+      "توجيه القيادات",
+      "تطوير التواصل والمهارات الشخصية",
+    ],
+    positioningEn: "Dedicated professional guidance within a clearly defined area.",
+    positioningAr: "إرشاد مهني متخصّص ضمن نطاق واضح ومحدد.",
+    suitabilityEn: "Individuals seeking support with a specific objective, challenge or development area.",
+    suitabilityAr: "الأفراد الباحثون عن دعم لهدف محدد أو تحدٍّ واضح أو مجال تطوير معيّن.",
+  },
+  {
+    code: "Category B",
+    codeAr: "الفئة ب",
+    en: "Integrated Expertise",
+    ar: "الخبرة المتكاملة",
+    defEn: "Professionals whose qualifications and demonstrated practice cover multiple complementary areas, supporting clients with interconnected personal or professional objectives.",
+    defAr: "مختصون تغطي مؤهلاتهم وممارستهم الفعلية عدة مجالات متكاملة، لدعم العملاء ذوي الأهداف الشخصية والمهنية المترابطة.",
+    examplesEn: [
+      "Career development and personal growth",
+      "Leadership, communication and emotional intelligence",
+      "Lifestyle, wellbeing and personal development",
+      "Family guidance and personal development",
+      "Leadership development and organisational wellbeing",
+    ],
+    examplesAr: [
+      "التطوير المهني والنمو الشخصي",
+      "القيادة والتواصل والذكاء العاطفي",
+      "نمط الحياة والعافية والتطوير الشخصي",
+      "التوجيه الأسري والتطوير الشخصي",
+      "تطوير القيادة والعافية المؤسسية",
+    ],
+    positioningEn: "An integrated approach that considers the relationship between different aspects of an individual’s personal or professional life.",
+    positioningAr: "منهجية متكاملة تراعي الترابط بين مختلف جوانب حياة الفرد الشخصية والمهنية.",
+    suitabilityEn: "Individuals whose objectives span multiple connected areas and benefit from cross-disciplinary experience.",
+    suitabilityAr: "الأفراد الذين ترتبط أهدافهم بأكثر من مجال متداخل ويستفيدون من خبرة متعددة التخصصات.",
+  },
+];
+
+const STANDING_TIERS = [
+  {
+    level: "Level 1",
+    levelAr: "المستوى ١",
+    en: "Established Network Professional",
+    ar: "مختص معتمد في الشبكة",
+    criteriaEn: [
+      "Relevant qualifications or recognised professional training",
+      "Clearly defined non-clinical professional scope",
+      "Demonstrated practical experience",
+      "Appropriate professional references or evidence of practice",
+      "Full alignment with Awakened's ethical and confidentiality standards",
+    ],
+    criteriaAr: [
+      "مؤهلات ذات صلة أو تدريب مهني معترف به",
+      "نطاق ممارسة غير سريري محدد بوضوح",
+      "خبرة عملية مثبتة",
+      "توصيات مهنية موثقة أو إثبات للممارسة",
+      "التزام كامل بمعايير أوايكند الأخلاقية وضوابط السرية",
+    ],
+  },
+  {
+    level: "Level 2",
+    levelAr: "المستوى ٢",
+    en: "Advanced Specialist",
+    ar: "مختص متقدّم",
+    criteriaEn: [
+      "Substantial depth of experience in the relevant field",
+      "Additional specialist qualifications, training or certifications",
+      "Demonstrated experience with complex or specialised client needs",
+      "Strong professional references or an established practice",
+      "Clear differentiation in the specialist service offered",
+    ],
+    criteriaAr: [
+      "خبرة عملية عميقة وممتدة في المجال المعني",
+      "مؤهلات أو تدريبات أو اعتمادات تخصصية إضافية",
+      "خبرة مثبتة في التعامل مع متطلبات عملاء متخصصة أو أكثر تعقيداً",
+      "توصيات مهنية قوية أو ممارسة مهنية راسخة",
+      "تميّز واضح في الخدمة التخصصية المقدّمة",
+    ],
+  },
+  {
+    level: "Level 3",
+    levelAr: "المستوى ٣",
+    en: "Signature Professional",
+    ar: "مختص نخبة (Signature)",
+    criteriaEn: [
+      "Significant and demonstrable senior professional experience",
+      "Established reputation or recognised domain expertise",
+      "Strong, verifiable professional track record",
+      "Relevant specialist credentials and continuing professional development",
+      "Documented professional justification and formal approval by Awakened (never awarded on fees or visibility alone)",
+    ],
+    criteriaAr: [
+      "خبرة مهنية واسعة وموثقة على مستوى متقدم",
+      "سمعة مهنية راسخة أو خبرة معترف بها في التخصص",
+      "سجل مهني قوي قابل للتحقق",
+      "اعتمادات تخصصية وتطوير مهني مستمر",
+      "اعتماد رسمي ومبرر مهني موثق من أوايكند (لا يُمنح بناءً على الرسوم أو الظهور الإعلامي)",
+    ],
+  },
+];
+
 const SELECTION_CRITERIA = [
   {
     number: "01",
-    en: "Credential Verification",
-    ar: "التحقق من المؤهلات والاعتمادات",
+    en: "10-Point Verification Before Listing",
+    ar: "التحقق الشامل قبل الإدراج (١٠ ضوابط)",
     descEn:
-      "Awakened verifies academic degrees, recognised coaching or advisory certifications, and professional background documentation before admitting any independent specialist to our matching pool.",
+      "Before admission, Awakened verifies identity, qualifications, areas of competence, independent references, applicable licensing and insurance, ethical boundaries, agreed fees and cancellation terms, confidentiality rules, and explicit permission to list credentials.",
     descAr:
-      "تتحقق أوايكند من الشهادات الأكاديمية والاعتمادات المهنية الموثقة وخلفية الممارسة قبل إدراج أي مختص مستقل في شبكة المواءمة.",
+      "قبل قبول أي مختص، تتحقق أوايكند من الهوية، والمؤهلات، ونطاق الكفاءة، والتوصيات المستقلة، والتراخيص والتأمين عند الاقتضاء، والحدود الأخلاقية، والرسوم المتفق عليها، وضوابط السرية، وإذن عرض الملف المهني.",
   },
   {
     number: "02",
-    en: "Relevant Practical Experience",
-    ar: "متطلبات الخبرة العملية",
+    en: "Structured Standing & Periodic Review",
+    ar: "تقييم الجدارة والمراجعة الدورية",
     descEn:
-      "Practitioners must demonstrate practical experience supporting corporate executives, working professionals, individuals or groups across Qatar and international cultural contexts.",
+      "Standing across Level 1, 2 and 3 is assessed separately from expertise breadth using a structured weighted framework covering credentials, depth of experience, track record, references, client suitability, ethical conduct and differentiation — reviewed periodically.",
     descAr:
-      "يشترط توفر خبرة عملية مثبتة في دعم القيادات التنفيذية والمهنيين والأفراد أو المجموعات ضمن السياق المحلي في قطر والسياقات الدولية.",
+      "يُقيَّم المستوى المهني بشكل مستقل عن اتساع التخصص وفق مصفوفة موزونة تشمل المؤهلات، وسنوات الخبرة، والسجل المهني، والتوصيات، وملاءمة الأسلوب، والأخلاقيات، والتميّز — مع مراجعة دورية مستمرة.",
   },
   {
     number: "03",
     en: "Ethical Standards & Non-Clinical Boundaries",
     ar: "المعايير الأخلاقية والحدود غير السريرية",
     descEn:
-      "Independent specialists agree to strict client confidentiality, respectful conduct, and clear non-clinical coaching scope — recommending referral to a qualified medical or mental health professional where appropriate.",
+      "Independent specialists agree to strict confidentiality, respectful non-judgemental conduct, non-routine recording rules, and clear non-clinical coaching scope — recommending referral to a qualified medical or mental health professional where appropriate.",
     descAr:
-      "يلتزم المختصون المستقلون بسرية العميل والسلوك المهني والالتزام بنطاق التوجيه غير السريري — مع التوصية بالإحالة إلى مختص طبي أو نفسي مؤهل متى لزم ذلك.",
+      "يلتزم المختصون المستقلون بالسرية، والسلوك المهني، وقواعد عدم التسجيل الروتيني، والالتزام بنطاق التوجيه غير السريري — مع التوصية بالإحالة لمختص طبي أو نفسي مؤهل متى لزم ذلك.",
   },
   {
     number: "04",
-    en: "How Matching Works (Points-Based Shortlist)",
-    ar: "آلية المواءمة (القائمة المختصرة)",
+    en: "Client-First Matching (Never Price Alone)",
+    ar: "المواءمة وفق مصلحة العميل (وليس السعر وحده)",
     descEn:
-      "Following your 90-minute Coaching Needs Assessment, Awakened scores independent advisors against your stated priorities, language, delivery format and availability to present a Top-3 shortlist.",
+      "Following your 90-minute assessment, Awakened prepares a Top-3 shortlist based on your goals, required Focused or Integrated expertise, qualifications, communication style, availability and budget. We never recommend the highest-priced professional automatically, and clients remain free to accept or decline any match.",
     descAr:
-      "عقب جلسة تقييم الاحتياجات (90 دقيقة)، تقيّم أوايكند المختصين وفق أولوياتك المعلنة واللغة وصيغة الجلسات والتوافر لتقديم قائمة بأفضل 3 مستشارين.",
+      "عقب جلسة التقييم (90 دقيقة)، تعد أوايكند قائمة بأفضل 3 مستشارين بناءً على أهدافك، ونوع الخبرة المطلوبة، والمؤهلات، وأسلوب التواصل، والتوافر، والميزانية. ولا نرشح الأعلى سعراً تلقائياً، ولك حرية قبول أو رفض أي ترشيح.",
   },
 ];
 
@@ -258,6 +378,176 @@ export function ExpertsPage() {
                 </div>
               ))}
             </div>
+          </div>
+
+          {/* EXPERTISE CLASSIFICATION: FOCUSED VS INTEGRATED */}
+          <div className="mb-16">
+            <div className="text-center mb-10">
+              <p className="text-xs tracking-[0.24em] uppercase mb-2 font-semibold" style={{ fontFamily: fontBody, color: "var(--brand-gold-dark)" }}>
+                {t("Expertise Classification", "تصنيف مجالات الخبرة")}
+              </p>
+              <h2 style={{ fontFamily: fontHead, fontSize: "clamp(1.7rem, 3vw, 2.3rem)", color: "var(--brand-forest)", fontWeight: 400, marginBottom: 10 }}>
+                {t("Focused Expertise vs. Integrated Expertise", "التخصص المركّز مقابل الخبرة المتكاملة")}
+              </h2>
+              <p className="max-w-2xl mx-auto" style={{ fontFamily: fontBody, fontSize: "0.92rem", color: "var(--brand-forest-mid)", lineHeight: 1.75 }}>
+                {t(
+                  "We distinguish practitioners working in one clearly defined discipline from those qualified across complementary disciplines — so clients are matched to the depth or breadth their goals genuinely require.",
+                  "نميّز بين المختصين في مجال واحد محدد بوضوح، والمختصين المؤهلين عبر مجالات متكاملة — لنوائم كل عميل مع العمق أو التكامل الذي تتطلبه أهدافه فعلاً.",
+                )}
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-5">
+              {EXPERTISE_CATEGORIES.map((cat) => (
+                <div key={cat.code} className="p-7 flex flex-col justify-between" style={{ background: "var(--brand-cream-warm)", border: "1px solid var(--brand-border-subtle)" }}>
+                  <div>
+                    <p className="text-xs tracking-[0.18em] uppercase font-semibold mb-1.5" style={{ fontFamily: fontBody, color: "var(--brand-gold-dark)" }}>
+                      {t(cat.code, cat.codeAr)}
+                    </p>
+                    <h3 className="mb-3" style={{ fontFamily: fontHead, fontSize: "1.35rem", color: "var(--brand-forest)", fontWeight: 600 }}>
+                      {t(cat.en, cat.ar)}
+                    </h3>
+                    <p className="mb-4" style={{ fontFamily: fontBody, fontSize: "0.9rem", color: "var(--brand-forest-mid)", lineHeight: 1.7 }}>
+                      {t(cat.defEn, cat.defAr)}
+                    </p>
+                    <ul className="flex flex-col gap-1.5 mb-5">
+                      {(isAr ? cat.examplesAr : cat.examplesEn).map((ex, idx) => (
+                        <li key={idx} className="flex items-start gap-2 text-xs" style={{ fontFamily: fontBody, color: "var(--brand-forest)", lineHeight: 1.6 }}>
+                          <span style={{ color: "var(--brand-gold-dark)", fontWeight: 700 }}>—</span>
+                          <span>{ex}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="pt-4" style={{ borderTop: "1px solid var(--brand-border-subtle)" }}>
+                    <p className="text-xs mb-1" style={{ fontFamily: fontBody, color: "var(--brand-forest)", lineHeight: 1.6 }}>
+                      <strong>{t("Positioning: ", "التموضع: ")}</strong>
+                      {t(cat.positioningEn, cat.positioningAr)}
+                    </p>
+                    <p className="text-xs m-0" style={{ fontFamily: fontBody, color: "var(--brand-forest-mid)", lineHeight: 1.6 }}>
+                      <strong>{t("Best suited for: ", "مناسب لـ: ")}</strong>
+                      {t(cat.suitabilityEn, cat.suitabilityAr)}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p className="text-center text-xs max-w-3xl mx-auto" style={{ fontFamily: fontBody, color: "#2E4A32", lineHeight: 1.75 }}>
+              {t(
+                "Note: A professional is classified under Integrated Expertise only when their formal qualifications, training and demonstrated experience verify every area offered — never from a general list of interests. Expertise breadth alone never determines pricing.",
+                "ملاحظة: لا يُصنَّف المختص ضمن «الخبرة المتكاملة» إلا عندما تثبت مؤهلاته وتدريبه وخبرته العملية كافة المجالات المطروحة، ولا يُحتسب اتساع التخصصات وحده معياراً لتحديد السعر.",
+              )}
+            </p>
+          </div>
+
+          {/* PROFESSIONAL STANDING LEVELS */}
+          <div className="mb-16">
+            <div className="text-center mb-10">
+              <p className="text-xs tracking-[0.24em] uppercase mb-2 font-semibold" style={{ fontFamily: fontBody, color: "var(--brand-gold-dark)" }}>
+                {t("Professional Standing Tiers", "مستويات التصنيف المهني")}
+              </p>
+              <h2 style={{ fontFamily: fontHead, fontSize: "clamp(1.7rem, 3vw, 2.3rem)", color: "var(--brand-forest)", fontWeight: 400, marginBottom: 10 }}>
+                {t("Three Verified Standing Levels", "ثلاثة مستويات مهنية معتمدة")}
+              </h2>
+              <p className="max-w-2xl mx-auto" style={{ fontFamily: fontBody, fontSize: "0.92rem", color: "var(--brand-forest-mid)", lineHeight: 1.75 }}>
+                {t(
+                  "Professional standing reflects verified credentials, depth of experience and track record — assessed separately from expertise breadth and applied respectfully without judging personal worth.",
+                  "يعكس المستوى المهني المؤهلات الموثقة وعمق الخبرة والسجل العملي — ويُقيَّم بشكل مستقل عن نطاق التخصص ويُطبَّق باحترام وموضوعية.",
+                )}
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+              {STANDING_TIERS.map((tier, idx) => (
+                <div
+                  key={tier.level}
+                  className="p-7 flex flex-col justify-between"
+                  style={{
+                    background: idx === 2 ? "#1A2B1C" : "var(--brand-cream-warm)",
+                    border: idx === 2 ? "1px solid var(--brand-gold)" : "1px solid var(--brand-border-subtle)",
+                  }}
+                >
+                  <div>
+                    <p className="text-xs tracking-[0.18em] uppercase font-semibold mb-1.5" style={{ fontFamily: fontBody, color: idx === 2 ? "var(--brand-gold)" : "var(--brand-gold-dark)" }}>
+                      {t(tier.level, tier.levelAr)}
+                    </p>
+                    <h3 className="mb-4" style={{ fontFamily: fontHead, fontSize: "1.28rem", color: idx === 2 ? "var(--brand-cream)" : "var(--brand-forest)", fontWeight: 600 }}>
+                      {t(tier.en, tier.ar)}
+                    </h3>
+                    <ul className="flex flex-col gap-2 m-0">
+                      {(isAr ? tier.criteriaAr : tier.criteriaEn).map((c, cIdx) => (
+                        <li key={cIdx} className="flex items-start gap-2 text-xs" style={{ fontFamily: fontBody, color: idx === 2 ? "var(--brand-sage-pale)" : "var(--brand-forest-mid)", lineHeight: 1.65 }}>
+                          <span style={{ color: "var(--brand-gold)", fontWeight: 700 }}>—</span>
+                          <span>{c}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="text-center">
+              <Link
+                to="/book#sessions"
+                className="inline-block px-6 py-2.5 text-xs tracking-[0.15em] uppercase font-semibold no-underline"
+                style={{ fontFamily: fontBody, border: "1px solid var(--brand-forest)", color: "var(--brand-forest)" }}
+              >
+                {t("View Indicative 60-Min QAR Rate Bands →", "عرض النطاقات الاسترشادية لأسعار الجلسات ←")}
+              </Link>
+            </div>
+          </div>
+
+          {/* LONG-TERM MENTORING MODEL */}
+          <div className="mb-16 p-8 md:p-10" style={{ background: "var(--brand-cream-warm)", border: "1px solid var(--brand-gold)" }}>
+            <div className="text-center mb-8">
+              <p className="text-xs tracking-[0.24em] uppercase mb-2 font-semibold" style={{ fontFamily: fontBody, color: "var(--brand-gold-dark)" }}>
+                {t("Long-Term Mentoring Model · 6–12+ Months", "نموذج الإرشاد طويل الأمد · ٦–١٢+ شهراً")}
+              </p>
+              <h2 style={{ fontFamily: fontHead, fontSize: "clamp(1.65rem, 3vw, 2.25rem)", color: "var(--brand-forest)", fontWeight: 400, marginBottom: 10 }}>
+                {t("Who Can Serve as a Long-Term Mentor", "من يحق له العمل كمرشد طويل الأمد (Mentor)")}
+              </h2>
+              <p className="max-w-2xl mx-auto" style={{ fontFamily: fontBody, fontSize: "0.92rem", color: "var(--brand-forest-mid)", lineHeight: 1.75 }}>
+                {t(
+                  "For individuals and corporate leaders seeking sustained multi-quarter accompaniment rather than short-term goal coaching, long-term mentors are vetted specifically for tenure, boundary maturity and multi-month continuity.",
+                  "للأفراد والقادة الباحثين عن مرافقة تطويرية مستدامة لعدة أرباع سنوية بدلاً من الجلسات قصيرة المدى، يُؤهَّل المرشدون طويلو الأمد بناءً على عمق الخبرة ونضج الحدود المهنية واستمرارية التفرغ.",
+                )}
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+              {[
+                {
+                  titleEn: "Eligible Network Tiers",
+                  titleAr: "المستويات المؤهلة للإرشاد الممتد",
+                  bodyEn: "Normally drawn from Level 2 (Advanced Specialists) and Level 3 (Signature Professionals) across Focused or verified Integrated tracks. Level 1 practitioners require documented Awakened approval and structured quality check-ins.",
+                  bodyAr: "يُختارون عادةً من المستوى ٢ (مختص متقدّم) والمستوى ٣ (مختص نخبة) في التخصص المركّز أو المتكامل. ولا يشارك المستوى ١ إلا بموافقة موثقة ومتابعة جودة منظمة.",
+                },
+                {
+                  titleEn: "Mandatory Readiness Criteria",
+                  titleAr: "معايير الجاهزية الإلزامية",
+                  bodyEn: "Verified sustained real-world tenure, proven ability to uphold non-clinical boundaries over extended periods without fostering dependency, active continuing professional development (CPD), and predictable multi-month availability.",
+                  bodyAr: "خبرة عملية ممتدة وموثقة، وقدرة مثبتة على ضبط الحدود غير السريرية ومنع الاعتمادية، وتطوير مهني مستمر، والتزام بتوافر منتظم على مدى أشهر متعددة.",
+                },
+                {
+                  titleEn: "Structured Cadence & Autonomy",
+                  titleAr: "إيقاع منظم واستقلالية تامة",
+                  bodyEn: "Follows bi-weekly or monthly 60-minute sessions with evolving Personal Action Plans and mandatory 3- or 6-month progress checkpoints — leaving clients and organisations free to pause, adjust, rematch or conclude without lock-in.",
+                  bodyAr: "جلسات نصف شهرية أو شهرية (٦٠ دقيقة) مع تحديث خطط العمل الشخصية ونقاط مراجعة كل ٣ أو ٦ أشهر — بحرية تامة للعميل أو المؤسسة في التعديل أو التغيير أو الإنهاء دون قيد.",
+                },
+              ].map((card) => (
+                <div key={card.titleEn} className="p-6" style={{ background: "#FFFFFF", border: "1px solid var(--brand-border-subtle)" }}>
+                  <h3 className="mb-2.5" style={{ fontFamily: fontHead, fontSize: "1.18rem", color: "var(--brand-forest)", fontWeight: 600 }}>
+                    {t(card.titleEn, card.titleAr)}
+                  </h3>
+                  <p className="m-0" style={{ fontFamily: fontBody, fontSize: "0.86rem", color: "var(--brand-forest-mid)", lineHeight: 1.75 }}>
+                    {t(card.bodyEn, card.bodyAr)}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <p className="text-center text-xs m-0" style={{ fontFamily: fontBody, color: "#2E4A32", lineHeight: 1.7 }}>
+              {t(
+                "Long-term mentoring can be arranged via our Immersive (11+assessment) track, bespoke multi-month QAR mentoring retainers confirmed upfront upon match, or Corporate Leadership Allocations.",
+                "يُنسَّق الإرشاد طويل الأمد عبر باقة المكثفة (١١ جلسة + التقييم) أو اتفاقيات مرافقة متعددة الأشهر بالريال القطري تُحدَّد قبل الالتزام، أو ضمن مخصصات القيادات للمؤسسات.",
+              )}
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">

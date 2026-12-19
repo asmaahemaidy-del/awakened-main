@@ -48,9 +48,9 @@ const COACHING_STEPS = [
     en: "Recommend & Match — Top-3 Shortlist & Choice to Proceed",
     ar: "التوصية والمواءمة — قائمة بأفضل ٣ مستشارين وحرية الاختيار",
     enDesc:
-      "Independent vetted coaches are scored against your stated priorities, language, format and availability to produce a Top-3 shortlist. You may decline all recommendations; if none fit, we provide one complimentary re-match search.",
+      "Independent vetted coaches — classified across Focused or Integrated Expertise and verified standing tiers — are matched against your objectives, language, format, availability and budget (never price alone). You receive a Top-3 shortlist and may accept or decline any recommendation; if none fit, we provide one complimentary re-match search.",
     arDesc:
-      "يُقيَّم المختصون المستقلون وفق أولوياتك المعلنة واللغة والصيغة والتوافر لإعداد قائمة بأفضل 3 مستشارين. ولك حرية رفض جميع الترشيحات، وفي حال عدم الملاءمة نقدم إعادة مواءمة واحدة مجاناً.",
+      "تُجرى المواءمة مع مختصين مستقلين معتمدين — مصنَّفين بين التخصص المركّز والخبرة المتكاملة ومستوياتهم المهنية — وفق أهدافك واللغة والصيغة والتوافر والميزانية (وليس السعر وحده). تستلم قائمة بأفضل ٣ مستشارين ولك حرية قبول أو رفض أي ترشيح، مع إعادة مواءمة واحدة مجانية عند الحاجة.",
   },
   {
     step: "04",
@@ -63,12 +63,12 @@ const COACHING_STEPS = [
   },
   {
     step: "05",
-    en: "Support — Sessions, Action Plans & Follow-Up",
-    ar: "الدعم — الجلسات وخطط العمل والمتابعة",
+    en: "Support — Sessions, Long-Term Mentoring & Action Plans",
+    ar: "الدعم — الجلسات والإرشاد طويل الأمد وخطط العمل",
     enDesc:
-      "Continue with follow-up single sessions (QAR rate confirmed upon advisor match) or optional packages (QAR 1,747 assessment fee credited in full toward Core or Immersive packages). After each session you receive a Personal Coaching Action Plan, confirm receipt, and can share feedback directly with Awakened.",
+      "Continue with follow-up single sessions (QAR rate confirmed upon advisor match), optional packages (QAR 1,747 assessment fee credited in full toward Core or Immersive), or structured Long-Term Mentoring (6–12+ months with verified Advanced Specialists or Signature mentors, with quarterly checkpoints). After each session you receive a Personal Coaching Action Plan, confirm receipt, and can share feedback directly with Awakened.",
     arDesc:
-      "تواصل بالجلسات الفردية أو الباقات الاختيارية (مع احتساب رسم التقييم كرصيد كامل). وبعد كل جلسة تستلم خطة عمل شخصية وتؤكد الاستلام مع إمكانية مشاركة ملاحظاتك لأوايكند.",
+      "تواصل بالجلسات الفردية أو الباقات الاختيارية (مع احتساب رسم التقييم كرصيد كامل للأساسية والمكثفة)، أو بمسار الإرشاد طويل الأمد (٦–١٢+ شهراً مع مرشدين معتمدين من المستويات المتقدمة ومراجعات ربع سنوية). وبعد كل جلسة تستلم خطة عمل شخصية وتؤكد الاستلام مع إمكانية مشاركة ملاحظاتك لأوايكند.",
   },
 ];
 
@@ -475,14 +475,14 @@ export function IndividualsPage() {
                 {
                   en: "Matching criteria & declining recommendations",
                   ar: "معايير المواءمة وإمكانية رفض الترشيحات",
-                  descEn: "Advisors are scored against your priorities, coaching focus area, language, format and availability. You are free to decline all three matches; if none feel right, we offer one complimentary re-match search. Specific matching or individual outcomes are never guaranteed.",
-                  descAr: "يُقيَّم المستشارون وفق أولوياتك ومجال التوجيه واللغة وصيغة الجلسات والتوافر. ولك حرية رفض جميع الترشيحات، وفي حال عدم ملاءمتها نقدم إعادة مواءمة واحدة دون رسوم إضافية، دون ضمان نتيجة بعينها.",
+                  descEn: "Advisors are matched across Focused or Integrated Expertise against your goals, verified credentials, communication style, availability and budget — never recommending the highest-priced option automatically. You are free to decline all three matches; if none feel right, we offer one complimentary re-match search without guaranteeing any outcome.",
+                  descAr: "تُجرى المواءمة بين التخصص المركّز والخبرة المتكاملة وفق أهدافك والمؤهلات الموثقة وأسلوب التواصل والتوافر والميزانية — دون ترشيح الأعلى سعراً تلقائياً. ولك حرية رفض جميع الترشيحات، وفي حال عدم ملاءمتها نقدم إعادة مواءمة واحدة دون رسوم إضافية ودون ضمان نتيجة بعينها.",
                 },
                 {
-                  en: "How the assessment fee relates to packages",
-                  ar: "علاقة رسوم التقييم بالباقات اللاحقة",
-                  descEn: "Full pricing is displayed on our Pricing & Booking page. The 90-minute Coaching Needs Assessment fee is credited in full toward Core or Immersive coaching packages if you choose to continue.",
-                  descAr: "تُعرض الأسعار كاملة في صفحة الأسعار والحجز. ويُحتسب رسم جلسة التقييم كاملاً كرصيد مخصوم عند اشتراكك لاحقاً في الباقات الاستشارية المؤهلة.",
+                  en: "How assessment & 60-min rates relate to packages",
+                  ar: "علاقة التقييم وأسعار الجلسات بالباقات اللاحقة",
+                  descEn: "Full pricing and indicative 60-minute QAR rate bands (Established, Advanced Specialist, Signature) are shown on our Pricing & Booking page. The 90-minute Awakened assessment is separate from coach-delivered sessions and is credited in full toward Core or Immersive packages if you continue.",
+                  descAr: "تُعرض الأسعار والنطاقات الاسترشادية لجلسات الـ ٦٠ دقيقة في صفحة الأسعار والحجز. وتُقدَّم جلسة التقييم (٩٠ دقيقة) عبر أوايكند بشكل مستقل عن جلسات المدرب، وتُحتسب رسومها كرصيد كامل عند الاشتراك في الباقة الأساسية أو المكثفة.",
                 },
                 {
                   en: "Coordinator vs independent coaching delivery",
