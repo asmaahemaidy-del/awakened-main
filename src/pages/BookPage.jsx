@@ -9,7 +9,7 @@ import { RetreatEnquiryModal } from "../components/RetreatEnquiryModal";
 import { startOneTimeCommerceCheckout } from "../lib/commerce";
 import { trackButtonEvent } from "../lib/analytics";
 
-const PRIMARY_SESSION_SKU = "019dce10-primary-session-1747qar";
+const PRIMARY_SESSION_SKU = "019dce10-primary-session-1250qar";
 
 function toUSDIndicative(qarHalalas, isAr = false) {
   const usd = Math.round(qarHalalas / 100 / 3.64).toLocaleString("en-US");
@@ -27,8 +27,8 @@ const STANDING_TIERS = [
     focusedAr: "٦٠٠–٧٥٠ ر.ق / ٦٠ د",
     integratedEn: "QAR 850–950 / 60 min",
     integratedAr: "٨٥٠–٩٥٠ ر.ق / ٦٠ د",
-    noteEn: "Verified qualifications, defined scope & practical experience. Exact package total confirmed upon your Top-3 advisor shortlist (Assessment QAR 1,747 credited toward Core or Immersive).",
-    noteAr: "مؤهلات موثقة ونطاق واضح وخبرة عملية. يُؤكَّد السعر الإجمالي للباقة عند تقديم القائمة الثلاثية (ويُخصم رسم التقييم ١٬٧٤٧ ر.ق بالكامل في الباقة الأساسية والمكثفة).",
+    noteEn: "Verified qualifications, defined scope & practical experience. Exact package total confirmed upon your Top-3 advisor shortlist (Assessment QAR 1,250 credited toward Core or Immersive).",
+    noteAr: "مؤهلات موثقة ونطاق واضح وخبرة عملية. يُؤكَّد السعر الإجمالي للباقة عند تقديم القائمة الثلاثية (ويُخصم رسم التقييم ١٬٢٥٠ ر.ق بالكامل في الباقة الأساسية والمكثفة).",
     packages: [
       {
         tier: "Starter (Established)",
@@ -55,14 +55,14 @@ const STANDING_TIERS = [
         sessionsAr: "تقييم + ٥ جلسات (٦ مواعيد)",
         bandEn: "QAR 600–950 / 60-min session",
         bandAr: "٦٠٠–٩٥٠ ر.ق / جلسة ٦٠ د",
-        subEn: "Scoped upon match · QAR 1,747 assessment credited",
-        subAr: "يُحدَّد عند المواءمة · يُخصم رسم التقييم ١٬٧٤٧ ر.ق",
+        subEn: "Scoped upon match · QAR 1,250 assessment credited",
+        subAr: "يُحدَّد عند المواءمة · يُخصم رسم التقييم ١٬٢٥٠ ر.ق",
         descEn: "1 Awakened Coaching Needs Assessment (90 min) plus 5 × 60-minute coaching sessions with Personal Coaching Action Plans.",
         descAr: "جلسة تقييم احتياجات ومواءمة (٩٠ دقيقة) مع ٥ جلسات توجيه (٦٠ دقيقة) وخطط عمل شخصية.",
         features: [
           { en: "1 × Awakened Needs Assessment & Top-3 Shortlist (90 min)", ar: "١ × جلسة تقييم الاحتياجات وقائمة بأفضل ٣ مستشارين (٩٠ دقيقة)" },
           { en: "5 × 60-minute sessions with your matched Established advisor", ar: "٥ × جلسات توجيه (٦٠ دقيقة) مع المستشار المعتمد المختار" },
-          { en: "Assessment credit: QAR 1,747 credited in full if upgrading after assessment", ar: "رصيد التقييم: يُخصم ١٬٧٤٧ ر.ق بالكامل عند الترقية بعد جلسة التقييم" },
+          { en: "Assessment credit: QAR 1,250 credited in full if upgrading after assessment", ar: "رصيد التقييم: يُخصم ١٬٢٥٠ ر.ق بالكامل عند الترقية بعد جلسة التقييم" },
           { en: "Validity: 4 months · 24h+ free reschedule", ar: "الصلاحية: ٤ أشهر · إعادة جدولة قبل ٢٤+ ساعة" },
         ],
         highlight: true,
@@ -74,14 +74,14 @@ const STANDING_TIERS = [
         sessionsAr: "تقييم + ١١ جلسة (١٢ موعداً)",
         bandEn: "QAR 600–950 / 60-min session",
         bandAr: "٦٠٠–٩٥٠ ر.ق / جلسة ٦٠ د",
-        subEn: "Scoped upon match · QAR 1,747 assessment credited",
-        subAr: "يُحدَّد عند المواءمة · يُخصم رسم التقييم ١٬٧٤٧ ر.ق",
+        subEn: "Scoped upon match · QAR 1,250 assessment credited",
+        subAr: "يُحدَّد عند المواءمة · يُخصم رسم التقييم ١٬٢٥٠ ر.ق",
         descEn: "1 Awakened Coaching Needs Assessment (90 min) plus 11 × 60-minute coaching sessions for sustained multi-month momentum.",
         descAr: "جلسة تقييم احتياجات ومواءمة (٩٠ دقيقة) مع ١١ جلسة توجيه (٦٠ دقيقة) لمسار تطوير مستمر.",
         features: [
           { en: "1 × Awakened Needs Assessment & Top-3 Shortlist (90 min)", ar: "١ × جلسة تقييم الاحتياجات وقائمة بأفضل ٣ مستشارين (٩٠ دقيقة)" },
           { en: "11 × 60-minute sessions with your matched Established advisor", ar: "١١ × جلسة توجيه (٦٠ دقيقة) مع المستشار المعتمد المختار" },
-          { en: "Assessment credit: QAR 1,747 credited in full if upgrading after assessment", ar: "رصيد التقييم: يُخصم ١٬٧٤٧ ر.ق بالكامل عند الترقية بعد جلسة التقييم" },
+          { en: "Assessment credit: QAR 1,250 credited in full if upgrading after assessment", ar: "رصيد التقييم: يُخصم ١٬٢٥٠ ر.ق بالكامل عند الترقية بعد جلسة التقييم" },
           { en: "Validity: 4 months · 24h+ free reschedule", ar: "الصلاحية: ٤ أشهر · إعادة جدولة قبل ٢٤+ ساعة" },
         ],
         highlight: false,
@@ -126,14 +126,14 @@ const STANDING_TIERS = [
         sessionsAr: "تقييم + ٥ جلسات (٦ مواعيد)",
         bandEn: "QAR 750–1,150 / 60-min session",
         bandAr: "٧٥٠–١٬١٥٠ ر.ق / جلسة ٦٠ د",
-        subEn: "Scoped upon match · QAR 1,747 assessment credited",
-        subAr: "يُحدَّد عند المواءمة · يُخصم رسم التقييم ١٬٧٤٧ ر.ق",
+        subEn: "Scoped upon match · QAR 1,250 assessment credited",
+        subAr: "يُحدَّد عند المواءمة · يُخصم رسم التقييم ١٬٢٥٠ ر.ق",
         descEn: "1 Awakened Coaching Needs Assessment (90 min) plus 5 × 60-minute sessions with a specialist matched to complex goals.",
         descAr: "جلسة تقييم احتياجات ومواءمة (٩٠ دقيقة) مع ٥ جلسات توجيه (٦٠ دقيقة) مع مختص متقدّم.",
         features: [
           { en: "1 × Awakened Needs Assessment & Top-3 Shortlist (90 min)", ar: "١ × جلسة تقييم الاحتياجات وقائمة بأفضل ٣ مستشارين (٩٠ دقيقة)" },
           { en: "5 × 60-minute sessions with a verified Advanced Specialist", ar: "٥ × جلسات توجيه (٦٠ دقيقة) مع مختص متقدّم معتمد" },
-          { en: "Assessment credit: QAR 1,747 credited in full if upgrading after assessment", ar: "رصيد التقييم: يُخصم ١٬٧٤٧ ر.ق بالكامل عند الترقية بعد جلسة التقييم" },
+          { en: "Assessment credit: QAR 1,250 credited in full if upgrading after assessment", ar: "رصيد التقييم: يُخصم ١٬٢٥٠ ر.ق بالكامل عند الترقية بعد جلسة التقييم" },
           { en: "Validity: 4 months · Eligible for quarterly Long-Term Mentoring extension", ar: "الصلاحية: ٤ أشهر · قابل للتمديد لمسار الإرشاد طويل الأمد" },
         ],
         highlight: true,
@@ -145,14 +145,14 @@ const STANDING_TIERS = [
         sessionsAr: "تقييم + ١١ جلسة (١٢ موعداً)",
         bandEn: "QAR 750–1,150 / 60-min session",
         bandAr: "٧٥٠–١٬١٥٠ ر.ق / جلسة ٦٠ د",
-        subEn: "Scoped upon match · QAR 1,747 assessment credited",
-        subAr: "يُحدَّد عند المواءمة · يُخصم رسم التقييم ١٬٧٤٧ ر.ق",
+        subEn: "Scoped upon match · QAR 1,250 assessment credited",
+        subAr: "يُحدَّد عند المواءمة · يُخصم رسم التقييم ١٬٢٥٠ ر.ق",
         descEn: "1 Awakened Coaching Needs Assessment (90 min) plus 11 × 60-minute sessions — ideal entry into Long-Term Mentoring.",
         descAr: "جلسة تقييم احتياجات ومواءمة (٩٠ دقيقة) مع ١١ جلسة توجيه (٦٠ دقيقة) — مثالية لبدء مسار إرشاد طويل الأمد.",
         features: [
           { en: "1 × Awakened Needs Assessment & Top-3 Shortlist (90 min)", ar: "١ × جلسة تقييم الاحتياجات وقائمة بأفضل ٣ مستشارين (٩٠ دقيقة)" },
           { en: "11 × 60-minute sessions with a verified Advanced Specialist", ar: "١١ × جلسة توجيه (٦٠ دقيقة) مع مختص متقدّم معتمد" },
-          { en: "Assessment credit: QAR 1,747 credited in full if upgrading after assessment", ar: "رصيد التقييم: يُخصم ١٬٧٤٧ ر.ق بالكامل عند الترقية بعد جلسة التقييم" },
+          { en: "Assessment credit: QAR 1,250 credited in full if upgrading after assessment", ar: "رصيد التقييم: يُخصم ١٬٢٥٠ ر.ق بالكامل عند الترقية بعد جلسة التقييم" },
           { en: "Validity: 4 months · Quarterly progress checkpoints included", ar: "الصلاحية: ٤ أشهر · يشمل نقاط مراجعة ربع سنوية للتقدم" },
         ],
         highlight: false,
@@ -205,7 +205,7 @@ const STANDING_TIERS = [
         features: [
           { en: "1 × Awakened Needs Assessment & Top-3 Shortlist (90 min)", ar: "١ × جلسة تقييم الاحتياجات وقائمة بأفضل ٣ مستشارين (٩٠ دقيقة)" },
           { en: "5 × 60-minute coaching sessions with a Signature Professional", ar: "٥ × جلسات توجيه (٦٠ دقيقة) مع مختص نخبة معتمد" },
-          { en: "Includes QAR 250 package saving · QAR 1,747 assessment credited in full if upgrading", ar: "توفير ٢٥٠ ر.ق في الباقة · يُخصم ١٬٧٤٧ ر.ق بالكامل عند الترقية بعد التقييم" },
+          { en: "Includes QAR 250 package saving · QAR 1,250 assessment credited in full if upgrading", ar: "توفير ٢٥٠ ر.ق في الباقة · يُخصم ١٬٢٥٠ ر.ق بالكامل عند الترقية بعد التقييم" },
           { en: "Validity: 4 months · 24h+ free reschedule · Action Plan after each session", ar: "الصلاحية: ٤ أشهر · إعادة جدولة قبل ٢٤+ ساعة · خطة عمل بعد كل جلسة" },
         ],
         highlight: true,
@@ -224,7 +224,7 @@ const STANDING_TIERS = [
         features: [
           { en: "1 × Awakened Needs Assessment & Top-3 Shortlist (90 min)", ar: "١ × جلسة تقييم الاحتياجات وقائمة بأفضل ٣ مستشارين (٩٠ دقيقة)" },
           { en: "11 × 60-minute coaching sessions with a Signature Professional", ar: "١١ × جلسة توجيه (٦٠ دقيقة) مع مختص نخبة معتمد" },
-          { en: "Includes QAR 950 package saving · QAR 1,747 assessment credited in full if upgrading", ar: "توفير ٩٥٠ ر.ق في الباقة · يُخصم ١٬٧٤٧ ر.ق بالكامل عند الترقية بعد التقييم" },
+          { en: "Includes QAR 950 package saving · QAR 1,250 assessment credited in full if upgrading", ar: "توفير ٩٥٠ ر.ق في الباقة · يُخصم ١٬٢٥٠ ر.ق بالكامل عند الترقية بعد التقييم" },
           { en: "Validity: 4 months · Eligible for multi-month Long-Term Mentoring continuity", ar: "الصلاحية: ٤ أشهر · قابلة للاستمرار في مسار الإرشاد طويل الأمد" },
         ],
         highlight: false,
@@ -361,8 +361,8 @@ export function BookPage() {
           "الأسعار والحجز | تقييم التوجيه والباقات والرحلات | أوايكند قطر",
         )}
         description={t(
-          "Transparent QAR pricing and indicative USD equivalents for Awakened's 90-minute Coaching Needs Assessment (QAR 1,747), advisory packages, corporate proposals and retreats.",
-          "أسعار واضحة بالريال القطري وتقديرات بالدولار لجلسة تقييم احتياجات التوجيه (90 دقيقة · 1,747 ر.ق) والباقات الاستشارية وبرامج الشركات والرحلات.",
+          "Transparent QAR pricing and indicative USD equivalents for Awakened's 90-minute Coaching Needs Assessment (QAR 1,250), advisory packages, corporate proposals and retreats.",
+          "أسعار واضحة بالريال القطري وتقديرات بالدولار لجلسة تقييم احتياجات التوجيه (90 دقيقة · 1,250 ر.ق) والباقات الاستشارية وبرامج الشركات والرحلات.",
         )}
       />
 
@@ -534,17 +534,17 @@ export function BookPage() {
                   nameAr: "جلسة تقييم احتياجات التوجيه والمواءمة (٩٠ دقيقة)",
                   subtitleEn: "Paid 1:1 session · 90 minutes · Top-3 advisor shortlist",
                   subtitleAr: "جلسة فردية مدفوعة · ٩٠ دقيقة · قائمة بأفضل ٣ مستشارين",
-                  priceQAR: "QAR 1,747",
-                  priceUSD: toUSDIndicative(174700, isAr),
-                  priceQar: 1747,
-                  amountQar: 1747,
-                  price: 174700,
+                  priceQAR: "QAR 1,250",
+                  priceUSD: toUSDIndicative(125000, isAr),
+                  priceQar: 1250,
+                  amountQar: 1250,
+                  price: 125000,
                 })
               }
               className="px-8 py-3.5 text-xs tracking-[0.15em] uppercase font-semibold border-none cursor-pointer"
               style={{ fontFamily: fontBody, background: "var(--brand-forest)", color: "#FFFFFF" }}
             >
-              {t("Book Assessment — QAR 1,747 (~$480 USD indicative)", "حجز جلسة التقييم — ١٬٧٤٧ ر.ق (~480 دولار تقديري)")}
+              {t("Book Assessment — QAR 1,250 (~$343 USD indicative)", "حجز جلسة التقييم — ١٬٢٥٠ ر.ق (~343 دولار تقديري)")}
             </button>
             <Link
               to="/contact?category=coaching"
@@ -572,8 +572,8 @@ export function BookPage() {
           </h3>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
             {t(
-              "Each coaching package includes 1 initial Awakened Needs Assessment & Matching session (90 min · led by Awakened), professional matching, 2, 5, or 11 60-minute coaching sessions delivered by your chosen independent coach, coordination, and client-facing Personal Coaching Action Plans. The Awakened assessment is separate from coach-delivered sessions. Packages are valid for 4 months, and standalone QAR 1,747 assessment fees are credited in full toward Core or Immersive (does not apply separately to Starter).",
-              "تتضمن كل باقة جلسة تقييم الاحتياجات والمواءمة الأولى (٩٠ دقيقة · تُقدَّم عبر فريق أوايكند)، والمواءمة المهنية، وجلسات التوجيه (٢ أو ٥ أو ١١ جلسة · مدة كل منها ٦٠ دقيقة) مع المستشار المستقل المختار، بالإضافة إلى التنسيق وخطط العمل الشخصية. وجلسة التقييم مستقلة عن جلسات المدرب. صلاحية الباقات ٤ أشهر، ويُحتسب رسم التقييم المنفرد (١٬٧٤٧ ر.ق) كاملاً كرصيد مخصوم عند الاشتراك في الباقة الأساسية (Core) أو المكثفة (Immersive).",
+              "Each coaching package includes 1 initial Awakened Needs Assessment & Matching session (90 min · led by Awakened), professional matching, 2, 5, or 11 60-minute coaching sessions delivered by your chosen independent coach, coordination, and client-facing Personal Coaching Action Plans. The Awakened assessment is separate from coach-delivered sessions. Packages are valid for 4 months, and standalone QAR 1,250 assessment fees are credited in full toward Core or Immersive (does not apply separately to Starter).",
+              "تتضمن كل باقة جلسة تقييم الاحتياجات والمواءمة الأولى (٩٠ دقيقة · تُقدَّم عبر فريق أوايكند)، والمواءمة المهنية، وجلسات التوجيه (٢ أو ٥ أو ١١ جلسة · مدة كل منها ٦٠ دقيقة) مع المستشار المستقل المختار، بالإضافة إلى التنسيق وخطط العمل الشخصية. وجلسة التقييم مستقلة عن جلسات المدرب. صلاحية الباقات ٤ أشهر، ويُحتسب رسم التقييم المنفرد (١٬٢٥٠ ر.ق) كاملاً كرصيد مخصوم عند الاشتراك في الباقة الأساسية (Core) أو المكثفة (Immersive).",
             )}
           </p>
 
@@ -759,11 +759,11 @@ export function BookPage() {
                         nameAr: "جلسة تقييم احتياجات التوجيه والمواءمة (٩٠ دقيقة)",
                         subtitleEn: `Assessment for ${pkg.tier} (${pkg.bandEn})`,
                         subtitleAr: `تقييم لباقة ${pkg.tierAr} (${pkg.bandAr})`,
-                        priceQAR: "QAR 1,747",
-                        priceUSD: toUSDIndicative(174700, isAr),
-                        priceQar: 1747,
-                        amountQar: 1747,
-                        price: 174700,
+                        priceQAR: "QAR 1,250",
+                        priceUSD: toUSDIndicative(125000, isAr),
+                        priceQar: 1250,
+                        amountQar: 1250,
+                        price: 125000,
                       })
                     }
                     className="w-full py-3.5 text-xs tracking-[0.14em] uppercase font-semibold border-none cursor-pointer"
@@ -773,7 +773,7 @@ export function BookPage() {
                       color: pkg.highlight ? "#141F15" : "#FFFFFF",
                     }}
                   >
-                    {t("Start with Assessment (QAR 1,747)", "ابدأ بجلسة التقييم (١٬٧٤٧ ر.ق)")}
+                    {t("Start with Assessment (QAR 1,250)", "ابدأ بجلسة التقييم (١٬٢٥٠ ر.ق)")}
                   </button>
                 )}
               </div>

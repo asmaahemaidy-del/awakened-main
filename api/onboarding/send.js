@@ -35,7 +35,7 @@ export default async function handler(req, res) {
       itemTitleAr = "برنامج أوايكند الاستشاري",
       transactionId = `SC-${Date.now()}`,
       invoiceNumber = `INV-${new Date().getFullYear()}-${Math.floor(10000 + Math.random() * 90000)}`,
-      totalQar = 1747,
+      totalQar = 1250,
     } = body;
 
     const customerEmail = customer.email;

@@ -115,13 +115,13 @@ export const community = {
           "ar": "الأكثر طلباً"
         },
         "desc": {
-          "en": "Full access to events and quarterly gatherings, plus one Coaching Needs Assessment & Matching session (QAR 1,747 value).",
-          "ar": "وصول كامل إلى الفعاليات والتجمعات الربع سنوية، بالإضافة إلى جلسة تقييم الاحتياجات والمواءمة (بقيمة ١٬٧٤٧ ر.ق)."
+          "en": "Full access to events and quarterly gatherings, plus one Coaching Needs Assessment & Matching session (QAR 1,250 value).",
+          "ar": "وصول كامل إلى الفعاليات والتجمعات الربع سنوية، بالإضافة إلى جلسة تقييم الاحتياجات والمواءمة (بقيمة ١٬٢٥٠ ر.ق)."
         },
         "features": [
           { "en": "Everything in Essential", "ar": "كل ما في العضوية الأساسية", "id": "mem-i-1" },
           { "en": "Quarterly member gatherings", "ar": "تجمعات ربع سنوية للأعضاء", "id": "mem-i-2" },
-          { "en": "One 90-minute assessment & matching session (QAR 1,747 value)", "ar": "جلسة تقييم ومواءمة لمدة 90 دقيقة (بقيمة ١٬٧٤٧ ر.ق)", "id": "mem-i-3" },
+          { "en": "One 90-minute assessment & matching session (QAR 1,250 value)", "ar": "جلسة تقييم ومواءمة لمدة 90 دقيقة (بقيمة ١٬٢٥٠ ر.ق)", "id": "mem-i-3" },
           { "en": "Mid-year personal wellbeing check-in", "ar": "متابعة شخصية منتصف العام", "id": "mem-i-4" },
           { "en": "Early notice for curated retreats", "ar": "أولوية الإشعار بالرحلات المختارة", "id": "mem-i-5" }
         ],

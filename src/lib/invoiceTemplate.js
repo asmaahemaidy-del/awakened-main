@@ -30,11 +30,11 @@ export function generateInvoiceEmailHtml(invoice) {
     paymentMethod = "SkipCash Gateway (Debit / Credit / Apple Pay)",
     customer = {},
     items = [],
-    subtotalQar = 1747,
-    subtotalUsd = 480,
+    subtotalQar = 1250,
+    subtotalUsd = 343,
     taxQar = 0,
-    totalQar = 1747,
-    totalUsd = 480,
+    totalQar = 1250,
+    totalUsd = 343,
     viewUrl = `https://gotawakened.com/invoice?id=${invoiceNumber}`,
   } = invoice;
 
@@ -94,10 +94,10 @@ export function generateInvoiceEmailHtml(invoice) {
         </td>
         <td style="padding: 16px 12px; font-family: 'Arial', sans-serif; font-size: 13px; color: #141F15; text-align: center;">1</td>
         <td style="padding: 16px 12px; font-family: 'Arial', sans-serif; font-size: 13px; color: #141F15; text-align: right;">
-          <strong>1,747 QAR</strong><div style="font-size: 11px; color: #7B857E;">~$480 USD (indicative)</div>
+          <strong>1,250 QAR</strong><div style="font-size: 11px; color: #7B857E;">~$343 USD (indicative)</div>
         </td>
         <td style="padding: 16px 12px; font-family: 'Arial', sans-serif; font-size: 14px; color: #141F15; text-align: right;">
-          <strong>1,747 QAR</strong><div style="font-size: 11px; color: #7B857E;">~$480 USD (indicative)</div>
+          <strong>1,250 QAR</strong><div style="font-size: 11px; color: #7B857E;">~$343 USD (indicative)</div>
         </td>
       </tr>
     `);

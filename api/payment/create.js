@@ -47,12 +47,12 @@ export default async function handler(req, res) {
           title: "Premium Immersive Advisory Package (Assessment + 11 Sessions)",
           priceQar: 16250,
         };
-      } else if (sku === "019dce10-primary-session-1747qar" || sku === "sku-primary-session-1747qar") {
+      } else if (sku === "019dce10-primary-session-1250qar" || sku === "019dce10-primary-session-1747qar" || sku === "sku-primary-session-1250qar" || sku === "sku-primary-session-1747qar") {
         item = {
           ...item,
           skuId: sku,
           title: "Primary Coaching Needs Assessment & Matching",
-          priceQar: 1747,
+          priceQar: 1250,
         };
       }
     }
@@ -100,7 +100,7 @@ export default async function handler(req, res) {
     }
 
     if (amountNumber === null || isNaN(amountNumber) || amountNumber <= 0) {
-      amountNumber = 1747;
+      amountNumber = 1250;
     }
     const amountStr = Number(amountNumber).toFixed(2);
 

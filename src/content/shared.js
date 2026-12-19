@@ -89,9 +89,9 @@ export const FIVE_STEP_PROCESS = [
     en: "Assess",
     ar: "التقييم",
     enDesc:
-      "Complete our structured intake and a 90-minute Coaching Needs Assessment (QAR 1,747 / ~$480 USD indicative) — or a corporate scoping review for organisations.",
+      "Complete our structured intake and a 90-minute Coaching Needs Assessment (QAR 1,250 / ~$343 USD indicative) — or a corporate scoping review for organisations.",
     arDesc:
-      "أكمل استمارة التقييم وجلسة تقييم احتياجات التوجيه والمواءمة لمدة 90 دقيقة (1,747 ر.ق / ~480 دولار تقديري) — أو مراجعة نطاق العمل للمؤسسات.",
+      "أكمل استمارة التقييم وجلسة تقييم احتياجات التوجيه والمواءمة لمدة 90 دقيقة (1,250 ر.ق / ~343 دولار تقديري) — أو مراجعة نطاق العمل للمؤسسات.",
   },
   {
     step: "03",

@@ -36,8 +36,8 @@ export function CheckoutSuccessPage() {
     const defaultTitleAr = isBooklet
       ? "تنشئة أطفال آمنين وواعين وقادرين على التكيف في عالم رقمي"
       : "جلسة استشارية أوايكند";
-    const defaultPriceQar = isBooklet ? 11 : 1747;
-    const defaultPriceUsd = isBooklet ? 3 : 480;
+    const defaultPriceQar = isBooklet ? 11 : 1250;
+    const defaultPriceUsd = isBooklet ? 3 : 343;
 
     const currentOrder = stored || {
       invoiceNumber: orderId,

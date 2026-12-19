@@ -128,8 +128,8 @@ export default async function handler(req, res) {
       emailHeadingAr = "استفسار التوجيه الفردي والمطابقة المهنية";
       nextStep1En = "Our coordination team reviews your goals and preferred consultation method.";
       nextStep1Ar = "يراجع فريق التنسيق أهدافكم وطريقة التواصل المفضلة لديكم.";
-      nextStep2En = "We schedule your complimentary 15-minute discovery call (informational only) to confirm whether a 90-minute Coaching Needs Assessment (QAR 1,747) fits your needs.";
-      nextStep2Ar = "ننسق مكالمتكم الاستكشافية المجانية (١٥ دقيقة) لتوضيح مدى ملاءمة جلسة تقييم الاحتياجات والمطابقة (٩٠ دقيقة — ١,٧٤٧ ر.ق).";
+      nextStep2En = "We schedule your complimentary 15-minute discovery call (informational only) to confirm whether a 90-minute Coaching Needs Assessment (QAR 1,250) fits your needs.";
+      nextStep2Ar = "ننسق مكالمتكم الاستكشافية المجانية (١٥ دقيقة) لتوضيح مدى ملاءمة جلسة تقييم الاحتياجات والمطابقة (٩٠ دقيقة — ١٬٢٥٠ ر.ق).";
       nextStep3En = "Coaching sessions are coordinated with discretion and are not routinely recorded; individual coaching details are never shared with employers.";
       nextStep3Ar = "تُنسَّق جلسات التوجيه بتقدير وخصوصية ولا تُسجَّل روتينياً، ولا تُشارك أي تفاصيل فردية مع جهات العمل.";
       ctaUrl = "https://gotawakened.com/individuals";

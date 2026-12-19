@@ -58,7 +58,7 @@ export default async function handler(req, res) {
     const phone = customerPhone || parsedCustom.phone || body.phone || "";
     const organization = parsedCustom.organization || "";
 
-    const totalQar = amount !== undefined && amount !== null ? Number(amount) : (parsedCustom.priceQar !== undefined ? Number(parsedCustom.priceQar) : 1747);
+    const totalQar = amount !== undefined && amount !== null ? Number(amount) : (parsedCustom.priceQar !== undefined ? Number(parsedCustom.priceQar) : 1250);
     const totalUsd = Math.max(1, Math.round(totalQar / 3.64));
 
     const isBooklet =

@@ -106,8 +106,8 @@ export function RefundPolicyPage() {
             </li>
             <li style={{ marginBottom: 10 }}>
               {t(
-                <><strong>Package Credit (Core &amp; Immersive):</strong> If you purchase a standalone 90-minute Coaching Needs Assessment (QAR 1,747) and later enrol in a Core or Immersive package, the QAR 1,747 assessment fee is credited in full toward that package. Starter already bundles 1 assessment and 2 coaching sessions as an introductory 3-appointment package (assessment credit does not apply separately to Starter).</>,
-                <><strong>رصيد التقييم (للباقة الأساسية والمكثفة):</strong> عند شراء جلسة تقييم الاحتياجات (٩٠ دقيقة · ١٬٧٤٧ ر.ق) منفردةً ثم الاشتراك لاحقاً في الباقة الأساسية (Core) أو المكثفة (Immersive)، يُخصم رسم التقييم كاملاً من قيمة الباقة. أما باقة البداية (Starter) فتتضمن أصلاً جلسة تقييم واحدة وجلستي توجيه (٣ مواعيد).</>
+                <><strong>Package Credit (Core &amp; Immersive):</strong> If you purchase a standalone 90-minute Coaching Needs Assessment (QAR 1,250) and later enrol in a Core or Immersive package, the QAR 1,250 assessment fee is credited in full toward that package. Starter already bundles 1 assessment and 2 coaching sessions as an introductory 3-appointment package (assessment credit does not apply separately to Starter).</>,
+                <><strong>رصيد التقييم (للباقة الأساسية والمكثفة):</strong> عند شراء جلسة تقييم الاحتياجات (٩٠ دقيقة · ١٬٢٥٠ ر.ق) منفردةً ثم الاشتراك لاحقاً في الباقة الأساسية (Core) أو المكثفة (Immersive)، يُخصم رسم التقييم كاملاً من قيمة الباقة. أما باقة البداية (Starter) فتتضمن أصلاً جلسة تقييم واحدة وجلستي توجيه (٣ مواعيد).</>
               )}
             </li>
             <li style={{ marginBottom: 10 }}>

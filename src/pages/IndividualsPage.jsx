@@ -66,7 +66,7 @@ const COACHING_STEPS = [
     en: "Support — Sessions, Long-Term Mentoring & Action Plans",
     ar: "الدعم — الجلسات والإرشاد طويل الأمد وخطط العمل",
     enDesc:
-      "Continue with follow-up single sessions (QAR rate confirmed upon advisor match), optional packages (QAR 1,747 assessment fee credited in full toward Core or Immersive), or structured Long-Term Mentoring (6–12+ months with verified Advanced Specialists or Signature mentors, with quarterly checkpoints). After each session you receive a Personal Coaching Action Plan, confirm receipt, and can share feedback directly with Awakened.",
+      "Continue with follow-up single sessions (QAR rate confirmed upon advisor match), optional packages (QAR 1,250 assessment fee credited in full toward Core or Immersive), or structured Long-Term Mentoring (6–12+ months with verified Advanced Specialists or Signature mentors, with quarterly checkpoints). After each session you receive a Personal Coaching Action Plan, confirm receipt, and can share feedback directly with Awakened.",
     arDesc:
       "تواصل بالجلسات الفردية أو الباقات الاختيارية (مع احتساب رسم التقييم كرصيد كامل للأساسية والمكثفة)، أو بمسار الإرشاد طويل الأمد (٦–١٢+ شهراً مع مرشدين معتمدين من المستويات المتقدمة ومراجعات ربع سنوية). وبعد كل جلسة تستلم خطة عمل شخصية وتؤكد الاستلام مع إمكانية مشاركة ملاحظاتك لأوايكند.",
   },
