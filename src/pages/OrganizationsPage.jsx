@@ -238,8 +238,8 @@ export function OrganizationsPage() {
                 }}
               >
                 {t(
-                  "Awakened acts as your strategic corporate wellness coordination partner — not merely a workshop booking vendor. We design and coordinate employee wellbeing programmes, confidential leadership coaching allocations, organisational assessments and corporate retreats in Qatar and worldwide.",
-                  "تعمل أوايكند كشريك استراتيجي لتنسيق العافية المؤسسية — وليس مجرد جهة لحجز ورش العمل. نصمم وننسّق برامج رفاهية الموظفين، ومخصصات التوجيه السري للقيادات، وتقييمات احتياجات المؤسسة، ورحلات العافية للشركات في قطر وحول العالم.",
+                  "Awakened helps organisations move from isolated wellbeing activities to considered, coordinated and professionally supported employee wellbeing programmes — scoped around your workforce realities in Qatar and worldwide.",
+                  "تساعد أوايكند المؤسسات على الانتقال من أنشطة العافية المتفرقة إلى برامج مدروسة ومنسّقة ومدعومة مهنياً لرفاهية الموظفين — مصممة وفق واقع بيئة عملكم في قطر وحول العالم.",
                 )}
               </p>
               <div className="flex flex-wrap gap-4 justify-center">

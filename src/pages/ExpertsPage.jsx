@@ -230,10 +230,13 @@ export function ExpertsPage() {
       <Seo
         path="/experts"
         noindex={true}
-        title={t("Our Network | How We Select & Match Professionals | Awakened Qatar", "شبكتنا المهنية | كيف نختار ونوائم المختصين | أوايكند قطر")}
+        title={t(
+          "Our Network | Focused, Integrated & Signature Professionals | Awakened Qatar",
+          "شبكتنا المهنية | التخصص المركّز والخبرة المتكاملة ومختصو النخبة | أوايكند قطر",
+        )}
         description={t(
-          "How Awakened vets and matches professionals across our network for qualifications, experience and ethical practice. Advisor profiles will be published soon.",
-          "كيف تختار أوايكند وتوائم المختصين في شبكتها المهنية وفق المؤهلات والخبرة والممارسة الأخلاقية. سيتم نشر ملفات المستشارين قريباً.",
+          "Curated professional network classified by Focused vs. Integrated Expertise and Established, Advanced Specialist & Signature standing tiers. Different expertise, one Awakened standard.",
+          "شبكة مهنية مختارة تُصنَّف وفق التخصص المركّز والخبرة المتكاملة وثلاثة مستويات مهنية معتمدة. تخصصات متنوعة ومعيار واحد من أوايكند.",
         )}
       />
 
@@ -269,7 +272,7 @@ export function ExpertsPage() {
               {t("How we select and match professionals", "كيف نختار ونوائم المختصين")}
             </h1>
             <p
-              className="max-w-2xl mx-auto mb-10"
+              className="max-w-2xl mx-auto mb-6"
               style={{
                 fontFamily: fontBody,
                 fontSize: isAr ? "1.12rem" : "1.08rem",
@@ -278,6 +281,21 @@ export function ExpertsPage() {
               }}
             >
               {t(team.body.en, team.body.ar)}
+            </p>
+            <p
+              className="max-w-xl mx-auto mb-10"
+              style={{
+                fontFamily: fontHead,
+                fontSize: isAr ? "1.15rem" : "1.22rem",
+                fontStyle: isAr ? "normal" : "italic",
+                color: "var(--brand-gold)",
+                lineHeight: 1.6,
+              }}
+            >
+              {t(
+                "Different expertise. Different approaches. One Awakened standard of professionalism and personalised support.",
+                "تخصصات متنوعة. أساليب متعددة. معيار واحد من أوايكند للاحترافية والدعم المخصّص.",
+              )}
             </p>
           </Reveal>
 
@@ -378,6 +396,42 @@ export function ExpertsPage() {
                 </div>
               ))}
             </div>
+            <div className="mt-6 p-6" style={{ background: "#FFFFFF", border: "1px solid var(--brand-border-subtle)" }}>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <p className="text-xs tracking-[0.18em] uppercase font-semibold mb-2" style={{ fontFamily: fontBody, color: "var(--brand-gold-dark)" }}>
+                    {t("Verified Profile Disclosure Standard", "معيار عرض الملفات عند النشر")}
+                  </p>
+                  <p className="text-xs m-0" style={{ fontFamily: fontBody, color: "var(--brand-forest-mid)", lineHeight: 1.75 }}>
+                    {t(
+                      "Once practitioner onboarding and explicit permission are completed, every verified profile displays: name (with permission), professional biography, verified qualifications & credentials, areas of expertise (Focused or Integrated), relevant experience, professional approach, available formats & location, applicable QAR session fee (where approved), and verification status.",
+                      "بعد إتمام التحقق والحصول على الإذن الصريح، يعرض كل ملف مهني معتمد: الاسم (بإذن المختص)، النبذة المهنية، المؤهلات والاعتمادات الموثقة، مجالات الخبرة (المركّزة أو المتكاملة)، الخبرة العملية، الأسلوب المهني، الصيغ والمواقع المتاحة، رسوم الجلسة المعتمدة بالريال (حيثما يُصرَّح بها)، وحالة التحقق.",
+                    )}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-xs tracking-[0.18em] uppercase font-semibold mb-2" style={{ fontFamily: fontBody, color: "var(--brand-gold-dark)" }}>
+                    {t("Four Clear Status Distinctions", "التمييز الواضح لحالات العضوية الأربع")}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {[
+                      { en: "Verified Network Professional", ar: "مختص شبكة معتمد" },
+                      { en: "Advanced Specialist", ar: "مختص متقدّم" },
+                      { en: "Signature Professional", ar: "مختص نخبة (Signature)" },
+                      { en: "Potential Partner / Pending Verification", ar: "شريك محتمل / قيد التحقق" },
+                    ].map((st) => (
+                      <span
+                        key={st.en}
+                        className="px-3 py-1.5 text-xs font-medium"
+                        style={{ background: "var(--brand-cream)", border: "1px solid var(--brand-border-subtle)", fontFamily: fontBody, color: "var(--brand-forest)" }}
+                      >
+                        {t(st.en, st.ar)}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* EXPERTISE CLASSIFICATION: FOCUSED VS INTEGRATED */}
@@ -450,8 +504,8 @@ export function ExpertsPage() {
               </h2>
               <p className="max-w-2xl mx-auto" style={{ fontFamily: fontBody, fontSize: "0.92rem", color: "var(--brand-forest-mid)", lineHeight: 1.75 }}>
                 {t(
-                  "Professional standing reflects verified credentials, depth of experience and track record — assessed separately from expertise breadth and applied respectfully without judging personal worth.",
-                  "يعكس المستوى المهني المؤهلات الموثقة وعمق الخبرة والسجل العملي — ويُقيَّم بشكل مستقل عن نطاق التخصص ويُطبَّق باحترام وموضوعية.",
+                  "Professional standing reflects verified credentials, depth of experience and track record — assessed separately from expertise breadth and applied respectfully without judging personal worth. Signature Professional is an additional positioning distinction that can apply to either Focused Expertise or Integrated Expertise (never implying a focused specialist is less capable).",
+                  "يعكس المستوى المهني المؤهلات الموثقة وعمق الخبرة والسجل العملي — ويُقيَّم بشكل مستقل عن نطاق التخصص ويُطبَّق باحترام وموضوعية. ويُمثّل «مختص النخبة» تصنيفاً إضافياً ينطبق على المختصين في التخصص المركّز أو الخبرة المتكاملة دون الانتقاص من التخصص المنفرد.",
                 )}
               </p>
             </div>

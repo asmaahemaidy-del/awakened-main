@@ -818,12 +818,12 @@ export function HomePage() {
                   {t("How We Match & Vet Our Network", "كيف نختار ونوائم شبكتنا المهنية")}
                 </p>
                 <h3 style={{ fontFamily: fontHead, fontSize: "1.45rem", color: "var(--brand-cream)", fontWeight: 400, marginBottom: 10 }}>
-                  {t("Curated Advisory Coordination — Not an Open Directory", "تنسيق مهني مختار — وليس دليلاً مفتوحاً")}
+                  {t("Focused, Integrated & Signature Professionals — Matched to You", "التخصص المركّز والخبرة المتكاملة ومختصو النخبة — مواءمة مخصّصة لاحتياجاتك")}
                 </h3>
-                <p style={{ fontFamily: fontBody, fontSize: "0.92rem", color: "var(--brand-sage-pale)", lineHeight: 1.75, margin: 0 }}>
+                <p style={{ fontFamily: fontBody, fontSize: "0.92rem", color: "var(--brand-sage-pale)", lineHeight: 1.75, marginBottom: 8 }}>
                   {t(
-                    "Independent coaches and partner venues are vetted for qualifications, practical experience and ethical non-clinical boundaries before client matching or corporate deployment.",
-                    "يخضع المستشارون المستقلون والشركاء للمراجعة من حيث المؤهلات والخبرة العملية والالتزام بالحدود الأخلاقية غير السريرية قبل المواءمة مع الأفراد أو المؤسسات.",
+                    "For individual coaching and corporate engagements, Awakened connects you with vetted independent professionals across Focused expertise in one defined discipline, Integrated expertise across complementary areas, and established Signature Professionals. Different expertise. Different approaches. One Awakened standard of professionalism and personalised support.",
+                    "تربط أوايكند الأفراد والمؤسسات بمختصين مستقلين معتمدين عبر التخصص المركّز في مجال محدد، والخبرة المتكاملة عبر مجالات متداخلة، والوصول إلى مختصي النخبة المعتمدين. تخصصات متنوعة، وأساليب متعددة، ومعيار واحد من أوايكند للاحترافية والدعم المخصّص.",
                   )}
                 </p>
               </div>

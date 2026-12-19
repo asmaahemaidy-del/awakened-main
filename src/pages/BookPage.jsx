@@ -169,8 +169,8 @@ const STANDING_TIERS = [
     focusedAr: "١٬٢٠٠–١٬٤٥٠+ ر.ق / ٦٠ د",
     integratedEn: "QAR 1,200–1,500+ / 60 min",
     integratedAr: "١٬٢٠٠–١٬٥٠٠+ ر.ق / ٦٠ د",
-    noteEn: "Recognised domain authority & senior track record (Awakened-approved). Premium packages below reflect the QAR 1,450 single-session Signature benchmark (QAR 1,250 internal assessment allocation assumption; QAR 0 / 250 / 950 package savings). Bespoke QAR 1,500+ Integrated or 6–12+ month Long-Term Mentoring retainers confirmed upon match.",
-    noteAr: "سجل مهني راسخ وخبرة قيادية متميزة باعتماد أوايكند. تستند باقات النخبة أدناه إلى سعر الجلسة المرجعي (١٬٤٥٠ ر.ق) وتخصيص داخلي للتقييم (١٬٢٥٠ ر.ق) مع وفورات الباقة (٠ / ٢٥٠ / ٩٥٠ ر.ق).",
+    noteEn: "Recognised domain authority & senior track record (Awakened-approved). The published Signature package prices below (QAR 4,150 / 8,250 / 16,250) apply specifically to the QAR 1,450 retail Signature Professional profile (QAR 1,000 contracted session fee, QAR 1,250 assessment allocation, and QAR 0 / 250 / 950 package savings). They are NOT applied universally to coaches whose contracted rate differs — all other advisors and QAR 1,500+ Integrated or 6–12+ month Long-Term Mentoring retainers are quoted individually in QAR upon your shortlist match.",
+    noteAr: "سجل مهني راسخ وخبرة قيادية باعتماد أوايكند. تنطبق باقات النخبة المعروضة أدناه (٤٬١٥٠ / ٨٬٢٥٠ / ١٦٬٢٥٠ ر.ق) حصرياً على الملف المرجعي لمختص النخبة ذي الجلسة الفردية (١٬٤٥٠ ر.ق مقابل ١٬٠٠٠ ر.ق أتعاب المختص وتخصيص ١٬٢٥٠ ر.ق للتقييم ووفورات ٠ / ٢٥٠ / ٩٥٠ ر.ق)، ولا تُطبَّق تلقائياً على المختصين ذوي الرسوم التعاقدية المختلفة — إذ تُسعَّر باقات كل مختص بناءً على رسومه المعتمدة وتُؤكَّد بالريال قبل الاختيار.",
     packages: [
       {
         skuId: "019dce10-c3f0-7669-ac04-e245507ba5c0",
@@ -624,6 +624,17 @@ export function BookPage() {
                 "ملاحظة: هذه نطاقات أسعار استرشادية بالريال القطري وليست أسعاراً مضمونة؛ ويُحدَّد السعر الفعلي وفق رسوم المختص المختار ونطاق التنسيق. ولا يُحدِّد اتساع المجالات وحده قيمة الجلسة. كما تُحدَّد تكلفة الإرشاد طويل الأمد (٦–١٢+ شهراً مع مختص متقدّم أو نخبة) بالريال القطري بعد جلسة التقييم.",
               )}
             </p>
+            <div className="mt-4 p-4" style={{ background: "#FAF7F2", borderInlineStart: "3px solid #C9A84C" }}>
+              <p className="text-[11px] uppercase tracking-[0.14em] font-semibold mb-1" style={{ fontFamily: fontBody, color: "#1A2B1C" }}>
+                {t("Profile-Specific Package Pricing Rule", "ضابط تسعير الباقات حسب المختص")}
+              </p>
+              <p className="text-xs m-0" style={{ fontFamily: fontBody, color: "#2E4A32", lineHeight: 1.7 }}>
+                {t(
+                  "Signature packages below (QAR 4,150 / 8,250 / 16,250) apply only to the QAR 1,450 retail Signature Professional benchmark (QAR 1,000 coach fee) and are never applied universally where an advisor's agreed fee differs. Before confirming any booking, you review the selected advisor, session count, duration, QAR total and applicable terms.",
+                  "تُطبَّق أسعار باقات النخبة أدناه (٤٬١٥٠ / ٨٬٢٥٠ / ١٦٬٢٥٠ ر.ق) حصرياً على الملف المرجعي ذي سعر الجلسة (١٬٤٥٠ ر.ق / أتعاب مختص ١٬٠٠٠ ر.ق) ولا تُعمَّم على المختصين ذوي الرسوم المختلفة. وقبل تأكيد أي حجز، تطّلع على المختص المختار، وعدد الجلسات، ومدتها، وإجمالي الباقة بالريال، والشروط المطبقة.",
+                )}
+              </p>
+            </div>
           </div>
           {/* Standing Level Switcher for Tiered Packages */}
           <div className="mt-8 mb-6 flex flex-col gap-3">
@@ -727,8 +738,8 @@ export function BookPage() {
                         name: `${pkg.tier} Advisory Package (${pkg.sessions})`,
                         nameEn: `${pkg.tier} Advisory Package (${pkg.sessions})`,
                         nameAr: `باقة ${pkg.tierAr} (${pkg.sessionsAr})`,
-                        subtitleEn: "Includes 90-min Coaching Needs Assessment & Matching",
-                        subtitleAr: "تشمل جلسة تقييم الاحتياجات والمواءمة (٩٠ دقيقة)",
+                        subtitleEn: "QAR 1,450 Signature benchmark profile · Includes 90-min Awakened Needs Assessment + 60-min coaching sessions",
+                        subtitleAr: "ملف مختص النخبة المرجعي (١٬٤٥٠ ر.ق/جلسة) · يشمل تقييم الاحتياجات (٩٠ دقيقة) وجلسات ٦٠ دقيقة",
                         priceQAR: `QAR ${amountQar.toLocaleString("en-QA")}`,
                         priceUSD: toUSDIndicative(pkg.price, isAr),
                         priceQar: amountQar,

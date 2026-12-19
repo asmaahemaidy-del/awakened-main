@@ -83,12 +83,12 @@ export function IndividualsPage() {
       <Seo
         path="/individuals"
         title={t(
-          "Confidential Coaching & Personalised Professional Matching | Awakened Qatar",
-          "التوجيه الفردي السري والمواءمة المهنية المخصصة | أوايكند قطر",
+          "Individual Coaching & Matching | Focused, Integrated & Signature Advisors | Awakened Qatar",
+          "التوجيه الفردي والمواءمة | التخصص المركّز والخبرة المتكاملة ومختصو النخبة | أوايكند قطر",
         )}
         description={t(
-          "Confidential individual coaching and Top-3 advisor matching in Qatar and worldwide. Start with a free 15-minute discovery call, followed by a 90-minute Coaching Needs Assessment.",
-          "توجيه فردي سري ومواءمة مهنية مع أفضل ٣ مستشارين في قطر وحول العالم. ابدأ بمكالمة استكشافية مجانية (١٥ دقيقة) تليها جلسة تقييم الاحتياجات (٩٠ دقيقة).",
+          "Confidential individual coaching, paid 90-minute Needs Assessment (QAR 1,250) and Top-3 matching across Focused Expertise, Integrated Expertise and Signature Professionals in Qatar and worldwide.",
+          "توجيه فردي سري وتقييم احتياجات مدفوع (٩٠ دقيقة · ١٬٢٥٠ ر.ق) ومواءمة مع أفضل ٣ مستشارين عبر التخصص المركّز والخبرة المتكاملة ومختصي النخبة في قطر وحول العالم.",
         )}
         jsonLd={{
           "@context": "https://schema.org",
@@ -201,6 +201,82 @@ export function IndividualsPage() {
                 >
                   {t("View Assessment & Package Pricing", "عرض أسعار التقييم والباقات")}
                 </Link>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* FOCUSED, INTEGRATED & SIGNATURE EXPERTISE (SECTION 7) */}
+        <section style={{ background: "var(--brand-cream)", padding: "64px 24px", borderBottom: "1px solid var(--brand-cream-mid)" }}>
+          <div style={{ maxWidth: 940, margin: "0 auto" }}>
+            <Reveal>
+              <div className="p-6 md:p-8" style={{ background: "#FFFFFF", border: "1px solid var(--brand-border-subtle)" }}>
+                <div className="text-center mb-6">
+                  <p className="text-xs tracking-[0.22em] uppercase mb-1 font-semibold" style={{ fontFamily: fontBody, color: "var(--brand-gold-dark)" }}>
+                    {t("Professional Network Classification & Session Guidelines", "تصنيف الشبكة المهنية ونطاقات الجلسات الاسترشادية")}
+                  </p>
+                  <h2 style={{ fontFamily: fontHead, fontSize: "clamp(1.45rem,3vw,1.9rem)", color: "var(--brand-forest)", fontWeight: 400, marginBottom: 8 }}>
+                    {t("Different expertise. Different approaches. One Awakened standard of professionalism and personalised support.", "تخصصات متنوعة. أساليب متعددة. معيار واحد من أوايكند للاحترافية والدعم المخصّص.")}
+                  </h2>
+                  <p className="text-xs max-w-2xl mx-auto m-0" style={{ fontFamily: fontBody, color: "var(--brand-forest-mid)", lineHeight: 1.75 }}>
+                    {t(
+                      "Your Top-3 shortlist draws from practitioners classified across two independent dimensions—scope of expertise and verified standing—never implying that focused depth is inferior to multi-area work, and never matching by price alone.",
+                      "تستند قائمة الترشيح الثلاثية إلى تصنيف المختصين عبر بُعدين مستقلين — نطاق التخصص والمستوى المهني المعتمد — دون الانتقاص من التخصص المنفرد ودون الاعتماد على السعر وحده في الترشيح.",
+                    )}
+                  </p>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+                  {[
+                    {
+                      tagEn: "Scope A",
+                      tagAr: "النطاق أ",
+                      titleEn: "Focused Expertise",
+                      titleAr: "التخصص المركّز",
+                      bodyEn: "Deep specialist practice concentrated in one defined domain such as career development, leadership, personal growth, fitness & lifestyle, or parenting & family guidance.",
+                      bodyAr: "ممارسة تخصصية مركّزة في مجال واحد محدد مثل التطوير المهني، أو القيادة، أو النمو الشخصي، أو اللياقة ونمط الحياة، أو التوجيه الأسري والوالدية.",
+                    },
+                    {
+                      tagEn: "Scope B",
+                      tagAr: "النطاق ب",
+                      titleEn: "Integrated Expertise",
+                      titleAr: "الخبرة المتكاملة",
+                      bodyEn: "Verified qualifications and demonstrated practice spanning complementary areas (e.g. career & personal growth, leadership & communication, or lifestyle & wellbeing).",
+                      bodyAr: "مؤهلات موثقة وممارسة عملية تغطي مجالات متكاملة (مثل التطور المهني والنمو الشخصي، أو القيادة والتواصل، أو نمط الحياة والعافية).",
+                    },
+                    {
+                      tagEn: "Standing Distinction",
+                      tagAr: "تميّز المستوى المهني",
+                      titleEn: "Signature Professionals",
+                      titleAr: "مختصو النخبة (Signature)",
+                      bodyEn: "An additional standing distinction for senior practitioners with recognised track records. Signature Professionals can belong to either Focused Expertise or Integrated Expertise.",
+                      bodyAr: "تصنيف مهني إضافي للممارسين ذوي السجل القيادي الراسخ. يمكن لمختصي النخبة الانتماء إلى التخصص المركّز أو الخبرة المتكاملة على حد سواء.",
+                    },
+                  ].map((b) => (
+                    <div key={b.titleEn} className="p-5" style={{ background: "var(--brand-cream)", border: "1px solid var(--brand-border-subtle)" }}>
+                      <p className="text-[11px] uppercase tracking-[0.16em] font-semibold mb-1" style={{ fontFamily: fontBody, color: "var(--brand-gold-dark)" }}>
+                        {t(b.tagEn, b.tagAr)}
+                      </p>
+                      <h3 style={{ fontFamily: fontHead, fontSize: "1.15rem", color: "var(--brand-forest)", fontWeight: 600, marginBottom: 6 }}>
+                        {t(b.titleEn, b.titleAr)}
+                      </h3>
+                      <p className="text-xs m-0" style={{ fontFamily: fontBody, color: "var(--brand-forest-mid)", lineHeight: 1.7 }}>
+                        {t(b.bodyEn, b.bodyAr)}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+                <div className="p-4 text-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3" style={{ background: "var(--brand-cream-mid)", border: "1px solid var(--brand-border-subtle)" }}>
+                  <p className="m-0" style={{ fontFamily: fontBody, color: "var(--brand-forest)", lineHeight: 1.65 }}>
+                    <strong>{t("Indicative 60-Min Session Guidelines (QAR): ", "النطاقات الاسترشادية لجلسات ٦٠ دقيقة (ر.ق): ")}</strong>
+                    {t(
+                      "Established QAR 600–750 (Focused) / QAR 850–950 (Integrated) · Advanced Specialist QAR 750–950 / QAR 950–1,150 · Signature QAR 1,200–1,450+ / QAR 1,200–1,500+. Confirmed in QAR upon match; optional packages scoped to your chosen advisor.",
+                      "المعتمد ٦٠٠–٧٥٠ / ٨٥٠–٩٥٠ ر.ق · المتقدّم ٧٥٠–٩٥٠ / ٩٥٠–١٬١٥٠ ر.ق · النخبة ١٬٢٠٠–١٬٤٥٠+ / ١٬٢٠٠–١٬٥٠٠+ ر.ق. وتُؤكَّد الأسعار والباقات وفق المختص المختار.",
+                    )}
+                  </p>
+                  <Link to="/book#sessions" className="underline font-semibold shrink-0" style={{ fontFamily: fontBody, color: "var(--brand-forest)" }}>
+                    {t("Full Rate Bands & Packages →", "النطاقات والباقات ←")}
+                  </Link>
+                </div>
               </div>
             </Reveal>
           </div>
