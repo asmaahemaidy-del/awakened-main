@@ -53,6 +53,7 @@ export function OrganizationsPage() {
     industry: "",
     location: "Doha, Qatar",
     orgSize: "",
+    targetedEmployees: "",
     participants: "",
     programmeType: "Annual Partnership",
     budgetRange: "",
@@ -74,9 +75,10 @@ export function OrganizationsPage() {
         `Organisation: ${form.organisation}`,
         `Contact & Role: ${form.name}${form.role ? ` — ${form.role}` : ""}`,
         form.industry ? `Industry: ${form.industry}` : null,
-        form.location ? `Location: ${form.location}` : null,
-        form.orgSize ? `Organisation Size: ${form.orgSize}` : null,
-        form.participants ? `Participants: ${form.participants}` : null,
+        form.location ? `Locations / Departments: ${form.location}` : null,
+        form.orgSize ? `Total Workforce (Scale): ${form.orgSize}` : null,
+        form.targetedEmployees ? `Eligible / Targeted Employees: ${form.targetedEmployees}` : null,
+        form.participants ? `Expected Participants: ${form.participants}` : null,
         `Programme Type: ${form.programmeType}`,
         form.budgetRange ? `Indicative Budget (QAR): ${form.budgetRange}` : null,
         form.timeframe ? `Timeframe: ${form.timeframe}` : null,
@@ -102,6 +104,7 @@ export function OrganizationsPage() {
           industry: form.industry,
           city: form.location,
           org_size: form.orgSize,
+          targeted_employees: form.targetedEmployees,
           participants_count: form.participants,
           programme_type: form.programmeType,
           budget_range: form.budgetRange,
@@ -119,6 +122,7 @@ export function OrganizationsPage() {
         industry: "",
         location: "Doha, Qatar",
         orgSize: "",
+        targetedEmployees: "",
         participants: "",
         programmeType: "Annual Partnership",
         budgetRange: "",
@@ -708,6 +712,71 @@ export function OrganizationsPage() {
                 </Reveal>
               ))}
             </div>
+
+            {/* WORKFORCE SCALE & PROGRAMME SCOPING */}
+            <Reveal delay={0.14}>
+              <div
+                className="mt-12 p-8"
+                style={{
+                  background: "rgba(255,255,255,0.03)",
+                  border: "1px solid color-mix(in srgb, var(--brand-gold) 30%, transparent)",
+                }}
+              >
+                <p
+                  style={{
+                    fontFamily: fontBody,
+                    fontSize: isAr ? "0.82rem" : "0.65rem",
+                    letterSpacing: isAr ? 0 : "0.2em",
+                    textTransform: isAr ? "none" : "uppercase",
+                    color: "var(--brand-gold)",
+                    marginBottom: 8,
+                  }}
+                >
+                  {t(organizations.WORKFORCE_SCOPING.eyebrowEn, organizations.WORKFORCE_SCOPING.eyebrowAr)}
+                </p>
+                <h3
+                  style={{
+                    fontFamily: fontHead,
+                    fontSize: isAr ? "1.35rem" : "1.5rem",
+                    color: "var(--brand-cream)",
+                    fontWeight: 400,
+                    marginBottom: 10,
+                  }}
+                >
+                  {t(organizations.WORKFORCE_SCOPING.titleEn, organizations.WORKFORCE_SCOPING.titleAr)}
+                </h3>
+                <p
+                  style={{
+                    fontFamily: fontBody,
+                    fontSize: "0.9rem",
+                    color: "var(--brand-sage-pale)",
+                    lineHeight: 1.75,
+                    marginBottom: 24,
+                  }}
+                >
+                  {t(organizations.WORKFORCE_SCOPING.descEn, organizations.WORKFORCE_SCOPING.descAr)}
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {organizations.WORKFORCE_SCOPING.measures.map((m) => (
+                    <div
+                      key={m.labelEn}
+                      className="p-4"
+                      style={{
+                        background: "rgba(20, 31, 21, 0.55)",
+                        border: "1px solid var(--brand-border-mid)",
+                      }}
+                    >
+                      <p style={{ fontFamily: fontHead, fontSize: "1.05rem", color: "var(--brand-gold)", marginBottom: 6 }}>
+                        {t(m.labelEn, m.labelAr)}
+                      </p>
+                      <p style={{ fontFamily: fontBody, fontSize: "0.82rem", color: "#E6EFE4", lineHeight: 1.6, margin: 0 }}>
+                        {t(m.noteEn, m.noteAr)}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
           </div>
         </section>
 
@@ -1083,11 +1152,11 @@ export function OrganizationsPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label style={{ display: "block", fontFamily: fontBody, fontSize: "0.72rem", color: "var(--brand-sage-pale)", marginBottom: 6 }}>
-                      {t("Location", "الموقع")}
+                      {t("Locations & Departments", "المواقع والإدارات")}
                     </label>
                     <input
                       type="text"
-                      placeholder={t("e.g. Doha, Qatar", "مثال: الدوحة، قطر")}
+                      placeholder={t("e.g. Doha HQ, 2 departments", "مثال: الدوحة، إدارتان")}
                       value={form.location}
                       onChange={(e) => setForm((f) => ({ ...f, location: e.target.value }))}
                       style={inputStyle}
@@ -1095,11 +1164,11 @@ export function OrganizationsPage() {
                   </div>
                   <div>
                     <label style={{ display: "block", fontFamily: fontBody, fontSize: "0.72rem", color: "var(--brand-sage-pale)", marginBottom: 6 }}>
-                      {t("Organisation Size (Optional)", "حجم المؤسسة (اختياري)")}
+                      {t("Total Workforce (Org Scale — Optional)", "إجمالي القوى العاملة (حجم المؤسسة — اختياري)")}
                     </label>
                     <input
                       type="text"
-                      placeholder={t("e.g. 50–250 employees", "مثال: ٥٠–٢٥٠ موظفاً")}
+                      placeholder={t("e.g. 2,000 employees across group", "مثال: ٢٬٠٠٠ موظف إجمالاً")}
                       value={form.orgSize}
                       onChange={(e) => setForm((f) => ({ ...f, orgSize: e.target.value }))}
                       style={inputStyle}
@@ -1110,16 +1179,31 @@ export function OrganizationsPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label style={{ display: "block", fontFamily: fontBody, fontSize: "0.72rem", color: "var(--brand-sage-pale)", marginBottom: 6 }}>
-                      {t("Estimated Participants", "عدد المشاركين التقريبي")}
+                      {t("Eligible / Targeted Employees (Scope)", "الموظفون المؤهلون / المستهدفون (النطاق)")}
                     </label>
                     <input
                       type="text"
-                      placeholder={t("e.g. 25–50 employees", "مثال: ٢٥–٥٠ موظفاً")}
+                      placeholder={t("e.g. 400 targeted (of 1,500 eligible)", "مثال: ٤٠٠ موظف مستهدف (من ١٬٥٠٠ مؤهل)")}
+                      value={form.targetedEmployees}
+                      onChange={(e) => setForm((f) => ({ ...f, targetedEmployees: e.target.value }))}
+                      style={inputStyle}
+                    />
+                  </div>
+                  <div>
+                    <label style={{ display: "block", fontFamily: fontBody, fontSize: "0.72rem", color: "var(--brand-sage-pale)", marginBottom: 6 }}>
+                      {t("Expected Participants (Delivery Estimate)", "المشاركون المتوقعون (الطاقة المطلوبة)")}
+                    </label>
+                    <input
+                      type="text"
+                      placeholder={t("e.g. 250 expected participants", "مثال: ٢٥٠ مشاركاً متوقعاً")}
                       value={form.participants}
                       onChange={(e) => setForm((f) => ({ ...f, participants: e.target.value }))}
                       style={inputStyle}
                     />
                   </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label style={{ display: "block", fontFamily: fontBody, fontSize: "0.72rem", color: "var(--brand-sage-pale)", marginBottom: 6 }}>
                       {t("Preferred Timeframe", "الإطار الزمني المفضل")}
@@ -1132,23 +1216,22 @@ export function OrganizationsPage() {
                       style={inputStyle}
                     />
                   </div>
-                </div>
-
-                <div>
-                  <label style={{ display: "block", fontFamily: fontBody, fontSize: "0.72rem", color: "var(--brand-sage-pale)", marginBottom: 6 }}>
-                    {t("Programme Type", "نوع البرنامج")}
-                  </label>
-                  <select
-                    value={form.programmeType}
-                    onChange={(e) => setForm((f) => ({ ...f, programmeType: e.target.value }))}
-                    style={{ ...inputStyle, background: "#141F15" }}
-                  >
-                    {PROGRAMME_TYPES.map((pt) => (
-                      <option key={pt.value} value={pt.value}>
-                        {t(pt.en, pt.ar)}
-                      </option>
-                    ))}
-                  </select>
+                  <div>
+                    <label style={{ display: "block", fontFamily: fontBody, fontSize: "0.72rem", color: "var(--brand-sage-pale)", marginBottom: 6 }}>
+                      {t("Programme Type", "نوع البرنامج")}
+                    </label>
+                    <select
+                      value={form.programmeType}
+                      onChange={(e) => setForm((f) => ({ ...f, programmeType: e.target.value }))}
+                      style={{ ...inputStyle, background: "#141F15" }}
+                    >
+                      {PROGRAMME_TYPES.map((pt) => (
+                        <option key={pt.value} value={pt.value}>
+                          {t(pt.en, pt.ar)}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

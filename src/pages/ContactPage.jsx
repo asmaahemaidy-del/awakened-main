@@ -69,6 +69,7 @@ export function ContactPage() {
     industry: "",
     location: "Doha, Qatar",
     orgSize: "",
+    targetedEmployees: "",
     participants: "",
     programmeType: "Annual Partnership",
     areasOfInterest: "Employee Wellbeing & Leadership Coaching",
@@ -139,9 +140,10 @@ export function ContactPage() {
             `Organisation: ${corpForm.organisation}`,
             `Role: ${corpForm.role}`,
             corpForm.industry ? `Industry: ${corpForm.industry}` : null,
-            corpForm.location ? `Location: ${corpForm.location}` : null,
-            corpForm.orgSize ? `Organisation Size: ${corpForm.orgSize}` : null,
-            corpForm.participants ? `Participants: ${corpForm.participants}` : null,
+            corpForm.location ? `Locations / Departments: ${corpForm.location}` : null,
+            corpForm.orgSize ? `Total Workforce (Scale): ${corpForm.orgSize}` : null,
+            corpForm.targetedEmployees ? `Eligible / Targeted Employees: ${corpForm.targetedEmployees}` : null,
+            corpForm.participants ? `Expected Participants: ${corpForm.participants}` : null,
             `Programme Type: ${corpForm.programmeType}`,
             corpForm.areasOfInterest ? `Areas of Interest: ${corpForm.areasOfInterest}` : null,
             corpForm.budgetRange ? `Indicative Budget (QAR): ${corpForm.budgetRange}` : null,
@@ -159,6 +161,7 @@ export function ContactPage() {
             industry: corpForm.industry,
             city: corpForm.location,
             org_size: corpForm.orgSize,
+            targeted_employees: corpForm.targetedEmployees,
             participants_count: corpForm.participants,
             programme_type: corpForm.programmeType,
             areas_of_interest: corpForm.areasOfInterest,
@@ -422,8 +425,8 @@ export function ContactPage() {
                           <PhoneInputWithCountry value={corpForm.phone} onChange={(val) => setCorpForm((f) => ({ ...f, phone: val }))} variant="light" />
                         </div>
                         <div>
-                          <label style={fieldLabelStyle}>{t("Organisation Size (Optional)", "حجم المؤسسة (اختياري)")}</label>
-                          <input value={corpForm.orgSize} onChange={(e) => setCorpForm((f) => ({ ...f, orgSize: e.target.value }))} placeholder={t("e.g. 50–250 employees", "مثال: ٥٠–٢٥٠ موظف")} style={inputStyle} />
+                          <label style={fieldLabelStyle}>{t("Total Workforce (Org Scale — Optional)", "إجمالي القوى العاملة (حجم المؤسسة — اختياري)")}</label>
+                          <input value={corpForm.orgSize} onChange={(e) => setCorpForm((f) => ({ ...f, orgSize: e.target.value }))} placeholder={t("e.g. 2,000 employees", "مثال: ٢٬٠٠٠ موظف")} style={inputStyle} />
                         </div>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -432,19 +435,23 @@ export function ContactPage() {
                           <input value={corpForm.industry} onChange={(e) => setCorpForm((f) => ({ ...f, industry: e.target.value }))} placeholder={t("e.g. Energy, Finance, Education, Aviation", "مثال: الطاقة، البنوك، التعليم")} style={inputStyle} />
                         </div>
                         <div>
-                          <label style={fieldLabelStyle}>{t("Location", "الموقع")}</label>
-                          <input value={corpForm.location} onChange={(e) => setCorpForm((f) => ({ ...f, location: e.target.value }))} placeholder={t("e.g. Doha, Qatar / Multi-region", "مثال: الدوحة، قطر")} style={inputStyle} />
+                          <label style={fieldLabelStyle}>{t("Locations & Departments", "المواقع والإدارات")}</label>
+                          <input value={corpForm.location} onChange={(e) => setCorpForm((f) => ({ ...f, location: e.target.value }))} placeholder={t("e.g. Doha HQ, 2 departments", "مثال: الدوحة، إدارتان")} style={inputStyle} />
                         </div>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                          <label style={fieldLabelStyle}>{t("Estimated Participants", "عدد المشاركين المتوقع")}</label>
-                          <input value={corpForm.participants} onChange={(e) => setCorpForm((f) => ({ ...f, participants: e.target.value }))} placeholder={t("e.g. 25–50", "مثال: ٢٥–٥٠")} style={inputStyle} />
+                          <label style={fieldLabelStyle}>{t("Eligible / Targeted Employees", "الموظفون المؤهلون / المستهدفون")}</label>
+                          <input value={corpForm.targetedEmployees} onChange={(e) => setCorpForm((f) => ({ ...f, targetedEmployees: e.target.value }))} placeholder={t("e.g. 400 targeted (of 1,500 eligible)", "مثال: ٤٠٠ مستهدف (من ١٬٥٠٠ مؤهل)")} style={inputStyle} />
                         </div>
                         <div>
-                          <label style={fieldLabelStyle}>{t("Areas of Interest", "مجالات الاهتمام")}</label>
-                          <input value={corpForm.areasOfInterest} onChange={(e) => setCorpForm((f) => ({ ...f, areasOfInterest: e.target.value }))} placeholder={t("Workshops, Coaching, Retreats...", "ورش العمل، التوجيه، الرحلات...")} style={inputStyle} />
+                          <label style={fieldLabelStyle}>{t("Expected Participants", "المشاركون المتوقعون")}</label>
+                          <input value={corpForm.participants} onChange={(e) => setCorpForm((f) => ({ ...f, participants: e.target.value }))} placeholder={t("e.g. 250 expected", "مثال: ٢٥٠ متوقعاً")} style={inputStyle} />
                         </div>
+                      </div>
+                      <div>
+                        <label style={fieldLabelStyle}>{t("Areas of Interest", "مجالات الاهتمام")}</label>
+                        <input value={corpForm.areasOfInterest} onChange={(e) => setCorpForm((f) => ({ ...f, areasOfInterest: e.target.value }))} placeholder={t("Workshops, Coaching, Retreats...", "ورش العمل، التوجيه، الرحلات...")} style={inputStyle} />
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>

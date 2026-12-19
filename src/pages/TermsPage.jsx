@@ -146,17 +146,17 @@ export function TermsPage() {
           </p>
           <ul style={{ listStyle: "none", padding: 0, margin: "0 0 20px" }}>
             <li style={liStyle}>
-              <strong>{t("a. Scope & Statements of Work (SOW): ", "أ. نطاق العمل وعقود الخدمات (SOW): ")}</strong>
+              <strong>{t("a. Scope, Workforce Sizing & Statements of Work (SOW): ", "أ. النطاق وحجم القوى العاملة وعقود الخدمات (SOW): ")}</strong>
               {t(
-                "Every corporate engagement is governed by a dedicated Proposal or Statement of Work specifying the objectives, curriculum modules, participant headcount, venue specifications, schedule, and deliverables. Any modifications to scope require mutual written agreement.",
-                "يخضع كل تعاقد مؤسسي لمقترح عمل رسمي أو وثيقة نطاق عمل (SOW) تحدد الأهداف، ومحاور المنهج التدريبي، والحد الأقصى لعدد المشاركين، ومواصفات موقع الفعالية، والجدول الزمني، والمخرجات المعتمدة. ويتطلب أي تعديل في النطاق موافقة كتابية صريحة بين الطرفين."
+                "Total employee headcount indicates organisational scale and complexity, whereas commercial scope is anchored in the agreed Workforce & Programme Scope Summary within each executed Proposal or Statement of Work (SOW)—specifying eligible employees, targeted employees, expected participants, included locations and departments, delivery formats, activity count and frequency, and any exclusions or phased rollout. Any expansion (such as adding pilot expansions, extra departments or locations, broader employee access, or additional workshops) must be agreed, scoped, and priced in writing prior to delivery.",
+                "يحدّد إجمالي عدد الموظفين حجم المؤسسة وتعقيدها، بينما يُحدَّد النطاق التجاري والتعاقدي في ملخص حجم القوى العاملة ونطاق البرنامج ضمن كل مقترح أو وثيقة نطاق عمل (SOW)، والذي يبيّن الموظفين المؤهلين والمستهدفين والمشاركة المتوقعة والمواقع والإدارات وصيغ التنفيذ وعدد الأنشطة وتكرارها وأي استثناءات أو مراحل. ويتطلب أي توسع (مثل إضافة إدارات أو مواقع أو توسيع الوصول أو زيادة الورش) اتفاقاً وتسعيراً كتابياً مسبقاً قبل التنفيذ."
               )}
             </li>
             <li style={liStyle}>
               <strong>{t("b. Corporate Pricing & Invoicing: ", "ب. التسعير المؤسسي والفوترة: ")}</strong>
               {t(
-                "Corporate fees, retainer rates, and planning deposits are denominated in Qatari Riyals (QAR) as set out in the applicable SOW, unless Awakened explicitly approves a different contractual currency arrangement in writing. Any USD equivalent shown is indicative only. Invoices are issued in accordance with agreed milestone terms and are payable within the terms specified on the invoice.",
-                "تُحدَّد أتعاب البرامج المؤسسية وودائع التخطيط بالريال القطري (QAR) وفق ما يُذكر في وثيقة نطاق العمل، ما لم توافق أوايكند كتابياً وبصراحة على ترتيب عملة تعاقدي مختلف. وأي معادل بالدولار الأمريكي هو قيمة تقديرية استرشادية فقط. وتُصدر الفواتير وفق شروط المراحل المتفق عليها وتُستحق ضمن الآجال المحددة فيها."
+                "Corporate fees, retainer rates, and planning deposits are denominated in Qatari Riyals (QAR) as set out in the applicable SOW, unless Awakened explicitly approves a different contractual currency arrangement in writing. Any USD equivalent shown is indicative only. Quotations distinguish assessment/design fees, programme management and coordination, agreed employee coverage/access, expected delivery volume, additional location/shift/language/logistical requirements, and optional expansion rates—never automatically billing un-targeted total headcount. Invoices are issued in accordance with agreed milestone terms.",
+                "تُحدَّد أتعاب البرامج المؤسسية بالريال القطري (QAR) وفق وثيقة نطاق العمل، وأي معادل بالدولار الأمريكي هو قيمة تقديرية استرشادية فقط. وتفصل عروض الأسعار بين رسوم التقييم والتصميم، وإدارة البرنامج وتنسيقه، ومكوّن التغطية المستهدف المتفق عليه، وحجم التنفيذ المتوقع، ومتطلبات المواقع والنوبات واللغات واللوجستيات، وخيارات التوسع الاختيارية — دون فرض تسعير تلقائي على إجمالي موظفي المؤسسة غير المشمولين بالنطاق."
               )}
             </li>
             <li style={liStyle}>
@@ -169,8 +169,8 @@ export function TermsPage() {
             <li style={liStyle}>
               <strong>{t("d. Dual Confidentiality & Employee Coaching Privacy: ", "د. السرية المزدوجة وخصوصية تدريب الموظفين: ")}</strong>
               {t(
-                "Awakened maintains strict institutional confidentiality regarding client corporate strategy, operations, and proprietary culture. Concurrently, individual coaching sessions conducted with corporate employees, managers, or executives remain strictly confidential between the coach and the participant. Awakened does not disclose personal coaching notes, individual assessments, or private disclosures to corporate management without the participant's explicit prior written consent. Corporate sponsors receive only aggregate, anonymized attendance reports and organizational wellbeing insights.",
-                "تلتزم أوايكند بسرية مؤسسية صارمة تجاه استراتيجية المؤسسة العميل وعملياتها وثقافتها الداخلية. وفي الوقت ذاته، تظل جلسات التدريب والإرشاد الفردية للموظفين والمديرين التنفيذيين سرية تمامًا ومحمية بين المشارك ومستشاره. ولن تفصح أوايكند عن أي ملاحظات تدريب شخصية أو تقييمات فردية أو إفصاحات خاصة لإدارة المؤسسة دون موافقة كتابية صريحة ومسبقة من المشارك نفسه. وتقتصر التقارير المقدمة للجهة الراعية على ملخصات الحضور المجمعة والرؤى التنظيمية العامة مجهولة الهوية."
+                "Awakened maintains strict institutional confidentiality regarding client corporate strategy, operations, and proprietary culture, and never requests employee-level health information for commercial sizing. Concurrently, individual coaching sessions conducted with corporate employees, managers, or executives remain strictly confidential between the coach and the participant without disclosing personal notes, assessments, or disclosures to corporate management. Corporate sponsors receive only aggregate, anonymized reporting above minimum reporting-group thresholds—distinguishing eligible, targeted, registered, unique participating, and completing employees.",
+                "تلتزم أوايكند بسرية مؤسسية صارمة تجاه استراتيجية المؤسسة العميل وعملياتها وثقافتها الداخلية، ولا تطلب أبداً معلومات صحية على مستوى الموظف الفرد لتقدير حجم البرنامج تجارياً. وفي الوقت ذاته، تظل جلسات التدريب والإرشاد الفردية للموظفين والمديرين التنفيذيين سرية تماماً ومحمية بين المشارك ومستشاره دون أي إفصاح عن ملاحظات شخصية أو تقييمات فردية لإدارة المؤسسة. وتقتصر التقارير المقدمة للجهة الراعية على تقارير مجمّعة مجهولة الهوية وفق حدود التجميع الدنيا، مع التفريق بين الموظفين المؤهلين والمستهدفين والمسجلين والمشاركين الفريدين والمتمّين للبرنامج."
               )}
             </li>
             <li style={liStyle}>

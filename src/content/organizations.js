@@ -48,11 +48,11 @@ export const organizations = {
       id: "faq-org-5",
       en: {
         q: "How is corporate pricing and contracting handled?",
-        a: "Corporate programmes follow a proposal-first process rather than upfront online checkout. After reviewing your brief, we issue a scoped proposal and Statement of Work outlining package structure, deliverables, timeline and pricing.",
+        a: "Corporate programmes follow a proposal-first process rather than upfront online checkout. We review your total organisational scale alongside the agreed eligible and targeted employee population, expected participation, locations, shifts, and delivery formats, then issue a scoped QAR proposal and Statement of Work with clear expansion options before any commitment.",
       },
       ar: {
         q: "كيف تتم عملية التسعير والتعاقد للبرامج المؤسسية؟",
-        a: "تعتمد البرامج المؤسسية على تقديم عرض عمل أولاً بدلاً من الدفع المباشر عبر الإنترنت. بعد مراجعة طلبكم، نُصدر عرضاً مخصصاً ووثيقة نطاق عمل توضح هيكل الباقة والمخرجات والجدول الزمني والتسعير.",
+        a: "تعتمد البرامج المؤسسية على تقديم عرض عمل أولاً بدلاً من الدفع المباشر عبر الإنترنت. نأخذ إجمالي القوى العاملة لقياس حجم المؤسسة، بينما نحدد التسعير والنطاق بناءً على الموظفين المؤهلين والمستهدفين والمشاركة المتوقعة والمواقع ومتطلبات التنفيذ الفعلية، ثم نُصدر عرضاً بالريال القطري ووثيقة نطاق عمل تشمل خيارات التوسع المسبق.",
       },
     },
   ],
@@ -241,18 +241,18 @@ export const organizations = {
   ],
   REPORTING_BOUNDARIES: {
     receiveEn: [
-      "Attendance and participation statistics",
-      "Programme completion and milestone tracking",
-      "General, anonymized satisfaction feedback",
+      "Attendance counts distinguishing eligible, targeted, registered, unique participating, and completing employees",
+      "Participation & programme completion rates (unique participants counted distinctly from total activity attendances)",
+      "General, anonymized satisfaction feedback above minimum reporting-group thresholds",
       "Aggregated workforce engagement trends",
-      "General programme recommendations for HR",
+      "General programme recommendations & quarterly expansion options for HR",
     ],
     receiveAr: [
-      "إحصاءات الحضور ونسب المشاركة",
-      "معدلات إتمام البرنامج والمراحل المنجزة",
-      "نتائج استبيانات الرضا العامة ومجهولة الهوية",
+      "إحصاءات مجمّعة تفصل بين المؤهلين والمستهدفين والمسجلين والمشاركين الفريدين والمتمّين للبرنامج",
+      "معدلات المشاركة والإتمام (مع تمييز المشارك الفريد عن إجمالي مرات الحضور)",
+      "نتائج استبيانات الرضا العامة ومجهولة الهوية وفق حدود التجميع الدنيا",
       "مؤشرات التفاعل التنظيمية المجمّعة",
-      "توصيات عامة لتطوير مبادرات بيئة العمل",
+      "توصيات عامة لتطوير المبادرات ومراجعة التوسع المرحلي",
     ],
     neverEn: [
       "Individual coaching notes or session summaries",
@@ -303,22 +303,58 @@ export const organizations = {
       ],
       highlight: true,
     },
-    {
-      id: "executive-leadership",
-      tierEn: "Executive & Leadership",
-      tierAr: "باقة القيادة والتنفيذيين",
-      badgeEn: "Senior Leadership",
-      badgeAr: "للقيادات العليا",
+      {
+        id: "executive-leadership",
+        tierEn: "Executive & Leadership",
+        tierAr: "باقة القيادة والتنفيذيين",
+        badgeEn: "Senior Leadership",
+        badgeAr: "للقيادات العليا",
+        descEn:
+          "Dedicated support for C-suite, directors and senior management combining 1:1 matching and executive off-sites.",
+        descAr:
+          "دعم مخصص للقيادات التنفيذية والمديرين يجمع بين المواءمة الفردية ورحلات القيادة.",
+        items: [
+          { en: "90-minute Coaching Needs Assessment & Top-3 matching per leader", ar: "جلسة تقييم (90 دقيقة) وقائمة بأفضل 3 مستشارين لكل قائد" },
+          { en: "Confidential 1:1 leadership resilience coaching", ar: "توجيه فردي سري لمرونة القيادة" },
+          { en: "Optional off-site corporate retreat coordination", ar: "تنسيق اختياري لرحلة عافية تنفيذية خارج المقر" },
+        ],
+        highlight: false,
+      },
+    ],
+    WORKFORCE_SCOPING: {
+      eyebrowEn: "Fair Commercial Sizing & Scalability",
+      eyebrowAr: "التسعير العادل وقابلية التوسع",
+      titleEn: "Scoped around participating employees — not raw headcount alone",
+      titleAr: "تسعير مبني على الفئة المستهدفة ومتطلبات التنفيذ — لا إجمالي الموظفين تلقائياً",
       descEn:
-        "Dedicated support for C-suite, directors and senior management combining 1:1 matching and executive off-sites.",
+        "Organisational headcount establishes the scale and complexity of the opportunity, while your agreed eligible population, targeted group, expected participation, and actual delivery volume establish the commercial scope. Any expansion—adding departments, sites, workshops, or access—is scoped and agreed in writing prior to delivery.",
       descAr:
-        "دعم مخصص للقيادات التنفيذية والمديرين يجمع بين المواءمة الفردية ورحلات القيادة.",
-      items: [
-        { en: "90-minute Coaching Needs Assessment & Top-3 matching per leader", ar: "جلسة تقييم (90 دقيقة) وقائمة بأفضل 3 مستشارين لكل قائد" },
-        { en: "Confidential 1:1 leadership resilience coaching", ar: "توجيه فردي سري لمرونة القيادة" },
-        { en: "Optional off-site corporate retreat coordination", ar: "تنسيق اختياري لرحلة عافية تنفيذية خارج المقر" },
+        "يُستخدم إجمالي عدد الموظفين لفهم حجم المؤسسة وتعقيدها فقط، بينما يُبنى التسعير ونطاق العمل على الموظفين المؤهلين والمستهدفين والمشاركة المتوقعة وحجم التنفيذ الفعلي (الورش، الجلسات، المواقع، والورديات). وأي توسع مستقبلي يُعتمد ويُسعّر كتابياً قبل التنفيذ.",
+      measures: [
+        {
+          labelEn: "Total Workforce",
+          labelAr: "إجمالي القوى العاملة",
+          noteEn: "Establishes organisational scale, multi-site complexity & future expansion potential.",
+          noteAr: "يحدّد حجم المؤسسة وتعقيد الفروع وإمكانات التوسع.",
+        },
+        {
+          labelEn: "Eligible Employees",
+          labelAr: "الموظفون المؤهلون",
+          noteEn: "Defines potential programme reach across entitled teams or locations.",
+          noteAr: "يحدّد الشريحة المخوّلة بالوصول إلى البرنامج.",
+        },
+        {
+          labelEn: "Targeted Employees",
+          labelAr: "الموظفون المستهدفون",
+          noteEn: "Defines exact service coverage within the initial agreed scope (e.g. 400 of 2,000 staff).",
+          noteAr: "يحدّد الفئة المشمولة فعلياً في النطاق الأولي المتفق عليه.",
+        },
+        {
+          labelEn: "Expected Participants",
+          labelAr: "المشاركون المتوقعون",
+          noteEn: "Sets workshop capacity, 1:1 coaching allocations, and variable delivery costs.",
+          noteAr: "يحدّد الطاقة الاستيعابية والتكاليف المتغيرة للتنفيذ.",
+        },
       ],
-      highlight: false,
     },
-  ],
 };

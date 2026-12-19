@@ -168,6 +168,11 @@ export function PrivacyPolicyPage() {
                   <td style={tableCellStyle}>{t("During browsing", "أثناء التصفح")}</td>
                 </tr>
                 <tr>
+                  <td style={tableCellStyle}><strong>{t("Corporate workforce sizing & aggregated reporting", "مؤشرات حجم القوى العاملة وتقارير الشركات المجمّعة")}</strong></td>
+                  <td style={tableCellStyle}>{t("Aggregated total, eligible, targeted, registered, unique participating, and completing headcounts, plus locations/departments (never employee-level health info for commercial sizing)", "الأعداد الإجمالية للموظفين وإجمالي المؤهلين والمستهدفين والمسجلين والمشاركين الفريدين والمتمّين والمواقع/الإدارات (دون طلب معلومات صحية فردية لتقدير النطاق التجاري)")}</td>
+                  <td style={tableCellStyle}>{t("Corporate scoping & aggregated programme reporting", "عند تحديد نطاق الشركات وإعداد التقارير المجمّعة")}</td>
+                </tr>
+                <tr>
                   <td style={tableCellStyle}><strong>{t("Messages", "المراسلات")}</strong></td>
                   <td style={tableCellStyle}>{t("Emails, WhatsApp and social media messages", "رسائل البريد الإلكتروني ورسائل واتساب ووسائل التواصل الاجتماعي")}</td>
                   <td style={tableCellStyle}>{t("When you contact us", "عند تواصلكم معنا")}</td>
