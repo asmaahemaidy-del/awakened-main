@@ -16,98 +16,224 @@ function toUSDIndicative(qarHalalas, isAr = false) {
   return isAr ? `~$${usd} دولار (تقديري)` : `~$${usd} USD (indicative)`;
 }
 
-const packages = [
+const STANDING_TIERS = [
   {
-    skuId: "019dce10-c3f0-7669-ac04-e245507ba5c0",
-    tier: "Starter",
-    tierAr: "البداية",
-    sessions: "Assessment + 2 Sessions (3 Total)",
-    sessionsAr: "تقييم + جلستان (٣ مواعيد)",
-    price: 494700,
-    descEn:
-      "Includes 1 Coaching Needs Assessment (90 min) plus 2 personalised coaching sessions (3 appointments total).",
-    descAr:
-      "تتضمن جلسة تقييم الاحتياجات والمواءمة (90 دقيقة) بالإضافة إلى جلستي توجيه مخصصتين (إجمالي ٣ مواعيد).",
-    features: [
-      { en: "1 × Coaching Needs Assessment & Top-3 Shortlist (90 min)", ar: "١ × جلسة تقييم الاحتياجات وقائمة بأفضل ٣ مستشارين (٩٠ دقيقة)" },
-      { en: "2 personalised coaching sessions (3 total appointments)", ar: "٢ × جلستا توجيه مخصصتان (إجمالي ٣ مواعيد)" },
-      { en: "Validity: 4 months · 24h+ free reschedule · Pro-rata unused rules apply", ar: "الصلاحية: ٤ أشهر · إعادة جدولة قبل ٢٤+ ساعة · شروط الجلسات غير المستخدمة" },
-      { en: "Assessment already included (upgrade credit rule applies to Core/Immersive)", ar: "التقييم مشمول في الباقة (رصيد الترقية ينطبق على الأساسية والمكثفة)" },
+    id: "established",
+    tabEn: "Level 1 · Established",
+    tabAr: "المستوى ١ · معتمد",
+    levelEn: "Level 1 · Established Network Professional",
+    levelAr: "المستوى ١ · مختص معتمد في الشبكة",
+    focusedEn: "QAR 600–750 / 60 min",
+    focusedAr: "٦٠٠–٧٥٠ ر.ق / ٦٠ د",
+    integratedEn: "QAR 850–950 / 60 min",
+    integratedAr: "٨٥٠–٩٥٠ ر.ق / ٦٠ د",
+    noteEn: "Verified qualifications, defined scope & practical experience. Exact package total confirmed upon your Top-3 advisor shortlist (Assessment QAR 1,747 credited toward Core or Immersive).",
+    noteAr: "مؤهلات موثقة ونطاق واضح وخبرة عملية. يُؤكَّد السعر الإجمالي للباقة عند تقديم القائمة الثلاثية (ويُخصم رسم التقييم ١٬٧٤٧ ر.ق بالكامل في الباقة الأساسية والمكثفة).",
+    packages: [
+      {
+        tier: "Starter (Established)",
+        tierAr: "البداية (مختص معتمد)",
+        sessions: "Assessment + 2 Sessions (3 Total)",
+        sessionsAr: "تقييم + جلستان (٣ مواعيد)",
+        bandEn: "QAR 600–950 / 60-min session",
+        bandAr: "٦٠٠–٩٥٠ ر.ق / جلسة ٦٠ د",
+        subEn: "Package total confirmed upon advisor match",
+        subAr: "يُؤكَّد إجمالي الباقة عند المواءمة",
+        descEn: "1 Awakened Coaching Needs Assessment (90 min) plus 2 × 60-minute coaching sessions (Focused or Integrated advisor matched to your goals).",
+        descAr: "جلسة تقييم احتياجات ومواءمة (٩٠ دقيقة) مع أوايكند بالإضافة إلى جلستي توجيه (٦٠ دقيقة لكل جلسة).",
+        features: [
+          { en: "1 × Awakened Needs Assessment & Top-3 Shortlist (90 min)", ar: "١ × جلسة تقييم الاحتياجات وقائمة بأفضل ٣ مستشارين (٩٠ دقيقة)" },
+          { en: "2 × 60-minute sessions with your matched Established advisor", ar: "٢ × جلستا توجيه (٦٠ دقيقة) مع المستشار المعتمد المختار" },
+          { en: "Validity: 4 months · 24h+ free reschedule · Pro-rata unused rules apply", ar: "الصلاحية: ٤ أشهر · إعادة جدولة قبل ٢٤+ ساعة · شروط الجلسات غير المستخدمة" },
+        ],
+        highlight: false,
+      },
+      {
+        tier: "Core (Established)",
+        tierAr: "الأساسية (مختص معتمد)",
+        sessions: "Assessment + 5 Sessions (6 Total)",
+        sessionsAr: "تقييم + ٥ جلسات (٦ مواعيد)",
+        bandEn: "QAR 600–950 / 60-min session",
+        bandAr: "٦٠٠–٩٥٠ ر.ق / جلسة ٦٠ د",
+        subEn: "Scoped upon match · QAR 1,747 assessment credited",
+        subAr: "يُحدَّد عند المواءمة · يُخصم رسم التقييم ١٬٧٤٧ ر.ق",
+        descEn: "1 Awakened Coaching Needs Assessment (90 min) plus 5 × 60-minute coaching sessions with Personal Coaching Action Plans.",
+        descAr: "جلسة تقييم احتياجات ومواءمة (٩٠ دقيقة) مع ٥ جلسات توجيه (٦٠ دقيقة) وخطط عمل شخصية.",
+        features: [
+          { en: "1 × Awakened Needs Assessment & Top-3 Shortlist (90 min)", ar: "١ × جلسة تقييم الاحتياجات وقائمة بأفضل ٣ مستشارين (٩٠ دقيقة)" },
+          { en: "5 × 60-minute sessions with your matched Established advisor", ar: "٥ × جلسات توجيه (٦٠ دقيقة) مع المستشار المعتمد المختار" },
+          { en: "Assessment credit: QAR 1,747 credited in full if upgrading after assessment", ar: "رصيد التقييم: يُخصم ١٬٧٤٧ ر.ق بالكامل عند الترقية بعد جلسة التقييم" },
+          { en: "Validity: 4 months · 24h+ free reschedule", ar: "الصلاحية: ٤ أشهر · إعادة جدولة قبل ٢٤+ ساعة" },
+        ],
+        highlight: true,
+      },
+      {
+        tier: "Immersive (Established)",
+        tierAr: "المكثفة (مختص معتمد)",
+        sessions: "Assessment + 11 Sessions (12 Total)",
+        sessionsAr: "تقييم + ١١ جلسة (١٢ موعداً)",
+        bandEn: "QAR 600–950 / 60-min session",
+        bandAr: "٦٠٠–٩٥٠ ر.ق / جلسة ٦٠ د",
+        subEn: "Scoped upon match · QAR 1,747 assessment credited",
+        subAr: "يُحدَّد عند المواءمة · يُخصم رسم التقييم ١٬٧٤٧ ر.ق",
+        descEn: "1 Awakened Coaching Needs Assessment (90 min) plus 11 × 60-minute coaching sessions for sustained multi-month momentum.",
+        descAr: "جلسة تقييم احتياجات ومواءمة (٩٠ دقيقة) مع ١١ جلسة توجيه (٦٠ دقيقة) لمسار تطوير مستمر.",
+        features: [
+          { en: "1 × Awakened Needs Assessment & Top-3 Shortlist (90 min)", ar: "١ × جلسة تقييم الاحتياجات وقائمة بأفضل ٣ مستشارين (٩٠ دقيقة)" },
+          { en: "11 × 60-minute sessions with your matched Established advisor", ar: "١١ × جلسة توجيه (٦٠ دقيقة) مع المستشار المعتمد المختار" },
+          { en: "Assessment credit: QAR 1,747 credited in full if upgrading after assessment", ar: "رصيد التقييم: يُخصم ١٬٧٤٧ ر.ق بالكامل عند الترقية بعد جلسة التقييم" },
+          { en: "Validity: 4 months · 24h+ free reschedule", ar: "الصلاحية: ٤ أشهر · إعادة جدولة قبل ٢٤+ ساعة" },
+        ],
+        highlight: false,
+      },
     ],
-    highlight: false,
   },
   {
-    skuId: "019dce10-cd64-7799-ae81-3b479a68c7b4",
-    tier: "Core",
-    tierAr: "الأساسية",
-    sessions: "Assessment + 5 Sessions (6 Total)",
-    sessionsAr: "تقييم + ٥ جلسات (٦ مواعيد)",
-    price: 969700,
-    descEn:
-      "Includes 1 Coaching Needs Assessment (90 min) plus 5 personalised coaching sessions (6 appointments total). Standalone assessment fee credited in full.",
-    descAr:
-      "تتضمن جلسة تقييم الاحتياجات والمواءمة (90 دقيقة) بالإضافة إلى ٥ جلسات توجيه مخصصة (إجمالي ٦ مواعيد). يُحتسب رسم التقييم المنفرد كاملاً كرصيد مخصوم.",
-    features: [
-      { en: "1 × Coaching Needs Assessment & Top-3 Shortlist (90 min)", ar: "١ × جلسة تقييم الاحتياجات وقائمة بأفضل ٣ مستشارين (٩٠ دقيقة)" },
-      { en: "5 personalised coaching sessions (6 total appointments)", ar: "٥ × جلسات توجيه مخصصة (إجمالي ٦ مواعيد)" },
-      { en: "Assessment credit: QAR 1,747 credited in full if upgrading after assessment", ar: "رصيد التقييم: يُخصم ١٬٧٤٧ ر.ق بالكامل عند الترقية بعد جلسة التقييم" },
-      { en: "Validity: 4 months · 24h+ free reschedule · Pro-rata unused rules apply", ar: "الصلاحية: ٤ أشهر · إعادة جدولة قبل ٢٤+ ساعة · شروط الجلسات غير المستخدمة" },
+    id: "advanced",
+    tabEn: "Level 2 · Advanced Specialist",
+    tabAr: "المستوى ٢ · مختص متقدّم",
+    levelEn: "Level 2 · Advanced Specialist",
+    levelAr: "المستوى ٢ · مختص متقدّم",
+    focusedEn: "QAR 750–950 / 60 min",
+    focusedAr: "٧٥٠–٩٥٠ ر.ق / ٦٠ د",
+    integratedEn: "QAR 950–1,150 / 60 min",
+    integratedAr: "٩٥٠–١٬١٥٠ ر.ق / ٦٠ د",
+    noteEn: "Substantial field depth, specialist training & complex client requirements. Eligible for 6–12+ month Long-Term Mentoring. Package total confirmed upfront upon advisor match.",
+    noteAr: "خبرة معمّقة وتأهيل تخصصي وتجارب متقدمة، ومؤهلون للإرشاد طويل الأمد (٦–١٢+ شهراً). يُؤكَّد إجمالي الباقة بالريال القطري عند المواءمة.",
+    packages: [
+      {
+        tier: "Starter (Advanced)",
+        tierAr: "البداية (مختص متقدّم)",
+        sessions: "Assessment + 2 Sessions (3 Total)",
+        sessionsAr: "تقييم + جلستان (٣ مواعيد)",
+        bandEn: "QAR 750–1,150 / 60-min session",
+        bandAr: "٧٥٠–١٬١٥٠ ر.ق / جلسة ٦٠ د",
+        subEn: "Package total confirmed upon advisor match",
+        subAr: "يُؤكَّد إجمالي الباقة عند المواءمة",
+        descEn: "1 Awakened Coaching Needs Assessment (90 min) plus 2 × 60-minute sessions with an Advanced Specialist.",
+        descAr: "جلسة تقييم احتياجات ومواءمة (٩٠ دقيقة) بالإضافة إلى جلستي توجيه (٦٠ دقيقة) مع مختص متقدّم.",
+        features: [
+          { en: "1 × Awakened Needs Assessment & Top-3 Shortlist (90 min)", ar: "١ × جلسة تقييم الاحتياجات وقائمة بأفضل ٣ مستشارين (٩٠ دقيقة)" },
+          { en: "2 × 60-minute sessions with a verified Advanced Specialist", ar: "٢ × جلستا توجيه (٦٠ دقيقة) مع مختص متقدّم معتمد" },
+          { en: "Validity: 4 months · 24h+ free reschedule", ar: "الصلاحية: ٤ أشهر · إعادة جدولة قبل ٢٤+ ساعة" },
+        ],
+        highlight: false,
+      },
+      {
+        tier: "Core (Advanced)",
+        tierAr: "الأساسية (مختص متقدّم)",
+        sessions: "Assessment + 5 Sessions (6 Total)",
+        sessionsAr: "تقييم + ٥ جلسات (٦ مواعيد)",
+        bandEn: "QAR 750–1,150 / 60-min session",
+        bandAr: "٧٥٠–١٬١٥٠ ر.ق / جلسة ٦٠ د",
+        subEn: "Scoped upon match · QAR 1,747 assessment credited",
+        subAr: "يُحدَّد عند المواءمة · يُخصم رسم التقييم ١٬٧٤٧ ر.ق",
+        descEn: "1 Awakened Coaching Needs Assessment (90 min) plus 5 × 60-minute sessions with a specialist matched to complex goals.",
+        descAr: "جلسة تقييم احتياجات ومواءمة (٩٠ دقيقة) مع ٥ جلسات توجيه (٦٠ دقيقة) مع مختص متقدّم.",
+        features: [
+          { en: "1 × Awakened Needs Assessment & Top-3 Shortlist (90 min)", ar: "١ × جلسة تقييم الاحتياجات وقائمة بأفضل ٣ مستشارين (٩٠ دقيقة)" },
+          { en: "5 × 60-minute sessions with a verified Advanced Specialist", ar: "٥ × جلسات توجيه (٦٠ دقيقة) مع مختص متقدّم معتمد" },
+          { en: "Assessment credit: QAR 1,747 credited in full if upgrading after assessment", ar: "رصيد التقييم: يُخصم ١٬٧٤٧ ر.ق بالكامل عند الترقية بعد جلسة التقييم" },
+          { en: "Validity: 4 months · Eligible for quarterly Long-Term Mentoring extension", ar: "الصلاحية: ٤ أشهر · قابل للتمديد لمسار الإرشاد طويل الأمد" },
+        ],
+        highlight: true,
+      },
+      {
+        tier: "Immersive (Advanced)",
+        tierAr: "المكثفة (مختص متقدّم)",
+        sessions: "Assessment + 11 Sessions (12 Total)",
+        sessionsAr: "تقييم + ١١ جلسة (١٢ موعداً)",
+        bandEn: "QAR 750–1,150 / 60-min session",
+        bandAr: "٧٥٠–١٬١٥٠ ر.ق / جلسة ٦٠ د",
+        subEn: "Scoped upon match · QAR 1,747 assessment credited",
+        subAr: "يُحدَّد عند المواءمة · يُخصم رسم التقييم ١٬٧٤٧ ر.ق",
+        descEn: "1 Awakened Coaching Needs Assessment (90 min) plus 11 × 60-minute sessions — ideal entry into Long-Term Mentoring.",
+        descAr: "جلسة تقييم احتياجات ومواءمة (٩٠ دقيقة) مع ١١ جلسة توجيه (٦٠ دقيقة) — مثالية لبدء مسار إرشاد طويل الأمد.",
+        features: [
+          { en: "1 × Awakened Needs Assessment & Top-3 Shortlist (90 min)", ar: "١ × جلسة تقييم الاحتياجات وقائمة بأفضل ٣ مستشارين (٩٠ دقيقة)" },
+          { en: "11 × 60-minute sessions with a verified Advanced Specialist", ar: "١١ × جلسة توجيه (٦٠ دقيقة) مع مختص متقدّم معتمد" },
+          { en: "Assessment credit: QAR 1,747 credited in full if upgrading after assessment", ar: "رصيد التقييم: يُخصم ١٬٧٤٧ ر.ق بالكامل عند الترقية بعد جلسة التقييم" },
+          { en: "Validity: 4 months · Quarterly progress checkpoints included", ar: "الصلاحية: ٤ أشهر · يشمل نقاط مراجعة ربع سنوية للتقدم" },
+        ],
+        highlight: false,
+      },
     ],
-    highlight: true,
   },
   {
-    skuId: "019dce10-d42f-737d-bd6d-dce6efe7d464",
-    tier: "Immersive",
-    tierAr: "المكثفة",
-    sessions: "Assessment + 11 Sessions (12 Total)",
-    sessionsAr: "تقييم + ١١ جلسة (١٢ موعداً)",
-    price: 1879700,
-    descEn:
-      "Includes 1 Coaching Needs Assessment (90 min) plus 11 personalised coaching sessions (12 appointments total). Standalone assessment fee credited in full.",
-    descAr:
-      "تتضمن جلسة تقييم الاحتياجات والمواءمة (90 دقيقة) بالإضافة إلى ١١ جلسة توجيه مخصصة (إجمالي ١٢ موعداً). يُحتسب رسم التقييم المنفرد كاملاً كرصيد مخصوم.",
-    features: [
-      { en: "1 × Coaching Needs Assessment & Top-3 Shortlist (90 min)", ar: "١ × جلسة تقييم الاحتياجات وقائمة بأفضل ٣ مستشارين (٩٠ دقيقة)" },
-      { en: "11 personalised coaching sessions (12 total appointments)", ar: "١١ × جلسة توجيه مخصصة (إجمالي ١٢ موعداً)" },
-      { en: "Assessment credit: QAR 1,747 credited in full if upgrading after assessment", ar: "رصيد التقييم: يُخصم ١٬٧٤٧ ر.ق بالكامل عند الترقية بعد جلسة التقييم" },
-      { en: "Validity: 4 months · 24h+ free reschedule · Pro-rata unused rules apply", ar: "الصلاحية: ٤ أشهر · إعادة جدولة قبل ٢٤+ ساعة · شروط الجلسات غير المستخدمة" },
+    id: "signature",
+    tabEn: "Level 3 · Signature (Premium)",
+    tabAr: "المستوى ٣ · نخبة (Signature)",
+    levelEn: "Level 3 · Signature Professional",
+    levelAr: "المستوى ٣ · مختص نخبة (Signature)",
+    focusedEn: "QAR 1,200–1,450+ / 60 min",
+    focusedAr: "١٬٢٠٠–١٬٤٥٠+ ر.ق / ٦٠ د",
+    integratedEn: "QAR 1,200–1,500+ / 60 min",
+    integratedAr: "١٬٢٠٠–١٬٥٠٠+ ر.ق / ٦٠ د",
+    noteEn: "Recognised domain authority & senior track record (Awakened-approved). Premium packages below reflect the QAR 1,450 single-session Signature benchmark (QAR 1,250 internal assessment allocation assumption; QAR 0 / 250 / 950 package savings). Bespoke QAR 1,500+ Integrated or 6–12+ month Long-Term Mentoring retainers confirmed upon match.",
+    noteAr: "سجل مهني راسخ وخبرة قيادية متميزة باعتماد أوايكند. تستند باقات النخبة أدناه إلى سعر الجلسة المرجعي (١٬٤٥٠ ر.ق) وتخصيص داخلي للتقييم (١٬٢٥٠ ر.ق) مع وفورات الباقة (٠ / ٢٥٠ / ٩٥٠ ر.ق).",
+    packages: [
+      {
+        skuId: "019dce10-c3f0-7669-ac04-e245507ba5c0",
+        tier: "Premium Starter",
+        tierAr: "البداية المميزة",
+        sessions: "Assessment + 2 Sessions (3 Total)",
+        sessionsAr: "تقييم + جلستان (٣ مواعيد)",
+        price: 415000,
+        descEn:
+          "Includes 1 Awakened Needs Assessment (90 min) plus 2 × 60-minute sessions with a Signature Professional (QAR 1,450 rate benchmark).",
+        descAr:
+          "تتضمن جلسة تقييم الاحتياجات والمواءمة (٩٠ دقيقة) بالإضافة إلى جلستي توجيه (٦٠ دقيقة) مع مختص نخبة.",
+        features: [
+          { en: "1 × Awakened Needs Assessment & Top-3 Shortlist (90 min)", ar: "١ × جلسة تقييم الاحتياجات وقائمة بأفضل ٣ مستشارين (٩٠ دقيقة)" },
+          { en: "2 × 60-minute coaching sessions with a Signature Professional", ar: "٢ × جلستا توجيه (٦٠ دقيقة) مع مختص نخبة معتمد" },
+          { en: "Validity: 4 months · 24h+ free reschedule · Pro-rata unused rules apply", ar: "الصلاحية: ٤ أشهر · إعادة جدولة قبل ٢٤+ ساعة · شروط الجلسات غير المستخدمة" },
+          { en: "Assessment included in package (upgrade credit rule applies to Core/Immersive)", ar: "التقييم مشمول في الباقة (رصيد الترقية ينطبق على الأساسية والمكثفة)" },
+        ],
+        highlight: false,
+      },
+      {
+        skuId: "019dce10-cd64-7799-ae81-3b479a68c7b4",
+        tier: "Premium Core",
+        tierAr: "الأساسية المميزة",
+        sessions: "Assessment + 5 Sessions (6 Total)",
+        sessionsAr: "تقييم + ٥ جلسات (٦ مواعيد)",
+        price: 825000,
+        descEn:
+          "Includes 1 Awakened Needs Assessment (90 min) plus 5 × 60-minute Signature sessions (includes QAR 250 package saving). Standalone assessment credited in full.",
+        descAr:
+          "تتضمن جلسة تقييم الاحتياجات (٩٠ دقيقة) بالإضافة إلى ٥ جلسات توجيه مع مختص نخبة (بخصم باقة ٢٥٠ ر.ق). يُحتسب رسم التقييم المنفرد كاملاً.",
+        features: [
+          { en: "1 × Awakened Needs Assessment & Top-3 Shortlist (90 min)", ar: "١ × جلسة تقييم الاحتياجات وقائمة بأفضل ٣ مستشارين (٩٠ دقيقة)" },
+          { en: "5 × 60-minute coaching sessions with a Signature Professional", ar: "٥ × جلسات توجيه (٦٠ دقيقة) مع مختص نخبة معتمد" },
+          { en: "Includes QAR 250 package saving · QAR 1,747 assessment credited in full if upgrading", ar: "توفير ٢٥٠ ر.ق في الباقة · يُخصم ١٬٧٤٧ ر.ق بالكامل عند الترقية بعد التقييم" },
+          { en: "Validity: 4 months · 24h+ free reschedule · Action Plan after each session", ar: "الصلاحية: ٤ أشهر · إعادة جدولة قبل ٢٤+ ساعة · خطة عمل بعد كل جلسة" },
+        ],
+        highlight: true,
+      },
+      {
+        skuId: "019dce10-d42f-737d-bd6d-dce6efe7d464",
+        tier: "Premium Immersive",
+        tierAr: "المكثفة المميزة",
+        sessions: "Assessment + 11 Sessions (12 Total)",
+        sessionsAr: "تقييم + ١١ جلسة (١٢ موعداً)",
+        price: 1625000,
+        descEn:
+          "Includes 1 Awakened Needs Assessment (90 min) plus 11 × 60-minute Signature sessions (includes QAR 950 package saving). Ideal for executive & Long-Term Mentoring.",
+        descAr:
+          "تتضمن جلسة تقييم الاحتياجات (٩٠ دقيقة) بالإضافة إلى ١١ جلسة مع مختص نخبة (بخصم باقة ٩٥٠ ر.ق) — مثالية للقيادات والإرشاد طويل الأمد.",
+        features: [
+          { en: "1 × Awakened Needs Assessment & Top-3 Shortlist (90 min)", ar: "١ × جلسة تقييم الاحتياجات وقائمة بأفضل ٣ مستشارين (٩٠ دقيقة)" },
+          { en: "11 × 60-minute coaching sessions with a Signature Professional", ar: "١١ × جلسة توجيه (٦٠ دقيقة) مع مختص نخبة معتمد" },
+          { en: "Includes QAR 950 package saving · QAR 1,747 assessment credited in full if upgrading", ar: "توفير ٩٥٠ ر.ق في الباقة · يُخصم ١٬٧٤٧ ر.ق بالكامل عند الترقية بعد التقييم" },
+          { en: "Validity: 4 months · Eligible for multi-month Long-Term Mentoring continuity", ar: "الصلاحية: ٤ أشهر · قابلة للاستمرار في مسار الإرشاد طويل الأمد" },
+        ],
+        highlight: false,
+      },
     ],
-    highlight: false,
   },
 ];
 
-const STANDING_RATE_BANDS = [
-  {
-    levelEn: "Level 1 · Established Network Professional",
-    levelAr: "المستوى ١ · مختص معتمد في الشبكة",
-    focusedEn: "QAR 600–750",
-    focusedAr: "٦٠٠–٧٥٠ ر.ق",
-    integratedEn: "QAR 850–950",
-    integratedAr: "٨٥٠–٩٥٠ ر.ق",
-    noteEn: "Verified qualifications, defined scope & practical experience",
-    noteAr: "مؤهلات موثقة ونطاق واضح وخبرة عملية",
-  },
-  {
-    levelEn: "Level 2 · Advanced Specialist",
-    levelAr: "المستوى ٢ · مختص متقدّم",
-    focusedEn: "QAR 750–950",
-    focusedAr: "٧٥٠–٩٥٠ ر.ق",
-    integratedEn: "QAR 950–1,150",
-    integratedAr: "٩٥٠–١٬١٥٠ ر.ق",
-    noteEn: "Substantial field depth, specialist training & complex needs",
-    noteAr: "خبرة معمّقة وتأهيل تخصصي وتجارب متقدمة",
-  },
-  {
-    levelEn: "Level 3 · Signature Professional",
-    levelAr: "المستوى ٣ · مختص نخبة (Signature)",
-    focusedEn: "QAR 1,200–1,450+",
-    focusedAr: "١٬٢٠٠–١٬٤٥٠+ ر.ق",
-    integratedEn: "QAR 1,200–1,500+",
-    integratedAr: "١٬٢٠٠–١٬٥٠٠+ ر.ق",
-    noteEn: "Recognised domain authority & senior track record (Awakened-approved)",
-    noteAr: "سجل مهني راسخ وخبرة قيادية متميزة باعتماد أوايكند",
-  },
-];
+const STANDING_RATE_BANDS = STANDING_TIERS;
 
 const retreats = [
   {
@@ -116,9 +242,9 @@ const retreats = [
     ar: "رحلة عافية خاصة ومختارة",
     tagEn: "Enquire Only",
     tagAr: "بالاستفسار",
-    price: 755e3,
-    priceNoteEn: "Indicative starting guide — confirmed per itinerary & partner venue",
-    priceNoteAr: "تقدير مبدئي — يُؤكَّد حسب البرنامج والموقع الشريك",
+    price: null,
+    priceNoteEn: "Custom QAR quote — confirmed per itinerary, dates & partner venue",
+    priceNoteAr: "عرض سعر مخصص بالريال القطري — يُؤكَّد حسب البرنامج والتواريخ والموقع الشريك",
     features: [
       { en: "Coordinated with partner venues in Qatar and internationally", ar: "بالتنسيق مع مواقع شريكة في قطر وخارجها" },
       { en: "Personal consultancy sessions & bespoke schedule", ar: "جلسات استشارة شخصية وبرنامج مخصص" },
@@ -132,9 +258,9 @@ const retreats = [
     ar: "رحلة عافية جماعية محدودة العدد",
     tagEn: "Max 8–12 · Enquire",
     tagAr: "٨–١٢ بحد أقصى · استفسر",
-    price: 35e4,
-    priceNoteEn: "Indicative per person — confirmed once cohort dates open",
-    priceNoteAr: "تقدير للشخص — يُؤكَّد عند فتح التسجيل للدفعة",
+    price: null,
+    priceNoteEn: "Per-person QAR rate confirmed once cohort dates & venue open",
+    priceNoteAr: "يُؤكَّد السعر للشخص بالريال القطري عند فتح التواريخ والموقع الشريك",
     features: [
       { en: "Small-group experience (8–12 max)", ar: "تجربة جماعية محدودة العدد (٨–١٢ بحد أقصى)" },
       { en: "Facilitated workshops & personal consultancy touchpoints", ar: "ورش عمل ميسّرة ونقاط استشارة شخصية" },
@@ -167,11 +293,13 @@ export function BookPage() {
   const [assessmentConsent, setAssessmentConsent] = useState(false);
   const [assessmentConsentErr, setAssessmentConsentErr] = useState(false);
   const [enquiryModal, setEnquiryModal] = useState(null);
+  const [selectedStanding, setSelectedStanding] = useState("signature");
   const { t, lang } = useLanguage();
   const isAr = lang === "ar";
   const fontBody = isAr ? "var(--font-arabic)" : "var(--font-sans)";
   const fontHead = isAr ? "var(--font-arabic)" : "var(--font-heading)";
   const location = useLocation();
+  const activeTier = STANDING_TIERS.find((s) => s.id === selectedStanding) || STANDING_TIERS[2];
 
   useEffect(() => {
     if (location.hash) {
@@ -497,12 +625,42 @@ export function BookPage() {
               )}
             </p>
           </div>
+          {/* Standing Level Switcher for Tiered Packages */}
+          <div className="mt-8 mb-6 flex flex-col gap-3">
+            <p className="text-[11px] tracking-[0.18em] uppercase font-semibold m-0" style={{ fontFamily: fontBody, color: "#1A2B1C" }}>
+              {t("Select Professional Standing Tier to View Package Structure:", "اختر المستوى المهني لعرض هيكل الباقات:")}
+            </p>
+            <div className="flex flex-wrap gap-2.5">
+              {STANDING_TIERS.map((tier) => {
+                const isSelected = tier.id === selectedStanding;
+                return (
+                  <button
+                    key={tier.id}
+                    type="button"
+                    onClick={() => setSelectedStanding(tier.id)}
+                    className="px-5 py-2.5 text-xs tracking-[0.12em] uppercase font-semibold cursor-pointer transition-colors"
+                    style={{
+                      fontFamily: fontBody,
+                      background: isSelected ? "#1A2B1C" : "#FFFFFF",
+                      color: isSelected ? "#C9A84C" : "#1A2B1C",
+                      border: isSelected ? "1px solid #1A2B1C" : "1px solid #C8BFB0",
+                    }}
+                  >
+                    {t(tier.tabEn, tier.tabAr)}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="text-xs m-0" style={{ fontFamily: fontBody, color: "#2E4A32", lineHeight: 1.7 }}>
+              <strong>{t(activeTier.levelEn, activeTier.levelAr)}:</strong> {t(activeTier.noteEn, activeTier.noteAr)}
+            </p>
+          </div>
         </div>
         <div className="max-w-7xl mx-auto px-8 pb-16">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {packages.map((pkg) => (
+            {activeTier.packages.map((pkg) => (
               <div
-                key={pkg.skuId}
+                key={pkg.tier}
                 className="flex flex-col p-8"
                 style={{
                   background: pkg.highlight ? "#1A2B1C" : "#FFFFFF",
@@ -524,12 +682,25 @@ export function BookPage() {
                     {t(pkg.sessions, pkg.sessionsAr)}
                   </span>
                 </div>
-                <p className="text-3xl font-light" style={{ fontFamily: fontHead, color: pkg.highlight ? "#F7F4EE" : "#1A2B1C" }}>
-                  QAR {(pkg.price / 100).toLocaleString("en-QA")}
-                </p>
-                <p className="text-xs mt-1 mb-4 font-medium" style={{ fontFamily: fontBody, color: pkg.highlight ? "#D4E7CF" : "#244528" }}>
-                  {toUSDIndicative(pkg.price, isAr)}
-                </p>
+                {pkg.price ? (
+                  <>
+                    <p className="text-3xl font-light" style={{ fontFamily: fontHead, color: pkg.highlight ? "#F7F4EE" : "#1A2B1C" }}>
+                      QAR {(pkg.price / 100).toLocaleString("en-QA")}
+                    </p>
+                    <p className="text-xs mt-1 mb-4 font-medium" style={{ fontFamily: fontBody, color: pkg.highlight ? "#D4E7CF" : "#244528" }}>
+                      {toUSDIndicative(pkg.price, isAr)}
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p className="text-2xl font-light" style={{ fontFamily: fontHead, color: pkg.highlight ? "#F7F4EE" : "#1A2B1C" }}>
+                      {t(pkg.bandEn, pkg.bandAr)}
+                    </p>
+                    <p className="text-xs mt-1 mb-4 font-medium" style={{ fontFamily: fontBody, color: pkg.highlight ? "#F0D58A" : "#244528" }}>
+                      {t(pkg.subEn, pkg.subAr)}
+                    </p>
+                  </>
+                )}
                 <p className="text-xs mb-5" style={{ fontFamily: fontBody, color: pkg.highlight ? "#D4E7CF" : "#2E4A32", lineHeight: 1.65 }}>
                   {t(pkg.descEn, pkg.descAr)}
                 </p>
@@ -543,36 +714,68 @@ export function BookPage() {
                     </li>
                   ))}
                 </ul>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const amountQar = pkg.price / 100;
-                    openAssessmentCheckout({
-                      skuId: pkg.skuId,
-                      title: `${pkg.tier} Advisory Package (${pkg.sessions})`,
-                      titleEn: `${pkg.tier} Advisory Package (${pkg.sessions})`,
-                      titleAr: `باقة ${pkg.tierAr} (${pkg.sessionsAr})`,
-                      name: `${pkg.tier} Advisory Package (${pkg.sessions})`,
-                      nameEn: `${pkg.tier} Advisory Package (${pkg.sessions})`,
-                      nameAr: `باقة ${pkg.tierAr} (${pkg.sessionsAr})`,
-                      subtitleEn: "Includes 90-min Coaching Needs Assessment & Matching",
-                      subtitleAr: "تشمل جلسة تقييم الاحتياجات والمواءمة (٩٠ دقيقة)",
-                      priceQAR: `QAR ${amountQar.toLocaleString("en-QA")}`,
-                      priceUSD: toUSDIndicative(pkg.price, isAr),
-                      priceQar: amountQar,
-                      amountQar,
-                      price: pkg.price,
-                    });
-                  }}
-                  className="w-full py-3.5 text-xs tracking-[0.14em] uppercase font-semibold border-none cursor-pointer"
-                  style={{
-                    fontFamily: fontBody,
-                    background: pkg.highlight ? "#C9A84C" : "#141F15",
-                    color: pkg.highlight ? "#141F15" : "#FFFFFF",
-                  }}
-                >
-                  {t("Select Package", "اختر الباقة")}
-                </button>
+                {pkg.price ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const amountQar = pkg.price / 100;
+                      openAssessmentCheckout({
+                        skuId: pkg.skuId,
+                        title: `${pkg.tier} Advisory Package (${pkg.sessions})`,
+                        titleEn: `${pkg.tier} Advisory Package (${pkg.sessions})`,
+                        titleAr: `باقة ${pkg.tierAr} (${pkg.sessionsAr})`,
+                        name: `${pkg.tier} Advisory Package (${pkg.sessions})`,
+                        nameEn: `${pkg.tier} Advisory Package (${pkg.sessions})`,
+                        nameAr: `باقة ${pkg.tierAr} (${pkg.sessionsAr})`,
+                        subtitleEn: "Includes 90-min Coaching Needs Assessment & Matching",
+                        subtitleAr: "تشمل جلسة تقييم الاحتياجات والمواءمة (٩٠ دقيقة)",
+                        priceQAR: `QAR ${amountQar.toLocaleString("en-QA")}`,
+                        priceUSD: toUSDIndicative(pkg.price, isAr),
+                        priceQar: amountQar,
+                        amountQar,
+                        price: pkg.price,
+                      });
+                    }}
+                    className="w-full py-3.5 text-xs tracking-[0.14em] uppercase font-semibold border-none cursor-pointer"
+                    style={{
+                      fontFamily: fontBody,
+                      background: pkg.highlight ? "#C9A84C" : "#141F15",
+                      color: pkg.highlight ? "#141F15" : "#FFFFFF",
+                    }}
+                  >
+                    {t("Select Package", "اختر الباقة")}
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openAssessmentCheckout({
+                        skuId: PRIMARY_SESSION_SKU,
+                        title: "Coaching Needs Assessment & Matching (90 min)",
+                        titleEn: "Coaching Needs Assessment & Matching (90 min)",
+                        titleAr: "جلسة تقييم احتياجات التوجيه والمواءمة (٩٠ دقيقة)",
+                        name: "Coaching Needs Assessment & Matching (90 min)",
+                        nameEn: "Coaching Needs Assessment & Matching (90 min)",
+                        nameAr: "جلسة تقييم احتياجات التوجيه والمواءمة (٩٠ دقيقة)",
+                        subtitleEn: `Assessment for ${pkg.tier} (${pkg.bandEn})`,
+                        subtitleAr: `تقييم لباقة ${pkg.tierAr} (${pkg.bandAr})`,
+                        priceQAR: "QAR 1,747",
+                        priceUSD: toUSDIndicative(174700, isAr),
+                        priceQar: 1747,
+                        amountQar: 1747,
+                        price: 174700,
+                      })
+                    }
+                    className="w-full py-3.5 text-xs tracking-[0.14em] uppercase font-semibold border-none cursor-pointer"
+                    style={{
+                      fontFamily: fontBody,
+                      background: pkg.highlight ? "#C9A84C" : "#141F15",
+                      color: pkg.highlight ? "#141F15" : "#FFFFFF",
+                    }}
+                  >
+                    {t("Start with Assessment (QAR 1,747)", "ابدأ بجلسة التقييم (١٬٧٤٧ ر.ق)")}
+                  </button>
+                )}
               </div>
             ))}
           </div>
@@ -642,8 +845,8 @@ export function BookPage() {
                       </p>
                     </>
                   ) : (
-                    <p className="text-lg font-medium mb-2" style={{ fontFamily: fontHead, color: "#1A2B1C" }}>
-                      {t("Custom Proposal", "عرض سعر مخصص")}
+                    <p className="text-lg font-medium mb-2" style={{ fontFamily: fontHead, color: retreat.dark ? "#F7F4EE" : "#1A2B1C" }}>
+                      {retreat.number === "03" ? t("Custom Proposal", "عرض سعر مخصص") : t("Custom Quote · Enquire Only", "عرض سعر مخصص · بالاستفسار فقط")}
                     </p>
                   )}
                   <p className="text-xs mb-6" style={{ fontFamily: fontBody, color: retreat.dark ? "#D4E7CF" : "#2E4A32" }}>

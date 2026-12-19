@@ -26,26 +26,26 @@ export default async function handler(req, res) {
           isBooklet: true,
           itemType: "publication",
         };
-      } else if (sku === "019dce10-c3f0-7669-ac04-e245507ba5c0" || sku === "sku-pkg-starter-4947qar") {
+      } else if (sku === "019dce10-c3f0-7669-ac04-e245507ba5c0" || sku === "sku-pkg-starter-4150qar" || sku === "sku-pkg-starter-4947qar") {
         item = {
           ...item,
           skuId: sku,
-          title: "Starter Advisory Package (3 Sessions)",
-          priceQar: 4947,
+          title: "Premium Starter Advisory Package (Assessment + 2 Sessions)",
+          priceQar: 4150,
         };
-      } else if (sku === "019dce10-cd64-7799-ae81-3b479a68c7b4" || sku === "sku-pkg-core-9697qar") {
+      } else if (sku === "019dce10-cd64-7799-ae81-3b479a68c7b4" || sku === "sku-pkg-core-8250qar" || sku === "sku-pkg-core-9697qar") {
         item = {
           ...item,
           skuId: sku,
-          title: "Core Advisory Package (6 Sessions)",
-          priceQar: 9697,
+          title: "Premium Core Advisory Package (Assessment + 5 Sessions)",
+          priceQar: 8250,
         };
-      } else if (sku === "019dce10-d42f-737d-bd6d-dce6efe7d464" || sku === "sku-pkg-immersive-18797qar") {
+      } else if (sku === "019dce10-d42f-737d-bd6d-dce6efe7d464" || sku === "sku-pkg-immersive-16250qar" || sku === "sku-pkg-immersive-18797qar") {
         item = {
           ...item,
           skuId: sku,
-          title: "Immersive Advisory Package (12 Sessions)",
-          priceQar: 18797,
+          title: "Premium Immersive Advisory Package (Assessment + 11 Sessions)",
+          priceQar: 16250,
         };
       } else if (sku === "019dce10-primary-session-1747qar" || sku === "sku-primary-session-1747qar") {
         item = {

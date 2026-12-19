@@ -78,8 +78,8 @@ const RETREAT_LISTINGS = [
     accommodationAr: "إقامة منسّقة لدى مواقع ضيافة شريكة معتمدة (تُؤكَّد تفاصيلها ضمن العرض).",
     foodEn: "Partner hotel dining or healthy meal-prep and catering arranged through vetted external catering companies.",
     foodAr: "ضيافة الفندق الشريك أو خيارات وجبات صحية عبر شركات تجهيز الوجبات والتموين الشريكة.",
-    pricingEn: "Quotation issued after dates & preferences review — QAR is the contractual currency (any USD shown on /book is indicative only).",
-    pricingAr: "يُصدر عرض السعر بالريال القطري بعد مراجعة التواريخ والتفضيلات وقبل أي التزام (أي دولار أمريكي في صفحة الحجز تقديري فقط).",
+    pricingEn: "Quotation issued after dates & preferences review — QAR is the contractual currency.",
+    pricingAr: "يُصدر عرض السعر بالريال القطري بعد مراجعة التواريخ والتفضيلات وقبل أي التزام.",
     recipientEn: "Paid to Awakened for Consultations and Reservations W.L.L. (Awakened processes eligible refunds) unless an external venue partner is explicitly specified as payee in writing prior to booking.",
     recipientAr: "يُدفع إلى شركة أوايكند للاستشارات والحجوزات ذ.م.م (وتتولى أوايكند معالجة الاسترداد) ما لم يُحدَّد الشريك الخارجي كمستلم للدفع كتابياً قبل الحجز.",
     cancellationEn:
@@ -113,8 +113,8 @@ const RETREAT_LISTINGS = [
     accommodationAr: "باقات إقامة في منتجعات شريكة تُحدَّد تفاصيلها بالكامل في نشرة الدفعة.",
     foodEn: "Curated group dining and dietary options coordinated with partner venue kitchens & catering providers.",
     foodAr: "وجبات جماعية متوازنة وخيارات غذائية منسّقة مع مطابخ المواقع الشريكة وشركات التموين.",
-    pricingEn: "Per-person QAR rate confirmed once cohort dates open (any USD amount on /book is indicative only).",
-    pricingAr: "سعر بالريال القطري للشخص يُؤكَّد عند فتح التسجيل (أي دولار أمريكي في صفحة الحجز تقديري فقط).",
+    pricingEn: "Per-person QAR rate confirmed once cohort dates open.",
+    pricingAr: "سعر بالريال القطري للشخص يُؤكَّد عند فتح التسجيل.",
     recipientEn: "Paid to Awakened for Consultations and Reservations W.L.L. via SkipCash or bank transfer (Awakened processes eligible refunds).",
     recipientAr: "يُدفع إلى شركة أوايكند للاستشارات والحجوزات ذ.م.م عبر سكيب كاش أو التحويل البنكي (وتتولى أوايكند الاسترداد المستحق).",
     cancellationEn:
