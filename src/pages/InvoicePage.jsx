@@ -27,7 +27,7 @@ export function InvoicePage() {
 
     const paramAmount = params.get("amount") || params.get("total") || params.get("price");
     const storedPriceQar = stored?.item?.price ? stored.item.price / 100 : stored?.item?.priceQar;
-    const priceQar = paramAmount ? Number(paramAmount) : (storedPriceQar !== undefined ? storedPriceQar : 11);
+    const priceQar = paramAmount ? Number(paramAmount) : (storedPriceQar !== undefined ? storedPriceQar : 1250);
 
     const isBooklet =
       Boolean(stored?.item?.isBooklet) ||
@@ -437,7 +437,7 @@ export function InvoicePage() {
                   <div className="flex justify-between py-1 border-b border-[#F0EAE1]">
                     <span style={{ color: "#555E57" }}>{t("Subtotal:", "المجموع الفرعي:")}</span>
                     <span className="font-semibold" style={{ color: "#141F15" }}>
-                      {invoice.subtotalQar.toLocaleString()} QAR <span className="text-xs font-normal" style={{ color: "#556057" }}>(${invoice.subtotalUsd.toLocaleString()})</span>
+                      {invoice.subtotalQar.toLocaleString()} QAR <span className="text-xs font-normal" style={{ color: "#556057" }}>(~${invoice.subtotalUsd.toLocaleString()} USD {t("indicative", "تقديري")})</span>
                     </span>
                   </div>
                   <div className="flex justify-between py-1 border-b border-[#F0EAE1]">

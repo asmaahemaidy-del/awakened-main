@@ -79,10 +79,10 @@ export function generateInvoiceEmailHtml(invoice) {
         </td>
         <td style="padding: 16px 12px; font-family: 'Arial', sans-serif; font-size: 13px; color: #141F15; text-align: center;">1</td>
         <td style="padding: 16px 12px; font-family: 'Arial', sans-serif; font-size: 13px; color: #141F15; text-align: right;">
-          <strong>${totalQar} QAR</strong><div style="font-size: 11px; color: #7B857E;">$${totalUsd} USD</div>
+          <strong>${totalQar} QAR</strong><div style="font-size: 11px; color: #7B857E;">~$${totalUsd} USD (indicative)</div>
         </td>
         <td style="padding: 16px 12px; font-family: 'Arial', sans-serif; font-size: 14px; color: #141F15; text-align: right;">
-          <strong>${totalQar} QAR</strong><div style="font-size: 11px; color: #7B857E;">$${totalUsd} USD</div>
+          <strong>${totalQar} QAR</strong><div style="font-size: 11px; color: #7B857E;">~$${totalUsd} USD (indicative)</div>
         </td>
       </tr>
       `

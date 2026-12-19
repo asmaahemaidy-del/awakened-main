@@ -109,11 +109,11 @@ export default async function handler(req, res) {
         </td>
         <td style="padding: 16px 12px; font-family: 'Arial', sans-serif; font-size: 13px; color: #141F15; text-align: right; vertical-align: top; white-space: nowrap;">
           <strong>${Number(item.priceQar || 0).toLocaleString()} QAR</strong>
-          <div style="font-size: 11px; color: #7B857E;">$${Number(item.priceUsd || 0).toLocaleString()} USD</div>
+          <div style="font-size: 11px; color: #7B857E;">~$${Number(item.priceUsd || 0).toLocaleString()} USD (indicative)</div>
         </td>
         <td style="padding: 16px 12px; font-family: 'Arial', sans-serif; font-size: 14px; color: #141F15; text-align: right; vertical-align: top; white-space: nowrap;">
           <strong style="color: #141F15;">${(Number(item.priceQar || 0) * (item.quantity || 1)).toLocaleString()} QAR</strong>
-          <div style="font-size: 11px; color: #7B857E;">$${(Number(item.priceUsd || 0) * (item.quantity || 1)).toLocaleString()} USD</div>
+          <div style="font-size: 11px; color: #7B857E;">~$${(Number(item.priceUsd || 0) * (item.quantity || 1)).toLocaleString()} USD (indicative)</div>
         </td>
       </tr>
     `).join("");

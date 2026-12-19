@@ -64,9 +64,14 @@ export const services = {
           id: "coach-3",
         },
         {
-          en: "Referral to a qualified professional where appropriate",
-          ar: "التوجيه للإحالة إلى مختص مؤهل عند الحاجة",
+          en: "Focused vs. Integrated specialists across verified Standing tiers, plus 6–12+ month Long-Term Mentoring",
+          ar: "مختصون بالتخصص المركّز أو المتكامل عبر مستويات مهنية معتمدة، وخيار الإرشاد طويل الأمد (٦–١٢+ شهراً)",
           id: "coach-4",
+        },
+        {
+          en: "Referral to a qualified medical or clinical professional where appropriate",
+          ar: "التوجيه للإحالة إلى مختص طبي أو سريري مؤهل عند الحاجة",
+          id: "coach-5",
         },
       ],
       bookingLink: "/contact?category=coaching",

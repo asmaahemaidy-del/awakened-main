@@ -154,14 +154,14 @@ export function RefundPolicyPage() {
           </ul>
 
           {/* B3 */}
-          <h2 style={h2Style}>{t("B3. Follow-Up Single Sessions", "ب3. جلسات المتابعة الفردية")}</h2>
+          <h2 style={h2Style}>{t("B3. Follow-Up Single Sessions & Long-Term Mentoring", "ب3. جلسات المتابعة الفردية والإرشاد طويل الأمد")}</h2>
           <p style={pStyle}>
             {t(
               <>
-                Where follow-up single sessions are arranged after your Coaching Needs Assessment and advisor match, their individual QAR rate and session duration are confirmed in writing prior to booking. The same cancellation rules as B2 apply: at least 24 hours’ notice to reschedule or cancel in full; 50% refund between 4–24 hours; non-refundable under 4 hours or for no-shows; and sessions cancelled by Awakened are rescheduled or refunded in full.
+                Where follow-up 60-minute single sessions or structured Long-Term Mentoring (6–12+ months with eligible Advanced Specialist or Signature mentors) are arranged after your Coaching Needs Assessment and advisor match, their individual QAR rate (aligned to the matched professional’s Standing tier and Expertise classification), session duration, and mentoring checkpoint cadence are confirmed in writing prior to booking. Clients remain free to pause, switch mentor once at no charge, or conclude future unbooked/unused mentoring sessions with standard 24-hour notice. The same cancellation rules as B2 apply to scheduled sessions: at least 24 hours’ notice to reschedule or cancel in full; 50% refund between 4–24 hours; non-refundable under 4 hours or for no-shows; and sessions cancelled by Awakened are rescheduled or refunded in full.
               </>,
               <>
-                عند ترتيب جلسات متابعة فردية بعد جلسة تقييم الاحتياجات والمواءمة، يُؤكَّد سعرها بالريال القطري ومدتها كتابياً قبل الحجز. وتسري عليها قواعد ب2: إشعار قبل 24 ساعة على الأقل لإعادة الجدولة أو الاسترداد الكامل؛ استرداد 50% بين 4 و24 ساعة؛ غير مستردة لأقل من 4 ساعات أو عدم الحضور؛ والجلسات الملغاة من قِبل أوايكند تُعاد جدولتها أو يُسترد ثمنها بالكامل.
+                عند ترتيب جلسات متابعة فردية (٦٠ دقيقة) أو مسار إرشاد طويل الأمد (٦–١٢+ شهراً مع مرشدين معتمدين من المستويات المتقدمة أو النخبة) بعد جلسة تقييم الاحتياجات والمواءمة، يُؤكَّد سعرها بالريال القطري (وفق المستوى المهني وتصنيف الخبرة) ومدتها وإيقاع المراجعات الدورية كتابياً قبل الحجز. ويبقى العميل حراً في الإيقاف المؤقت أو تغيير المرشد مرة واحدة دون رسوم أو إنهاء الجلسات المستقبلية غير المستخدمة وفق الشروط الموضحة. وتسري على الجلسات المجدولة قواعد ب2: إشعار قبل 24 ساعة على الأقل لإعادة الجدولة أو الاسترداد الكامل؛ استرداد 50% بين 4 و24 ساعة؛ غير مستردة لأقل من 4 ساعات أو عدم الحضور؛ والجلسات الملغاة من قِبل أوايكند تُعاد جدولتها أو يُسترد ثمنها بالكامل.
               </>
             )}
           </p>
@@ -170,7 +170,10 @@ export function RefundPolicyPage() {
           <h2 style={h2Style}>{t("B4. Packages", "ب4. الباقات")}</h2>
           <ul style={{ ...pStyle, paddingLeft: isAr ? 0 : 20, paddingRight: isAr ? 20 : 0 }}>
             <li style={{ marginBottom: 10 }}>
-              {t("Packages are valid for 4 months from purchase.", "الباقات صالحة لمدة 4 أشهر من تاريخ الشراء.")}
+              {t(
+                "Packages apply across our network standing tiers (Established, Advanced Specialist, and Signature — e.g., Signature Premium Starter QAR 4,150, Premium Core QAR 8,250, and Premium Immersive QAR 16,250, each bundling 1 Awakened Needs Assessment plus 2, 5, or 11 coach-delivered 60-minute sessions) and are valid for 4 months from purchase.",
+                "تُطرح الباقات عبر مستويات الشبكة المهنية (المختص المعتمد، والمختص المتقدّم، ومختص النخبة — مثل باقات النخبة: البداية المميزة ٤٬١٥٠ ر.ق والأساسية المميزة ٨٬٢٥٠ ر.ق والمكثفة المميزة ١٦٬٢٥٠ ر.ق، وتتضمن كل منها جلسة تقييم واحدة بالإضافة إلى ٢ أو ٥ أو ١١ جلسة توجيه مدتها ٦٠ دقيقة)، وتظل صالحة لمدة 4 أشهر من تاريخ الشراء."
+              )}
             </li>
             <li style={{ marginBottom: 10 }}>
               {t(

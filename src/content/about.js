@@ -70,9 +70,9 @@ export const about = {
         en: "How We Assess & Match",
         ar: "كيف نقيّم ونوائم",
         descEn:
-          "Individual journeys begin with a free 15-minute discovery call, followed by a paid 90-minute Coaching Needs Assessment. Using your intake answers and stated priorities, we score and present a Top-3 advisor shortlist. Corporate engagements begin with a scoping conversation and written proposal.",
+          "Individual journeys begin with a free 15-minute discovery call, followed by a paid 90-minute Coaching Needs Assessment (QAR 1,250 / ~$343 USD indicative). Using your intake answers and stated priorities, we match you across our Network Classification Framework (Focused vs. Integrated Expertise and Established, Advanced Specialist, or Signature tiers — never price alone) and present a Top-3 advisor shortlist. Corporate engagements begin with a scoping conversation and written QAR proposal.",
         descAr:
-          "تبدأ الرحلة الفردية بمكالمة استكشافية مجانية (15 دقيقة)، تليها جلسة مدفوعة لتقييم احتياجات التوجيه (90 دقيقة). وبناءً على إجاباتك وأولوياتك المعلنة، نعدّ قائمة بأفضل 3 مستشارين. أما برامج الشركات فتبدأ بمحادثة تحديد النطاق وتقديم عرض عمل رسمي.",
+          "تبدأ الرحلة الفردية بمكالمة استكشافية مجانية (١٥ دقيقة)، تليها جلسة مدفوعة لتقييم احتياجات التوجيه (٩٠ دقيقة · ١٬٢٥٠ ر.ق / ~٣٤٣ دولار تقديري). وبناءً على إجاباتك وأولوياتك، نوائمك وفق إطار تصنيف الشبكة (التخصص المركّز أو المتكامل والمستويات المهنية الثلاثة — لا السعر وحده) ونعدّ قائمة بأفضل ٣ مستشارين. أما برامج الشركات فتبدأ بمحادثة تحديد النطاق وتقديم عرض عمل رسمي.",
       },
       {
         id: "bm2",
@@ -80,9 +80,9 @@ export const about = {
         en: "How External Professionals Relate to Awakened",
         ar: "علاقة المختصين الخارجيين بأوايكند",
         descEn:
-          "Advisors, facilitators, retreat venues and partner catering/meal-prep providers operate as vetted independent professionals and partners within our professional network. Awakened manages client intake, matching, coded-email privacy, scheduling and quality oversight, while professionals deliver coaching and experiences within non-clinical boundaries.",
+          "Advisors, long-term mentors (6–12+ months, vetted primarily from Advanced Specialist and Signature tiers), facilitators, retreat venues and partner catering providers operate as vetted independent professionals and partners within our network. Awakened manages intake, classification, matching, coded-email privacy, scheduling and quality oversight within non-clinical boundaries.",
         descAr:
-          "يعمل المستشارون والميسّرون ومواقع الرحلات وشركات تجهيز الوجبات الصحية الشريكة كمختصين وشركاء مستقلين معتمدين ضمن شبكتنا المهنية. وتتولى أوايكند التقييم والمواءمة والخصوصية عبر البريد المرمّز والجدولة ومتابعة الجودة، بينما يقدم المختصون جلساتهم وتجاربهم ضمن حدود غير سريرية.",
+          "يعمل المستشارون والمرشدون طويلو الأمد (٦–١٢+ شهراً، من المستويات المتقدمة والنخبة) والميسّرون ومواقع الرحلات وشركات تجهيز الوجبات الشريكة كمختصين وشركاء مستقلين معتمدين. وتتولى أوايكند التقييم والتصنيف والمواءمة والخصوصية عبر البريد المرمّز والجدولة ومتابعة الجودة ضمن حدود غير سريرية.",
       },
       {
         id: "bm3",
@@ -148,8 +148,8 @@ export const about = {
           ar: "مختصون معتمدون",
         },
         body: {
-          en: "Every advisor in our professional network is reviewed for qualifications, experience and professional standards before matching.",
-          ar: "تتم مراجعة كل مستشار في شبكتنا المهنية من حيث المؤهلات والخبرة والمعايير المهنية قبل إجراء أي مواءمة.",
+          en: "Every advisor in our professional network is reviewed for qualifications, experience and professional standards before matching, and classified across Focused vs. Integrated Expertise and verified standing tiers.",
+          ar: "تتم مراجعة كل مستشار في شبكتنا المهنية من حيث المؤهلات والخبرة والمعايير المهنية قبل إجراء أي مواءمة، ويُصنَّف بين التخصص المركّز والخبرة المتكاملة والمستويات المهنية المعتمدة.",
         },
       },
       {
@@ -159,8 +159,8 @@ export const about = {
           ar: "أسعار واضحة",
         },
         body: {
-          en: "Prices are shown before you book. Packages are optional and priced lower than single sessions.",
-          ar: "تُعرض الأسعار بوضوح قبل الحجز. الباقات اختيارية وتُقدَّم بتكلفة أقل للجلسة مقارنةً بالجلسات الفردية.",
+          en: "All QAR prices and indicative session rate bands are shown before you book. Packages across Standing tiers (including Starter, Core and Immersive) are optional.",
+          ar: "تُعرض كافة الأسعار بالريال القطري والنطاقات الاسترشادية للجلسات بوضوح قبل الحجز، وتُتاح الباقات عبر المستويات المهنية بشكل اختياري.",
         },
       },
       {
