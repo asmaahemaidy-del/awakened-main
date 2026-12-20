@@ -64,8 +64,8 @@ export const services = {
           id: "coach-3",
         },
         {
-          en: "Focused vs. Integrated specialists across verified Standing tiers, plus 6–12+ month Long-Term Mentoring",
-          ar: "مختصون بالتخصص المركّز أو المتكامل عبر مستويات مهنية معتمدة، وخيار الإرشاد طويل الأمد (٦–١٢+ شهراً)",
+          en: "Matched independent professionals & tailored 4- or 8-session plans",
+          ar: "مختصون مستقلون ملائمون وخطط ٤ أو ٨ جلسات مخصّصة",
           id: "coach-4",
         },
         {

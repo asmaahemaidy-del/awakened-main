@@ -26,49 +26,87 @@ function Reveal({ children, delay = 0, className }) {
 
 const COACHING_STEPS = [
   {
-    step: "01",
-    en: "Assess — Discovery Call & Paid 90-Minute Needs Assessment",
-    ar: "التقييم — مكالمة استكشافية وجلسة التقييم المدفوعة (٩٠ دقيقة)",
+    step: "Step 1",
+    stepAr: "الخطوة ١",
+    en: "Free Discovery Call",
+    ar: "مكالمة استكشافية مجانية",
     enDesc:
-      "Start with a complimentary 15-minute discovery call (informational only; not a completed assessment), then complete your intake and 90-minute Coaching Needs Assessment (QAR 1,250) with Awakened's matching team to establish your objectives, preferences, budget and written summary.",
+      "A complimentary 15-minute introductory call to understand your initial needs, answer your questions, and explain how Awakened works—with no obligation.",
     arDesc:
-      "ابدأ بمكالمة استكشافية مجانية (١٥ دقيقة — تعريفية فقط ولا تغني عن التقييم)، ثم أكمل الاستمارة وجلسة تقييم الاحتياجات المدفوعة (٩٠ دقيقة — ١٬٢٥٠ ر.ق) لتوثيق أهدافك وأولوياتك وميزانيتك في ملخص مكتوب.",
+      "مكالمة تعريفية مجانية مدتها ١٥ دقيقة لفهم احتياجاتك الأولية، والإجابة عن أسئلتك، وتوضيح كيفية عمل أوايكند—دون أي التزام.",
   },
   {
-    step: "02",
-    en: "Match — Vetted Network Evaluation & Top-3 Shortlist",
-    ar: "المواءمة — تقييم الشبكة المعتمدة وقائمة بأفضل ٣ مستشارين",
+    step: "Step 2",
+    stepAr: "الخطوة ٢",
+    en: "Coaching Needs Assessment (QAR 1,250 · 90 Minutes)",
+    ar: "تقييم احتياجات التوجيه (١٬٢٥٠ ر.ق · ٩٠ دقيقة)",
     enDesc:
-      "Awakened evaluates verified independent professionals across Focused or Integrated Expertise and standing tiers against qualifications, ethics, suitability, language, availability and fee fit—never price or commission alone. Receive up to three recommendations and decline any if unsuitable.",
+      "A dedicated 90-minute paid assessment conducted by Awakened to identify your objectives, preferences, boundaries and suitable professional support.",
     arDesc:
-      "تقيّم أوايكند المختصين المستقلين المعتمدين وفق التخصص المركّز أو المتكامل والمستوى المهني بناءً على المؤهلات والأخلاقيات والملاءمة واللغة والتوافر—وليس السعر وحده. تستلم حتى ٣ ترشيحات مع حرية رفض أي ترشيح.",
+      "جلسة تقييم مدفوعة مخصصة لمدة ٩٠ دقيقة تُجريها أوايكند لتحديد أهدافك وتفضيلاتك ونوع الدعم المهني الأنسب لك.",
   },
   {
-    step: "03",
-    en: "Propose — Matching Rationale, Terms & Programme Options",
-    ar: "العرض — مبررات الترشيح والخيارات والشروط التعاقدية",
+    step: "Step 3",
+    stepAr: "الخطوة ٣",
+    en: "Professional Matching (Up to 3 Recommendations)",
+    ar: "المواءمة المهنية (حتى ٣ ترشيحات مناسبة)",
     enDesc:
-      "Review a clear proposal setting out matching rationale, advisor background, proposed session duration and format, QAR fees (confirmed single sessions, optional Starter/Core/Immersive packages or Long-Term Mentoring), independent provider responsibilities, and cancellation/refund terms.",
+      "Awakened recommends up to three suitable independent professionals based on suitability, professional experience, expertise and your individual requirements—never price or commission alone. You may accept a match, request another suitable match, or decline without pressure.",
     arDesc:
-      "اطلع على عرض واضح يتضمن مبررات الترشيح وخلفية المختص وصيغة الجلسات ومدتها والأسعار بالريال القطري (جلسات مفردة أو باقات أو إرشاد طويل الأمد) ومسؤوليات المزود المستقل وشروط الإلغاء.",
+      "ترشّح أوايكند حتى ثلاثة مختصين مستقلين بناءً على الملاءمة والخبرة المهنية والتخصص ومتطلباتك الفردية—وليس السعر وحده. ولك حرية قبول الترشيح أو طلب بديل أو الرفض دون أي ضغط.",
   },
   {
-    step: "04",
-    en: "Coordinate & Execute — Consent, Coded Email & Coaching Sessions",
-    ar: "التنسيق والتنفيذ — الموافقات والبريد المرمّز وتقديم الجلسات",
+    step: "Step 4",
+    stepAr: "الخطوة ٤",
+    en: "Coaching Journey (Individual Sessions or 4- / 8-Session Plan)",
+    ar: "رحلة التوجيه (جلسات فردية أو خطة ٤ / ٨ جلسات)",
     enDesc:
-      "Once you confirm your selection and accept the service agreement, Awakened issues a coded email address and coordinates scheduling. Your chosen independent professional delivers the coaching sessions; routine sessions are never audio or video recorded.",
+      "Select individual coaching sessions or a structured 4-session or 8-session plan (quoted in QAR after matching). Awakened issues a coded email and coordinates scheduling and follow-up; your chosen independent professional delivers the sessions without routine recording.",
     arDesc:
-      "بعد تأكيد اختيارك وقبول اتفاقية الخدمة، تصدر أوايكند بريداً إلكترونياً مرمّزاً وتنسّق الجدولة، بينما يقدّم المختص المستقل الجلسات التوجيهية دون تسجيل صوتي أو مرئي روتيني.",
+      "تختار بين جلسات توجيه فردية أو خطة منظمة من ٤ أو ٨ جلسات (يُؤكَّد سعرها بالريال بعد المواءمة). تتولى أوايكند إصدار البريد المرمّز وتنسيق المواعيد والمتابعة، بينما يقدّم المختص المستقل الجلسات دون تسجيل روتيني.",
+  },
+];
+
+const PUBLIC_COACHING_PRICING = [
+  {
+    serviceEn: "Discovery call",
+    serviceAr: "المكالمة الاستكشافية",
+    detailEn: "Free — 15 minutes",
+    detailAr: "مجانية — ١٥ دقيقة",
+    noteEn: "Introductory overview of how Awakened works",
+    noteAr: "تعريف أولي بآلية عمل أوايكند",
   },
   {
-    step: "05",
-    en: "Review & Follow Up — Action Plans, Feedback & Continuation",
-    ar: "المراجعة والمتابعة — خطط العمل والتقييم واستمرارية المسار",
-    enDesc:
-      "Receive a client-facing Personal Coaching Action Plan after each session, share feedback on the matching and coordination experience (without disclosing private session content), adjust or request a rematch if needed, and review ongoing continuation options.",
-    arDesc:
-      "استلم خطة عمل شخصية بعد كل جلسة، وشارك تقييمك لتجربة المواءمة والتنسيق دون الحاجة لإفشاء تفاصيل الجلسات الخاصة، مع إمكانية التعديل أو طلب إعادة المواءمة أو المتابعة.",
+    serviceEn: "Needs assessment",
+    serviceAr: "تقييم الاحتياجات والمواءمة",
+    detailEn: "QAR 1,250 — 90 minutes",
+    detailAr: "١٬٢٥٠ ر.ق — ٩٠ دقيقة",
+    noteEn: "Distinct paid assessment + written needs profile & matching (~$343 USD indicative)",
+    noteAr: "جلسة تقييم مدفوعة مستقلة + ملخص احتياجات وترشيحات المواءمة (~٣٤٣ دولار تقديري)",
+  },
+  {
+    serviceEn: "Individual coaching",
+    serviceAr: "جلسة التوجيه الفردية",
+    detailEn: "From QAR 600 — 60 minutes",
+    detailAr: "ابتداءً من ٦٠٠ ر.ق — ٦٠ دقيقة",
+    noteEn: "Delivered by your matched independent professional (confirmed before payment)",
+    noteAr: "يقدّمها المختص المستقل المختار (يُؤكَّد السعر قبل الدفع)",
+  },
+  {
+    serviceEn: "Structured coaching",
+    serviceAr: "التوجيه المنظّم",
+    detailEn: "4-session plan",
+    detailAr: "خطة ٤ جلسات",
+    noteEn: "Tailored QAR quotation calculated after matching & confirmed before payment",
+    noteAr: "عرض سعر مخصص بالريال بعد المواءمة ويُؤكَّد قبل الدفع",
+  },
+  {
+    serviceEn: "Extended coaching",
+    serviceAr: "التوجيه الممتد",
+    detailEn: "8-session plan",
+    detailAr: "خطة ٨ جلسات",
+    noteEn: "Tailored QAR quotation calculated after matching & confirmed before payment",
+    noteAr: "عرض سعر مخصص بالريال بعد المواءمة ويُؤكَّد قبل الدفع",
   },
 ];
 
@@ -83,19 +121,19 @@ export function IndividualsPage() {
       <Seo
         path="/individuals"
         title={t(
-          "Individual Coaching & Matching | Focused, Integrated & Signature Advisors | Awakened Qatar",
-          "التوجيه الفردي والمواءمة | التخصص المركّز والخبرة المتكاملة ومختصو النخبة | أوايكند قطر",
+          "Confidential Individual Coaching & Matching | Awakened Qatar",
+          "التوجيه الفردي السري والمواءمة المهنية | أوايكند قطر",
         )}
         description={t(
-          "Confidential individual coaching, paid 90-minute Needs Assessment (QAR 1,250) and Top-3 matching across Focused Expertise, Integrated Expertise and Signature Professionals in Qatar and worldwide.",
-          "توجيه فردي سري وتقييم احتياجات مدفوع (٩٠ دقيقة · ١٬٢٥٠ ر.ق) ومواءمة مع أفضل ٣ مستشارين عبر التخصص المركّز والخبرة المتكاملة ومختصي النخبة في قطر وحول العالم.",
+          "Start with a free 15-minute discovery call, book a 90-minute Coaching Needs Assessment (QAR 1,250), and receive personalised independent advisor recommendations in Qatar and worldwide.",
+          "ابدأ بمكالمة استكشافية مجانية (١٥ دقيقة)، واحجز جلسة تقييم الاحتياجات (٩٠ دقيقة · ١٬٢٥٠ ر.ق)، واحصل على ترشيحات مخصصة من مختصين مستقلين في قطر وحول العالم.",
         )}
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "HowTo",
-          name: "How Awakened Works — Individual Coaching & Matching Process",
+          name: "How Awakened Works — Individual Coaching & Matching",
           description:
-            "Five-step confidential coaching and professional matching journey at Awakened.",
+            "Four clear steps from free discovery call and needs assessment to matched coaching sessions.",
           url: `${SITE_URL}/individuals`,
           step: COACHING_STEPS.map((s, idx) => ({
             "@type": "HowToStep",
@@ -117,7 +155,7 @@ export function IndividualsPage() {
             paddingRight: 24,
           }}
         >
-          <div style={{ maxWidth: 780, margin: "0 auto", textAlign: "center" }}>
+          <div style={{ maxWidth: 800, margin: "0 auto", textAlign: "center" }}>
             <Reveal>
               <p
                 style={{
@@ -129,12 +167,12 @@ export function IndividualsPage() {
                   marginBottom: 20,
                 }}
               >
-                {t("Division 02 · For Individuals", "القسم ٠٢ · للأفراد")}
+                {t("Division 02 · Confidential Individual Coaching & Matching", "القسم ٠٢ · التوجيه الفردي السري والمواءمة المهنية")}
               </p>
               <h1
                 style={{
                   fontFamily: fontHead,
-                  fontSize: isAr ? "clamp(2rem,5vw,3.2rem)" : "clamp(2.2rem,5vw,3.6rem)",
+                  fontSize: isAr ? "clamp(1.95rem,4.8vw,3.1rem)" : "clamp(2.15rem,4.8vw,3.4rem)",
                   fontWeight: 400,
                   color: "var(--brand-cream)",
                   lineHeight: isAr ? 1.5 : 1.15,
@@ -142,8 +180,8 @@ export function IndividualsPage() {
                 }}
               >
                 {t(
-                  "Confidential Coaching & Personalised Professional Matching.",
-                  "التوجيه الفردي السري والمواءمة المهنية المخصصة.",
+                  "The Right Professional Support Starts With Understanding Your Needs.",
+                  "الدعم المهني المناسب يبدأ بفهم احتياجاتك بدقة.",
                 )}
               </h1>
               <p
@@ -157,8 +195,8 @@ export function IndividualsPage() {
                 }}
               >
                 {t(
-                  "Awakened coordinates assessment and professional matching while independent vetted coaches deliver your coaching sessions. Begin with a free 15-minute discovery call, followed by a structured needs assessment and Top-3 advisor shortlist.",
-                  "تتولى أوايكند تقييم الاحتياجات والمواءمة المهنية وتنسيق الرحلة، بينما يقدّم المستشارون المستقلون المعتمدون جلسات التوجيه. ابدأ بمكالمة استكشافية مجانية (١٥ دقيقة)، تليها جلسة تقييم منظمة وقائمة بأفضل ٣ مستشارين.",
+                  "Awakened helps you identify the support you need and connects you with suitable independent professionals. Through a confidential assessment and personalised matching process, we help you take the next step with clarity and confidence.",
+                  "تساعدك أوايكند على تحديد الدعم الذي تحتاجه وتصلك بمختصين مستقلين ملائمين. ومن خلال تقييم سري ومواءمة مهنية مخصصة، نساعدك على المضي قدماً بوضوح وثقة.",
                 )}
               </p>
               <div className="flex flex-wrap gap-4 justify-center">
@@ -180,11 +218,11 @@ export function IndividualsPage() {
                     fontWeight: 600,
                   }}
                 >
-                  {t("Request a Private Consultation", "طلب استشارة خاصة")}
+                  {t("Book Your Free Discovery Call", "احجز مكالمتك الاستكشافية المجانية")}
                 </Link>
                 <Link
                   to="/book#matching"
-                  data-ga-event="individuals_view_pricing"
+                  data-ga-event="individuals_proceed_assessment"
                   data-ga-category="individuals_hero"
                   style={{
                     display: "inline-flex",
@@ -199,84 +237,70 @@ export function IndividualsPage() {
                     textDecoration: "none",
                   }}
                 >
-                  {t("View Assessment & Package Pricing", "عرض أسعار التقييم والباقات")}
+                  {t("Completed Discovery? Book Needs Assessment (QAR 1,250)", "أتممت المكالمة؟ احجز التقييم (١٬٢٥٠ ر.ق)")}
                 </Link>
               </div>
             </Reveal>
           </div>
         </section>
 
-        {/* FOCUSED, INTEGRATED & SIGNATURE EXPERTISE (SECTION 7) */}
+        {/* SIMPLIFIED PUBLIC PRICING OVERVIEW */}
         <section style={{ background: "var(--brand-cream)", padding: "64px 24px", borderBottom: "1px solid var(--brand-cream-mid)" }}>
-          <div style={{ maxWidth: 940, margin: "0 auto" }}>
+          <div style={{ maxWidth: 860, margin: "0 auto" }}>
             <Reveal>
               <div className="p-6 md:p-8" style={{ background: "#FFFFFF", border: "1px solid var(--brand-border-subtle)" }}>
                 <div className="text-center mb-6">
                   <p className="text-xs tracking-[0.22em] uppercase mb-1 font-semibold" style={{ fontFamily: fontBody, color: "var(--brand-gold-dark)" }}>
-                    {t("Professional Network Classification & Session Guidelines", "تصنيف الشبكة المهنية ونطاقات الجلسات الاسترشادية")}
+                    {t("Transparent Pricing Overview · QAR Contractual Currency", "نظرة واضحة على الأسعار · العملة التعاقدية: الريال القطري")}
                   </p>
-                  <h2 style={{ fontFamily: fontHead, fontSize: "clamp(1.45rem,3vw,1.9rem)", color: "var(--brand-forest)", fontWeight: 400, marginBottom: 8 }}>
-                    {t("Different expertise. Different approaches. One Awakened standard of professionalism and personalised support.", "تخصصات متنوعة. أساليب متعددة. معيار واحد من أوايكند للاحترافية والدعم المخصّص.")}
+                  <h2 style={{ fontFamily: fontHead, fontSize: "clamp(1.45rem,3vw,2rem)", color: "var(--brand-forest)", fontWeight: 400, marginBottom: 8 }}>
+                    {t("Clear steps and simple public pricing", "خطوات واضحة وأسعار معلنة ببساطة")}
                   </h2>
                   <p className="text-xs max-w-2xl mx-auto m-0" style={{ fontFamily: fontBody, color: "var(--brand-forest-mid)", lineHeight: 1.75 }}>
                     {t(
-                      "Your Top-3 shortlist draws from practitioners classified across two independent dimensions—scope of expertise and verified standing—never implying that focused depth is inferior to multi-area work, and never matching by price alone.",
-                      "تستند قائمة الترشيح الثلاثية إلى تصنيف المختصين عبر بُعدين مستقلين — نطاق التخصص والمستوى المهني المعتمد — دون الانتقاص من التخصص المنفرد ودون الاعتماد على السعر وحده في الترشيح.",
+                      "Your 90-minute Coaching Needs Assessment is a distinct paid service led by Awakened. Following matching, the exact QAR rate for individual sessions or a 4-session / 8-session plan is calculated from your selected professional’s agreed fee and confirmed in writing before payment.",
+                      "تُعد جلسة تقييم الاحتياجات (٩٠ دقيقة) خدمة مستقلة مدفوعة تقودها أوايكند. وبعد المواءمة، يُحدَّد السعر الدقيق بالريال القطري للجلسات الفردية أو خطة ٤ / ٨ جلسات وفق رسوم المختص المختار ويُؤكَّد كتابياً قبل الدفع.",
                     )}
                   </p>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
-                  {[
-                    {
-                      tagEn: "Scope A",
-                      tagAr: "النطاق أ",
-                      titleEn: "Focused Expertise",
-                      titleAr: "التخصص المركّز",
-                      bodyEn: "Deep specialist practice concentrated in one defined domain such as career development, leadership, personal growth, fitness & lifestyle, or parenting & family guidance.",
-                      bodyAr: "ممارسة تخصصية مركّزة في مجال واحد محدد مثل التطوير المهني، أو القيادة، أو النمو الشخصي، أو اللياقة ونمط الحياة، أو التوجيه الأسري والوالدية.",
-                    },
-                    {
-                      tagEn: "Scope B",
-                      tagAr: "النطاق ب",
-                      titleEn: "Integrated Expertise",
-                      titleAr: "الخبرة المتكاملة",
-                      bodyEn: "Verified qualifications and demonstrated practice spanning complementary areas (e.g. career & personal growth, leadership & communication, or lifestyle & wellbeing).",
-                      bodyAr: "مؤهلات موثقة وممارسة عملية تغطي مجالات متكاملة (مثل التطور المهني والنمو الشخصي، أو القيادة والتواصل، أو نمط الحياة والعافية).",
-                    },
-                    {
-                      tagEn: "Standing Distinction",
-                      tagAr: "تميّز المستوى المهني",
-                      titleEn: "Signature Professionals",
-                      titleAr: "مختصو النخبة (Signature)",
-                      bodyEn: "An additional standing distinction for senior practitioners with recognised track records. Signature Professionals can belong to either Focused Expertise or Integrated Expertise.",
-                      bodyAr: "تصنيف مهني إضافي للممارسين ذوي السجل القيادي الراسخ. يمكن لمختصي النخبة الانتماء إلى التخصص المركّز أو الخبرة المتكاملة على حد سواء.",
-                    },
-                  ].map((b) => (
-                    <div key={b.titleEn} className="p-5" style={{ background: "var(--brand-cream)", border: "1px solid var(--brand-border-subtle)" }}>
-                      <p className="text-[11px] uppercase tracking-[0.16em] font-semibold mb-1" style={{ fontFamily: fontBody, color: "var(--brand-gold-dark)" }}>
-                        {t(b.tagEn, b.tagAr)}
-                      </p>
-                      <h3 style={{ fontFamily: fontHead, fontSize: "1.15rem", color: "var(--brand-forest)", fontWeight: 600, marginBottom: 6 }}>
-                        {t(b.titleEn, b.titleAr)}
-                      </h3>
-                      <p className="text-xs m-0" style={{ fontFamily: fontBody, color: "var(--brand-forest-mid)", lineHeight: 1.7 }}>
-                        {t(b.bodyEn, b.bodyAr)}
-                      </p>
-                    </div>
-                  ))}
+                <div className="overflow-x-auto">
+                  <table className="w-full text-start border-collapse" style={{ fontFamily: fontBody, fontSize: "0.86rem" }}>
+                    <thead>
+                      <tr style={{ background: "var(--brand-forest)", color: "var(--brand-cream)" }}>
+                        <th className="p-3 font-semibold">{t("Service", "الخدمة")}</th>
+                        <th className="p-3 font-semibold">{t("Public Presentation", "التفاصيل والسعر المعلن")}</th>
+                        <th className="p-3 font-semibold">{t("What It Covers", "النطاق والتوضيح")}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {PUBLIC_COACHING_PRICING.map((row, idx) => (
+                        <tr
+                          key={row.serviceEn}
+                          style={{
+                            background: idx % 2 === 0 ? "var(--brand-cream)" : "#FFFFFF",
+                            borderBottom: "1px solid var(--brand-border-subtle)",
+                          }}
+                        >
+                          <td className="p-3 font-semibold" style={{ color: "var(--brand-forest)" }}>
+                            {t(row.serviceEn, row.serviceAr)}
+                          </td>
+                          <td className="p-3 font-semibold" style={{ color: "var(--brand-gold-dark)" }}>
+                            {t(row.detailEn, row.detailAr)}
+                          </td>
+                          <td className="p-3 text-xs" style={{ color: "var(--brand-forest-mid)", lineHeight: 1.6 }}>
+                            {t(row.noteEn, row.noteAr)}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
-                <div className="p-4 text-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3" style={{ background: "var(--brand-cream-mid)", border: "1px solid var(--brand-border-subtle)" }}>
-                  <p className="m-0" style={{ fontFamily: fontBody, color: "var(--brand-forest)", lineHeight: 1.65 }}>
-                    <strong>{t("Indicative 60-Min Session Guidelines (QAR): ", "النطاقات الاسترشادية لجلسات ٦٠ دقيقة (ر.ق): ")}</strong>
-                    {t(
-                      "Established QAR 600–750 (Focused) / QAR 850–950 (Integrated) · Advanced Specialist QAR 750–950 / QAR 950–1,150 · Signature QAR 1,200–1,450+ / QAR 1,200–1,500+. Confirmed in QAR upon match; optional packages scoped to your chosen advisor.",
-                      "المعتمد ٦٠٠–٧٥٠ / ٨٥٠–٩٥٠ ر.ق · المتقدّم ٧٥٠–٩٥٠ / ٩٥٠–١٬١٥٠ ر.ق · النخبة ١٬٢٠٠–١٬٤٥٠+ / ١٬٢٠٠–١٬٥٠٠+ ر.ق. وتُؤكَّد الأسعار والباقات وفق المختص المختار.",
-                    )}
-                  </p>
-                  <Link to="/book#sessions" className="underline font-semibold shrink-0" style={{ fontFamily: fontBody, color: "var(--brand-forest)" }}>
-                    {t("Full Rate Bands & Packages →", "النطاقات والباقات ←")}
-                  </Link>
-                </div>
+                <p className="text-[11px] mt-4 mb-0 text-center" style={{ fontFamily: fontBody, color: "#4A6B4E" }}>
+                  {t(
+                    "All prices and payments are denominated in Qatari Riyals (QAR). Any USD amount displayed is indicative only.",
+                    "تُحدَّد جميع الأسعار والمدفوعات بالريال القطري (QAR). وأي معادل بالدولار الأمريكي هو قيمة استرشادية فقط.",
+                  )}
+                </p>
               </div>
             </Reveal>
           </div>
@@ -329,8 +353,8 @@ export function IndividualsPage() {
                 {
                   en: "Flexible Ongoing Options",
                   ar: "خيارات مرنة للمتابعة",
-                  descEn: "Transparent pricing shown upfront on our booking page. Choose single sessions or optional packages priced lower per session.",
-                  descAr: "الأسعار معلنة مسبقاً في صفحة الحجز. يمكنك اختيار جلسات فردية أو باقات اختيارية بسعر أقل للجلسة.",
+                  descEn: "Transparent pricing shown upfront on our booking page: sessions start from QAR 600, with tailored 4-session or 8-session plans quoted upon matching and confirmed before payment.",
+                  descAr: "الأسعار الأساسية معلنة مسبقاً في صفحة الحجز: تبدأ الجلسات من ٦٠٠ ر.ق، وتُحدَّد عروض خطط ٤ أو ٨ جلسات بعد المواءمة وتُؤكَّد كتابياً قبل الدفع.",
                 },
               ].map((card, i) => (
                 <Reveal key={i} delay={i * 0.07}>
@@ -479,7 +503,7 @@ export function IndividualsPage() {
                     marginBottom: 12,
                   }}
                 >
-                  {t("The Unified 5-Step Journey", "المنهجية الموحدة من ٥ خطوات")}
+                  {t("Four Simple Steps", "أربع خطوات واضحة")}
                 </p>
                 <h2
                   style={{
@@ -491,8 +515,8 @@ export function IndividualsPage() {
                   }}
                 >
                   {t(
-                    "Assess → Match → Propose → Coordinate & Execute → Review & Follow Up",
-                    "التقييم ← المواءمة ← العرض ← التنسيق والتنفيذ ← المراجعة والمتابعة"
+                    "From Free Discovery Call to Ongoing Support",
+                    "من المكالمة الاستكشافية المجانية إلى رحلة التوجيه",
                   )}
                 </h2>
               </div>
@@ -504,7 +528,7 @@ export function IndividualsPage() {
                     <div
                       style={{
                         display: "grid",
-                        gridTemplateColumns: "56px 1fr",
+                        gridTemplateColumns: "92px 1fr",
                         gap: 20,
                         alignItems: "start",
                       }}
@@ -512,12 +536,12 @@ export function IndividualsPage() {
                       <div
                         style={{
                           fontFamily: fontHead,
-                          fontSize: "1.45rem",
-                          fontStyle: "italic",
+                          fontSize: "1.25rem",
+                          fontStyle: isAr ? "normal" : "italic",
                           color: "var(--brand-gold)",
                         }}
                       >
-                        {s.step}
+                        {t(s.step, s.stepAr)}
                       </div>
                       <div>
                         <h3
@@ -548,24 +572,24 @@ export function IndividualsPage() {
                 {
                   en: "Who conducts the assessment & what you receive",
                   ar: "من يجري التقييم وماذا تستلم بعده",
-                  descEn: "Conducted by Awakened's matching team. Following your 90-minute session and intake review, you receive a written needs summary and a Top-3 shortlist of vetted independent advisors matched to your stated goals.",
-                  descAr: "يجري التقييم فريق المواءمة في أوايكند. بعد الجلسة (90 دقيقة) تستلم ملخصاً مكتوباً للاحتياجات وقائمة بأفضل 3 مستشارين مستقلين معتمدين وفق أهدافك المعلنة.",
+                  descEn: "Conducted by Awakened's matching team (QAR 1,250 · 90 minutes). You receive a written needs summary and up to three curated recommendations of vetted independent professionals matched to your stated goals.",
+                  descAr: "يجري التقييم فريق المواءمة في أوايكند (١٬٢٥٠ ر.ق · ٩٠ دقيقة)، وتستلم بعده ملخصاً مكتوباً للاحتياجات وما يصل إلى ثلاثة ترشيحات من مختصين مستقلين معتمدين وفق أهدافك.",
                 },
                 {
                   en: "Matching criteria & declining recommendations",
-                  ar: "معايير المواءمة وإمكانية رفض الترشيحات",
-                  descEn: "Advisors are matched across Focused or Integrated Expertise against your goals, verified credentials, communication style, availability and budget — never recommending the highest-priced option automatically. You are free to decline all three matches; if none feel right, we offer one complimentary re-match search without guaranteeing any outcome.",
-                  descAr: "تُجرى المواءمة بين التخصص المركّز والخبرة المتكاملة وفق أهدافك والمؤهلات الموثقة وأسلوب التواصل والتوافر والميزانية — دون ترشيح الأعلى سعراً تلقائياً. ولك حرية رفض جميع الترشيحات، وفي حال عدم ملاءمتها نقدم إعادة مواءمة واحدة دون رسوم إضافية ودون ضمان نتيجة بعينها.",
+                  ar: "معايير المواءمة وإمكانية طلب بديل أو الرفض",
+                  descEn: "Recommendations are based on suitability, professional experience, qualifications, communication style, availability and your requirements — never price or commission alone. You can accept a recommendation, request another match, or decline without pressure.",
+                  descAr: "تستند الترشيحات إلى الملاءمة والخبرة المهنية والمؤهلات وأسلوب التواصل والتوافر ومتطلباتك الفردية — وليس السعر وحده. ولك حرية قبول الترشيح أو طلب بديل أو الرفض دون أي ضغط.",
                 },
                 {
-                  en: "How assessment & 60-min rates relate to packages",
-                  ar: "علاقة التقييم وأسعار الجلسات بالباقات اللاحقة",
-                  descEn: "Full pricing and indicative 60-minute QAR rate bands (Established, Advanced Specialist, Signature) are shown on our Pricing & Booking page. The 90-minute Awakened assessment is separate from coach-delivered sessions and is credited in full toward Core or Immersive packages if you continue.",
-                  descAr: "تُعرض الأسعار والنطاقات الاسترشادية لجلسات الـ ٦٠ دقيقة في صفحة الأسعار والحجز. وتُقدَّم جلسة التقييم (٩٠ دقيقة) عبر أوايكند بشكل مستقل عن جلسات المدرب، وتُحتسب رسومها كرصيد كامل عند الاشتراك في الباقة الأساسية أو المكثفة.",
+                  en: "Distinct Needs Assessment & transparent post-match quoting",
+                  ar: "استقلالية التقييم ووضوح تسعير خطط التوجيه بعد المواءمة",
+                  descEn: "The 90-minute assessment (QAR 1,250) is an explicit, clearly identified service conducted prior to coaching. Individual sessions start from QAR 600 (60 min), and 4-session or 8-session coaching plans are quoted in QAR after matching based on your chosen professional's agreed rate and confirmed before payment.",
+                  descAr: "تُعد جلسة التقييم (٩٠ دقيقة · ١٬٢٥٠ ر.ق) خدمة محددة ومستقلة تُجرى قبل بدء التوجيه. تبدأ الجلسات الفردية من ٦٠٠ ر.ق (٦٠ دقيقة)، وتُسعَّر خطط ٤ أو ٨ جلسات بالريال بعد المواءمة وفق رسوم المختص المختار وتُؤكَّد قبل الدفع.",
                 },
                 {
                   en: "Coordinator vs independent coaching delivery",
-                  ar: "دور أوايكند التنسيقي مقابل المستشار المستقل",
+                  ar: "دور أوايكند التنسيقي مقابل المختص المستقل",
                   descEn: "Awakened acts as your advisory, matching and coordination partner; coaching sessions themselves are delivered by independent vetted professionals under clear non-clinical scope.",
                   descAr: "تعمل أوايكند كجهة استشارية وتنسيقية للمواءمة، بينما تُقدَّم جلسات التوجيه نفسها عبر مختصين مستقلين معتمدين ضمن نطاق غير سريري واضح.",
                 },
@@ -712,7 +736,7 @@ export function IndividualsPage() {
                   fontWeight: 600,
                 }}
               >
-                {t("Request a Private Consultation", "طلب استشارة خاصة")}
+                {t("Book Your Free Discovery Call", "احجز مكالمتك الاستكشافية المجانية")}
               </Link>
               <Link
                 to="/book#matching"

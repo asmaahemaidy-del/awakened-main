@@ -106,8 +106,8 @@ export function RefundPolicyPage() {
             </li>
             <li style={{ marginBottom: 10 }}>
               {t(
-                <><strong>Package Credit (Core &amp; Immersive):</strong> If you purchase a standalone 90-minute Coaching Needs Assessment (QAR 1,250) and later enrol in a Core or Immersive package, the QAR 1,250 assessment fee is credited in full toward that package. Starter already bundles 1 assessment and 2 coaching sessions as an introductory 3-appointment package (assessment credit does not apply separately to Starter).</>,
-                <><strong>رصيد التقييم (للباقة الأساسية والمكثفة):</strong> عند شراء جلسة تقييم الاحتياجات (٩٠ دقيقة · ١٬٢٥٠ ر.ق) منفردةً ثم الاشتراك لاحقاً في الباقة الأساسية (Core) أو المكثفة (Immersive)، يُخصم رسم التقييم كاملاً من قيمة الباقة. أما باقة البداية (Starter) فتتضمن أصلاً جلسة تقييم واحدة وجلستي توجيه (٣ مواعيد).</>
+                <><strong>Assessment Independence:</strong> Your 90-minute Coaching Needs Assessment (QAR 1,250) is an independent paid evaluation and matching service prior to ongoing coaching, not an advance deposit toward coach sessions, unless explicitly confirmed in writing in an approved offer.</>,
+                <><strong>استقلالية رسم التقييم:</strong> تُعد جلسة تقييم الاحتياجات (٩٠ دقيقة · ١٬٢٥٠ ر.ق) خدمة تقييم ومواءمة مستقلة مدفوعة تسبق الجلسات اللاحقة، وليست دفعة مقدمة لجلسات المدرب ما لم يُنص على خلاف ذلك كتابياً في عرض معتمد.</>
               )}
             </li>
             <li style={{ marginBottom: 10 }}>
@@ -154,25 +154,25 @@ export function RefundPolicyPage() {
           </ul>
 
           {/* B3 */}
-          <h2 style={h2Style}>{t("B3. Follow-Up Single Sessions & Long-Term Mentoring", "ب3. جلسات المتابعة الفردية والإرشاد طويل الأمد")}</h2>
+          <h2 style={h2Style}>{t("B3. Individual Coaching Sessions (From QAR 600 / 60 min)", "ب3. جلسات التوجيه الفردية (ابتداءً من ٦٠٠ ر.ق / ٦٠ دقيقة)")}</h2>
           <p style={pStyle}>
             {t(
               <>
-                Where follow-up 60-minute single sessions or structured Long-Term Mentoring (6–12+ months with eligible Advanced Specialist or Signature mentors) are arranged after your Coaching Needs Assessment and advisor match, their individual QAR rate (aligned to the matched professional’s Standing tier and Expertise classification), session duration, and mentoring checkpoint cadence are confirmed in writing prior to booking. Clients remain free to pause, switch mentor once at no charge, or conclude future unbooked/unused mentoring sessions with standard 24-hour notice. The same cancellation rules as B2 apply to scheduled sessions: at least 24 hours’ notice to reschedule or cancel in full; 50% refund between 4–24 hours; non-refundable under 4 hours or for no-shows; and sessions cancelled by Awakened are rescheduled or refunded in full.
+                Where individual 60-minute coaching sessions (starting from QAR 600) are arranged following your Coaching Needs Assessment and professional match, the exact QAR rate, session duration, and independent provider terms are confirmed in writing prior to booking and payment. The same cancellation rules as B2 apply to scheduled sessions: at least 24 hours’ notice to reschedule or cancel in full; 50% refund between 4–24 hours; non-refundable under 4 hours or for no-shows; and sessions cancelled by Awakened or the matched professional are rescheduled or refunded in full.
               </>,
               <>
-                عند ترتيب جلسات متابعة فردية (٦٠ دقيقة) أو مسار إرشاد طويل الأمد (٦–١٢+ شهراً مع مرشدين معتمدين من المستويات المتقدمة أو النخبة) بعد جلسة تقييم الاحتياجات والمواءمة، يُؤكَّد سعرها بالريال القطري (وفق المستوى المهني وتصنيف الخبرة) ومدتها وإيقاع المراجعات الدورية كتابياً قبل الحجز. ويبقى العميل حراً في الإيقاف المؤقت أو تغيير المرشد مرة واحدة دون رسوم أو إنهاء الجلسات المستقبلية غير المستخدمة وفق الشروط الموضحة. وتسري على الجلسات المجدولة قواعد ب2: إشعار قبل 24 ساعة على الأقل لإعادة الجدولة أو الاسترداد الكامل؛ استرداد 50% بين 4 و24 ساعة؛ غير مستردة لأقل من 4 ساعات أو عدم الحضور؛ والجلسات الملغاة من قِبل أوايكند تُعاد جدولتها أو يُسترد ثمنها بالكامل.
+                عند ترتيب جلسات توجيه فردية (٦٠ دقيقة · ابتداءً من ٦٠٠ ر.ق) بعد جلسة تقييم الاحتياجات والمواءمة، يُؤكَّد السعر الدقيق بالريال القطري ومدة الجلسة وشروط المختص المستقل كتابياً قبل الحجز والدفع. وتسري على الجلسات المجدولة قواعد ب2: إشعار قبل 24 ساعة على الأقل لإعادة الجدولة أو الاسترداد الكامل؛ استرداد 50% بين 4 و24 ساعة؛ غير مستردة لأقل من 4 ساعات أو عدم الحضور؛ والجلسات الملغاة من قِبل أوايكند أو المختص تُعاد جدولتها أو يُسترد ثمنها بالكامل.
               </>
             )}
           </p>
 
           {/* B4 */}
-          <h2 style={h2Style}>{t("B4. Packages", "ب4. الباقات")}</h2>
+          <h2 style={h2Style}>{t("B4. Coaching Plans (4-Session & 8-Session Plans)", "ب4. خطط التوجيه المنظّمة (خطة ٤ جلسات وخطة ٨ جلسات)")}</h2>
           <ul style={{ ...pStyle, paddingLeft: isAr ? 0 : 20, paddingRight: isAr ? 20 : 0 }}>
             <li style={{ marginBottom: 10 }}>
               {t(
-                "Packages apply across our network standing tiers (Established, Advanced Specialist, and Signature — e.g., Signature Premium Starter QAR 4,150, Premium Core QAR 8,250, and Premium Immersive QAR 16,250, each bundling 1 Awakened Needs Assessment plus 2, 5, or 11 coach-delivered 60-minute sessions) and are valid for 4 months from purchase.",
-                "تُطرح الباقات عبر مستويات الشبكة المهنية (المختص المعتمد، والمختص المتقدّم، ومختص النخبة — مثل باقات النخبة: البداية المميزة ٤٬١٥٠ ر.ق والأساسية المميزة ٨٬٢٥٠ ر.ق والمكثفة المميزة ١٦٬٢٥٠ ر.ق، وتتضمن كل منها جلسة تقييم واحدة بالإضافة إلى ٢ أو ٥ أو ١١ جلسة توجيه مدتها ٦٠ دقيقة)، وتظل صالحة لمدة 4 أشهر من تاريخ الشراء."
+                "Structured 4-session and 8-session coaching plans are quoted in QAR after matching based on your chosen independent professional's agreed rate, with final total QAR pricing, validity terms, and cancellation rules confirmed in writing prior to payment.",
+                "تُسعَّر خطط التوجيه المكونة من ٤ جلسات أو ٨ جلسات بالريال القطري بعد المواءمة استناداً إلى رسوم المختص المستقل المختار، مع تأكيد السعر الإجمالي ومدة الصلاحية وشروط الإلغاء كتابياً قبل الدفع."
               )}
             </li>
             <li style={{ marginBottom: 10 }}>
@@ -317,14 +317,14 @@ export function RefundPolicyPage() {
           </p>
 
           {/* B10 */}
-          <h2 style={h2Style}>{t("B10. Dispute Resolution", "ب10. في حال الخلاف")}</h2>
+          <h2 style={h2Style}>{t("B10. Dispute Resolution & Legal Review Note", "ب10. تسوية النزاعات وملاحظة المراجعة القانونية")}</h2>
           <p style={pStyle}>
             {t(
               <>
-                Please contact us first so we can resolve any issue amicably. If we cannot reach an agreement, you may contact the Ministry of Commerce and Industry’s Consumer Protection Department or the competent courts.
+                Please contact us first so we can resolve any issue amicably. If we cannot reach an agreement, you may contact the Ministry of Commerce and Industry’s Consumer Protection Department or the competent courts. Provisions relating to non-refundable planning deposits, retreat cancellation deductions, third-party provider liabilities, and pro-rata refund adjustments are maintained subject to formal confirmation under Qatar Consumer Protection Law (Law No. 8 of 2008) by qualified Qatar legal counsel.
               </>,
               <>
-                يرجى التواصل معنا أولًا لنحل الأمر وديًا. وإذا تعذّر ذلك، يمكنكم التواصل مع إدارة حماية المستهلك في وزارة التجارة والصناعة أو مع المحاكم المختصة.
+                يرجى التواصل معنا أولًا لنحل الأمر وديًا. وإذا تعذّر ذلك، يمكنكم التواصل مع إدارة حماية المستهلك في وزارة التجارة والصناعة أو مع المحاكم المختصة. وتخضع الأحكام المتعلقة بعرابين التخطيط غير المستردة، وخصومات إلغاء الرحلات، ومسؤوليات الأطراف الثالثة، وشروط الاسترداد للمراجعة والاعتماد الرسمي من قِبل مستشار قانوني مرخص في قطر وفق قانون حماية المستهلك (القانون رقم 8 لسنة 2008).
               </>
             )}
           </p>

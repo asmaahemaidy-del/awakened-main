@@ -56,117 +56,109 @@ export const community = {
   ],
   "membership": {
     "eyebrow": {
-      "en": "Annual Membership",
-      "ar": "العضوية السنوية"
+      "en": "Forthcoming · Community Interest Waitlist",
+      "ar": "قريباً · قائمة الاهتمام بعضوية المجتمع"
     },
     "heading": {
-      "en": "Choose your membership",
-      "ar": "اختر عضويتك"
+      "en": "Community membership is opening soon",
+      "ar": "عضوية المجتمع قيد الإعداد — سجّل اهتمامك"
     },
     "body": {
-      "en": "All memberships are annual. All prices and payments are denominated in Qatari Riyals (QAR). Any USD amount displayed is an indicative conversion for convenience only. The applicable QAR price is the contractual amount payable.",
-      "ar": "جميع العضويات سنوية. تُحدَّد جميع الأسعار والمدفوعات بالريال القطري (QAR). وأي مبلغ يُعرض بالدولار الأمريكي هو تحويل تقديري لأغراض التيسير فقط، ويكون السعر بالريال القطري هو المبلغ التعاقدي المستحق للدفع."
+      "en": "Awakened Community membership is not yet open as a paid subscription. Register your interest below to receive early updates when event circles, reading groups and membership options launch in Doha (all prices will be denominated in QAR).",
+      "ar": "عضوية مجتمع أوايكند غير مفتوحة للاشتراك المدفوع حالياً. يمكنك تسجيل اهتمامك أدناه لتلقي التحديثات المبكرة عند إطلاق مجموعات القراءة والفعاليات في الدوحة (وستُحدد الأسعار عند الإطلاق بالريال القطري)."
     },
     "tiers": [
       {
-        "id": "essential",
+        "id": "events-circle",
         "tier": {
-          "en": "Essential",
-          "ar": "الأساسية"
+          "en": "Events & Gatherings",
+          "ar": "الفعاليات والتجمعات"
         },
         "name": {
-          "en": "Community Access",
-          "ar": "الوصول إلى المجتمع"
+          "en": "Workshops & Talk Series",
+          "ar": "ورش العمل والحوارات"
         },
         "desc": {
-          "en": "Access to community events and workshops at member pricing, plus our digital library.",
-          "ar": "الوصول إلى فعاليات المجتمع وورش العمل بأسعار الأعضاء، بالإضافة إلى المكتبة الرقمية."
+          "en": "Priority updates for small-group workshops and masterclasses in Doha, currently open via individual event enquiry.",
+          "ar": "إشعارات مبكرة لورش العمل واللقاءات محدودة العدد في الدوحة، والمتاحة حالياً عبر الاستفسار لكل فعالية."
         },
         "features": [
-          { "en": "Priority notice for community events", "ar": "إشعارات مبكرة لفعاليات المجتمع", "id": "mem-e-1" },
-          { "en": "Member pricing on workshops & masterclasses", "ar": "أسعار الأعضاء على ورش العمل", "id": "mem-e-2" },
-          { "en": "Monthly community newsletter", "ar": "النشرة الشهرية للمجتمع", "id": "mem-e-3" },
-          { "en": "Access to the Awakened digital library", "ar": "الوصول إلى المكتبة الرقمية", "id": "mem-e-4" }
+          { "en": "Priority notice for announced events", "ar": "إشعارات مبكرة للفعاليات المعلنة", "id": "mem-e-1" },
+          { "en": "Access to the Awakened digital library", "ar": "الوصول إلى المكتبة الرقمية", "id": "mem-e-2" }
         ],
         "priceLabel": {
-          "en": "Annual membership",
-          "ar": "العضوية السنوية"
+          "en": "Status",
+          "ar": "الحالة"
         },
-        "priceQAR": "QAR 2,400",
-        "priceUSD": "~$660 USD / year (indicative)",
+        "priceQAR": "Forthcoming",
+        "priceUSD": "Waitlist open — no upfront fee",
         "cta": {
-          "en": "Apply for Membership",
-          "ar": "التقدم للعضوية"
+          "en": "Join Interest List",
+          "ar": "سجّل في قائمة الاهتمام"
         },
         "highlight": false
       },
       {
-        "id": "immersive",
+        "id": "reading-circle",
         "tier": {
-          "en": "Immersive",
-          "ar": "المكثفة"
+          "en": "Reading Community",
+          "ar": "مجتمع القراءة"
         },
         "name": {
-          "en": "Full Community",
-          "ar": "المجتمع الكامل"
+          "en": "Curated Book Club",
+          "ar": "نادي الكتاب المختار"
         },
         "badge": {
-          "en": "Most Popular",
-          "ar": "الأكثر طلباً"
+          "en": "Waitlist Open",
+          "ar": "التسجيل للاهتمام متاح"
         },
         "desc": {
-          "en": "Full access to events and quarterly gatherings, plus one Coaching Needs Assessment & Matching session (QAR 1,250 value).",
-          "ar": "وصول كامل إلى الفعاليات والتجمعات الربع سنوية، بالإضافة إلى جلسة تقييم الاحتياجات والمواءمة (بقيمة ١٬٢٥٠ ر.ق)."
+          "en": "Monthly thoughtful discussions around personal development, leadership and wellbeing.",
+          "ar": "حلقات قراءة شهرية حول التطور الشخصي والقيادة والعافية."
         },
         "features": [
-          { "en": "Everything in Essential", "ar": "كل ما في العضوية الأساسية", "id": "mem-i-1" },
-          { "en": "Quarterly member gatherings", "ar": "تجمعات ربع سنوية للأعضاء", "id": "mem-i-2" },
-          { "en": "One 90-minute assessment & matching session (QAR 1,250 value)", "ar": "جلسة تقييم ومواءمة لمدة 90 دقيقة (بقيمة ١٬٢٥٠ ر.ق)", "id": "mem-i-3" },
-          { "en": "Mid-year personal wellbeing check-in", "ar": "متابعة شخصية منتصف العام", "id": "mem-i-4" },
-          { "en": "Early notice for curated retreats", "ar": "أولوية الإشعار بالرحلات المختارة", "id": "mem-i-5" }
+          { "en": "Small-group monthly discussions in Doha", "ar": "حوارات شهرية لمجموعات صغيرة في الدوحة", "id": "mem-i-1" },
+          { "en": "Shared reading reflections", "ar": "ملاحظات وقراءات مشتركة", "id": "mem-i-2" }
         ],
         "priceLabel": {
-          "en": "Annual membership",
-          "ar": "العضوية السنوية"
+          "en": "Status",
+          "ar": "الحالة"
         },
-        "priceQAR": "QAR 5,500",
-        "priceUSD": "~$1,511 USD / year (indicative)",
+        "priceQAR": "Waitlist",
+        "priceUSD": "Pricing confirmed upon launch (QAR)",
         "cta": {
-          "en": "Apply for Membership",
-          "ar": "التقدم للعضوية"
+          "en": "Join Interest List",
+          "ar": "سجّل في قائمة الاهتمام"
         },
         "highlight": true
       },
       {
-        "id": "founding",
+        "id": "corporate-retreat-alumni",
         "tier": {
-          "en": "Founding",
-          "ar": "التأسيسية"
+          "en": "Retreat Alumni",
+          "ar": "مشاركو الرحلات"
         },
         "name": {
-          "en": "Founding Member",
-          "ar": "العضو المؤسس"
+          "en": "Gatherings & Retreats Notice",
+          "ar": "إشعارات الرحلات واللقاءات"
         },
         "desc": {
-          "en": "Annual founding circle membership including quarterly gatherings and two advisory sessions per year.",
-          "ar": "عضوية الدائرة التأسيسية السنوية وتشمل اللقاءات الربع سنوية وجلستين استشاريتين سنوياً."
+          "en": "Early invitations when new small-group retreat dates and community circles are announced.",
+          "ar": "دعوات مبكرة عند الإعلان عن تواريخ الرحلات الجديدة وحلقات المجتمع."
         },
         "features": [
-          { "en": "Everything in Immersive", "ar": "كل ما في العضوية المكثفة", "id": "mem-f-1" },
-          { "en": "Founding member rate protection", "ar": "تثبيت أسعار العضو المؤسس", "id": "mem-f-2" },
-          { "en": "Quarterly founding circle gatherings", "ar": "لقاءات ربع سنوية للدائرة التأسيسية", "id": "mem-f-3" },
-          { "en": "Two advisory sessions per year", "ar": "جلستان استشاريتان سنوياً", "id": "mem-f-4" },
-          { "en": "Optional acknowledgement in Awakened publications", "ar": "تقدير اختياري في إصدارات أوايكند", "id": "mem-f-5" }
+          { "en": "Early retreat date announcements", "ar": "تنبيهات مبكرة لمواعيد الرحلات", "id": "mem-f-1" },
+          { "en": "Seasonal community updates", "ar": "تحديثات موسمية لأوايكند", "id": "mem-f-2" }
         ],
         "priceLabel": {
-          "en": "Annual · Limited to 20",
-          "ar": "سنوية · محدودة بـ ٢٠"
+          "en": "Status",
+          "ar": "الحالة"
         },
-        "priceQAR": "QAR 9,800",
-        "priceUSD": "~$2,692 USD / year (indicative)",
+        "priceQAR": "Forthcoming",
+        "priceUSD": "No payment required",
         "cta": {
-          "en": "Enquire About Founding",
-          "ar": "الاستفسار عن التأسيسية"
+          "en": "Join Interest List",
+          "ar": "سجّل في قائمة الاهتمام"
         },
         "highlight": false
       }

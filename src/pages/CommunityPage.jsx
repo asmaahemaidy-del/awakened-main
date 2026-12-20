@@ -45,7 +45,7 @@ function CommunityJoinSection({ fontBody, fontHead, isAr, lang, selectedTier, on
   const [form, setForm] = useState({
     name: "",
     email: "",
-    tier: selectedTier || "Immersive — Full Community (QAR 5,500 / yr)",
+    tier: selectedTier || "Book Club & Events Waitlist",
     willingness: "",
     notify: false,
   });
@@ -327,14 +327,14 @@ function CommunityJoinSection({ fontBody, fontHead, isAr, lang, selectedTier, on
                     direction: isAr ? "rtl" : "ltr",
                   }}
                 >
-                  <option value="Essential — Community Access (QAR 2,400 / yr)">
-                    {t("Essential — Community Access (QAR 2,400 / year)", "الأساسية — الوصول إلى المجتمع (٢٬٤٠٠ ر.ق / سنوياً)")}
+                  <option value="Workshops & Talk Series Waitlist">
+                    {t("Events & Gatherings — Waitlist", "الفعاليات والتجمعات — قائمة الاهتمام")}
                   </option>
-                  <option value="Immersive — Full Community (QAR 5,500 / yr)">
-                    {t("Immersive — Full Community (QAR 5,500 / year)", "المكثفة — المجتمع الكامل (٥٬٥٠٠ ر.ق / سنوياً)")}
+                  <option value="Book Club & Events Waitlist">
+                    {t("Curated Book Club — Waitlist", "نادي الكتاب المختار — قائمة الاهتمام")}
                   </option>
-                  <option value="Founding — Founding Member (QAR 9,800 / yr)">
-                    {t("Founding — Founding Member (QAR 9,800 / year)", "التأسيسية — العضو المؤسس (٩٬٨٠٠ ر.ق / سنوياً)")}
+                  <option value="Retreat & Community Updates">
+                    {t("Retreat & Community Updates", "إشعارات الرحلات والمجتمع")}
                   </option>
                 </select>
               </div>
@@ -543,7 +543,7 @@ function CommunityJoinSection({ fontBody, fontHead, isAr, lang, selectedTier, on
 }
 
 export function CommunityPage() {
-  const [selectedTier, setSelectedTier] = useState("Immersive — Full Community (QAR 5,500 / yr)");
+  const [selectedTier, setSelectedTier] = useState("Book Club & Events Waitlist");
   const { lang, t } = useLanguage();
   const isAr = lang === "ar";
   const fontBody = isAr ? "var(--font-arabic)" : "var(--font-sans)";
@@ -551,9 +551,9 @@ export function CommunityPage() {
 
   const handleChooseTier = (tierItem) => {
     const labelMap = {
-      essential: "Essential — Community Access (QAR 2,400 / yr)",
-      immersive: "Immersive — Full Community (QAR 5,500 / yr)",
-      founding: "Founding — Founding Member (QAR 9,800 / yr)",
+      "events-circle": "Workshops & Talk Series Waitlist",
+      "reading-circle": "Book Club & Events Waitlist",
+      "corporate-retreat-alumni": "Retreat & Community Updates",
     };
     setSelectedTier(labelMap[tierItem.id] || tierItem.name.en);
     const el = document.getElementById("join-community");

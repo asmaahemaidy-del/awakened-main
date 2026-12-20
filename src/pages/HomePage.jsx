@@ -126,7 +126,7 @@ export function HomePage() {
           "@id": `${site}/#organization`,
         },
         datePublished: "2025-01-01",
-        dateModified: "2026-09-01",
+        dateModified: "2026-12-20",
       },
     ],
   };
@@ -818,12 +818,12 @@ export function HomePage() {
                   {t("How We Match & Vet Our Network", "كيف نختار ونوائم شبكتنا المهنية")}
                 </p>
                 <h3 style={{ fontFamily: fontHead, fontSize: "1.45rem", color: "var(--brand-cream)", fontWeight: 400, marginBottom: 10 }}>
-                  {t("Focused, Integrated & Signature Professionals — Matched to You", "التخصص المركّز والخبرة المتكاملة ومختصو النخبة — مواءمة مخصّصة لاحتياجاتك")}
+                  {t("Vetted Independent Professionals — Matched to Your Needs", "مختصون مستقلون معتمدون — مواءمة مخصّصة لاحتياجاتك")}
                 </h3>
                 <p style={{ fontFamily: fontBody, fontSize: "0.92rem", color: "var(--brand-sage-pale)", lineHeight: 1.75, marginBottom: 8 }}>
                   {t(
-                    "For individual coaching and corporate engagements, Awakened connects you with vetted independent professionals across Focused expertise in one defined discipline, Integrated expertise across complementary areas, and established Signature Professionals. Different expertise. Different approaches. One Awakened standard of professionalism and personalised support.",
-                    "تربط أوايكند الأفراد والمؤسسات بمختصين مستقلين معتمدين عبر التخصص المركّز في مجال محدد، والخبرة المتكاملة عبر مجالات متداخلة، والوصول إلى مختصي النخبة المعتمدين. تخصصات متنوعة، وأساليب متعددة، ومعيار واحد من أوايكند للاحترافية والدعم المخصّص.",
+                    "For corporate programmes and individual coaching, Awakened evaluates vetted independent professionals on qualifications, relevant experience, ethical standards and suitability—and matches you thoughtfully without complexity or internal tier jargon.",
+                    "في برامج الشركات والتوجيه الفردي، تقيّم أوايكند المختصين المستقلين المعتمدين بناءً على المؤهلات والخبرة العملية والمعايير الأخلاقية والملاءمة—لتمنحك ترشيحات دقيقة دون تعقيدات أو تصنيفات مربكة.",
                   )}
                 </p>
               </div>

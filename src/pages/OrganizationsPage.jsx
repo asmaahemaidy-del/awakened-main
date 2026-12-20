@@ -55,6 +55,8 @@ export function OrganizationsPage() {
     orgSize: "",
     targetedEmployees: "",
     participants: "",
+    deliveryFormat: "Hybrid (In-Person & Virtual)",
+    shiftLanguages: "",
     programmeType: "Annual Partnership",
     budgetRange: "",
     timeframe: "",
@@ -79,6 +81,8 @@ export function OrganizationsPage() {
         form.orgSize ? `Total Workforce (Scale): ${form.orgSize}` : null,
         form.targetedEmployees ? `Eligible / Targeted Employees: ${form.targetedEmployees}` : null,
         form.participants ? `Expected Participants: ${form.participants}` : null,
+        form.deliveryFormat ? `Preferred Delivery Format: ${form.deliveryFormat}` : null,
+        form.shiftLanguages ? `Shift Patterns & Languages: ${form.shiftLanguages}` : null,
         `Programme Type: ${form.programmeType}`,
         form.budgetRange ? `Indicative Budget (QAR): ${form.budgetRange}` : null,
         form.timeframe ? `Timeframe: ${form.timeframe}` : null,
@@ -106,6 +110,8 @@ export function OrganizationsPage() {
           org_size: form.orgSize,
           targeted_employees: form.targetedEmployees,
           participants_count: form.participants,
+          delivery_format: form.deliveryFormat,
+          shift_languages: form.shiftLanguages,
           programme_type: form.programmeType,
           budget_range: form.budgetRange,
           timeframe: form.timeframe,
@@ -124,6 +130,8 @@ export function OrganizationsPage() {
         orgSize: "",
         targetedEmployees: "",
         participants: "",
+        deliveryFormat: "Hybrid (In-Person & Virtual)",
+        shiftLanguages: "",
         programmeType: "Annual Partnership",
         budgetRange: "",
         timeframe: "",
@@ -262,7 +270,7 @@ export function OrganizationsPage() {
                     fontWeight: 600,
                   }}
                 >
-                  {t("Request a Tailored Corporate Wellness Proposal", "طلب عرض مخصص للعافية المؤسسية")}
+                  {t("Request a Corporate Wellbeing Consultation", "طلب استشارة للعافية المؤسسية")}
                 </a>
                 <a
                   href="https://wa.me/97477106177?text=Hello%20Awakened%2C%20I%20would%20like%20to%20request%20a%20corporate%20wellness%20proposal"
@@ -586,7 +594,7 @@ export function OrganizationsPage() {
           </div>
         </section>
 
-        {/* PACKAGE STRUCTURES (NO PRICES) */}
+        {/* OUTCOMES & DELIVERABLES (COMMERCIAL PACKAGES KEPT INTERNAL) */}
         <section style={{ background: "var(--brand-forest)", padding: "88px 24px" }}>
           <div style={{ maxWidth: 1020, margin: "0 auto" }}>
             <Reveal>
@@ -601,7 +609,7 @@ export function OrganizationsPage() {
                   marginBottom: 12,
                 }}
               >
-                {t("Programme Outlines", "هياكل الباقات المؤسسية")}
+                {t("Programme Deliverables & Engagement Approach", "مخرجات البرنامج ومنهجية الشراكة")}
               </p>
               <h2
                 style={{
@@ -613,7 +621,7 @@ export function OrganizationsPage() {
                   marginBottom: 14,
                 }}
               >
-                {t("Three Corporate Package Structures", "ثلاثة هياكل للبرامج المؤسسية")}
+                {t("What Every Corporate Programme Delivers", "ما يقدّمه كل برنامج عافية مؤسسي")}
               </h2>
               <p
                 style={{
@@ -621,47 +629,47 @@ export function OrganizationsPage() {
                   fontSize: "0.92rem",
                   color: "var(--brand-sage-pale)",
                   textAlign: "center",
-                  maxWidth: 620,
+                  maxWidth: 640,
                   margin: "0 auto 48px",
                   lineHeight: 1.75,
                 }}
               >
                 {t(
-                  "All corporate engagements are scoped and priced individually via a tailored proposal. Our annual Partnership structure is our preferred model for sustained workplace wellbeing.",
-                  "تُحدَّد جميع البرامج المؤسسية وأسعارها عبر عرض عمل مخصص. وتُعد باقة الشراكة السنوية خيارنا المفضّل لبرامج العافية المستدامة.",
+                  "Detailed programme options and QAR quotations are prepared privately after an initial consultation and organisational assessment. Every engagement is structured around clear deliverables.",
+                  "تُعد خيارات البرامج التفصيلية وعروض الأسعار بالريال القطري بشكل خاص بعد الاستشارة الأولية وتقييم احتياجات المؤسسة، وفق مخرجات واضحة ومحددة.",
                 )}
               </p>
             </Reveal>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {organizations.PACKAGES.map((pkg, i) => (
-                <Reveal key={pkg.id} delay={i * 0.08}>
+              {organizations.DELIVERABLES.map((deliv, i) => (
+                <Reveal key={deliv.id} delay={i * 0.08}>
                   <div
                     className="flex flex-col h-full p-8"
                     style={{
-                      background: pkg.highlight ? "#243D26" : "rgba(255,255,255,0.04)",
-                      border: pkg.highlight ? "1px solid var(--brand-gold)" : "1px solid var(--brand-border-mid)",
+                      background: "rgba(255,255,255,0.04)",
+                      border: "1px solid var(--brand-border-mid)",
                     }}
                   >
                     <p
                       className="text-xs tracking-[0.18em] uppercase mb-3 font-semibold"
                       style={{ fontFamily: fontBody, color: "var(--brand-gold)" }}
                     >
-                      {t(pkg.badgeEn, pkg.badgeAr)}
+                      {t(deliv.badgeEn, deliv.badgeAr)}
                     </p>
                     <h3
                       className="mb-3"
                       style={{
                         fontFamily: fontHead,
-                        fontSize: "1.5rem",
+                        fontSize: "1.45rem",
                         color: "var(--brand-cream)",
                         fontWeight: 400,
                       }}
                     >
-                      {t(pkg.tierEn, pkg.tierAr)}
+                      {t(deliv.titleEn, deliv.titleAr)}
                     </h3>
                     <p
-                      className="mb-6"
+                      className="mb-5"
                       style={{
                         fontFamily: fontBody,
                         fontSize: "0.88rem",
@@ -669,10 +677,10 @@ export function OrganizationsPage() {
                         lineHeight: 1.75,
                       }}
                     >
-                      {t(pkg.descEn, pkg.descAr)}
+                      {t(deliv.descEn, deliv.descAr)}
                     </p>
-                    <ul className="flex flex-col gap-2.5 mb-8 flex-1">
-                      {pkg.items.map((it, idx) => (
+                    <ul className="flex flex-col gap-2.5 flex-1">
+                      {deliv.items.map((it, idx) => (
                         <li key={idx} className="flex items-start gap-2">
                           <span style={{ color: "var(--brand-gold)", fontWeight: "bold" }}>—</span>
                           <span style={{ fontFamily: fontBody, fontSize: "0.82rem", color: "#E6EFE4", lineHeight: 1.65 }}>
@@ -681,33 +689,24 @@ export function OrganizationsPage() {
                         </li>
                       ))}
                     </ul>
-                    <a
-                      href="#corporate-proposal"
-                      onClick={() => {
-                        setForm((f) => ({
-                          ...f,
-                          programmeType:
-                            pkg.id === "partnership"
-                              ? "Annual Partnership"
-                              : pkg.id === "executive-leadership"
-                                ? "Leadership Wellbeing"
-                                : "Employee Wellbeing",
-                        }));
-                        trackButtonEvent("package_outline_select", { package: pkg.id });
-                      }}
-                      className="block text-center py-3 text-xs tracking-[0.16em] uppercase font-semibold no-underline"
-                      style={{
-                        fontFamily: fontBody,
-                        background: pkg.highlight ? "var(--brand-gold)" : "transparent",
-                        color: pkg.highlight ? "var(--brand-forest)" : "var(--brand-gold)",
-                        border: "1px solid var(--brand-gold)",
-                      }}
-                    >
-                      {t("Request a Corporate Proposal", "طلب عرض عمل مؤسسي")}
-                    </a>
                   </div>
                 </Reveal>
               ))}
+            </div>
+
+            <div className="mt-10 text-center">
+              <a
+                href="#corporate-proposal"
+                onClick={() => trackButtonEvent("org_deliverables_cta")}
+                className="inline-block px-8 py-3.5 text-xs tracking-[0.16em] uppercase font-semibold no-underline"
+                style={{
+                  fontFamily: fontBody,
+                  background: "var(--brand-gold)",
+                  color: "var(--brand-forest)",
+                }}
+              >
+                {t("Request a Corporate Wellbeing Consultation", "طلب استشارة للعافية المؤسسية")}
+              </a>
             </div>
 
             {/* WORKFORCE SCALE & PROGRAMME SCOPING */}
@@ -1203,6 +1202,35 @@ export function OrganizationsPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label style={{ display: "block", fontFamily: fontBody, fontSize: "0.72rem", color: "var(--brand-sage-pale)", marginBottom: 6 }}>
+                      {t("Preferred Delivery Format", "صيغة التنفيذ المفضلة")}
+                    </label>
+                    <select
+                      value={form.deliveryFormat}
+                      onChange={(e) => setForm((f) => ({ ...f, deliveryFormat: e.target.value }))}
+                      style={{ ...inputStyle, background: "#141F15" }}
+                    >
+                      <option value="In-Person (Qatar)">{t("In-Person (Qatar)", "حضوري (قطر)")}</option>
+                      <option value="Virtual / Remote">{t("Virtual / Remote", "عن بُعد / افتراضي")}</option>
+                      <option value="Hybrid (In-Person & Virtual)">{t("Hybrid (In-Person & Virtual)", "مختلط (حضوري وعن بُعد)")}</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label style={{ display: "block", fontFamily: fontBody, fontSize: "0.72rem", color: "var(--brand-sage-pale)", marginBottom: 6 }}>
+                      {t("Shift Arrangements & Languages (Optional)", "نظام العمل / الورديات واللغات (اختياري)")}
+                    </label>
+                    <input
+                      type="text"
+                      placeholder={t("e.g. Office + rotational shifts · EN & AR", "مثال: دوام مكتبي + ورديات · العربية والإنجليزية")}
+                      value={form.shiftLanguages}
+                      onChange={(e) => setForm((f) => ({ ...f, shiftLanguages: e.target.value }))}
+                      style={inputStyle}
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label style={{ display: "block", fontFamily: fontBody, fontSize: "0.72rem", color: "var(--brand-sage-pale)", marginBottom: 6 }}>
                       {t("Preferred Timeframe", "الإطار الزمني المفضل")}
                     </label>
                     <input
@@ -1319,7 +1347,7 @@ export function OrganizationsPage() {
                     alignSelf: isAr ? "flex-end" : "flex-start",
                   }}
                 >
-                  {sending ? t("Sending…", "جارٍ الإرسال…") : t("Request a Corporate Proposal", "طلب عرض عمل مؤسسي")}
+                  {sending ? t("Sending…", "جارٍ الإرسال…") : t("Request a Corporate Wellbeing Consultation", "طلب استشارة للعافية المؤسسية")}
                 </button>
               </form>
             )}

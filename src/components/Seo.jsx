@@ -42,13 +42,8 @@ export function buildHead({ title, description, path, noindex = false, jsonLd, t
       ["name", "twitter:image:alt", OG_IMAGE_ALT],
     ],
     canonical: noindex ? null : url,
-    hreflang: noindex
-      ? []
-      : [
-          { lang: "en", url },
-          { lang: "ar", url },
-          { lang: "x-default", url },
-        ],
+    // Omit cross-language hreflang alternates until dedicated /ar/ URLs exist to avoid pointing en/ar hreflang at identical URLs.
+    hreflang: [],
     jsonLd: [jsonLd].flat().filter(Boolean),
   };
 }

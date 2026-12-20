@@ -611,6 +611,17 @@ export function RetreatsPage() {
               "ملاحظة الوجبات الصحية: عند طلب خيارات غذائية، تنسّق أوايكند مع شركات شريكة متخصصة في إعداد الوجبات والتموين لتوفير وجبات صحية واشتراكات غذائية.",
             )}
           </p>
+          <div className="mt-6 p-5 rounded" style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(201,168,76,0.35)" }}>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] mb-1.5" style={{ fontFamily: fontBody, color: "#C9A84C" }}>
+              {t("Accommodation & Third-Party Partner Payment Notice", "إفصاح الحجز الفندقي والدفع للأطراف الثالثة")}
+            </p>
+            <p className="text-xs m-0" style={{ fontFamily: fontBody, color: "#E6EFE4", lineHeight: 1.75 }}>
+              {t(
+                "Awakened curates and coordinates retreat programmes alongside independent facilitators, venues, hotels, and hospitality partners. We do not own hotels or operate direct accommodation facilities. Where hotel stays apply, accommodation arrangements and billing remain separate direct bookings with the hospitality provider unless explicitly confirmed otherwise in writing, and every proposal identifies the payment recipient and non-recoverable third-party terms upfront.",
+                "تتولى أوايكند تصميم برامج الرحلات وتنسيقها بالتعاون مع ميسّرين مستقلين ومواقع وفنادق وشركاء ضيافة، ولا تمتلك أوايكند فنادق أو تدير منشآت إيواء مباشرة. وحيثما تتطلب الرحلة إقامة فندقية، تبقى ترتيبات وسداد الإقامة معاملات منفصلة ومباشرة مع مزود الضيافة ما لم يُؤكَّد خلاف ذلك كتابياً وفق الأنظمة، مع الإفصاح المسبق عن الجهة المستلمة وشروط الأطراف الثالثة.",
+              )}
+            </p>
+          </div>
         </div>
       </section>
 
