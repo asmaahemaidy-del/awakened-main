@@ -659,7 +659,7 @@ export function ExpertsPage() {
             >
               {t("Our 5-Step Journey", "مسارنا من ٥ خطوات")}
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 mt-6">
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-4 mt-6">
               {FIVE_STEP_PROCESS.map((s) => (
                 <div key={s.step} className="p-4" style={{ border: "1px solid var(--brand-border-subtle)" }}>
                   <p style={{ fontFamily: fontHead, fontSize: "1.05rem", color: "var(--brand-gold)", marginBottom: 4 }}>

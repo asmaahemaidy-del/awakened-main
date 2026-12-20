@@ -17,8 +17,8 @@ export const book = {
   },
   discovery: {
     eyebrow: {
-      en: "Step 02 · Paid 90-Minute Session",
-      ar: "الخطوة ٠٢ · جلسة مدفوعة (٩٠ دقيقة)",
+      en: "Step 01 (Assess) · Paid 90-Minute Session",
+      ar: "الخطوة ٠١ (التقييم) · جلسة مدفوعة (٩٠ دقيقة)",
     },
     heading: {
       en: "Coaching Needs Assessment & Advisor Matching",

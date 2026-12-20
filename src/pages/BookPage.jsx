@@ -455,7 +455,7 @@ export function BookPage() {
               marginBottom: 14,
             }}
           >
-            {t("Service 02 · Step 02 · Paid 90-Minute Assessment", "الخدمة ٠٢ · الخطوة ٠٢ · جلسة تقييم مدفوعة (٩٠ دقيقة)")}
+            {t("Service 02 · Step 01 (Assess) · Paid 90-Minute Assessment", "الخدمة ٠٢ · الخطوة ٠١ (التقييم) · جلسة تقييم مدفوعة (٩٠ دقيقة)")}
           </p>
           <h2
             style={{

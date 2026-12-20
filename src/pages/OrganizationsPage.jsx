@@ -478,7 +478,7 @@ export function OrganizationsPage() {
                   marginBottom: 12,
                 }}
               >
-                {t("Delivery Process", "آلية التنفيذ")}
+                {t("Unified Five-Step Methodology", "المنهجية الموحدة من خمس خطوات")}
               </p>
               <h2
                 style={{
@@ -490,31 +490,28 @@ export function OrganizationsPage() {
                   marginBottom: 40,
                 }}
               >
-                {t("From scoping to periodic reporting", "من تقييم الاحتياجات إلى التقارير الدورية")}
+                {t(
+                  "Assess → Match → Propose → Coordinate & Execute → Review & Follow Up",
+                  "التقييم ← المواءمة ← العرض ← التنسيق والتنفيذ ← المراجعة والمتابعة"
+                )}
               </h2>
             </Reveal>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
-                gap: 14,
-              }}
-            >
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
               {organizations.DELIVERY_PROCESS.map((stage, i) => (
                 <Reveal key={stage.step} delay={i * 0.05}>
                   <div
                     style={{
                       padding: "22px 16px",
+                      height: "100%",
                       background: "var(--brand-cream)",
                       border: "1px solid var(--brand-border-subtle)",
-                      textAlign: "center",
                     }}
                   >
-                    <p style={{ fontFamily: fontHead, fontSize: "1.2rem", color: "var(--brand-gold-dark)", marginBottom: 6 }}>
-                      {stage.step}
+                    <p style={{ fontFamily: fontHead, fontSize: "1.15rem", color: "var(--brand-gold-dark)", marginBottom: 6 }}>
+                      {stage.step} · {t(stage.en, stage.ar)}
                     </p>
-                    <p style={{ fontFamily: fontBody, fontSize: "0.88rem", color: "var(--brand-forest)", fontWeight: 600, margin: 0 }}>
-                      {t(stage.en, stage.ar)}
+                    <p style={{ fontFamily: fontBody, fontSize: "0.82rem", color: "var(--brand-forest-mid)", lineHeight: 1.65, margin: 0 }}>
+                      {t(stage.descEn, stage.descAr)}
                     </p>
                   </div>
                 </Reveal>

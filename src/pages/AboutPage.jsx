@@ -589,7 +589,7 @@ export function AboutPage() {
               );
             })}
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
             {FIVE_STEP_PROCESS.map((s) => (
               <div
                 key={s.step}

@@ -122,8 +122,8 @@ export const about = {
       },
       {
         id: "p3",
-        en: "Awakened removes that guesswork with a transparent process: assess needs first, match thoughtfully, and coordinate every step with discretion.",
-        ar: "تزيل أوايكند هذا التردد عبر مسار واضح وشفاف: نفهم الاحتياجات أولاً، نوائم بعناية، وننسّق كل خطوة بتقدير وسرية.",
+        en: "Awakened removes that guesswork through one consistent five-step methodology: assess requirements first, match thoughtfully, propose transparently (preliminary or final), coordinate delivery cleanly, and review with discretion.",
+        ar: "تزيل أوايكند هذا التردد عبر منهجية واحدة من خمس خطوات: التقييم وفهم الاحتياج أولاً، ثم المواءمة بعناية، ثم تقديم عرض واضح (أوّلي أو نهائي)، ثم التنسيق والتنفيذ، وأخيراً المراجعة والمتابعة بتقدير وسرية.",
       },
     ],
   },

@@ -155,12 +155,41 @@ export const organizations = {
     },
   ],
   DELIVERY_PROCESS: [
-    { step: "01", en: "Organizational discovery", ar: "الاكتشاف المؤسسي" },
-    { step: "02", en: "Needs assessment", ar: "تقييم الاحتياجات" },
-    { step: "03", en: "Programme proposal", ar: "عرض العمل والبرنامج" },
-    { step: "04", en: "Professional & partner selection", ar: "اختيار المختصين والشركاء" },
-    { step: "05", en: "Coordination & delivery", ar: "التنسيق والتنفيذ" },
-    { step: "06", en: "Feedback & aggregated reporting", ar: "التقييم والتقارير المجمّعة" },
+    {
+      step: "01",
+      en: "Assess",
+      ar: "التقييم وفهم الاحتياج",
+      descEn: "Organisational consultation, workforce coverage mapping (separating total headcount from eligible and targeted scope), priorities, format and budget.",
+      descAr: "استشارة مؤسسية، وتحديد نطاق القوى العاملة (بفصل إجمالي الموظفين عن المؤهلين والمستهدفين)، والأولويات، وصيغة التنفيذ، والميزانية.",
+    },
+    {
+      step: "02",
+      en: "Match",
+      ar: "المواءمة والترشيح",
+      descEn: "Select vetted professionals, facilitators, specialist workshop leads, retreat venues and partner catering teams matched to scope and workplace culture.",
+      descAr: "اختيار مختصين ومدربين وميسّرين ومواقع وشركاء معتمدين بما يتناسب مع نطاق البرنامج وثقافة بيئة العمل.",
+    },
+    {
+      step: "03",
+      en: "Propose",
+      ar: "تقديم العرض (الأوّلي / النهائي)",
+      descEn: "Deliver a Preliminary Proposal (indicative scope and range where required) followed by a Final QAR Proposal & SOW with deliverables, calendar and terms.",
+      descAr: "تقديم عرض أوّلي استرشادي عند الحاجة، يليه عرض نهائي ونطاق عمل واضح بالريال القطري يشمل المخرجات والجدول والشروط.",
+    },
+    {
+      step: "04",
+      en: "Coordinate & Execute",
+      ar: "التنسيق والتنفيذ",
+      descEn: "Confirm agreements, launch workplace communications, schedule sessions, coordinate third-party delivery and monitor programme milestones.",
+      descAr: "تثبيت التعاقد، وتنسيق التواصل الداخلي وجدولة الورش والجلسات، وتنسيق التنفيذ مع الشركاء ومتابعة المعالم المحددة.",
+    },
+    {
+      step: "05",
+      en: "Review & Follow Up",
+      ar: "المراجعة والمتابعة",
+      descEn: "Deliver strictly aggregated participation, completion and anonymized satisfaction reporting, programme review and next-quarter or annual planning.",
+      descAr: "تقديم تقارير إجمالية لمعدلات المشاركة والإتمام والرضا دون أي بيانات فردية للموظفين، ومراجعة الأداء وتخطيط التجديد.",
+    },
   ],
   PROGRAMME_EXAMPLES: [
     {

@@ -205,11 +205,11 @@ const SCHEDULED_EXPERIENCES = [
 ];
 
 const RETREAT_BOOKING_STEPS = [
-  { step: "01", en: "Enquiry & Preferences", ar: "الاستفسار والتفضيلات", descEn: "Share your preferred format, dates and goals — no upfront payment required.", descAr: "شاركنا الصيغة المفضلة والتواريخ والأهداف — دون أي دفع مسبق." },
-  { step: "02", en: "Partner Availability Check", ar: "التحقق من توافر الشركاء", descEn: "Awakened confirms venue, facilitator and partner catering availability.", descAr: "تتحقق أوايكند من توافر الموقع الشريك والميسّرين وخيارات الضيافة الصحية." },
-  { step: "03", en: "Inclusions & Pre-Booking Disclosures", ar: "المشمولات والإفصاح قبل الحجز", descEn: "Receive total QAR price, 20% planning deposit & coverage, disclosed third-party costs, payee, refund eligibility and cancellation deadlines prior to committing.", descAr: "تستلم السعر الإجمالي بالريال القطري وقيمة العربون (٢٠٪) وما يغطيه، والتكاليف غير المستردة لأطراف ثالثة، والجهة المستلمة للدفع، وشروط الإلغاء والاسترداد قبل الالتزام." },
-  { step: "04", en: "Consent & Confirmation", ar: "الموافقة والتأكيد", descEn: "Confirm privacy, non-medical and cancellation terms prior to payment.", descAr: "تؤكد الموافقة على شروط الخصوصية والطبيعة غير الطبية والإلغاء قبل الدفع." },
-  { step: "05", en: "Coordinated Delivery", ar: "التنفيذ المنسّق", descEn: "Awakened coordinates your schedule, coded communication and partner logistics.", descAr: "تنسّق أوايكند الجدول والتواصل المرمّز والترتيبات اللوجستية مع الشركاء." },
+  { step: "01", en: "Assess", ar: "التقييم وفهم الاحتياج", descEn: "Share your purpose (individual, private group or corporate), preferred destination, dates, participant count, budget and dietary/accessibility needs — no payment upfront.", descAr: "شاركنا هدف الرحلة (فردية أو مجموعة خاصة أو مؤسسية) والوجهة والتواريخ والعدد والميزانية والاحتياجات الغذائية دون أي دفع مسبق." },
+  { step: "02", en: "Match", ar: "المواءمة واختيار الشركاء", descEn: "Awakened identifies suitable retreat facilitators, wellness venues, hotel partners, catering teams and activity providers based on fit and verified capacity.", descAr: "تحدد أوايكند الميسّرين ومواقع العافية والشركاء الفندقيين وشركات التموين الأنسب وفق الملاءمة والطاقة الاستيعابية." },
+  { step: "03", en: "Propose", ar: "تقديم العرض (الأوّلي / النهائي)", descEn: "Receive a Preliminary Concept Proposal where scoping is exploratory, or a Final Confirmed Itinerary & QAR Quotation detailing inclusions, exclusions, 20% deposit/refund rules, independent supplier roles and payment terms.", descAr: "تستلم تصوراً أوّلياً عند استكشاف الخيارات، أو برنامجاً نهائياً معتمداً بالريال القطري يوضح المشمولات والمستثنيات والعربون (٢٠٪) وشروط الإلغاء وأدوار المزودين قبل الالتزام." },
+  { step: "04", en: "Coordinate & Execute", ar: "التنسيق والتنفيذ", descEn: "Confirm privacy and cancellation terms, execute permitted bookings (separating third-party hotel settlement where applicable), coordinate logistics and support on-site programme delivery by partners.", descAr: "تأكيد الموافقات والشروط، وإتمام الحجوزات المصرّح بها (مع فصل سداد الفندق مباشرة حيثما ينطبق)، وتنسيق اللوجستيات وتنفيذ الشركاء للبرنامج." },
+  { step: "05", en: "Review & Follow Up", ar: "المراجعة والمتابعة", descEn: "Collect participant and organiser feedback, review itinerary and supplier performance, resolve any post-retreat items and plan future experiences.", descAr: "جمع تقييمات المشاركين والمنظمين، ومراجعة أداء الشركاء مقارنة بالبرنامج، وحسم أي متطلبات لاحقة، وتخطيط تجارب مستقبلية." },
 ];
 
 function RetreatEnquiryModal({ retreat, onClose }) {
@@ -593,7 +593,7 @@ export function RetreatsPage() {
               {t("Five steps from enquiry to retreat", "خمس خطوات من الاستفسار إلى الرحلة")}
             </h2>
           </Reveal>
-          <div className="grid grid-cols-1 sm:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
             {RETREAT_BOOKING_STEPS.map((s) => (
               <div key={s.step} className="p-5" style={{ border: "1px solid rgba(201,168,76,0.28)", background: "rgba(255,255,255,0.03)" }}>
                 <p style={{ fontFamily: fontHead, fontSize: "1.1rem", color: "#C9A84C", marginBottom: 6 }}>

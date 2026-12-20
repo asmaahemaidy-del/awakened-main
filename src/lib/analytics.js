@@ -177,6 +177,16 @@ export async function submitLead({
 
   const params = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
 
+  const sanitizedExtraFields = {};
+  if (extraFields && typeof extraFields === "object") {
+    const blockedKeyPattern = /(health|medical|diagnos|clinical|medication|symptom|therapy)/i;
+    for (const [k, v] of Object.entries(extraFields)) {
+      if (v !== undefined && v !== null && v !== "" && !blockedKeyPattern.test(k)) {
+        sanitizedExtraFields[k] = v;
+      }
+    }
+  }
+
   const adminPromise = fetch(`${TRACKING_CONFIG.adminApiUrl}/api/inquiries`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -184,6 +194,8 @@ export async function submitLead({
       full_name: name,
       email,
       phone: phone || undefined,
+      organisation: organisation || undefined,
+      lead_category: hubspotCategory,
       inquiry_type: adminInquiryType,
       subject: subject || `${hubspotCategory} Enquiry`,
       message: [
@@ -199,6 +211,7 @@ export async function submitLead({
       utm_medium: params?.get("utm_medium") || undefined,
       utm_campaign: params?.get("utm_campaign") || undefined,
       referrer: typeof document !== "undefined" ? document.referrer || undefined : undefined,
+      ...sanitizedExtraFields,
     }),
   }).catch((err) => {
     console.warn("[Awakened] Admin log warning:", err);

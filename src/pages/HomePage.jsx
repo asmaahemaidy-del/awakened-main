@@ -1004,8 +1004,8 @@ export function HomePage() {
                     ar: "كيف تسير عملية الاستشارة الخاصة؟",
                   },
                   a: {
-                    en: "It starts with a free 15-minute discovery call (informational only). Next, you complete our intake and book a paid 90-minute Coaching Needs Assessment & Matching Session (QAR 1,250), where we evaluate your stated priorities and provide a Top-3 advisor shortlist. From there, you choose single sessions or an optional package at your own pace.",
-                    ar: "تبدأ العملية بمكالمة استكشافية مجانية مدتها 15 دقيقة (تعريفية فقط). بعد ذلك تكمل الاستمارة وتحجز جلسة مدفوعة لتقييم احتياجات التوجيه والمواءمة لمدة 90 دقيقة (1,250 ر.ق)، لنقدم لك قائمة مختصرة بأفضل 3 مستشارين وفق أولوياتك المعلنة. ومن ثم تختار الجلسات الفردية أو باقة اختيارية بإيقاعك الخاص.",
+                    en: "It follows our five-step process (Assess → Match → Propose → Coordinate & Execute → Review & Follow Up): begin with a complimentary 15-minute discovery call (informational only), complete our structured intake and paid 90-minute Coaching Needs Assessment (QAR 1,250), receive a matched shortlist and clear QAR proposal, proceed with coordinated sessions delivered by independent professionals, and complete review follow-ups at your pace.",
+                    ar: "يتبع مسارنا الموحد من خمس خطوات (التقييم ← المواءمة ← العرض ← التنسيق والتنفيذ ← المراجعة والمتابعة): تبدأ بمكالمة استكشافية مجانية (١٥ دقيقة — تعريفية فقط)، ثم تكمل استمارة التقييم وجلسة تقييم احتياجات التوجيه المدفوعة (٩٠ دقيقة — ١٬٢٥٠ ر.ق)، وتستلم قائمة الترشيح وعرضاً واضحاً بالريال القطري، ثم تتابع الجلسات المنسّقة مع مختصين مستقلين والمراجعة الدورية بإيقاعك الخاص.",
                   },
                 },
               ].map((item, i, arr) => (

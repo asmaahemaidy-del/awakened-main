@@ -77,48 +77,58 @@ export const THREE_DIVISIONS = [
 export const FIVE_STEP_PROCESS = [
   {
     step: "01",
-    en: "Understand",
-    ar: "الفهم",
+    en: "Assess",
+    ar: "التقييم وفهم الاحتياج",
+    taglineEn: "Understand before recommending",
+    taglineAr: "نفهم الاحتياج قبل أي توصية",
     enDesc:
-      "Start with a free 15-minute discovery call (informational only) or share your corporate objectives so we understand your priorities and context.",
+      "Review the initial enquiry and clarify objectives, priorities, workforce or personal needs, budget and timelines before making recommendations. An enquiry or free 15-minute discovery call starts the dialogue but does not replace a structured assessment.",
     arDesc:
-      "ابدأ بمكالمة استكشافية مجانية مدتها 15 دقيقة (تعريفية فقط) أو شاركنا أهداف مؤسستك لنفهم أولوياتك وسياقك بدقة.",
+      "مراجعة الاستفسار الأولي وفهم الأهداف والأولويات واحتياجات المؤسسة أو الفرد والميزانية والجدول الزمني قبل أي توصية. ولا تُعد المكالمة التعريفية (١٥ دقيقة) بديلاً عن التقييم المنظّم.",
   },
   {
     step: "02",
-    en: "Assess",
-    ar: "التقييم",
+    en: "Match",
+    ar: "المواءمة والترشيح",
+    taglineEn: "Identify the right expertise and connections",
+    taglineAr: "تحديد المختصين والشركاء الأنسب",
     enDesc:
-      "Complete our structured intake and a 90-minute Coaching Needs Assessment (QAR 1,250 / ~$343 USD indicative) — or a corporate scoping review for organisations.",
+      "Evaluate vetted independent professionals, specialists, venues and partner providers on qualifications, scope, language, availability and client suitability—never ranking, commission or price alone.",
     arDesc:
-      "أكمل استمارة التقييم وجلسة تقييم احتياجات التوجيه والمواءمة لمدة 90 دقيقة (1,250 ر.ق / ~343 دولار تقديري) — أو مراجعة نطاق العمل للمؤسسات.",
+      "تقييم المختصين المستقلين والمدربين والمواقع الشريكة وفق المؤهلات ونطاق الخبرة واللغة والتوافر وملاءمة العميل—دون الاعتماد على السعر أو العمولة وحدها.",
   },
   {
     step: "03",
-    en: "Recommend & Match",
-    ar: "التوصية والمواءمة",
+    en: "Propose",
+    ar: "تقديم العرض والاتفاق",
+    taglineEn: "Present a solution that fits",
+    taglineAr: "عرض حل عملي وواضح التعاقد",
     enDesc:
-      "Receive a Top-3 advisor shortlist ranked using our scoring framework against your stated priorities — or a tailored corporate proposal and package outline.",
+      "Present either a Preliminary Proposal (indicative scope and budget range clearly marked as unconfirmed) or a Final QAR Proposal detailing scope, independent provider roles, pricing, payment schedule and cancellation terms prior to commitment.",
     arDesc:
-      "احصل على قائمة مختصرة بأفضل 3 مستشارين مرتّبين وفق نظام النقاط المعتمد بناءً على أولوياتك المعلنة — أو مقترح عمل مؤسسي مخصص.",
+      "تقديم عرض أوّلي (لبيان النطاق والميزانية التقديرية بوضوح قبل التثبيت) أو عرض نهائي معتمد بالريال القطري يتضمن النطاق، ومسؤوليات المزودين المستقلين، والأسعار، وجدول الدفع، وشروط الإلغاء قبل الالتزام.",
   },
   {
     step: "04",
-    en: "Coordinate",
-    ar: "التنسيق",
+    en: "Coordinate & Execute",
+    ar: "التنسيق والتنفيذ",
+    taglineEn: "Bring the approved solution together",
+    taglineAr: "تنسيق التنفيذ وفق الأدوار المحددة",
     enDesc:
-      "We coordinate scheduling, your personalised coded email address, partner venues, or partner meal-prep and catering options where part of your programme.",
+      "Obtain written approval, confirm partner agreements, issue coded client emails where applicable and coordinate scheduling, communications and logistics—while independent professionals and venues deliver their contracted services without routine session recording.",
     arDesc:
-      "نتولى تنسيق المواعيد، وإنشاء بريدك الإلكتروني الشخصي المرمّز، وترتيبات الشركاء أو خيارات الوجبات الصحية بالتنسيق مع شركات التجهيز الشريكة.",
+      "الحصول على الموافقة الكتابية، وتثبيت اتفاقيات الشركاء، وإصدار البريد المرمّز عند الاقتضاء، وتنسيق الجداول واللوجستيات—بينما يقدّم المختصون والمواقع الشريكة خدماتهم المتعاقد عليها دون تسجيل روتيني للجلسات.",
   },
   {
     step: "05",
-    en: "Support",
-    ar: "الدعم",
+    en: "Review & Follow Up",
+    ar: "المراجعة والمتابعة",
+    taglineEn: "Evaluate, improve and continue",
+    taglineAr: "تقييم التجربة واستمرارية الدعم",
     enDesc:
-      "Continue with single sessions or optional packages, receiving a Personal Coaching Action Plan after each session with client confirmation and aggregated feedback for corporate partners.",
+      "Collect service and matching feedback, review delivery against the approved proposal, support action plans or continuation options, and provide strictly aggregated, privacy-protected reporting for corporate partners.",
     arDesc:
-      "تابع بجلسات فردية أو باقات اختيارية مع استلام خطة عمل شخصية بعد كل جلسة وتأكيد الاستلام، وتقارير إجمالية مجهولة الهوية للعملاء من المؤسسات.",
+      "جمع تقييمات الخدمة والمواءمة، ومراجعة التنفيذ مقارنة بالعرض المعتمد، ومتابعة خطط العمل أو خيارات الاستمرار، وتزويد المؤسسات بتقارير إجمالية مجمّعة تحفظ سرية الأفراد.",
   },
 ];
 

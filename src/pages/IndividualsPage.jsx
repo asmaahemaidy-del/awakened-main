@@ -27,48 +27,48 @@ function Reveal({ children, delay = 0, className }) {
 const COACHING_STEPS = [
   {
     step: "01",
-    en: "Understand — Free 15-Minute Discovery Call",
-    ar: "الفهم — مكالمة استكشافية مجانية (١٥ دقيقة)",
+    en: "Assess — Discovery Call & Paid 90-Minute Needs Assessment",
+    ar: "التقييم — مكالمة استكشافية وجلسة التقييم المدفوعة (٩٠ دقيقة)",
     enDesc:
-      "Informational only, with no obligation or pitch. We explain Awakened's coordination model and confirm whether coaching matching suits your needs.",
+      "Start with a complimentary 15-minute discovery call (informational only; not a completed assessment), then complete your intake and 90-minute Coaching Needs Assessment (QAR 1,250) with Awakened's matching team to establish your objectives, preferences, budget and written summary.",
     arDesc:
-      "مكالمة تعريفية فقط دون أي التزام. نوضح فيها آلية التنسيق في أوايكند ومدى ملاءمة خدمة المواءمة لاحتياجاتك.",
+      "ابدأ بمكالمة استكشافية مجانية (١٥ دقيقة — تعريفية فقط ولا تغني عن التقييم)، ثم أكمل الاستمارة وجلسة تقييم الاحتياجات المدفوعة (٩٠ دقيقة — ١٬٢٥٠ ر.ق) لتوثيق أهدافك وأولوياتك وميزانيتك في ملخص مكتوب.",
   },
   {
     step: "02",
-    en: "Assess — Paid 90-Minute Coaching Needs Assessment",
-    ar: "التقييم — جلسة تقييم احتياجات التوجيه المدفوعة (٩٠ دقيقة)",
+    en: "Match — Vetted Network Evaluation & Top-3 Shortlist",
+    ar: "المواءمة — تقييم الشبكة المعتمدة وقائمة بأفضل ٣ مستشارين",
     enDesc:
-      "Conducted by Awakened's matching team using your structured intake form (see Pricing & Booking). You choose what personal or health context to share.",
+      "Awakened evaluates verified independent professionals across Focused or Integrated Expertise and standing tiers against qualifications, ethics, suitability, language, availability and fee fit—never price or commission alone. Receive up to three recommendations and decline any if unsuitable.",
     arDesc:
-      "يجريها فريق المواءمة في أوايكند اعتماداً على استمارة التقييم (انظر الأسعار والحجز). وأنت من يقرر ما تختار مشاركته.",
+      "تقيّم أوايكند المختصين المستقلين المعتمدين وفق التخصص المركّز أو المتكامل والمستوى المهني بناءً على المؤهلات والأخلاقيات والملاءمة واللغة والتوافر—وليس السعر وحده. تستلم حتى ٣ ترشيحات مع حرية رفض أي ترشيح.",
   },
   {
     step: "03",
-    en: "Recommend & Match — Top-3 Shortlist & Choice to Proceed",
-    ar: "التوصية والمواءمة — قائمة بأفضل ٣ مستشارين وحرية الاختيار",
+    en: "Propose — Matching Rationale, Terms & Programme Options",
+    ar: "العرض — مبررات الترشيح والخيارات والشروط التعاقدية",
     enDesc:
-      "Independent vetted coaches — classified across Focused or Integrated Expertise and verified standing tiers — are matched against your objectives, language, format, availability and budget (never price alone). You receive a Top-3 shortlist and may accept or decline any recommendation; if none fit, we provide one complimentary re-match search.",
+      "Review a clear proposal setting out matching rationale, advisor background, proposed session duration and format, QAR fees (confirmed single sessions, optional Starter/Core/Immersive packages or Long-Term Mentoring), independent provider responsibilities, and cancellation/refund terms.",
     arDesc:
-      "تُجرى المواءمة مع مختصين مستقلين معتمدين — مصنَّفين بين التخصص المركّز والخبرة المتكاملة ومستوياتهم المهنية — وفق أهدافك واللغة والصيغة والتوافر والميزانية (وليس السعر وحده). تستلم قائمة بأفضل ٣ مستشارين ولك حرية قبول أو رفض أي ترشيح، مع إعادة مواءمة واحدة مجانية عند الحاجة.",
+      "اطلع على عرض واضح يتضمن مبررات الترشيح وخلفية المختص وصيغة الجلسات ومدتها والأسعار بالريال القطري (جلسات مفردة أو باقات أو إرشاد طويل الأمد) ومسؤوليات المزود المستقل وشروط الإلغاء.",
   },
   {
     step: "04",
-    en: "Coordinate — Coded Email, Consent & Scheduling",
-    ar: "التنسيق — البريد المرمّز والموافقة والجدولة",
+    en: "Coordinate & Execute — Consent, Coded Email & Coaching Sessions",
+    ar: "التنسيق والتنفيذ — الموافقات والبريد المرمّز وتقديم الجلسات",
     enDesc:
-      "Once you select your coach, Awakened coordinates scheduling, issues a coded email address (a practical privacy safeguard — not complete anonymity), and confirms consent (sessions are not routinely recorded).",
+      "Once you confirm your selection and accept the service agreement, Awakened issues a coded email address and coordinates scheduling. Your chosen independent professional delivers the coaching sessions; routine sessions are never audio or video recorded.",
     arDesc:
-      "بعد اختيارك، تنسّق أوايكند المواعيد وتصدر عنوان بريد مرمّز كإجراء عملي للخصوصية وتؤكد الموافقات (ولا تُسجَّل الجلسات بشكل روتيني).",
+      "بعد تأكيد اختيارك وقبول اتفاقية الخدمة، تصدر أوايكند بريداً إلكترونياً مرمّزاً وتنسّق الجدولة، بينما يقدّم المختص المستقل الجلسات التوجيهية دون تسجيل صوتي أو مرئي روتيني.",
   },
   {
     step: "05",
-    en: "Support — Sessions, Long-Term Mentoring & Action Plans",
-    ar: "الدعم — الجلسات والإرشاد طويل الأمد وخطط العمل",
+    en: "Review & Follow Up — Action Plans, Feedback & Continuation",
+    ar: "المراجعة والمتابعة — خطط العمل والتقييم واستمرارية المسار",
     enDesc:
-      "Continue with follow-up single sessions (QAR rate confirmed upon advisor match), optional packages (QAR 1,250 assessment fee credited in full toward Core or Immersive), or structured Long-Term Mentoring (6–12+ months with verified Advanced Specialists or Signature mentors, with quarterly checkpoints). After each session you receive a Personal Coaching Action Plan, confirm receipt, and can share feedback directly with Awakened.",
+      "Receive a client-facing Personal Coaching Action Plan after each session, share feedback on the matching and coordination experience (without disclosing private session content), adjust or request a rematch if needed, and review ongoing continuation options.",
     arDesc:
-      "تواصل بالجلسات الفردية أو الباقات الاختيارية (مع احتساب رسم التقييم كرصيد كامل للأساسية والمكثفة)، أو بمسار الإرشاد طويل الأمد (٦–١٢+ شهراً مع مرشدين معتمدين من المستويات المتقدمة ومراجعات ربع سنوية). وبعد كل جلسة تستلم خطة عمل شخصية وتؤكد الاستلام مع إمكانية مشاركة ملاحظاتك لأوايكند.",
+      "استلم خطة عمل شخصية بعد كل جلسة، وشارك تقييمك لتجربة المواءمة والتنسيق دون الحاجة لإفشاء تفاصيل الجلسات الخاصة، مع إمكانية التعديل أو طلب إعادة المواءمة أو المتابعة.",
   },
 ];
 
@@ -479,7 +479,7 @@ export function IndividualsPage() {
                     marginBottom: 12,
                   }}
                 >
-                  {t("The 5-Step Journey", "رحلة الدعم من ٥ خطوات")}
+                  {t("The Unified 5-Step Journey", "المنهجية الموحدة من ٥ خطوات")}
                 </p>
                 <h2
                   style={{
@@ -490,7 +490,10 @@ export function IndividualsPage() {
                     marginBottom: 12,
                   }}
                 >
-                  {t("Five clear steps from discovery to ongoing support", "خمس خطوات واضحة من الاستكشاف إلى الدعم المستمر")}
+                  {t(
+                    "Assess → Match → Propose → Coordinate & Execute → Review & Follow Up",
+                    "التقييم ← المواءمة ← العرض ← التنسيق والتنفيذ ← المراجعة والمتابعة"
+                  )}
                 </h2>
               </div>
             </Reveal>
