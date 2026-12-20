@@ -82,36 +82,24 @@ export function LibraryPage() {
         "أوايكند — العافية المؤسسية والتوجيه الفردي والتجارب المختارة"
       ),
       subtitle: t(
-        "Official Company Profile 2026 • Qatar & Worldwide (CR: 241070)",
-        "الملف التعريفي الرسمي ٢٠٢٦ • قطر وحول العالم (س.ت: 241070)"
+        "Official Bilingual Company Profile 2026 • Qatar & Worldwide (CR: 241070)",
+        "الملف التعريفي الرسمي ثنائي اللغة ٢٠٢٦ • قطر وحول العالم (س.ت: 241070)"
       ),
       badge: t("Official Corporate Profile", "الملف التعريفي الرسمي"),
       isPaid: false,
       price: t("Free Publication", "مطبوع مجاني"),
       priceFull: t("Free Download", "تحميل مجاني"),
       description: t(
-        "The 2026 company profile detailing Awakened's three divisions — Corporate Wellness & Employee Wellbeing, Confidential Individual Coaching & Matching, and Curated Retreats & Experiences — along with our 5-step process and vetting standards.",
-        "الملف التعريفي لعام ٢٠٢٦؛ يوضح أقسام أوايكند الثلاثة — العافية المؤسسية ورفاهية الموظفين، والتوجيه الفردي السري والمواءمة، والرحلات والتجارب المختارة — مع مسار العمل من 5 خطوات ومعايير الاختيار.",
+        "The updated 2026 bilingual company profile detailing Awakened's three divisions — Corporate Wellness & Employee Wellbeing (primary focus), Confidential Individual Coaching & Matching (including public QAR pricing & 4-step journey), and Curated Retreats & Experiences (with direct hotel settlement terms) — alongside our 5-step methodology and curated network standards.",
+        "الملف التعريفي الرسمي المحدّث ثنائي اللغة لعام ٢٠٢٦؛ يوضح أقسام أوايكند الثلاثة — العافية المؤسسية ورفاهية الموظفين، والتوجيه الفردي السري والمواءمة (مع الأسعار المعلنة بالريال القطري)، والرحلات والتجارب المختارة (مع سياسة السداد الفندقي المباشر) — إلى جانب منهجية العمل من ٥ خطوات ومعايير الشبكة المهنية.",
       ),
       format: t(
-        "Official 8-Page Publication • English & Arabic Editions • Vector PDF",
-        "إصدار رسمي شامل من ٨ صفحات • النسختان العربية والإنجليزية • صيغة PDF متجهية"
+        "Official 8-Page Publication • Bilingual English & Arabic Edition • Vector PDF",
+        "إصدار رسمي شامل من ٨ صفحات • نسخة موحّدة ثنائية اللغة (عربي وإنجليزي) • صيغة PDF متجهية"
       ),
-      url: isAr ? "/documents/Awakened_Company_Profile_AR.pdf" : "/documents/Awakened_Company_Profile.pdf",
-      fileName: isAr ? "Awakened_Company_Profile_AR.pdf" : "Awakened_Company_Profile.pdf",
-      size: isAr ? "663 KB" : "605 KB",
-      editions: [
-        {
-          label: t("English Edition (605 KB)", "النسخة الإنجليزية (605 KB)"),
-          url: "/documents/Awakened_Company_Profile.pdf",
-          fileName: "Awakened_Company_Profile.pdf",
-        },
-        {
-          label: t("Arabic Edition (663 KB)", "النسخة العربية (663 KB)"),
-          url: "/documents/Awakened_Company_Profile_AR.pdf",
-          fileName: "Awakened_Company_Profile_AR.pdf",
-        },
-      ],
+      url: "/documents/Awakened_Company_Profile.pdf",
+      fileName: "Awakened_Company_Profile.pdf",
+      size: "1.1 MB",
     },
   ];
 

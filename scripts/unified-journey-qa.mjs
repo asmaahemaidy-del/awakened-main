@@ -167,6 +167,16 @@ const routesToCheck = [
     file: "community.html",
     mustInclude: ["Forthcoming", "Waitlist"],
   },
+  {
+    route: "/library",
+    file: "library.html",
+    mustInclude: [
+      "Official Bilingual Company Profile 2026",
+      "Bilingual English &amp; Arabic Edition",
+      "/documents/Awakened_Company_Profile.pdf",
+    ],
+    mustExclude: ["Awakened_Company_Profile_AR.pdf"],
+  },
 ];
 
 const forbiddenPublicTerms = [
