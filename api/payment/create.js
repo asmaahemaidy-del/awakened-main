@@ -14,8 +14,40 @@ export default async function handler(req, res) {
     const consents = body.consents || {};
     let item = body.item || {};
 
-    // SKU fallback lookup if item details were omitted
-    const sku = body.skuId || item.skuId || body.lineItems?.[0]?.skuId;
+    // Reject unapproved legacy fixed packages and blocked retreat/accommodation checkouts
+    const sku = String(body.skuId || item.skuId || body.lineItems?.[0]?.skuId || "").trim();
+    const blockedSkus = new Set([
+      "019dce10-c3f0-7669-ac04-e245507ba5c0",
+      "sku-pkg-starter-4150qar",
+      "sku-pkg-starter-4947qar",
+      "019dce10-cd64-7799-ae81-3b479a68c7b4",
+      "sku-pkg-core-8250qar",
+      "sku-pkg-core-9697qar",
+      "019dce10-d42f-737d-bd6d-dce6efe7d464",
+      "sku-pkg-immersive-16250qar",
+      "sku-pkg-immersive-18797qar",
+      "019dce11-33ea-74f8-938f-5c60c3ac7dee",
+      "019dce11-4118-74ac-ab8d-120ae0d02f1b",
+      "019dce11-2788-749a-ac80-a3d248c38fa7",
+      "019dce5f-300a-73da-9b2f-50ac3c32c546",
+    ]);
+    const lowerTitle = String(item.title || item.name || "").toLowerCase();
+    if (
+      blockedSkus.has(sku) ||
+      sku.startsWith("retreat-") ||
+      sku.includes("accommodation") ||
+      sku.includes("hotel") ||
+      lowerTitle.includes("accommodation") ||
+      lowerTitle.includes("hotel")
+    ) {
+      return res.status(400).json({
+        success: false,
+        error:
+          "Online checkout is currently disabled for retreats, combined accommodation packages, and unquoted multi-session packages. Retreats are enquiry-only (hotel accommodation is settled directly with the hotel provider), and 4-/8-session coaching plans are confirmed in QAR after matching.",
+      });
+    }
+
+    // SKU lookup / fallback for approved public online items (Needs Assessment QAR 1,250 & Digital Booklet)
     if (sku && (!item.priceQar && !item.price && !item.amountQar && !body.amount)) {
       if (sku === "doc-parent-digital-safety-3usd" || sku === "doc-parent-digital-safety-1qar") {
         item = {
@@ -26,32 +58,11 @@ export default async function handler(req, res) {
           isBooklet: true,
           itemType: "publication",
         };
-      } else if (sku === "019dce10-c3f0-7669-ac04-e245507ba5c0" || sku === "sku-pkg-starter-4150qar" || sku === "sku-pkg-starter-4947qar") {
-        item = {
-          ...item,
-          skuId: sku,
-          title: "Premium Starter Advisory Package (Assessment + 2 Sessions)",
-          priceQar: 4150,
-        };
-      } else if (sku === "019dce10-cd64-7799-ae81-3b479a68c7b4" || sku === "sku-pkg-core-8250qar" || sku === "sku-pkg-core-9697qar") {
-        item = {
-          ...item,
-          skuId: sku,
-          title: "Premium Core Advisory Package (Assessment + 5 Sessions)",
-          priceQar: 8250,
-        };
-      } else if (sku === "019dce10-d42f-737d-bd6d-dce6efe7d464" || sku === "sku-pkg-immersive-16250qar" || sku === "sku-pkg-immersive-18797qar") {
-        item = {
-          ...item,
-          skuId: sku,
-          title: "Premium Immersive Advisory Package (Assessment + 11 Sessions)",
-          priceQar: 16250,
-        };
       } else if (sku === "019dce10-primary-session-1250qar" || sku === "019dce10-primary-session-1747qar" || sku === "sku-primary-session-1250qar" || sku === "sku-primary-session-1747qar") {
         item = {
           ...item,
           skuId: sku,
-          title: "Primary Coaching Needs Assessment & Matching",
+          title: "Coaching Needs Assessment & Matching (90 min)",
           priceQar: 1250,
         };
       }

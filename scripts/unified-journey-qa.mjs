@@ -39,8 +39,15 @@ const routesToCheck = [
       "Book Your Free Discovery Call",
       "QAR 1,250",
       "From QAR 600",
-      "4-session plan",
-      "8-session plan",
+      "Four-session coaching plan",
+      "Eight-session coaching plan",
+      "Tailored quotation",
+      "Frequently Asked Questions",
+    ],
+    mustExclude: [
+      "Why Start With Awakened?",
+      "Completed Discovery? Book Needs Assessment",
+      "Who conducts the assessment &amp; what you receive",
     ],
   },
   {
@@ -53,7 +60,24 @@ const routesToCheck = [
       "Coordinate &amp; Execute",
       "Review &amp; Follow Up",
       "Accommodation &amp; Third-Party Partner Payment Notice",
+      "Accommodation arrangements and payments are made directly with the relevant accommodation provider",
       "Enquire",
+    ],
+    mustExclude: [
+      "Paid to Awakened for Consultations and Reservations W.L.L. via SkipCash",
+      "Partner boutique/resort accommodation packages clearly specified",
+    ],
+  },
+  {
+    route: "/events",
+    file: "events.html",
+    mustInclude: [
+      "Stillness in Motion",
+      "22–23 January",
+      "QAR 1,620",
+      "Registration, Payment Recipient &amp; Cancellation Summary",
+      "accommodation arrangements and payments are made directly with the relevant accommodation provider",
+      "Refund Policy Section B5",
     ],
   },
   {
@@ -61,6 +85,7 @@ const routesToCheck = [
     file: "experts.html",
     mustInclude: [
       "noindex",
+      "Awakened does not operate as an open professional directory",
       "Areas of Expertise",
       "Professional Experience",
       "Approach",
@@ -70,7 +95,15 @@ const routesToCheck = [
   {
     route: "/services",
     file: "services.html",
-    mustInclude: ["Assess", "Match", "Propose", "Coordinate &amp; Execute", "Review &amp; Follow Up"],
+    mustInclude: [
+      "Corporate Wellness &amp; Employee Wellbeing",
+      "Confidential Coaching &amp; Professional Matching",
+      "Curated Wellness Retreats &amp; Experiences",
+    ],
+    mustExclude: [
+      "04 ·",
+      "Events &amp; Community",
+    ],
   },
   {
     route: "/book",
@@ -80,7 +113,7 @@ const routesToCheck = [
       "From QAR 600",
       "4-Session Plan",
       "8-Session Plan",
-      "Free Discovery Call",
+      "Accommodation arrangements and payments are made directly with the relevant accommodation provider",
     ],
   },
   {
@@ -95,13 +128,39 @@ const routesToCheck = [
       "Qatari Riyals (QAR)",
       "from QAR 600",
       "4-session or 8-session",
+      "Accommodation arrangements and payments are made directly with the relevant accommodation provider",
       "Assess, Match, Propose, Coordinate &amp; Execute, Review &amp; Follow Up",
+    ],
+  },
+  {
+    route: "/privacy",
+    file: "privacy.html",
+    mustInclude: [
+      "Personal Coaching Action Plan",
+      "Confidential Coach Session Report",
+      "Professional network credentials &amp; verification records",
+    ],
+    mustExclude: [
+      "session/mentoring",
+      "standing tier",
+      "classification records",
+      "10-point verification",
     ],
   },
   {
     route: "/refund-policy",
     file: "refund-policy.html",
-    mustInclude: ["B3. Individual Coaching Sessions", "4-session and 8-session", "Qatar Consumer Protection Law"],
+    mustInclude: [
+      "B3. Individual Coaching Sessions",
+      "4-session and 8-session",
+      "Accommodation arrangements and payments are made directly with the relevant accommodation provider",
+      "B6. Community Memberships (Forthcoming",
+      "Qatar Consumer Protection Law",
+    ],
+    mustExclude: [
+      "package discount applies only to sessions",
+      "Membership payments recur through SkipCash",
+    ],
   },
   {
     route: "/community",
@@ -133,9 +192,13 @@ let checked = 0;
 for (const item of routesToCheck) {
   const fullPath = path.join(distDir, item.file);
   assert.ok(fs.existsSync(fullPath), `Missing prerendered HTML: ${item.file}`);
-  const html = fs.readFileSync(fullPath, "utf8");
+  const rawHtml = fs.readFileSync(fullPath, "utf8");
+  const html = rawHtml.replace(/<!--[\s\S]*?-->/g, "");
   for (const token of item.mustInclude) {
     assert.ok(html.includes(token), `Route ${item.route} missing expected token: ${token}`);
+  }
+  for (const excl of item.mustExclude || []) {
+    assert.ok(!html.includes(excl), `Route ${item.route} still contains excluded token: ${excl}`);
   }
   for (const forbidden of forbiddenPublicTerms) {
     assert.ok(!html.includes(forbidden), `Route ${item.route} still contains forbidden public term: ${forbidden}`);
@@ -144,4 +207,55 @@ for (const item of routesToCheck) {
   console.log(`PASS [${checked}] Prerendered QA verified: ${item.route}`);
 }
 
-console.log(`\nALL ${checked}/${checked} WEBSITE SIMPLIFICATION QA CHECKS PASSED.`);
+// SEO artifacts verification (sitemap.xml + robots.txt)
+const sitemap = fs.readFileSync(path.join(distDir, "sitemap.xml"), "utf8");
+assert.ok(sitemap.includes("https://gotawakened.com/individuals"), "sitemap missing /individuals");
+assert.ok(sitemap.includes("https://gotawakened.com/retreats"), "sitemap missing /retreats");
+assert.ok(!sitemap.includes("/checkout"), "sitemap must exclude /checkout");
+assert.ok(!sitemap.includes("/experts"), "sitemap must exclude noindex /experts");
+const robotsTxt = fs.readFileSync(path.join(distDir, "robots.txt"), "utf8");
+assert.ok(robotsTxt.includes("Sitemap: https://gotawakened.com/sitemap.xml"), "robots.txt missing sitemap");
+assert.ok(robotsTxt.includes("Disallow: /checkout/"), "robots.txt missing /checkout/ disallow");
+console.log("PASS [SEO] sitemap.xml (noindex/checkout exclusions) and robots.txt verified.");
+
+// Safe unit verification of API payment guardrails & enquiry validation (no external API calls)
+const { default: paymentCreateHandler } = await import("../api/payment/create.js");
+const { default: enquiryReplyHandler } = await import("../api/enquiry/reply.js");
+
+function makeMockRes() {
+  const res = {
+    statusCode: 200,
+    body: null,
+    status(code) {
+      this.statusCode = code;
+      return this;
+    },
+    json(payload) {
+      this.body = payload;
+      return this;
+    },
+  };
+  return res;
+}
+
+for (const blockedCase of [
+  { skuId: "sku-pkg-starter-4150qar", item: { skuId: "sku-pkg-starter-4150qar", title: "Legacy Starter" } },
+  { skuId: "019dce11-33ea-74f8-938f-5c60c3ac7dee", item: { skuId: "019dce11-33ea-74f8-938f-5c60c3ac7dee", title: "Stillness Retreat" } },
+  { skuId: "custom-stay", item: { title: "Retreat + Hotel Accommodation Package" } },
+]) {
+  const res = makeMockRes();
+  await paymentCreateHandler({ method: "POST", body: blockedCase }, res);
+  assert.equal(res.statusCode, 400, `Blocked SKU/title should return 400: ${blockedCase.skuId}`);
+  assert.equal(res.body?.success, false);
+}
+
+const missingEmailRes = makeMockRes();
+await enquiryReplyHandler({ method: "POST", body: { name: "QA Placeholder" } }, missingEmailRes);
+assert.equal(missingEmailRes.statusCode, 400, "Enquiry auto-reply without email must return 400");
+
+const wrongMethodRes = makeMockRes();
+await enquiryReplyHandler({ method: "GET", body: {} }, wrongMethodRes);
+assert.equal(wrongMethodRes.statusCode, 405, "Enquiry auto-reply GET must return 405");
+
+console.log("PASS [API] Payment guardrail (blocked retreats/hotel/legacy SKUs) & enquiry validation verified safely.");
+console.log(`\nALL ${checked}/${checked} PRERENDERED + SEO + API GUARDRAIL CHECKS PASSED.`);

@@ -235,12 +235,26 @@ export function EventsPage() {
               );
             })}
           </div>
-          <p className="text-center mt-8 text-xs" style={{ fontFamily: fontBody, color: "#3D5C42" }}>
-            {t(
-              "All prices and payments are denominated in Qatari Riyals (QAR). Any USD amount displayed is indicative only.",
-              "تُحدَّد جميع الأسعار والمدفوعات بالريال القطري (QAR)، وأي مبلغ بالدولار الأمريكي هو تحويل تقديري فقط.",
-            )}
-          </p>
+          <div className="mt-10 p-6 rounded-xl text-start" style={{ background: "#FFFFFF", border: "1px solid #E0D9CE" }}>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] mb-2" style={{ fontFamily: fontBody, color: "#1A2B1C" }}>
+              {t("Registration, Payment Recipient & Cancellation Summary", "ملخص التسجيل والجهة المستلمة للدفع وشروط الإلغاء")}
+            </p>
+            <p className="text-xs leading-relaxed mb-2" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
+              {t(
+                "Registration & Payment Recipient: All events and weekend experiences shown above are enquiry-only until dates, venue details, and participant spaces are confirmed in writing — no upfront online checkout is taken here. Programme and facilitation fees are paid in QAR to Awakened for Consultations and Reservations W.L.L.; where hotel accommodation applies for any weekend retreat, accommodation arrangements and payments are made directly with the relevant accommodation provider unless an alternative arrangement is expressly confirmed and legally authorised.",
+                "آلية التسجيل والجهة المستلمة: جميع الفعاليات والتجارب المذكورة أعلاه متاحة للاستفسار فقط حتى تأكيد التواريخ والموقع الشريك والمقاعد كتابياً — ولا يُؤخذ دفع إلكتروني مسبق هنا. وتُدفع رسوم البرنامج بالريال القطري لشركة أوايكند للاستشارات والحجوزات ذ.م.م، وحيثما تتطلب الرحلة إقامة فندقية فتُجرى ترتيبات وسداد الإقامة مباشرة مع مزود الإقامة المعني ما لم يُؤكَّد خلاف ذلك قانونياً.",
+              )}
+            </p>
+            <p className="text-xs leading-relaxed m-0" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
+              {t(
+                "Currency & Cancellation: All prices and payments are denominated in Qatari Riyals (QAR); any USD equivalent is indicative only. Cancellations follow Refund Policy Section B5 (more than 60 days: Awakened programme fees refunded less disclosed non-recoverable third-party costs — any proposed 20% deposit rule subject to Qatar legal review; 30–60 days: 50%; under 30 days: non-refundable, transferable with 7 days' notice; direct hotel stays follow the hotel's terms).",
+                "العملة والإلغاء: جميع الأسعار والمدفوعات بالريال القطري، وأي معادل بالدولار استرشادي فقط. وتخضع حالات الإلغاء للقسم ب5 من سياسة الاسترداد.",
+              )}{" "}
+              <Link to="/refund-policy" className="underline font-semibold" style={{ color: "#1A2B1C" }}>
+                {t("Read full Refund Policy →", "عرض سياسة الاسترداد الكاملة ←")}
+              </Link>
+            </p>
+          </div>
         </div>
       </section>
 

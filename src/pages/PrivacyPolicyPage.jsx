@@ -134,7 +134,7 @@ export function PrivacyPolicyPage() {
                 </tr>
                 <tr>
                   <td style={tableCellStyle}><strong>{t("Booking and account data", "بيانات الحجز والحساب")}</strong></td>
-                  <td style={tableCellStyle}>{t("Call, assessment and session/mentoring times, package or custom quote, advisor match & standing tier", "مواعيد المكالمات والتقييم والجلسات/الإرشاد، الباقة أو عرض السعر، المستشار وتصنيفه المهني")}</td>
+                  <td style={tableCellStyle}>{t("Discovery call, assessment and coaching session times, written QAR quotation or plan confirmation, and matched independent professional selection", "مواعيد المكالمة الاستكشافية والتقييم وجلسات التوجيه، وعرض السعر المكتوب أو تأكيد الخطة، والمختص المستقل المختار")}</td>
                   <td style={tableCellStyle}>{t("Booking", "عند الحجز")}</td>
                 </tr>
                 <tr>
@@ -389,8 +389,8 @@ export function PrivacyPolicyPage() {
                   <td style={tableCellStyle}>{t("Retained only per the specific written consent notice and deleted by the disclosed deletion date (routine sessions are never recorded)", "تُحفظ فقط وفق إشعار الموافقة المكتوب وتُحذف في التاريخ المحدد (لا توجد تسجيلات روتينية)")}</td>
                 </tr>
                 <tr>
-                  <td style={tableCellStyle}>{t("Professional network credentials & classification records", "بيانات واعتمادات المختصين وتصنيفهم في الشبكة المهنية")}</td>
-                  <td style={tableCellStyle}>{t("Active network review schedule (10-point verification, expertise/standing classification & mentoring eligibility) plus post-engagement period (Pending Qatar legal confirmation)", "جدول مراجعة دوري طوال العضوية (التحقق وتصنيف الخبرة والمستوى وأهلية الإرشاد) بالإضافة إلى مدة ما بعد التعاقد (بانتظار التأكيد القانوني في قطر)")}</td>
+                  <td style={tableCellStyle}>{t("Professional network credentials & verification records", "بيانات واعتمادات المختصين وسجلات التحقق في الشبكة المهنية")}</td>
+                  <td style={tableCellStyle}>{t("Active network credential and ethical compliance review schedule plus post-engagement period (Pending Qatar legal confirmation)", "جدول مراجعة دوري للاعتمادات والالتزام المهني طوال العضوية بالإضافة إلى مدة ما بعد التعاقد (بانتظار التأكيد القانوني في قطر)")}</td>
                 </tr>
                 <tr>
                   <td style={tableCellStyle}>{t("Corporate programme contracts & aggregate records", "عقود وتقارير البرامج المؤسسية المجمّعة")}</td>

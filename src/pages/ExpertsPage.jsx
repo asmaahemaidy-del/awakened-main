@@ -161,18 +161,18 @@ export function ExpertsPage() {
               }}
             >
               <p
-                className="text-xs tracking-[0.22em] uppercase mb-2 font-semibold"
+                className="text-xs tracking-[0.22em] uppercase mb-3 font-semibold"
                 style={{ fontFamily: fontBody, color: "var(--brand-gold)" }}
               >
-                {t("Verified Profiles Published Only Upon Approval", "تُنشر الملفات المعتمدة بعد استكمال التحقق والموافقة فقط")}
+                {t("Curated Matching · Private Network", "مواءمة مدروسة · شبكة مهنية معتمدة")}
               </p>
               <p
                 style={{
                   fontFamily: fontHead,
-                  fontSize: "clamp(1.2rem, 2.5vw, 1.45rem)",
+                  fontSize: "clamp(1.18rem, 2.4vw, 1.4rem)",
                   color: "var(--brand-cream)",
-                  fontStyle: isAr ? "normal" : "italic",
-                  marginBottom: 8,
+                  lineHeight: isAr ? 1.8 : 1.45,
+                  marginBottom: 10,
                 }}
               >
                 {t(team.notice.en, team.notice.ar)}
@@ -187,8 +187,8 @@ export function ExpertsPage() {
                 }}
               >
                 {t(
-                  "Awakened does not publish placeholder profiles or unverified names. Individual profiles appear publicly only once practitioner vetting, agreements and explicit listing consent are completed. In the meantime, matching takes place through your structured Coaching Needs Assessment.",
-                  "لا تنشر أوايكند أسماءً افتراضية أو مختصين غير معتمدين. ولا يظهر أي ملف فردي علناً إلا بعد إتمام التحقق وتوقيع الاتفاقيات وأخذ موافقة النشر الصريحة. وفي الأثناء، تتم المواءمة عبر جلسة تقييم الاحتياجات.",
+                  "Verified individual profiles are published here only once vetting, partnership agreements and explicit listing consent are completed. When published, profiles show Areas of Expertise, Professional Experience, Approach, and approved credentials — without public scoring or fee-tier labels.",
+                  "لا تُنشر الملفات الفردية المعتمدة علناً إلا بعد إتمام التحقق وتوقيع الاتفاقيات وأخذ موافقة النشر الصريحة، وتقتصر عند النشر على مجالات الخبرة والتجربة المهنية وأسلوب العمل والمؤهلات المعتمدة دون نشر أي تقييمات داخلية.",
                 )}
               </p>
             </div>

@@ -16,8 +16,8 @@ export const team = {
     ar: "تتم مراجعة كل مستشار في شبكتنا المهنية من حيث المؤهلات والخبرة والممارسة الأخلاقية قبل إجراء أي مواءمة مع العملاء.",
   },
   notice: {
-    en: "Advisor profiles will be published soon.",
-    ar: "سيتم نشر ملفات المستشارين قريباً.",
+    en: "Awakened does not operate as an open professional directory. We identify and recommend suitable independent professionals based on your needs, preferences and the requirements of your engagement.",
+    ar: "لا تعمل أوايكند كدليل عام مفتوح للمختصين، بل نتولى تحديد وترشيح مختصين مستقلين ملائمين بناءً على احتياجاتك وتفضيلاتك ومتطلبات خدمتك.",
   },
   cta: {
     en: "Request a Private Consultation",

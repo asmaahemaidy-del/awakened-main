@@ -72,8 +72,10 @@ export default async function handler(req, res) {
       nextStep1Ar = "يراجع فريق تنسيق الرحلات والتجارب التواريخ والصيغة والوجهة المفضلة لديكم.";
       nextStep2En = "A coordinator arranges a complimentary 15-minute discovery conversation to confirm partner availability.";
       nextStep2Ar = "يرتّب المنسّق مكالمة استكشافية مجانية لمدة ١٥ دقيقة لتأكيد توفر الشركاء والمواعيد.";
-      nextStep3En = "You receive the itinerary brief, partner disclosures, QAR pricing and cancellation terms prior to any commitment.";
-      nextStep3Ar = "تستلمون ملخص البرنامج وتفاصيل الشركاء والأسعار بالريال القطري وشروط الإلغاء قبل أي التزام.";
+      nextStep3En =
+        "You receive the itinerary brief, partner disclosures, QAR coordination fee quotation (separate from any hotel accommodation paid directly to the hotel provider) and cancellation terms prior to any commitment.";
+      nextStep3Ar =
+        "تستلمون ملخص البرنامج وتفاصيل الشركاء وعرض أتعاب التنسيق بالريال القطري (منفصلة عن أي إقامة فندقية تُدفع مباشرة للفندق) وشروط الإلغاء قبل أي التزام.";
       ctaUrl = "https://gotawakened.com/retreats";
       ctaTextEn = "Explore Curated Retreats";
       ctaTextAr = "استعراض الرحلات والتجارب";
