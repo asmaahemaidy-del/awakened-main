@@ -316,8 +316,8 @@ export function PrivacyPolicyPage() {
             <li style={{ marginBottom: 10 }}>
               <strong>{t("Service providers (processors): ", "مزوّدو الخدمات (معالجو البيانات): ")}</strong>
               {t(
-                "SkipCash (card payments; we never receive your card number); Microsoft (video meetings and email/files); HubSpot / Awakened Admin (enquiry and booking routing); Resend (transactional invoices & confirmations); and Google (Google Analytics) and Meta (Meta Pixel) only if you accept non-essential cookies.",
-                "سكيب كاش (SkipCash لمعالجة مدفوعات البطاقات دون استلام رقم بطاقتكم)؛ ومايكروسوفت (للاجتماعات والبريد الإلكتروني والملفات)؛ وأنظمة إدارة الاستفسارات والفواتير؛ وأدوات التحليلات والقياس فقط في حال موافقتكم على ملفات تعريف الارتباط."
+                "SkipCash (card payments; we never receive your card number); Microsoft (video meetings and email/files); Awakened Admin / HubSpot (enquiry and booking routing, where configured); Resend (transactional invoices & confirmations); and Google (Google Analytics) and Meta (Meta Pixel) only if configured and after you accept non-essential cookies.",
+                "سكيب كاش (SkipCash لمعالجة مدفوعات البطاقات دون استلام رقم بطاقتكم)؛ ومايكروسوفت (للاجتماعات والبريد الإلكتروني والملفات)؛ وأنظمة إدارة الاستفسارات والفواتير (مثل Awakened Admin وResend)؛ وأدوات التحليلات والقياس فقط عند التفعيل وموافقتكم على ملفات تعريف الارتباط غير الأساسية."
               )}
             </li>
             <li style={{ marginBottom: 10 }}>

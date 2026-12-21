@@ -500,8 +500,8 @@ export function CheckoutModal({
                           <span className="text-[#C9A84C] font-bold shrink-0">✓</span>
                           <span>
                             {isAr
-                              ? "تأكيد تفويض المؤسسة والموافقة على شروط وثيقة نطاق العمل (SOW) وأحكام وديعة التخطيط"
-                              : "Corporate authorization & SOW planning deposit provisions"}
+                              ? "تأكيد تفويض المؤسسة والموافقة على شروط الدفع والإلغاء المعتمدة في وثيقة نطاق العمل (SOW)"
+                              : "Corporate authorization & approved SOW payment and cancellation terms"}
                           </span>
                         </div>
                       )}

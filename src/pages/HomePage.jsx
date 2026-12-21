@@ -970,12 +970,12 @@ export function HomePage() {
                 },
                 {
                   q: {
-                    en: "How is Awakened different from a regular life coach or therapist?",
-                    ar: "كيف تختلف أوايكند عن مدرب الحياة العادي أو المعالج النفسي؟",
+                    en: "How is Awakened different from an open directory or standalone coach?",
+                    ar: "كيف تختلف أوايكند عن الدلائل المفتوحة أو التوجيه الفردي المستقل؟",
                   },
                   a: {
-                    en: "Awakened provides structured wellness advisory, professional matching and lifestyle support. Unlike therapy or clinical care, we focus on personal development, wellbeing habits and forward-looking coaching. Every advisor in our professional network is vetted for qualifications, experience and ethical practice.",
-                    ar: "تقدم أوايكند استشارات عافية منظمة ومواءمة مهنية ودعماً لنمط الحياة. وعلى خلاف العلاج النفسي أو الرعاية السريرية، نركّز على التطور الشخصي وعادات العافية والتوجيه المستقبلي. ويخضع كل مستشار في شبكتنا المهنية للمراجعة من حيث المؤهلات والخبرة والممارسة الأخلاقية.",
+                    en: "Awakened is a structured wellness advisory and coordination company. Instead of browsing unverified listings, we assess your objectives first, recommend up to three suitable vetted independent professionals, and coordinate ongoing logistics and privacy-protected follow-up.",
+                    ar: "أوايكند شركة منظّمة لاستشارات العافية والتنسيق. بدلاً من تصفح قوائم غير مُتحقق منها، نقيّم أهدافك أولاً ونرشّح لك ما يصل إلى ثلاثة مختصين مستقلين معتمدين، ثم ننسّق الترتيبات والمتابعة مع حماية الخصوصية.",
                   },
                 },
                 {
@@ -994,18 +994,18 @@ export function HomePage() {
                     ar: "هل يُغني تدريب أوايكند عن العلاج النفسي أو الرعاية الطبية؟",
                   },
                   a: {
-                    en: "No. Awakened coaching and wellbeing services support personal development, wellbeing and lifestyle goals. They are not a substitute for medical, psychological, psychiatric or emergency care. If you are managing a clinical condition, please continue working with your qualified healthcare provider.",
-                    ar: "لا. صُمِّمت خدمات التوجيه والعافية في أوايكند لدعم التطوير الشخصي والرفاهية وأهداف نمط الحياة، وليست بديلاً عن الرعاية الطبية أو النفسية أو الطارئة. إذا كنت تتعامل مع حالة سريرية، يرجى مواصلة المتابعة مع مقدم الرعاية الصحية المؤهل.",
+                    en: "No. Awakened coaching and wellbeing services support personal development, wellbeing habits and non-clinical goals. They do not diagnose, treat, or replace medical, psychological, psychiatric, or emergency care.",
+                    ar: "لا. صُمِّمت خدمات التوجيه والعافية في أوايكند لدعم التطوير الشخصي وعادات العافية والأهداف غير السريرية، ولا تشخّص أو تعالج ولا تغني عن الرعاية الطبية أو النفسية أو الطارئة.",
                   },
                 },
                 {
                   q: {
-                    en: "How does the private advisory process work?",
-                    ar: "كيف تسير عملية الاستشارة الخاصة؟",
+                    en: "How does the private coaching process work?",
+                    ar: "كيف تسير عملية التوجيه الفردي؟",
                   },
                   a: {
-                    en: "It follows our five-step process (Assess → Match → Propose → Coordinate & Execute → Review & Follow Up): begin with a complimentary 15-minute discovery call (informational only), complete our structured intake and paid 90-minute Coaching Needs Assessment (QAR 1,250), receive a matched shortlist and clear QAR proposal, proceed with coordinated sessions delivered by independent professionals, and complete review follow-ups at your pace.",
-                    ar: "يتبع مسارنا الموحد من خمس خطوات (التقييم ← المواءمة ← العرض ← التنسيق والتنفيذ ← المراجعة والمتابعة): تبدأ بمكالمة استكشافية مجانية (١٥ دقيقة — تعريفية فقط)، ثم تكمل استمارة التقييم وجلسة تقييم احتياجات التوجيه المدفوعة (٩٠ دقيقة — ١٬٢٥٠ ر.ق)، وتستلم قائمة الترشيح وعرضاً واضحاً بالريال القطري، ثم تتابع الجلسات المنسّقة مع مختصين مستقلين والمراجعة الدورية بإيقاعك الخاص.",
+                    en: "Begin with a free 15-minute discovery call, book your 90-minute Coaching Needs Assessment (QAR 1,250), receive up to three matched independent professional recommendations, and then choose single sessions (from QAR 600) or a tailored 4- or 8-session plan.",
+                    ar: "تبدأ بمكالمة استكشافية مجانية (١٥ دقيقة)، ثم تحجز تقييم احتياجات التوجيه (٩٠ دقيقة · ١٬٢٥٠ ر.ق)، وتستلم حتى ثلاثة ترشيحات لمختصين مستقلين، ثم تختار جلسات فردية (ابتداءً من ٦٠٠ ر.ق) أو خطة مخصّصة من ٤ أو ٨ جلسات.",
                   },
                 },
               ].map((item, i, arr) => (

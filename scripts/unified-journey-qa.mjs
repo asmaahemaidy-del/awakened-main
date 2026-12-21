@@ -59,6 +59,8 @@ const routesToCheck = [
       "Propose",
       "Coordinate &amp; Execute",
       "Review &amp; Follow Up",
+      "Status: Enquiry open",
+      "Payment, Accommodation &amp; Cancellation Summary",
       "Accommodation &amp; Third-Party Partner Payment Notice",
       "Accommodation arrangements and payments are made directly with the relevant accommodation provider",
       "Enquire",
@@ -75,6 +77,7 @@ const routesToCheck = [
       "Stillness in Motion",
       "22–23 January",
       "QAR 1,620",
+      "Status: Enquiry open",
       "Registration, Payment Recipient &amp; Cancellation Summary",
       "accommodation arrangements and payments are made directly with the relevant accommodation provider",
       "Refund Policy Section B5",
@@ -111,8 +114,9 @@ const routesToCheck = [
     mustInclude: [
       "QAR 1,250",
       "From QAR 600",
-      "4-Session Plan",
-      "8-Session Plan",
+      "Four-Session Coaching Plan",
+      "Eight-Session Coaching Plan",
+      "Book Free 15-Min Discovery Call",
       "Accommodation arrangements and payments are made directly with the relevant accommodation provider",
     ],
   },
@@ -128,8 +132,12 @@ const routesToCheck = [
       "Qatari Riyals (QAR)",
       "from QAR 600",
       "4-session or 8-session",
+      "Initial corporate enquiries and scoping discussions do not require an upfront payment or deposit",
       "Accommodation arrangements and payments are made directly with the relevant accommodation provider",
       "Assess, Match, Propose, Coordinate &amp; Execute, Review &amp; Follow Up",
+    ],
+    mustExclude: [
+      "Corporate bookings require an initial planning deposit",
     ],
   },
   {
@@ -151,6 +159,7 @@ const routesToCheck = [
     route: "/refund-policy",
     file: "refund-policy.html",
     mustInclude: [
+      "B1. Coaching Needs &amp; Matching Assessment",
       "B3. Individual Coaching Sessions",
       "4-session and 8-session",
       "Accommodation arrangements and payments are made directly with the relevant accommodation provider",
@@ -158,6 +167,8 @@ const routesToCheck = [
       "Qatar Consumer Protection Law",
     ],
     mustExclude: [
+      "B1. Coaching Needs &amp; Matching Session",
+      "After the assessment has taken place: the fee is not refundable, because the assessment and matching work has been delivered.",
       "package discount applies only to sessions",
       "Membership payments recur through SkipCash",
     ],
@@ -195,6 +206,9 @@ const forbiddenPublicTerms = [
   "8,250",
   "16,250",
   "Long-Term Mentoring",
+  "20% planning deposit",
+  "20% deposit",
+  "planning deposit allocation",
   "hreflang=\"ar\"",
 ];
 

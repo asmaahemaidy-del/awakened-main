@@ -96,12 +96,18 @@ export function RefundPolicyPage() {
           </p>
 
           {/* B1 */}
-          <h2 style={h2Style}>{t("B1. Coaching Needs & Matching Session (Paid Primary Session)", "ب1. جلسة تحديد الاحتياجات والمواءمة (الجلسة الأولى المدفوعة)")}</h2>
+          <h2 style={h2Style}>{t("B1. Coaching Needs & Matching Assessment (Paid Primary Assessment)", "ب1. جلسة تقييم احتياجات التوجيه والمواءمة (التقييم الأولي المدفوع)")}</h2>
           <ul style={{ ...pStyle, paddingLeft: isAr ? 0 : 20, paddingRight: isAr ? 20 : 0 }}>
             <li style={{ marginBottom: 10 }}>
               {t(
                 <><strong>Reschedule or cancel at least 24 hours before:</strong> free rescheduling, or a full refund.</>,
                 <><strong>إعادة الجدولة أو الإلغاء قبل 24 ساعة على الأقل:</strong> إعادة جدولة مجانية، أو استرداد كامل للمبلغ.</>
+              )}
+            </li>
+            <li style={{ marginBottom: 10 }}>
+              {t(
+                <><strong>Less than 24 hours, or no-show:</strong> 50% refunded if you cancel more than 4 hours before the assessment; non-refundable if cancelled less than 4 hours before or for a no-show.</>,
+                <><strong>أقل من 24 ساعة، أو عدم الحضور:</strong> يُسترد 50% عند الإلغاء قبل الموعد بأكثر من 4 ساعات؛ ولا يُسترد عند الإلغاء بأقل من 4 ساعات أو عدم الحضور.</>
               )}
             </li>
             <li style={{ marginBottom: 10 }}>
@@ -118,8 +124,8 @@ export function RefundPolicyPage() {
             </li>
             <li style={{ marginBottom: 10 }}>
               {t(
-                "After the matching session has taken place: the fee is not refundable, because the personalised needs evaluation and advisor matching work has been delivered. If you are not fully satisfied with your advisor match, we will re-match you once at no additional charge.",
-                "بعد انعقاد جلسة المواءمة: لا يُسترد المبلغ، نظراً لتقديم خدمة تقييم الاحتياجات والمواءمة الاستشارية المخصصة بالفعل. وإذا رغبتم في مواءمة بديلة، فسنعيد مطابقتكم بمستشار آخر مرة واحدة دون أي رسوم إضافية."
+                "After the assessment has taken place: the fee is not refundable, because the personalised needs evaluation and matching work has been delivered. If you are not satisfied with your recommended matches, we will re-match you once at no additional charge.",
+                "بعد إجراء التقييم: لا يُسترد المبلغ، نظراً لتقديم خدمة تقييم الاحتياجات والمواءمة الاستشارية المخصصة بالفعل. وإذا لم ترضوا عن الترشيحات المقترحة، فسنعيد مطابقتكم مرة واحدة دون أي رسوم إضافية."
               )}
             </li>
           </ul>
@@ -143,12 +149,6 @@ export function RefundPolicyPage() {
               {t(
                 "If Awakened cancels or reschedules: you choose a new time or a full refund.",
                 "إذا ألغت أوايكند الجلسة أو أعادت جدولتها: تختارون موعدًا جديدًا أو استردادًا كاملًا."
-              )}
-            </li>
-            <li style={{ marginBottom: 10 }}>
-              {t(
-                "After the assessment has taken place: the fee is not refundable, because the assessment and matching work has been delivered. If you are not satisfied with your matches, we will re-match you once at no charge.",
-                "بعد إجراء التقييم: لا يُسترد الرسم، لأن عمل التقييم والمطابقة قد قُدِّم بالفعل. وإذا لم ترضوا عن المطابقات المقترحة، فسنعيد مطابقتكم مرة واحدة دون رسوم إضافية."
               )}
             </li>
           </ul>
@@ -221,8 +221,8 @@ export function RefundPolicyPage() {
                   </td>
                   <td style={tableCellStyle}>
                     {t(
-                      <>For Awakened retreat coordination &amp; programme fees paid to Awakened: refundable less specifically disclosed non-recoverable third-party costs (any proposed 20% planning deposit allocation disclosed pre-booking remains subject to formal Qatar legal review). Direct hotel accommodation payments remain subject to the hotel provider&rsquo;s own cancellation terms.</>,
-                      <>لرسوم التنسيق والبرنامج المدفوعة لأوايكند: تُسترد مخصوماً منها التكاليف غير المستردة لأطراف ثالثة المُفصح عنها تحديداً (ويخضع أي تخصيص مقترح لعربون تخطيط بنسبة 20% للمراجعة القانونية في قطر). أما مدفوعات الإقامة الفندقية المباشرة فتخضع لشروط الإلغاء الخاصة بمزود الفندق.</>
+                      <>For Awakened retreat coordination &amp; programme fees paid to Awakened: refundable less any specifically agreed and pre-disclosed non-recoverable third-party costs (any applicable booking deposit terms are confirmed in writing before payment and remain subject to formal Qatar legal review). Direct hotel accommodation payments remain subject to the hotel provider&rsquo;s own cancellation terms.</>,
+                      <>لرسوم التنسيق والبرنامج المدفوعة لأوايكند: تُسترد مخصوماً منها أي تكاليف غير مستردة لأطراف ثالثة متفق عليها ومُفصح عنها مسبقاً تحديداً (وتُؤكَّد أي شروط عربون حجز كتابياً قبل الدفع وتخضع للمراجعة القانونية في قطر). أما مدفوعات الإقامة الفندقية المباشرة فتخضع لشروط الإلغاء الخاصة بمزود الفندق.</>
                     )}
                   </td>
                 </tr>
@@ -321,7 +321,7 @@ export function RefundPolicyPage() {
           <p style={pStyle}>
             {t(
               <>
-                Please contact us first so we can resolve any issue amicably. If we cannot reach an agreement, you may contact the Ministry of Commerce and Industry’s Consumer Protection Department or the competent courts. Provisions relating to non-refundable planning deposits, retreat cancellation deductions, third-party provider liabilities, and pro-rata refund adjustments are maintained subject to formal confirmation under Qatar Consumer Protection Law (Law No. 8 of 2008) by qualified Qatar legal counsel.
+                Please contact us first so we can resolve any issue amicably. If we cannot reach an agreement, you may contact the Ministry of Commerce and Industry’s Consumer Protection Department or the competent courts. Provisions relating to any agreed booking deposits, retreat cancellation deductions, third-party provider liabilities, and pro-rata refund adjustments remain subject to formal confirmation under Qatar Consumer Protection Law (Law No. 8 of 2008) by qualified Qatar legal counsel.
               </>,
               <>
                 يرجى التواصل معنا أولًا لنحل الأمر وديًا. وإذا تعذّر ذلك، يمكنكم التواصل مع إدارة حماية المستهلك في وزارة التجارة والصناعة أو مع المحاكم المختصة. وتخضع الأحكام المتعلقة بعرابين التخطيط غير المستردة، وخصومات إلغاء الرحلات، ومسؤوليات الأطراف الثالثة، وشروط الاسترداد للمراجعة والاعتماد الرسمي من قِبل مستشار قانوني مرخص في قطر وفق قانون حماية المستهلك (القانون رقم 8 لسنة 2008).

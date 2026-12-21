@@ -438,8 +438,8 @@ export function OrganizationsPage() {
                 }}
               >
                 {t(
-                  "The formats below are illustrative engagement models showing how programmes can be structured — they do not represent existing client contracts or guaranteed outcomes.",
-                  "الأمثلة التالية هي نماذج استرشادية توضّح كيفية هيكلة البرامج، ولا تمثّل عقوداً قائمة أو نتائج مضمونة.",
+                  "The formats below are illustrative engagement models showing how programmes can be structured — including quarterly pacing (assessment & launch, ongoing workshops & coaching, pulse check, and annual review) — and do not represent existing client contracts or guaranteed outcomes.",
+                  "الأمثلة التالية هي نماذج استرشادية توضّح كيفية هيكلة البرامج — بما في ذلك وتيرة التنفيذ الربعية طوال العام — ولا تمثّل عقوداً قائمة أو نتائج مضمونة.",
                 )}
               </p>
             </Reveal>
@@ -520,72 +520,6 @@ export function OrganizationsPage() {
                     </p>
                     <p style={{ fontFamily: fontBody, fontSize: "0.82rem", color: "var(--brand-forest-mid)", lineHeight: 1.65, margin: 0 }}>
                       {t(stage.descEn, stage.descAr)}
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* SAMPLE ANNUAL CORPORATE WELLBEING ROADMAP */}
-        <section style={{ background: "var(--brand-cream)", padding: "80px 24px" }}>
-          <div style={{ maxWidth: 1020, margin: "0 auto" }}>
-            <Reveal>
-              <p
-                style={{
-                  fontFamily: fontBody,
-                  fontSize: isAr ? "0.82rem" : "0.65rem",
-                  letterSpacing: isAr ? 0 : "0.24em",
-                  textTransform: isAr ? "none" : "uppercase",
-                  color: "var(--brand-gold-dark)",
-                  textAlign: "center",
-                  marginBottom: 10,
-                }}
-              >
-                {t("Sample Annual Structure", "نموذج سنوي استرشادي")}
-              </p>
-              <h2
-                style={{
-                  fontFamily: fontHead,
-                  fontSize: isAr ? "clamp(1.6rem,3.6vw,2.3rem)" : "clamp(1.8rem,3.6vw,2.5rem)",
-                  fontWeight: 400,
-                  color: "var(--brand-forest)",
-                  textAlign: "center",
-                  marginBottom: 12,
-                }}
-              >
-                {t("Sample Annual Corporate Wellbeing Roadmap", "نموذج خارطة الطريق السنوية للعافية المؤسسية")}
-              </h2>
-              <p
-                style={{
-                  fontFamily: fontBody,
-                  fontSize: isAr ? "0.95rem" : "0.9rem",
-                  color: "var(--brand-forest-mid)",
-                  textAlign: "center",
-                  maxWidth: 640,
-                  margin: "0 auto 40px",
-                  lineHeight: 1.75,
-                }}
-              >
-                {t(
-                  "An illustrative four-quarter rhythm showing how an organisation can pace workshops, leadership matching and aggregated reviews across a year.",
-                  "مثال ربعي يوضّح كيفية تنظيم ورش العمل ومواءمة القيادات والمراجعات المجمّعة على مدار العام.",
-                )}
-              </p>
-            </Reveal>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" style={{ direction: isAr ? "rtl" : "ltr" }}>
-              {organizations.ANNUAL_ROADMAP.map((q, i) => (
-                <Reveal key={q.quarter} delay={i * 0.06}>
-                  <div className="p-6 h-full" style={{ background: "var(--brand-cream-mid)", border: "1px solid var(--brand-border-subtle)" }}>
-                    <p style={{ fontFamily: fontHead, fontSize: "1.3rem", color: "var(--brand-gold-dark)", fontWeight: 600, marginBottom: 6 }}>
-                      {q.quarter}
-                    </p>
-                    <h3 style={{ fontFamily: fontHead, fontSize: "1.15rem", fontWeight: 600, color: "var(--brand-forest)", marginBottom: 8 }}>
-                      {t(q.en, q.ar)}
-                    </h3>
-                    <p style={{ fontFamily: fontBody, fontSize: isAr ? "0.88rem" : "0.86rem", color: "var(--brand-forest-mid)", lineHeight: 1.7, margin: 0 }}>
-                      {t(q.descEn, q.descAr)}
                     </p>
                   </div>
                 </Reveal>

@@ -18,24 +18,6 @@ function toUSDIndicative(qarHalalas, isAr = false) {
 
 const COACHING_OPTIONS = [
   {
-    id: "discovery",
-    badgeEn: "Step 1 · Introductory",
-    badgeAr: "الخطوة ١ · تعريفي",
-    titleEn: "Free Discovery Call",
-    titleAr: "مكالمة استكشافية مجانية",
-    priceEn: "Free — 15 minutes",
-    priceAr: "مجانية — ١٥ دقيقة",
-    subEn: "Understand your initial needs and how Awakened works",
-    subAr: "لفهم احتياجاتك الأولية وآلية عمل أوايكند",
-    features: [
-      { en: "Complimentary 15-minute introductory conversation", ar: "محادثة تعريفية مجانية لمدة ١٥ دقيقة" },
-      { en: "Ask questions about coaching or corporate support", ar: "طرح أسئلتك حول التوجيه الفردي أو الدعم المؤسسي" },
-      { en: "No commitment or payment required", ar: "دون أي التزام أو دفع مسبق" },
-    ],
-    ctaType: "discovery",
-    highlight: false,
-  },
-  {
     id: "individual-session",
     badgeEn: "Step 4 · Individual Session",
     badgeAr: "الخطوة ٤ · جلسة فردية",
@@ -43,50 +25,44 @@ const COACHING_OPTIONS = [
     titleAr: "جلسة التوجيه الفردية",
     priceEn: "From QAR 600 — 60 minutes",
     priceAr: "ابتداءً من ٦٠٠ ر.ق — ٦٠ دقيقة",
-    subEn: "Exact QAR fee confirmed after matching prior to booking",
-    subAr: "يُؤكَّد السعر الدقيق بالريال بعد المواءمة وقبل الحجز",
+    subEn: "Delivered by your chosen independent professional; exact QAR rate confirmed before booking",
+    subAr: "يقدّمها المختص المستقل المختار؛ ويُؤكَّد السعر الدقيق بالريال قبل الحجز",
     features: [
-      { en: "Delivered by your matched independent professional", ar: "يقدّمها المختص المستقل الملائم لك" },
-      { en: "Tailored 60-minute one-to-one coaching", ar: "جلسة توجيه فردية مخصّصة لمدة ٦٠ دقيقة" },
+      { en: "Tailored 60-minute one-to-one coaching following assessment", ar: "جلسة توجيه فردية مخصّصة (٦٠ دقيقة) بعد التقييم" },
       { en: "Coordinated scheduling & coded privacy email", ar: "تنسيق المواعيد وبريد إلكتروني مرمّز للخصوصية" },
     ],
-    ctaType: "post-match",
     highlight: false,
   },
   {
     id: "plan-4",
-    badgeEn: "Step 4 · Structured Plan",
-    badgeAr: "الخطوة ٤ · خطة منظّمة",
-    titleEn: "Structured Coaching (4-Session Plan)",
-    titleAr: "التوجيه المنظّم (خطة ٤ جلسات)",
+    badgeEn: "Step 4 · Four-Session Plan",
+    badgeAr: "الخطوة ٤ · خطة ٤ جلسات",
+    titleEn: "Four-Session Coaching Plan",
+    titleAr: "خطة التوجيه (٤ جلسات)",
     priceEn: "Tailored QAR Quote",
     priceAr: "عرض سعر مخصص بالريال",
-    subEn: "4 × 60-min coaching sessions · Calculated after matching",
-    subAr: "٤ جلسات توجيه (٦٠ دقيقة) · تُسعَّر بعد المواءمة",
+    subEn: "4 × 60-min coaching sessions (assessment separate)",
+    subAr: "٤ جلسات توجيه (٦٠ دقيقة) بعد التقييم المستقل",
     features: [
-      { en: "Four 60-minute coaching sessions following your assessment", ar: "أربع جلسات توجيه (٦٠ دقيقة) تلي جلسة التقييم" },
-      { en: "Priced per your matched professional's agreed rate", ar: "تُحتسب وفق رسوم المختص المختار وتُؤكَّد قبل الدفع" },
+      { en: "Calculated after matching from your professional's agreed rate", ar: "تُحتسب بعد المواءمة وفق رسوم المختص وتُؤكَّد قبل الدفع" },
       { en: "Personal Coaching Action Plans & coordinated follow-up", ar: "خطط عمل شخصية ومتابعة منسّقة عبر أوايكند" },
     ],
-    ctaType: "post-match",
     highlight: true,
   },
   {
     id: "plan-8",
-    badgeEn: "Step 4 · Extended Plan",
-    badgeAr: "الخطوة ٤ · خطة ممتدة",
-    titleEn: "Extended Coaching (8-Session Plan)",
-    titleAr: "التوجيه الممتد (خطة ٨ جلسات)",
+    badgeEn: "Step 4 · Eight-Session Plan",
+    badgeAr: "الخطوة ٤ · خطة ٨ جلسات",
+    titleEn: "Eight-Session Coaching Plan",
+    titleAr: "خطة التوجيه (٨ جلسات)",
     priceEn: "Tailored QAR Quote",
     priceAr: "عرض سعر مخصص بالريال",
-    subEn: "8 × 60-min coaching sessions · Calculated after matching",
-    subAr: "٨ جلسات توجيه (٦٠ دقيقة) · تُسعَّر بعد المواءمة",
+    subEn: "8 × 60-min coaching sessions (assessment separate)",
+    subAr: "٨ جلسات توجيه (٦٠ دقيقة) بعد التقييم المستقل",
     features: [
-      { en: "Eight 60-minute coaching sessions following your assessment", ar: "ثماني جلسات توجيه (٦٠ دقيقة) تلي جلسة التقييم" },
       { en: "Complete QAR quotation confirmed in writing prior to payment", ar: "تأكيد السعر الكامل بالريال كتابياً قبل أي دفع" },
       { en: "Coordinated scheduling & ongoing review checkpoints", ar: "جدولة منسّقة ونقاط مراجعة دورية للتقدم" },
     ],
-    ctaType: "post-match",
     highlight: false,
   },
 ];
@@ -374,7 +350,33 @@ export function BookPage() {
             )}
           </div>
 
-          <div className="flex flex-col items-center justify-center gap-3 mb-5">
+          {/* ONE COMPACT PUBLIC COACHING PRICING OVERVIEW */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-start mb-7">
+            {[
+              { labelEn: "01 · Discovery Call", labelAr: "٠١ · مكالمة استكشافية", valEn: "Free · 15 min", valAr: "مجاناً · ١٥ د" },
+              { labelEn: "02 · Needs Assessment", labelAr: "٠٢ · تقييم الاحتياجات", valEn: "QAR 1,250 · 90 min (separate)", valAr: "١٬٢٥٠ ر.ق · ٩٠ د (مستقلة)" },
+              { labelEn: "03–04 · Individual Session", labelAr: "٠٣–٠٤ · جلسة فردية", valEn: "From QAR 600 · 60 min", valAr: "من ٦٠٠ ر.ق · ٦٠ د" },
+              { labelEn: "04 · 4- & 8-Session Plans", labelAr: "٠٤ · خطط ٤ و٨ جلسات", valEn: "Tailored QAR quote after match", valAr: "عرض سعر بعد المواءمة" },
+            ].map((row) => (
+              <div key={row.labelEn} className="p-3.5" style={{ background: "#FFFFFF", border: "1px solid #DFD7C9" }}>
+                <p className="text-[11px] uppercase tracking-[0.12em] font-semibold mb-1" style={{ fontFamily: fontBody, color: "#284D2D" }}>
+                  {t(row.labelEn, row.labelAr)}
+                </p>
+                <p className="text-sm font-medium m-0" style={{ fontFamily: fontBody, color: "#1A2B1C" }}>
+                  {t(row.valEn, row.valAr)}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-4 mb-5">
+            <Link
+              to="/contact?category=coaching"
+              className="px-7 py-3.5 text-xs tracking-[0.15em] uppercase font-semibold no-underline"
+              style={{ fontFamily: fontBody, border: "1.5px solid #1A2B1C", color: "#1A2B1C", background: "#FFFFFF" }}
+            >
+              {t("Book Free 15-Min Discovery Call", "احجز مكالمة استكشافية مجانية (١٥ د)")}
+            </Link>
             <button
               type="button"
               onClick={() =>
@@ -398,15 +400,8 @@ export function BookPage() {
               className="px-8 py-3.5 text-xs tracking-[0.15em] uppercase font-semibold border-none cursor-pointer"
               style={{ fontFamily: fontBody, background: "var(--brand-forest)", color: "#FFFFFF" }}
             >
-              {t("Book Assessment — QAR 1,250 (~$343 USD indicative)", "حجز جلسة التقييم — ١٬٢٥٠ ر.ق (~343 دولار تقديري)")}
+              {t("Proceed to Paid Assessment — QAR 1,250 (~$343 USD indicative)", "المتابعة إلى التقييم المدفوع — ١٬٢٥٠ ر.ق (~343 دولار تقديري)")}
             </button>
-            <Link
-              to="/contact?category=coaching"
-              className="text-xs underline"
-              style={{ fontFamily: fontBody, color: "#2E4A32" }}
-            >
-              {t("New to Awakened? Start with your Free 15-Minute Discovery Call →", "جديد لدى أوايكند؟ ابدأ بمكالمتك الاستكشافية المجانية (١٥ دقيقة) ←")}
-            </Link>
           </div>
 
           <p style={{ fontFamily: fontBody, fontSize: "0.78rem", color: "#2E4A32" }}>
@@ -415,24 +410,21 @@ export function BookPage() {
         </div>
       </section>
 
-      {/* SECTION 02B: SIMPLIFIED COACHING SESSIONS & PLANS */}
+      {/* SECTION 02B: POST-ASSESSMENT COACHING OPTIONS */}
       <section id="sessions" style={{ background: "#FAF7F2", scrollMarginTop: "80px" }}>
-        <div className="max-w-7xl mx-auto px-8 pt-12 pb-10">
-          <p className="text-[10px] tracking-[0.35em] uppercase mb-3" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
-            {t("Service 02 · Coaching Sessions & Plans", "الخدمة ٠٢ · جلسات وخطط التوجيه")}
-          </p>
-          <h3 style={{ fontFamily: fontHead, fontSize: "clamp(1.7rem, 3.2vw, 2.6rem)", color: "#1A2B1C", fontWeight: 400 }}>
-            {t("Simple Public Coaching Options", "خيارات التوجيه الفردي المبسّطة")}
+        <div className="max-w-7xl mx-auto px-8 pt-10 pb-6">
+          <h3 style={{ fontFamily: fontHead, fontSize: "clamp(1.5rem, 2.8vw, 2.2rem)", color: "#1A2B1C", fontWeight: 400 }}>
+            {t("Subsequent Coaching Sessions & Plans (Post-Assessment)", "جلسات وخطط التوجيه اللاحقة (بعد التقييم)")}
           </h3>
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
             {t(
-              "The 90-minute Coaching Needs Assessment (QAR 1,250) is an explicit, separate service conducted prior to coaching. Once you review your professional matches, the exact QAR price for an individual 60-minute session (from QAR 600) or a structured 4-session or 8-session plan is calculated from your selected professional's agreed rate and confirmed in writing prior to payment.",
-              "تُعد جلسة تقييم الاحتياجات (٩٠ دقيقة · ١٬٢٥٠ ر.ق) خدمة مستقلة تُجرى قبل بدء التوجيه. وبعد استعراض الترشيحات، يُحدَّد السعر الدقيق بالريال القطري للجلسة الفردية (ابتداءً من ٦٠٠ ر.ق / ٦٠ دقيقة) أو خطة ٤ أو ٨ جلسات وفق رسوم المختص المختار ويُؤكَّد كتابياً قبل الدفع.",
+              "The 4-session and 8-session plans cover subsequent 60-minute coaching sessions with your chosen independent professional after matching; the QAR 1,250 Needs Assessment remains a separate upfront service.",
+              "تغطي خطتا ٤ و٨ جلسات جلسات التوجيه اللاحقة (٦٠ دقيقة) مع المختص المستقل المختار بعد المواءمة؛ بينما تبقى جلسة تقييم الاحتياجات (١٬٢٥٠ ر.ق) خدمة مستقلة.",
             )}
           </p>
         </div>
-        <div className="max-w-7xl mx-auto px-8 pb-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="max-w-7xl mx-auto px-8 pb-14">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {COACHING_OPTIONS.map((opt) => (
               <div
                 key={opt.id}
@@ -471,31 +463,17 @@ export function BookPage() {
                     </li>
                   ))}
                 </ul>
-                {opt.ctaType === "discovery" ? (
-                  <Link
-                    to="/contact?category=coaching"
-                    className="block text-center w-full py-3.5 text-xs tracking-[0.14em] uppercase font-semibold no-underline"
-                    style={{
-                      fontFamily: fontBody,
-                      background: "#141F15",
-                      color: "#FFFFFF",
-                    }}
-                  >
-                    {t("Book Your Free Discovery Call", "احجز مكالمتك المجانية")}
-                  </Link>
-                ) : (
-                  <Link
-                    to="/contact?category=coaching"
-                    className="block text-center w-full py-3.5 text-xs tracking-[0.14em] uppercase font-semibold no-underline"
-                    style={{
-                      fontFamily: fontBody,
-                      background: opt.highlight ? "#C9A84C" : "#141F15",
-                      color: opt.highlight ? "#141F15" : "#FFFFFF",
-                    }}
-                  >
-                    {t("Enquire / Confirmed After Match", "استفسار / يُؤكَّد بعد المواءمة")}
-                  </Link>
-                )}
+                <Link
+                  to="/contact?category=coaching"
+                  className="block text-center w-full py-3.5 text-xs tracking-[0.14em] uppercase font-semibold no-underline"
+                  style={{
+                    fontFamily: fontBody,
+                    background: opt.highlight ? "#C9A84C" : "#141F15",
+                    color: opt.highlight ? "#141F15" : "#FFFFFF",
+                  }}
+                >
+                  {t("Enquire / Confirmed After Match", "استفسار / يُؤكَّد بعد المواءمة")}
+                </Link>
               </div>
             ))}
           </div>
@@ -617,8 +595,8 @@ export function BookPage() {
                 </p>
                 <p className="text-sm leading-relaxed m-0" style={{ fontFamily: fontBody, color: "#1D3320" }}>
                   {t(
-                    "Awakened curates and coordinates retreat experiences; hotel accommodation arrangements and payments are made directly with the accommodation provider unless expressly confirmed otherwise and legally authorised. Before commitment, Awakened discloses Awakened's QAR programme fees separately from direct accommodation/third-party costs, payment recipients, and separate cancellation rules. For Awakened programme fees: >60 days before start: refundable less specifically disclosed non-recoverable third-party costs (any proposed 20% planning deposit remains subject to Qatar legal review); 30–60 days: 50% refund of Awakened fees; <30 days or no-show: non-refundable (transferable with 7 days' written notice). Direct hotel payments follow that hotel's refund policy.",
-                    "تصمم أوايكند وتنسق تجارب الرحلات؛ وتُجرى ترتيبات وسداد الإقامة الفندقية مباشرة مع مزود الإقامة ما لم يُؤكَّد خلاف ذلك صراحةً وبشكل مرخَّص قانونياً. وقبل الالتزام، تفصح أوايكند عن رسوم البرنامج بالريال القطري منفصلةً عن تكاليف الإقامة والأطراف الثالثة والجهة المستلمة وشروط الإلغاء. لرسوم برنامج أوايكند: أكثر من 60 يوماً: تُسترد مخصوماً منها التكاليف غير المستردة لأطراف ثالثة المُفصح عنها (ويخضع أي تخصيص لعربون تخطيط 20% للمراجعة القانونية في قطر)؛ 30–60 يوماً: استرداد 50%؛ أقل من 30 يوماً: غير مسترد (قابل للنقل بإشعار كتابي قبل 7 أيام). وتخضع دفعات الفندق المباشرة لسياسة الفندق.",
+                    "Awakened curates and coordinates retreat experiences; hotel accommodation arrangements and payments are made directly with the accommodation provider unless expressly confirmed otherwise and legally authorised. Before commitment, Awakened discloses Awakened's QAR programme fees separately from direct accommodation/third-party costs, payment recipients, and separate cancellation rules. For Awakened programme fees: >60 days before start: refundable less specifically agreed and disclosed non-recoverable third-party costs; 30–60 days: 50% refund of Awakened fees; <30 days or no-show: non-refundable (transferable with 7 days' written notice). Direct hotel payments follow that hotel's refund policy.",
+                    "تصمم أوايكند وتنسق تجارب الرحلات؛ وتُجرى ترتيبات وسداد الإقامة الفندقية مباشرة مع مزود الإقامة ما لم يُؤكَّد خلاف ذلك صراحةً وبشكل مرخَّص قانونياً. وقبل الالتزام، تفصح أوايكند عن رسوم البرنامج بالريال القطري منفصلةً عن تكاليف الإقامة والأطراف الثالثة والجهة المستلمة وشروط الإلغاء. لرسوم برنامج أوايكند: أكثر من 60 يوماً: تُسترد مخصوماً منها التكاليف غير المستردة لأطراف ثالثة المتفق عليها والمُفصح عنها؛ 30–60 يوماً: استرداد 50%؛ أقل من 30 يوماً: غير مسترد (قابل للنقل بإشعار كتابي قبل 7 أيام). وتخضع دفعات الفندق المباشرة لسياسة الفندق.",
                   )}
                 </p>
               </div>

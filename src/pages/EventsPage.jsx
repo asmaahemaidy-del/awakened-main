@@ -19,17 +19,19 @@ const events = [
     year: "2027",
     type: "Weekend Retreat",
     typeAr: "رحلة نهاية الأسبوع",
+    statusEn: "Status: Enquiry open",
+    statusAr: "الحالة: متاح للاستفسار",
     en: "Stillness in Motion",
     ar: "السكون في الحركة",
-    location: "Qatar (Partner Venue)",
-    locationAr: "قطر (موقع شريك)",
+    location: "Qatar (Independent Partner Venue)",
+    locationAr: "قطر (موقع مستقل شريك)",
     price: 162000,
-    capacity: "Max 8 participants · 22–23 Jan 2027 · Enquire",
-    capacityAr: "حد أقصى ٨ مشاركين · ٢٢–٢٣ يناير ٢٠٢٧ · استفسر",
+    capacity: "Max 8 participants · 22–23 Jan 2027",
+    capacityAr: "حد أقصى ٨ مشاركين · ٢٢–٢٣ يناير ٢٠٢٧",
     descEn:
-      "A two-day curated experience exploring movement, breathwork, and mindful presence at a partner venue in Qatar.",
+      "A two-day curated experience exploring movement, breathwork, and mindful presence at a selected venue in Qatar.",
     descAr:
-      "تجربة مختارة لمدة يومين (٢٢–٢٣ يناير ٢٠٢٧) تستكشف الحركة والتنفس الواعي والحضور الذهني في موقع شريك بقطر.",
+      "تجربة مختارة لمدة يومين (٢٢–٢٣ يناير ٢٠٢٧) تستكشف الحركة والتنفس الواعي والحضور الذهني في موقع مختار بقطر.",
   },
   {
     skuId: "019dce11-4118-74ac-ab8d-120ae0d02f1b",
@@ -38,13 +40,15 @@ const events = [
     year: "2027",
     type: "Workshop",
     typeAr: "ورشة عمل",
+    statusEn: "Status: Enquiry open",
+    statusAr: "الحالة: متاح للاستفسار",
     en: "Leadership & Longevity",
     ar: "القيادة والاستدامة الشخصية",
     location: "Doha, Qatar",
     locationAr: "الدوحة، قطر",
     price: 85500,
-    capacity: "Senior leaders · Enquire for seats",
-    capacityAr: "للقادة التنفيذيين · استفسر عن المقاعد",
+    capacity: "Senior leaders · Limited seats",
+    capacityAr: "للقادة التنفيذيين · مقاعد محدودة",
     descEn:
       "A half-day workshop for senior leaders on sustainable performance, energy management and practical wellbeing habits.",
     descAr:
@@ -57,13 +61,15 @@ const events = [
     year: "2027",
     type: "Masterclass",
     typeAr: "ماستركلاس",
+    statusEn: "Status: Enquiry open",
+    statusAr: "الحالة: متاح للاستفسار",
     en: "The Art of Rest",
     ar: "فن الراحة",
     location: "Doha, Qatar",
     locationAr: "الدوحة، قطر",
     price: 67500,
-    capacity: "Small-group format · Enquire for availability",
-    capacityAr: "مجموعة محدودة · استفسر عن التوافر",
+    capacity: "Small-group format · Limited places",
+    capacityAr: "مجموعة محدودة · أماكن محدودة",
     descEn:
       "A practical masterclass exploring restorative rest, daily rhythm, sleep habits and sustainable energy management.",
     descAr:
@@ -76,13 +82,15 @@ const events = [
     year: "2026–2027",
     type: "Book Club",
     typeAr: "نادي الكتاب",
+    statusEn: "Status: Enquiry open",
+    statusAr: "الحالة: متاح للاستفسار",
     en: "Curated Book Club",
     ar: "نادي الكتاب المختار",
     location: "Doha, Qatar",
     locationAr: "الدوحة، قطر",
     price: 45000,
-    capacity: "Max 12 members · Enquire",
-    capacityAr: "حد أقصى ١٢ عضواً · استفسر",
+    capacity: "Max 12 members per cohort",
+    capacityAr: "حد أقصى ١٢ عضواً في المجموعة",
     descEn:
       "A monthly reading community exploring thoughtful books on personal development, leadership and wellbeing.",
     descAr:
@@ -183,7 +191,7 @@ export function EventsPage() {
                       </span>
                     </div>
                     <div className="md:col-span-2">
-                      <div className="flex items-center gap-2 mb-2">
+                      <div className="flex flex-wrap items-center gap-2 mb-2">
                         <span
                           className="text-xs tracking-[0.15em] uppercase px-3 py-1 rounded-full"
                           style={{
@@ -193,6 +201,16 @@ export function EventsPage() {
                           }}
                         >
                           {t(event.type, event.typeAr)}
+                        </span>
+                        <span
+                          className="text-xs tracking-[0.12em] uppercase px-2.5 py-1 rounded-full font-semibold"
+                          style={{
+                            fontFamily: fontBody,
+                            background: dark ? "rgba(201,168,76,0.18)" : "#E6EFE5",
+                            color: dark ? "#F0D58A" : "#1B4221",
+                          }}
+                        >
+                          {t(event.statusEn, event.statusAr)}
                         </span>
                         <span className="text-xs" style={{ fontFamily: fontBody, color: dark ? "#A8C5A0" : "#3D5C42" }}>
                           · {t(event.location, event.locationAr)}
@@ -247,7 +265,7 @@ export function EventsPage() {
             </p>
             <p className="text-xs leading-relaxed m-0" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
               {t(
-                "Currency & Cancellation: All prices and payments are denominated in Qatari Riyals (QAR); any USD equivalent is indicative only. Cancellations follow Refund Policy Section B5 (more than 60 days: Awakened programme fees refunded less disclosed non-recoverable third-party costs — any proposed 20% deposit rule subject to Qatar legal review; 30–60 days: 50%; under 30 days: non-refundable, transferable with 7 days' notice; direct hotel stays follow the hotel's terms).",
+                "Currency & Cancellation: All prices and payments are denominated in Qatari Riyals (QAR); any USD equivalent is indicative only. Cancellations follow Refund Policy Section B5 (more than 60 days: Awakened programme fees refunded less disclosed non-recoverable third-party costs; 30–60 days: 50%; under 30 days: non-refundable, transferable with 7 days' notice; direct hotel stays follow the hotel's terms).",
                 "العملة والإلغاء: جميع الأسعار والمدفوعات بالريال القطري، وأي معادل بالدولار استرشادي فقط. وتخضع حالات الإلغاء للقسم ب5 من سياسة الاسترداد.",
               )}{" "}
               <Link to="/refund-policy" className="underline font-semibold" style={{ color: "#1A2B1C" }}>
