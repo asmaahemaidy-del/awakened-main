@@ -235,19 +235,25 @@ export function BookPage() {
         </div>
       </section>
 
-      {/* SECTION 01: CORPORATE WELLNESS (PRIMARY DIVISION — PROPOSAL-FIRST FLOW) */}
+      {/* ROUTE 1: CORPORATE WELLNESS & EMPLOYEE WELLBEING */}
       <section id="corporate" style={{ background: "#F5F1EA", scrollMarginTop: "80px" }}>
-        <div className="max-w-7xl mx-auto px-8 py-20">
+        <div className="max-w-7xl mx-auto px-8 py-16">
           <p className="text-[10px] tracking-[0.35em] uppercase mb-3 font-semibold" style={{ fontFamily: fontBody, color: "#284D2D" }}>
-            {t("Service 01 · Primary Division · Proposal-First Flow", "الخدمة ٠١ · القطاع الرئيسي · عرض عمل مخصص أولاً")}
+            {t("Route 1 · Primary Commercial Division", "المسار ١ · القسم الرئيسي للشركات")}
           </p>
-          <h2 style={{ fontFamily: fontHead, fontSize: "clamp(1.8rem, 3.5vw, 3rem)", color: "#1A2B1C", fontWeight: 400, marginBottom: 16 }}>
+          <h2 style={{ fontFamily: fontHead, fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)", color: "#1A2B1C", fontWeight: 400, marginBottom: 14 }}>
             {t("Corporate Wellness & Employee Wellbeing", "العافية المؤسسية ورفاهية الموظفين")}
           </h2>
-          <p className="max-w-2xl mb-10" style={{ fontFamily: fontBody, fontSize: "0.95rem", color: "#2E4A32", lineHeight: 1.85 }}>
+          <p className="max-w-3xl mb-3" style={{ fontFamily: fontBody, fontSize: "0.95rem", color: "#2E4A32", lineHeight: 1.8 }}>
             {t(
-              "We do not collect upfront corporate deposits online before scoping. Share your organisation's participant size, objectives and timeframe to receive a tailored Corporate Proposal (Essentials, Annual Partnership, or Executive & Leadership) in QAR.",
-              "لا نطلب أي ودائع مؤسسية عبر الإنترنت قبل تحديد نطاق العمل. شاركنا عدد المشاركين والأهداف والإطار الزمني لنرسل لكم عرض عمل مؤسسي مخصص (الباقة الأساسية، الشراكة السنوية، أو باقة القيادة) بالريال القطري.",
+              "Tell us about your organisation’s priorities and workforce. Our team will arrange an initial consultation and prepare a tailored proposal following the appropriate needs assessment.",
+              "أخبرنا عن أولويات مؤسستك وفريق عملك. سيرتب فريقنا استشارة أولية ويُعد مقترحاً مخصصاً بالريال القطري بعد إجراء التقييم المناسب للاحتياجات.",
+            )}
+          </p>
+          <p className="text-xs mb-8" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
+            {t(
+              "Initial corporate enquiries and introductory scoping discussions do not require any upfront payment.",
+              "لا تتطلب الاستفسارات المؤسسية الأولية ومناقشات تحديد النطاق أي دفع مسبق.",
             )}
           </p>
           <div className="flex flex-wrap gap-4">
@@ -265,15 +271,15 @@ export function BookPage() {
               className="px-8 py-3.5 text-xs tracking-[0.16em] uppercase font-semibold no-underline"
               style={{ fontFamily: fontBody, border: "1.5px solid #1A2B1C", color: "#1A2B1C" }}
             >
-              {t("View Corporate Package Outlines", "عرض هياكل الباقات المؤسسية")}
+              {t("Explore Corporate Wellness →", "تصفح صفحة العافية المؤسسية ←")}
             </Link>
           </div>
         </div>
       </section>
 
-      {/* SECTION 02: CONFIDENTIAL INDIVIDUAL COACHING & MATCHING */}
-      <section id="matching" style={{ background: "var(--brand-cream)", padding: "72px 24px", borderTop: "1px solid #DFD7C9", scrollMarginTop: 80 }}>
-        <div style={{ maxWidth: 780, margin: "0 auto", textAlign: "center" }}>
+      {/* ROUTE 2: INDIVIDUAL COACHING & PROFESSIONAL MATCHING */}
+      <section id="coaching" style={{ background: "var(--brand-cream)", padding: "68px 24px", borderTop: "1px solid #DFD7C9", scrollMarginTop: 80 }}>
+        <div style={{ maxWidth: 820, margin: "0 auto" }}>
           <p
             style={{
               fontFamily: fontBody,
@@ -282,27 +288,50 @@ export function BookPage() {
               textTransform: isAr ? "none" : "uppercase",
               color: "#284D2D",
               fontWeight: 600,
-              marginBottom: 14,
+              marginBottom: 10,
             }}
           >
-            {t("Service 02 · Step 02 · Paid 90-Minute Assessment", "الخدمة ٠٢ · الخطوة ٠٢ · جلسة التقييم المدفوعة (٩٠ دقيقة)")}
+            {t("Route 2 · Personal Support", "المسار ٢ · الدعم الفردي")}
           </p>
-          <h2
-            style={{
-              fontFamily: fontHead,
-              fontSize: isAr ? "clamp(1.8rem,4.5vw,2.8rem)" : "clamp(2rem,4.5vw,3rem)",
-              fontWeight: 400,
-              color: "var(--brand-forest)",
-              marginBottom: 16,
-            }}
-          >
-            {t(book.discovery.heading.en, book.discovery.heading.ar)}
-          </h2>
-          <p style={{ fontFamily: fontBody, fontSize: "0.96rem", color: "var(--brand-forest-mid)", lineHeight: 1.85, maxWidth: 640, margin: "0 auto 14px" }}>
-            {t(book.discovery.body.en, book.discovery.body.ar)}
-          </p>
-          <p style={{ fontFamily: fontBody, fontSize: "0.84rem", color: "#2E4A32", fontStyle: isAr ? "normal" : "italic", marginBottom: 28 }}>
-            {t(book.discovery.note.en, book.discovery.note.ar)}
+          <div className="flex flex-wrap items-baseline justify-between gap-4 mb-6">
+            <h2
+              style={{
+                fontFamily: fontHead,
+                fontSize: isAr ? "clamp(1.8rem,4vw,2.6rem)" : "clamp(1.9rem,4vw,2.8rem)",
+                fontWeight: 400,
+                color: "var(--brand-forest)",
+                margin: 0,
+              }}
+            >
+              {t("Individual Coaching & Professional Matching", "التوجيه الفردي والمواءمة المهنية")}
+            </h2>
+            <Link to="/individuals" className="text-xs underline font-semibold" style={{ fontFamily: fontBody, color: "#1A2B1C" }}>
+              {t("View coaching process →", "عرض تفاصيل التوجيه الفردي ←")}
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-start mb-4">
+            {[
+              { labelEn: "Free 15-minute discovery call", labelAr: "مكالمة استكشافية مجانية (١٥ دقيقة)", valEn: "Free", valAr: "مجانية" },
+              { labelEn: "90-minute Coaching Needs Assessment", labelAr: "جلسة تقييم احتياجات التوجيه (٩٠ دقيقة)", valEn: "QAR 1,250 (~$343 USD indicative)", valAr: "١٬٢٥٠ ر.ق (~343 دولار تقديري)" },
+              { labelEn: "Individual coaching sessions", labelAr: "جلسات التوجيه الفردية (٦٠ دقيقة)", valEn: "From QAR 600 / 60 minutes", valAr: "ابتداءً من ٦٠٠ ر.ق / ٦٠ دقيقة" },
+              { labelEn: "4-session and 8-session plans", labelAr: "خطتا ٤ جلسات و٨ جلسات", valEn: "Quoted in QAR after matching", valAr: "تُسعَّر بالريال بعد المواءمة" },
+            ].map((row) => (
+              <div key={row.labelEn} className="p-4" style={{ background: "#FFFFFF", border: "1px solid #DFD7C9" }}>
+                <p className="text-xs font-semibold mb-1.5" style={{ fontFamily: fontBody, color: "#1A2B1C" }}>
+                  {t(row.labelEn, row.labelAr)}
+                </p>
+                <p className="text-sm font-medium m-0" style={{ fontFamily: fontBody, color: "#284D2D" }}>
+                  {t(row.valEn, row.valAr)}
+                </p>
+              </div>
+            ))}
+          </div>
+          <p className="text-xs mb-6" style={{ fontFamily: fontBody, color: "#2E4A32", lineHeight: 1.7 }}>
+            {t(
+              "The Coaching Needs Assessment (QAR 1,250) is an independent initial service, separate from subsequent coaching sessions and 4- or 8-session coaching plans. Up to 3 suitable professional recommendations are provided following your assessment.",
+              "تُعد جلسة تقييم الاحتياجات (١٬٢٥٠ ر.ق) خدمة أولية مستقلة ومنفصلة عن جلسات التوجيه اللاحقة وخطط ٤ أو ٨ جلسات، ويُقدَّم بعد التقييم ما يصل إلى ٣ ترشيحات لمختصين مناسبين.",
+            )}
           </p>
 
           {/* Pre-payment Consent Checkbox */}
@@ -326,8 +355,8 @@ export function BookPage() {
               />
               <span style={{ fontFamily: fontBody, fontSize: "0.82rem", color: "#1A2B1C", lineHeight: 1.7 }}>
                 {t(
-                  "I confirm my service consent prior to payment: coaching sessions are delivered by independent vetted professionals coordinated by Awakened and are not routinely recorded (no automatic transcripts; continuity uses a Personal Coaching Action Plan and concise session report); separate explicit consent applies for any optional health context I choose to share (additional research and marketing options appear cleanly at checkout); and I agree to the ",
-                  "أؤكد موافقتي على الخدمة قبل الدفع: يُقدَّم التوجيه عبر مختصين مستقلين معتمدين بتنسيق من أوايكند ولا تُسجَّل الجلسات روتينياً (ولا تُنشأ نصوص تفريغ؛ تعتمد المتابعة على خطة العمل الشخصية وتقرير الجلسة الموجز)؛ وتنطبق موافقة صريحة منفصلة لأي معلومات صحية أختار مشاركتها (مع خيارات البحث والتسويق المنفصلة في نافذة الدفع)؛ وأوافق على ",
+                  "I confirm my consent prior to booking the assessment: coaching is delivered by independent professionals coordinated by Awakened without routine session recording, and I agree to the ",
+                  "أؤكد موافقتي قبل حجز التقييم: يُقدَّم التوجيه عبر مختصين مستقلين بتنسيق من أوايكند دون تسجيل روتيني للجلسات، وأوافق على ",
                 )}
                 <Link to="/privacy" target="_blank" className="underline font-semibold" style={{ color: "#1A2B1C" }}>
                   {t("Privacy Policy", "سياسة الخصوصية")}
@@ -350,32 +379,13 @@ export function BookPage() {
             )}
           </div>
 
-          {/* ONE COMPACT PUBLIC COACHING PRICING OVERVIEW */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-start mb-7">
-            {[
-              { labelEn: "01 · Discovery Call", labelAr: "٠١ · مكالمة استكشافية", valEn: "Free · 15 min", valAr: "مجاناً · ١٥ د" },
-              { labelEn: "02 · Needs Assessment", labelAr: "٠٢ · تقييم الاحتياجات", valEn: "QAR 1,250 · 90 min (separate)", valAr: "١٬٢٥٠ ر.ق · ٩٠ د (مستقلة)" },
-              { labelEn: "03–04 · Individual Session", labelAr: "٠٣–٠٤ · جلسة فردية", valEn: "From QAR 600 · 60 min", valAr: "من ٦٠٠ ر.ق · ٦٠ د" },
-              { labelEn: "04 · 4- & 8-Session Plans", labelAr: "٠٤ · خطط ٤ و٨ جلسات", valEn: "Tailored QAR quote after match", valAr: "عرض سعر بعد المواءمة" },
-            ].map((row) => (
-              <div key={row.labelEn} className="p-3.5" style={{ background: "#FFFFFF", border: "1px solid #DFD7C9" }}>
-                <p className="text-[11px] uppercase tracking-[0.12em] font-semibold mb-1" style={{ fontFamily: fontBody, color: "#284D2D" }}>
-                  {t(row.labelEn, row.labelAr)}
-                </p>
-                <p className="text-sm font-medium m-0" style={{ fontFamily: fontBody, color: "#1A2B1C" }}>
-                  {t(row.valEn, row.valAr)}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-4 mb-5">
+          <div className="flex flex-wrap items-center gap-4">
             <Link
               to="/contact?category=coaching"
-              className="px-7 py-3.5 text-xs tracking-[0.15em] uppercase font-semibold no-underline"
+              className="px-6 py-3.5 text-xs tracking-[0.14em] uppercase font-semibold no-underline"
               style={{ fontFamily: fontBody, border: "1.5px solid #1A2B1C", color: "#1A2B1C", background: "#FFFFFF" }}
             >
-              {t("Book Free 15-Min Discovery Call", "احجز مكالمة استكشافية مجانية (١٥ د)")}
+              {t("Book Free Discovery Call", "حجز مكالمة استكشافية مجانية")}
             </Link>
             <button
               type="button"
@@ -388,8 +398,8 @@ export function BookPage() {
                   name: "Coaching Needs Assessment & Matching (90 min)",
                   nameEn: "Coaching Needs Assessment & Matching (90 min)",
                   nameAr: "جلسة تقييم احتياجات التوجيه والمواءمة (٩٠ دقيقة)",
-                  subtitleEn: "Paid 1:1 session · 90 minutes · Top-3 advisor shortlist",
-                  subtitleAr: "جلسة فردية مدفوعة · ٩٠ دقيقة · قائمة بأفضل ٣ مستشارين",
+                  subtitleEn: "Paid 1:1 session · 90 minutes · Up to 3 suitable professional recommendations",
+                  subtitleAr: "جلسة فردية مدفوعة · ٩٠ دقيقة · حتى ٣ ترشيحات لمختصين مناسبين",
                   priceQAR: "QAR 1,250",
                   priceUSD: toUSDIndicative(125000, isAr),
                   priceQar: 1250,
@@ -397,224 +407,102 @@ export function BookPage() {
                   price: 125000,
                 })
               }
-              className="px-8 py-3.5 text-xs tracking-[0.15em] uppercase font-semibold border-none cursor-pointer"
+              className="px-7 py-3.5 text-xs tracking-[0.14em] uppercase font-semibold border-none cursor-pointer"
               style={{ fontFamily: fontBody, background: "var(--brand-forest)", color: "#FFFFFF" }}
             >
-              {t("Proceed to Paid Assessment — QAR 1,250 (~$343 USD indicative)", "المتابعة إلى التقييم المدفوع — ١٬٢٥٠ ر.ق (~343 دولار تقديري)")}
+              {t("Book Coaching Needs Assessment", "حجز تقييم احتياجات التوجيه (١٬٢٥٠ ر.ق)")}
             </button>
+            <Link
+              to="/contact?category=coaching"
+              className="px-6 py-3.5 text-xs tracking-[0.14em] uppercase font-semibold no-underline"
+              style={{ fontFamily: fontBody, background: "#C9A84C", color: "#141F15" }}
+            >
+              {t("Enquire After Matching", "استفسار للجلسات بعد المواءمة")}
+            </Link>
           </div>
-
-          <p style={{ fontFamily: fontBody, fontSize: "0.78rem", color: "#2E4A32" }}>
-            {t(book.discovery.emailNote.en, book.discovery.emailNote.ar)}
-          </p>
         </div>
       </section>
 
-      {/* SECTION 02B: POST-ASSESSMENT COACHING OPTIONS */}
-      <section id="sessions" style={{ background: "#FAF7F2", scrollMarginTop: "80px" }}>
-        <div className="max-w-7xl mx-auto px-8 pt-10 pb-6">
-          <h3 style={{ fontFamily: fontHead, fontSize: "clamp(1.5rem, 2.8vw, 2.2rem)", color: "#1A2B1C", fontWeight: 400 }}>
-            {t("Subsequent Coaching Sessions & Plans (Post-Assessment)", "جلسات وخطط التوجيه اللاحقة (بعد التقييم)")}
-          </h3>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
+      {/* ROUTE 3: CURATED RETREATS & EXPERIENCES */}
+      <section id="retreats" style={{ background: "#F5F1EA", scrollMarginTop: "80px" }}>
+        <div className="max-w-7xl mx-auto px-8 pt-16 pb-10">
+          <div className="flex flex-wrap items-baseline justify-between gap-4 mb-4">
+            <div>
+              <p className="text-[10px] tracking-[0.35em] uppercase mb-2" style={{ fontFamily: fontBody, color: "#9E7E2E" }}>
+                {t("Route 3 · Enquire First", "المسار ٣ · بالاستفسار أولاً")}
+              </p>
+              <h2 style={{ fontFamily: fontHead, fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)", color: "#1A2B1C", fontWeight: 400, margin: 0 }}>
+                {t("Curated Retreats & Experiences", "رحلات العافية والتجارب المختارة")}
+              </h2>
+            </div>
+            <Link to="/retreats" className="text-xs underline font-semibold" style={{ fontFamily: fontBody, color: "#1A2B1C" }}>
+              {t("Explore all retreats & events →", "استكشف تفاصيل الرحلات والفعاليات ←")}
+            </Link>
+          </div>
+          <p className="text-sm max-w-3xl leading-relaxed mb-8" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
             {t(
-              "The 4-session and 8-session plans cover subsequent 60-minute coaching sessions with your chosen independent professional after matching; the QAR 1,250 Needs Assessment remains a separate upfront service.",
-              "تغطي خطتا ٤ و٨ جلسات جلسات التوجيه اللاحقة (٦٠ دقيقة) مع المختص المستقل المختار بعد المواءمة؛ بينما تبقى جلسة تقييم الاحتياجات (١٬٢٥٠ ر.ق) خدمة مستقلة.",
+              "Hotel accommodation arrangements and payments are made directly with accommodation providers; Awakened's coordination and programme fees are quoted separately in QAR prior to any commitment.",
+              "تُجرى ترتيبات وسداد الإقامة الفندقية مباشرة مع مزودي الإقامة، وتُعرض أتعاب التنسيق والبرنامج من أوايكند بشكل منفصل بالريال القطري قبل أي التزام.",
             )}
           </p>
-        </div>
-        <div className="max-w-7xl mx-auto px-8 pb-14">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {COACHING_OPTIONS.map((opt) => (
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+            {retreats.map((retreat) => (
               <div
-                key={opt.id}
-                className="flex flex-col p-7"
+                key={retreat.number}
+                id={`retreat-${retreat.number}`}
+                className="p-6 flex flex-col justify-between"
                 style={{
-                  background: opt.highlight ? "#1A2B1C" : "#FFFFFF",
-                  border: opt.highlight ? "none" : "1px solid #E0D9CE",
+                  background: "#FFFFFF",
+                  border: "1px solid #E0D9CE",
                 }}
               >
-                <span
-                  className="text-xs tracking-[0.18em] uppercase px-3 py-1 font-medium self-start mb-5"
-                  style={{
-                    fontFamily: fontBody,
-                    background: opt.highlight ? "rgba(201,168,76,0.2)" : "#E6EFE5",
-                    color: opt.highlight ? "#F0D58A" : "#1B4221",
-                  }}
-                >
-                  {t(opt.badgeEn, opt.badgeAr)}
-                </span>
-                <h4 className="text-xl mb-2" style={{ fontFamily: fontHead, color: opt.highlight ? "#F7F4EE" : "#1A2B1C", fontWeight: 500 }}>
-                  {t(opt.titleEn, opt.titleAr)}
-                </h4>
-                <p className="text-2xl font-light mb-1" style={{ fontFamily: fontHead, color: opt.highlight ? "#F0D58A" : "#1A2B1C" }}>
-                  {t(opt.priceEn, opt.priceAr)}
-                </p>
-                <p className="text-xs mb-5" style={{ fontFamily: fontBody, color: opt.highlight ? "#D4E7CF" : "#2E4A32", lineHeight: 1.6 }}>
-                  {t(opt.subEn, opt.subAr)}
-                </p>
-                <ul className="flex flex-col gap-2.5 mb-8 flex-1">
-                  {opt.features.map((f, i) => (
-                    <li key={i} className="flex items-start gap-2">
-                      <span style={{ color: opt.highlight ? "#C9A84C" : "#244528", fontWeight: "bold" }}>—</span>
-                      <span className="text-xs" style={{ fontFamily: fontBody, color: opt.highlight ? "#F0F5EE" : "#1B3320", lineHeight: 1.6 }}>
-                        {t(f.en, f.ar)}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  to="/contact?category=coaching"
-                  className="block text-center w-full py-3.5 text-xs tracking-[0.14em] uppercase font-semibold no-underline"
-                  style={{
-                    fontFamily: fontBody,
-                    background: opt.highlight ? "#C9A84C" : "#141F15",
-                    color: opt.highlight ? "#141F15" : "#FFFFFF",
-                  }}
-                >
-                  {t("Enquire / Confirmed After Match", "استفسار / يُؤكَّد بعد المواءمة")}
-                </Link>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 03: CURATED RETREATS & EXPERIENCES (ENQUIRE ONLY + CLEAR REFUND TERMS) */}
-      <section id="retreats" style={{ background: "#F5F1EA", scrollMarginTop: "80px" }}>
-        <div className="max-w-7xl mx-auto px-8 pt-20 pb-12">
-          <p className="text-[10px] tracking-[0.35em] uppercase mb-3" style={{ fontFamily: fontBody, color: "#9E7E2E" }}>
-            {t("Service 03 · Enquire First", "الخدمة ٠٣ · بالاستفسار أولاً")}
-          </p>
-          <h2 style={{ fontFamily: fontHead, fontSize: "clamp(1.8rem, 3.5vw, 3rem)", color: "#1A2B1C", fontWeight: 400, marginBottom: 10 }}>
-            {t("Curated Retreats & Experiences", "رحلات العافية والتجارب المختارة")}
-          </h2>
-          <p className="text-sm max-w-3xl leading-relaxed" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
-            {t(
-              "Awakened curates and coordinates retreat experiences with selected venues and independent service providers. Accommodation arrangements and payments are made directly with the relevant accommodation provider unless an alternative arrangement is expressly confirmed and legally authorised. All retreats are enquiry-only with no combined accommodation checkout.",
-              "تتولى أوايكند تصميم تجارب الرحلات وتنسيقها مع المواقع المختارة ومقدمي الخدمات المستقلين. وتُجرى ترتيبات وسداد الإقامة الفندقية مباشرة مع مزود الإقامة المعني ما لم يُؤكَّد ترتيب بديل صراحةً وبشكل مرخَّص قانونياً. جميع الرحلات متاحة بالاستفسار فقط دون إجراءات دفع مجمّعة للإقامة.",
-            )}
-          </p>
-        </div>
-
-        <div className="max-w-7xl mx-auto px-8 pb-10 flex flex-col gap-6">
-          {retreats.map((retreat) => (
-            <div
-              key={retreat.number}
-              id={`retreat-${retreat.number}`}
-              className="p-8 md:p-10 grid grid-cols-1 md:grid-cols-3 gap-8"
-              style={{
-                background: retreat.dark ? "#1A2B1C" : "#FFFFFF",
-                border: retreat.dark ? "none" : "1px solid #E0D9CE",
-              }}
-            >
-              <div className="md:col-span-2">
-                <span
-                  className="text-xs tracking-[0.15em] uppercase px-3 py-1 font-semibold inline-block mb-4"
-                  style={{
-                    fontFamily: fontBody,
-                    background: retreat.dark ? "rgba(201,168,76,0.2)" : "#E6EFE5",
-                    color: retreat.dark ? "#F0D58A" : "#18381D",
-                  }}
-                >
-                  {retreat.number} · {t(retreat.tagEn, retreat.tagAr)}
-                </span>
-                <h3 className="text-2xl mb-4" style={{ fontFamily: fontHead, color: retreat.dark ? "#F7F4EE" : "#1A2B1C" }}>
-                  {t(retreat.en, retreat.ar)}
-                </h3>
-                <ul className="flex flex-col gap-2">
-                  {retreat.features.map((f, idx) => (
-                    <li key={idx} className="flex items-start gap-2 text-xs" style={{ fontFamily: fontBody, color: retreat.dark ? "#F0F5EE" : "#1B3320" }}>
-                      <span style={{ color: "#C9A84C" }}>—</span>
-                      <span>{t(f.en, f.ar)}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="flex flex-col justify-between">
                 <div>
-                  {retreat.price ? (
-                    <>
-                      <p className="text-2xl font-light" style={{ fontFamily: fontHead, color: retreat.dark ? "#F7F4EE" : "#1A2B1C" }}>
-                        {t("From ", "ابتداءً من ")}QAR {(retreat.price / 100).toLocaleString()}
-                      </p>
-                      <p className="text-xs mt-1 mb-2" style={{ fontFamily: fontBody, color: retreat.dark ? "#D4E7CF" : "#244528" }}>
-                        {toUSDIndicative(retreat.price, isAr)}
-                      </p>
-                    </>
-                  ) : (
-                    <p className="text-lg font-medium mb-2" style={{ fontFamily: fontHead, color: retreat.dark ? "#F7F4EE" : "#1A2B1C" }}>
-                      {retreat.number === "03" ? t("Custom Proposal", "عرض سعر مخصص") : t("Custom Quote · Enquire Only", "عرض سعر مخصص · بالاستفسار فقط")}
-                    </p>
-                  )}
-                  <p className="text-xs mb-6" style={{ fontFamily: fontBody, color: retreat.dark ? "#D4E7CF" : "#2E4A32" }}>
+                  <span className="text-xs tracking-[0.15em] uppercase font-semibold block mb-2" style={{ fontFamily: fontBody, color: "#284D2D" }}>
+                    {retreat.number} · {t(retreat.tagEn, retreat.tagAr)}
+                  </span>
+                  <h3 className="text-xl mb-3" style={{ fontFamily: fontHead, color: "#1A2B1C" }}>
+                    {t(retreat.en, retreat.ar)}
+                  </h3>
+                  <p className="text-xs mb-4 leading-relaxed" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
                     {t(retreat.priceNoteEn, retreat.priceNoteAr)}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setEnquiryModal({ en: retreat.en, ar: retreat.ar })}
-                  className="w-full py-3.5 text-xs tracking-[0.14em] uppercase font-semibold border-none cursor-pointer"
+                  className="w-full py-3 text-xs tracking-[0.14em] uppercase font-semibold border-none cursor-pointer"
                   style={{
                     fontFamily: fontBody,
-                    background: retreat.dark ? "#C9A84C" : "#141F15",
-                    color: retreat.dark ? "#141F15" : "#FFFFFF",
+                    background: "#141F15",
+                    color: "#FFFFFF",
                   }}
                 >
-                  {t("Enquire", "استفسر")}
+                  {t("Request an Itinerary & Quotation", "طلب البرنامج وعرض السعر")}
                 </button>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
 
-        {/* REWRITTEN CLEAR REFUND & CANCELLATION BLOCK */}
-        <div className="max-w-4xl mx-auto px-8 pb-20 pt-8">
-          <div className="pt-8" style={{ borderTop: "1px solid #D6CFC4" }}>
-            <p className="text-xs tracking-[0.26em] uppercase mb-2 font-semibold" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
-              {t("Cancellation & Refund Terms", "شروط الإلغاء والاسترداد")}
+          {/* CONCISE CANCELLATION & REFUND NOTICE */}
+          <div className="p-6 rounded" style={{ background: "#FFFFFF", border: "1px solid #DFD7C9" }}>
+            <p className="text-xs tracking-[0.18em] uppercase font-semibold mb-2" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
+              {t("Payment, Cancellation & Refund Terms", "شروط الدفع والإلغاء والاسترداد")}
             </p>
-            <h3 className="mb-6" style={{ fontFamily: fontHead, fontSize: "1.6rem", color: "#1A2B1C" }}>
-              {t("Clear Terms for Sessions, Private & Corporate Retreats", "شروط واضحة للجلسات والرحلات الخاصة والمؤسسية")}
-            </h3>
-            <div className="flex flex-col gap-4">
-              <div className="p-6" style={{ background: "#FAF7F2", borderInlineStart: "2px solid #2E4A32" }}>
-                <p className="text-xs tracking-[0.18em] uppercase font-semibold mb-2" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
-                  {t("Needs Assessment, Coaching Sessions & Plans", "جلسة التقييم وجلسات وخطط التوجيه")}
-                </p>
-                <p className="text-sm leading-relaxed m-0" style={{ fontFamily: fontBody, color: "#1D3320" }}>
-                  {t(
-                    "Reschedule or cancel at least 24 hours before for a free reschedule or full refund. Cancellations between 4–24 hours receive a 50% refund; under 4 hours or no-show is non-refundable. Once the 90-minute assessment has taken place, it is non-refundable (one complimentary re-match is offered if needed). For 4-session and 8-session coaching plans confirmed after matching, exact QAR totals, validity and cancellation terms are confirmed in writing prior to payment.",
-                    "يمكن إعادة الجدولة مجاناً أو استرداد كامل المبلغ قبل الموعد بـ 24 ساعة على الأقل. الإلغاء بين 4 و24 ساعة يسترد 50%، وأقل من 4 ساعات أو عدم الحضور غير مسترد. بعد انعقاد جلسة التقييم (90 دقيقة) لا يُسترد رسمها (مع إعادة مواءمة مجانية عند الحاجة). وبالنسبة لخطط التوجيه من ٤ أو ٨ جلسات المعتمدة بعد المواءمة، يُؤكَّد السعر الإجمالي بالريال والصلاحية وشروط الإلغاء كتابياً قبل الدفع.",
-                  )}
-                </p>
-              </div>
-              <div className="p-6" style={{ background: "#FAF7F2", borderInlineStart: "2px solid #2E4A32" }}>
-                <p className="text-xs tracking-[0.18em] uppercase font-semibold mb-2" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
-                  {t("Private & Group Retreats", "رحلات العافية الخاصة والجماعية")}
-                </p>
-                <p className="text-sm leading-relaxed m-0" style={{ fontFamily: fontBody, color: "#1D3320" }}>
-                  {t(
-                    "Awakened curates and coordinates retreat experiences; hotel accommodation arrangements and payments are made directly with the accommodation provider unless expressly confirmed otherwise and legally authorised. Before commitment, Awakened discloses Awakened's QAR programme fees separately from direct accommodation/third-party costs, payment recipients, and separate cancellation rules. For Awakened programme fees: >60 days before start: refundable less specifically agreed and disclosed non-recoverable third-party costs; 30–60 days: 50% refund of Awakened fees; <30 days or no-show: non-refundable (transferable with 7 days' written notice). Direct hotel payments follow that hotel's refund policy.",
-                    "تصمم أوايكند وتنسق تجارب الرحلات؛ وتُجرى ترتيبات وسداد الإقامة الفندقية مباشرة مع مزود الإقامة ما لم يُؤكَّد خلاف ذلك صراحةً وبشكل مرخَّص قانونياً. وقبل الالتزام، تفصح أوايكند عن رسوم البرنامج بالريال القطري منفصلةً عن تكاليف الإقامة والأطراف الثالثة والجهة المستلمة وشروط الإلغاء. لرسوم برنامج أوايكند: أكثر من 60 يوماً: تُسترد مخصوماً منها التكاليف غير المستردة لأطراف ثالثة المتفق عليها والمُفصح عنها؛ 30–60 يوماً: استرداد 50%؛ أقل من 30 يوماً: غير مسترد (قابل للنقل بإشعار كتابي قبل 7 أيام). وتخضع دفعات الفندق المباشرة لسياسة الفندق.",
-                  )}
-                </p>
-              </div>
-              <div className="p-6" style={{ background: "#FAF7F2", borderInlineStart: "2px solid #2E4A32" }}>
-                <p className="text-xs tracking-[0.18em] uppercase font-semibold mb-2" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
-                  {t("Corporate Programmes & Retreats", "البرامج والرحلات المؤسسية")}
-                </p>
-                <p className="text-sm leading-relaxed m-0" style={{ fontFamily: fontBody, color: "#1D3320" }}>
-                  {t(
-                    "Corporate workshops and corporate retreats follow the signed Corporate Agreement / Statement of Work (SOW), which governs deposit allocation, 30-day rescheduling notice, and third-party commitments. Only where the executed SOW is silent do the general Refund Policy schedules apply.",
-                    "تخضع البرامج والرحلات المؤسسية للاتفاقية المكتوبة / وثيقة نطاق العمل (SOW) الموقعة، التي تحدد أحكام العربون وإشعار إعادة الجدولة (30 يوماً) والتزامات الأطراف الثالثة. ولا تُطبق الجداول العامة في سياسة الاسترداد إلا إذا خلت وثيقة نطاق العمل من نص خاص.",
-                  )}{" "}
-                  <Link to="/refund-policy" className="underline font-semibold" style={{ color: "#1A2B1C" }}>
-                    {t("Read full Refund Policy →", "عرض سياسة الاسترداد الكاملة ←")}
-                  </Link>
-                </p>
-              </div>
-            </div>
+            <p className="text-sm leading-relaxed m-0" style={{ fontFamily: fontBody, color: "#1D3320" }}>
+              {t(
+                "Applicable payment, cancellation and refund terms will be provided in writing with your confirmed itinerary, quotation or service confirmation before any booking commitment. For general terms prior to booking, please review our ",
+                "تُقدَّم شروط الدفع والإلغاء والاسترداد المطبقة كتابياً مع البرنامج المؤكد أو عرض السعر أو تأكيد الخدمة قبل أي التزام بالحجز. للاطلاع على الشروط العامة، يرجى مراجعة ",
+              )}
+              <Link to="/refund-policy" className="underline font-semibold" style={{ color: "#1A2B1C" }}>
+                {t("Refund Policy", "سياسة الاسترداد")}
+              </Link>{" "}
+              {t("and ", "و")}
+              <Link to="/terms" className="underline font-semibold" style={{ color: "#1A2B1C" }}>
+                {t("Terms of Service", "شروط الخدمة")}
+              </Link>
+              .
+            </p>
           </div>
         </div>
       </section>

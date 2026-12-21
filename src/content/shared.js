@@ -42,13 +42,13 @@ export const THREE_DIVISIONS = [
     en: {
       label: "Individual Support",
       title: "Confidential Individual Coaching & Matching",
-      desc: "A structured discovery call, a paid 90-minute Coaching Needs Assessment & Advisor Matching session, and a Top-3 advisor shortlist matched to your priorities.",
+      desc: "A structured discovery call, a paid 90-minute Coaching Needs Assessment, and up to 3 suitable professional recommendations matched to your priorities.",
       cta: "Request a Private Consultation",
     },
     ar: {
       label: "الدعم الفردي",
       title: "التوجيه الفردي السري والمواءمة المهنية",
-      desc: "مكالمة استكشافية مجانية، تليها جلسة مدفوعة لتقييم احتياجات التوجيه والمواءمة (90 دقيقة)، وقائمة مختصرة بأفضل 3 مستشارين وفق أولوياتك.",
+      desc: "مكالمة استكشافية مجانية، تليها جلسة مدفوعة لتقييم احتياجات التوجيه والمواءمة (90 دقيقة)، وما يصل إلى 3 ترشيحات لمختصين مناسبين وفق أولوياتك.",
       cta: "طلب استشارة خاصة",
     },
     href: "/individuals",

@@ -14,7 +14,7 @@ export default async function handler(req, res) {
     const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
 
     // Webhook secret validation if configured
-    const webhookSecret = process.env.SKIPCASH_WEBHOOK_SECRET;
+    const webhookSecret = process.env.SKIPCASH_WEBHOOK_SECRET || process.env.SKIPCASH_WEBHOOK_KEY;
     const incomingSignature = req.headers["x-skipcash-signature"] || req.headers["signature"];
 
     if (webhookSecret && incomingSignature) {

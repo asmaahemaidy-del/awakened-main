@@ -299,8 +299,8 @@ export function OrganizationsPage() {
           </div>
         </section>
 
-        {/* FOUR-CATEGORY STRUCTURE */}
-        <section style={{ background: "var(--brand-cream)", padding: "80px 24px" }}>
+        {/* SECTION 1 — WHAT WE OFFER (4 CORE PILLARS) */}
+        <section style={{ background: "var(--brand-cream)", padding: "76px 24px" }}>
           <div style={{ maxWidth: 960, margin: "0 auto" }}>
             <Reveal>
               <p
@@ -314,7 +314,7 @@ export function OrganizationsPage() {
                   marginBottom: 12,
                 }}
               >
-                {t("Four Core Pillars", "أربع فئات رئيسية")}
+                {t("Section 1 · Four Core Pillars", "القسم ١ · الركائز الأربع الأساسية")}
               </p>
               <h2
                 style={{
@@ -323,10 +323,10 @@ export function OrganizationsPage() {
                   fontWeight: 400,
                   color: "var(--brand-forest)",
                   textAlign: "center",
-                  marginBottom: 48,
+                  marginBottom: 42,
                 }}
               >
-                {t("What we deliver for organisations", "ما نقدمه للمؤسسات")}
+                {t("What We Offer", "ما نقدمه للمؤسسات")}
               </h2>
             </Reveal>
             <div
@@ -397,8 +397,8 @@ export function OrganizationsPage() {
           </div>
         </section>
 
-        {/* ILLUSTRATIVE PROGRAMME EXAMPLES */}
-        <section style={{ background: "var(--brand-cream-mid)", padding: "76px 24px", borderTop: "1px solid var(--brand-border-subtle)" }}>
+        {/* SECTION 2 — ILLUSTRATIVE PROGRAMME FORMATS */}
+        <section style={{ background: "var(--brand-cream-mid)", padding: "72px 24px", borderTop: "1px solid var(--brand-border-subtle)" }}>
           <div style={{ maxWidth: 1020, margin: "0 auto" }}>
             <Reveal>
               <p
@@ -412,7 +412,7 @@ export function OrganizationsPage() {
                   marginBottom: 10,
                 }}
               >
-                {t("Practical Programme Examples", "أمثلة تطبيقية للبرامج")}
+                {t("Section 2 · Illustrative Programme Formats", "القسم ٢ · صيغ استرشادية للبرامج")}
               </p>
               <h2
                 style={{
@@ -424,7 +424,7 @@ export function OrganizationsPage() {
                   marginBottom: 12,
                 }}
               >
-                {t("Illustrative Corporate Programme Formats", "صيغ استرشادية لبرامج العافية المؤسسية")}
+                {t("Illustrative Programme Formats", "صيغ استرشادية لبرامج العافية المؤسسية")}
               </h2>
               <p
                 style={{
@@ -438,8 +438,8 @@ export function OrganizationsPage() {
                 }}
               >
                 {t(
-                  "The formats below are illustrative engagement models showing how programmes can be structured — including quarterly pacing (assessment & launch, ongoing workshops & coaching, pulse check, and annual review) — and do not represent existing client contracts or guaranteed outcomes.",
-                  "الأمثلة التالية هي نماذج استرشادية توضّح كيفية هيكلة البرامج — بما في ذلك وتيرة التنفيذ الربعية طوال العام — ولا تمثّل عقوداً قائمة أو نتائج مضمونة.",
+                  "These examples are illustrative engagement models only — not existing client contracts or guaranteed outcomes. Final scope and QAR pricing are agreed privately after needs assessment.",
+                  "الأمثلة التالية هي نماذج استرشادية فقط توضّح كيفية هيكلة البرامج، ولا تمثّل عقوداً قائمة أو نتائج مضمونة.",
                 )}
               </p>
             </Reveal>
@@ -471,9 +471,9 @@ export function OrganizationsPage() {
           </div>
         </section>
 
-        {/* DELIVERY PROCESS */}
-        <section style={{ background: "var(--brand-cream-warm)", padding: "76px 24px", borderTop: "1px solid var(--brand-cream-mid)" }}>
-          <div style={{ maxWidth: 1000, margin: "0 auto" }}>
+        {/* SECTION 3 — HOW WE WORK (UNIFIED FIVE-STEP METHODOLOGY DISPLAYED ONCE) */}
+        <section style={{ background: "var(--brand-cream-warm)", padding: "72px 24px", borderTop: "1px solid var(--brand-cream-mid)" }}>
+          <div style={{ maxWidth: 1020, margin: "0 auto" }}>
             <Reveal>
               <p
                 style={{
@@ -483,10 +483,10 @@ export function OrganizationsPage() {
                   textTransform: isAr ? "none" : "uppercase",
                   color: "var(--brand-gold-dark)",
                   textAlign: "center",
-                  marginBottom: 12,
+                  marginBottom: 10,
                 }}
               >
-                {t("Unified Five-Step Methodology", "المنهجية الموحدة من خمس خطوات")}
+                {t("Section 3 · How We Work", "القسم ٣ · كيف نعمل")}
               </p>
               <h2
                 style={{
@@ -495,7 +495,7 @@ export function OrganizationsPage() {
                   fontWeight: 400,
                   color: "var(--brand-forest)",
                   textAlign: "center",
-                  marginBottom: 40,
+                  marginBottom: 36,
                 }}
               >
                 {t(
@@ -528,281 +528,123 @@ export function OrganizationsPage() {
           </div>
         </section>
 
-        {/* OUTCOMES & DELIVERABLES (COMMERCIAL PACKAGES KEPT INTERNAL) */}
-        <section style={{ background: "var(--brand-forest)", padding: "88px 24px" }}>
+        {/* SECTION 4 — HOW WE SCOPE YOUR PROGRAMME (WORKFORCE SIZING + AGGREGATED REPORTING BOUNDARY) */}
+        <section style={{ background: "var(--brand-forest)", padding: "80px 24px" }}>
           <div style={{ maxWidth: 1020, margin: "0 auto" }}>
             <Reveal>
-              <p
-                style={{
-                  fontFamily: fontBody,
-                  fontSize: isAr ? "0.82rem" : "0.65rem",
-                  letterSpacing: isAr ? 0 : "0.24em",
-                  textTransform: isAr ? "none" : "uppercase",
-                  color: "var(--brand-gold)",
-                  textAlign: "center",
-                  marginBottom: 12,
-                }}
-              >
-                {t("Programme Deliverables & Engagement Approach", "مخرجات البرنامج ومنهجية الشراكة")}
-              </p>
-              <h2
-                style={{
-                  fontFamily: fontHead,
-                  fontSize: isAr ? "clamp(1.6rem,4vw,2.4rem)" : "clamp(1.8rem,4vw,2.6rem)",
-                  fontWeight: 400,
-                  color: "var(--brand-cream)",
-                  textAlign: "center",
-                  marginBottom: 14,
-                }}
-              >
-                {t("What Every Corporate Programme Delivers", "ما يقدّمه كل برنامج عافية مؤسسي")}
-              </h2>
-              <p
-                style={{
-                  fontFamily: fontBody,
-                  fontSize: "0.92rem",
-                  color: "var(--brand-sage-pale)",
-                  textAlign: "center",
-                  maxWidth: 640,
-                  margin: "0 auto 48px",
-                  lineHeight: 1.75,
-                }}
-              >
-                {t(
-                  "Detailed programme options and QAR quotations are prepared privately after an initial consultation and organisational assessment. Every engagement is structured around clear deliverables.",
-                  "تُعد خيارات البرامج التفصيلية وعروض الأسعار بالريال القطري بشكل خاص بعد الاستشارة الأولية وتقييم احتياجات المؤسسة، وفق مخرجات واضحة ومحددة.",
-                )}
-              </p>
-            </Reveal>
+              <div className="text-center mb-10">
+                <p
+                  style={{
+                    fontFamily: fontBody,
+                    fontSize: isAr ? "0.82rem" : "0.65rem",
+                    letterSpacing: isAr ? 0 : "0.24em",
+                    textTransform: isAr ? "none" : "uppercase",
+                    color: "var(--brand-gold)",
+                    marginBottom: 10,
+                  }}
+                >
+                  {t("Section 4 · How We Scope Your Programme", "القسم ٤ · كيف نحدد نطاق البرنامج والتقارير")}
+                </p>
+                <h2
+                  style={{
+                    fontFamily: fontHead,
+                    fontSize: isAr ? "clamp(1.6rem,4vw,2.4rem)" : "clamp(1.8rem,4vw,2.6rem)",
+                    fontWeight: 400,
+                    color: "var(--brand-cream)",
+                    marginBottom: 12,
+                  }}
+                >
+                  {t(organizations.WORKFORCE_SCOPING.titleEn, organizations.WORKFORCE_SCOPING.titleAr)}
+                </h2>
+                <p
+                  style={{
+                    fontFamily: fontBody,
+                    fontSize: "0.92rem",
+                    color: "var(--brand-sage-pale)",
+                    maxWidth: 720,
+                    margin: "0 auto",
+                    lineHeight: 1.75,
+                  }}
+                >
+                  {t(organizations.WORKFORCE_SCOPING.descEn, organizations.WORKFORCE_SCOPING.descAr)}
+                </p>
+              </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {organizations.DELIVERABLES.map((deliv, i) => (
-                <Reveal key={deliv.id} delay={i * 0.08}>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+                {organizations.WORKFORCE_SCOPING.measures.map((m) => (
                   <div
-                    className="flex flex-col h-full p-8"
+                    key={m.labelEn}
+                    className="p-5"
                     style={{
                       background: "rgba(255,255,255,0.04)",
                       border: "1px solid var(--brand-border-mid)",
                     }}
                   >
-                    <p
-                      className="text-xs tracking-[0.18em] uppercase mb-3 font-semibold"
-                      style={{ fontFamily: fontBody, color: "var(--brand-gold)" }}
-                    >
-                      {t(deliv.badgeEn, deliv.badgeAr)}
+                    <p style={{ fontFamily: fontHead, fontSize: "1.08rem", color: "var(--brand-gold)", marginBottom: 6 }}>
+                      {t(m.labelEn, m.labelAr)}
                     </p>
-                    <h3
-                      className="mb-3"
-                      style={{
-                        fontFamily: fontHead,
-                        fontSize: "1.45rem",
-                        color: "var(--brand-cream)",
-                        fontWeight: 400,
-                      }}
-                    >
-                      {t(deliv.titleEn, deliv.titleAr)}
-                    </h3>
-                    <p
-                      className="mb-5"
-                      style={{
-                        fontFamily: fontBody,
-                        fontSize: "0.88rem",
-                        color: "var(--brand-sage-pale)",
-                        lineHeight: 1.75,
-                      }}
-                    >
-                      {t(deliv.descEn, deliv.descAr)}
+                    <p style={{ fontFamily: fontBody, fontSize: "0.84rem", color: "#E6EFE4", lineHeight: 1.65, margin: 0 }}>
+                      {t(m.noteEn, m.noteAr)}
                     </p>
-                    <ul className="flex flex-col gap-2.5 flex-1">
-                      {deliv.items.map((it, idx) => (
-                        <li key={idx} className="flex items-start gap-2">
-                          <span style={{ color: "var(--brand-gold)", fontWeight: "bold" }}>—</span>
-                          <span style={{ fontFamily: fontBody, fontSize: "0.82rem", color: "#E6EFE4", lineHeight: 1.65 }}>
-                            {t(it.en, it.ar)}
-                          </span>
+                  </div>
+                ))}
+              </div>
+
+              <div
+                className="p-7 rounded"
+                style={{
+                  background: "var(--brand-cream)",
+                  border: "1px solid var(--brand-border-subtle)",
+                }}
+              >
+                <p className="text-sm font-semibold mb-4" style={{ fontFamily: fontBody, color: "var(--brand-forest)", lineHeight: 1.75 }}>
+                  {t(CORPORATE_PRIVACY_BOUNDARY.en, CORPORATE_PRIVACY_BOUNDARY.ar)}{" "}
+                  {t(PRIVACY_STATEMENT.text.en, PRIVACY_STATEMENT.text.ar)}
+                </p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-start">
+                  <div className="p-5" style={{ background: "var(--brand-cream-mid)", border: "1px solid var(--brand-border-subtle)" }}>
+                    <p className="text-xs uppercase font-semibold mb-3" style={{ fontFamily: fontBody, color: "#2E4A32", letterSpacing: isAr ? 0 : "0.14em" }}>
+                      {t("What Corporate Clients Receive (Aggregated)", "ما تتلقاه الجهة المتعاقدة (مجمّعاً فقط)")}
+                    </p>
+                    <ul className="flex flex-col gap-2" style={{ listStyle: "none", padding: 0, margin: 0 }}>
+                      {(isAr ? organizations.REPORTING_BOUNDARIES.receiveAr : organizations.REPORTING_BOUNDARIES.receiveEn).map((item, idx) => (
+                        <li key={idx} className="flex items-start gap-2" style={{ fontFamily: fontBody, fontSize: "0.86rem", color: "var(--brand-forest-mid)", lineHeight: 1.65 }}>
+                          <span style={{ color: "#2E4A32", fontWeight: 700 }}>✓</span>
+                          <span>{item}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
-                </Reveal>
-              ))}
-            </div>
-
-            <div className="mt-10 text-center">
-              <a
-                href="#corporate-proposal"
-                onClick={() => trackButtonEvent("org_deliverables_cta")}
-                className="inline-block px-8 py-3.5 text-xs tracking-[0.16em] uppercase font-semibold no-underline"
-                style={{
-                  fontFamily: fontBody,
-                  background: "var(--brand-gold)",
-                  color: "var(--brand-forest)",
-                }}
-              >
-                {t("Request a Corporate Wellbeing Consultation", "طلب استشارة للعافية المؤسسية")}
-              </a>
-            </div>
-
-            {/* WORKFORCE SCALE & PROGRAMME SCOPING */}
-            <Reveal delay={0.14}>
-              <div
-                className="mt-12 p-8"
-                style={{
-                  background: "rgba(255,255,255,0.03)",
-                  border: "1px solid color-mix(in srgb, var(--brand-gold) 30%, transparent)",
-                }}
-              >
-                <p
-                  style={{
-                    fontFamily: fontBody,
-                    fontSize: isAr ? "0.82rem" : "0.65rem",
-                    letterSpacing: isAr ? 0 : "0.2em",
-                    textTransform: isAr ? "none" : "uppercase",
-                    color: "var(--brand-gold)",
-                    marginBottom: 8,
-                  }}
-                >
-                  {t(organizations.WORKFORCE_SCOPING.eyebrowEn, organizations.WORKFORCE_SCOPING.eyebrowAr)}
-                </p>
-                <h3
-                  style={{
-                    fontFamily: fontHead,
-                    fontSize: isAr ? "1.35rem" : "1.5rem",
-                    color: "var(--brand-cream)",
-                    fontWeight: 400,
-                    marginBottom: 10,
-                  }}
-                >
-                  {t(organizations.WORKFORCE_SCOPING.titleEn, organizations.WORKFORCE_SCOPING.titleAr)}
-                </h3>
-                <p
-                  style={{
-                    fontFamily: fontBody,
-                    fontSize: "0.9rem",
-                    color: "var(--brand-sage-pale)",
-                    lineHeight: 1.75,
-                    marginBottom: 24,
-                  }}
-                >
-                  {t(organizations.WORKFORCE_SCOPING.descEn, organizations.WORKFORCE_SCOPING.descAr)}
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  {organizations.WORKFORCE_SCOPING.measures.map((m) => (
-                    <div
-                      key={m.labelEn}
-                      className="p-4"
-                      style={{
-                        background: "rgba(20, 31, 21, 0.55)",
-                        border: "1px solid var(--brand-border-mid)",
-                      }}
-                    >
-                      <p style={{ fontFamily: fontHead, fontSize: "1.05rem", color: "var(--brand-gold)", marginBottom: 6 }}>
-                        {t(m.labelEn, m.labelAr)}
-                      </p>
-                      <p style={{ fontFamily: fontBody, fontSize: "0.82rem", color: "#E6EFE4", lineHeight: 1.6, margin: 0 }}>
-                        {t(m.noteEn, m.noteAr)}
-                      </p>
-                    </div>
-                  ))}
+                  <div className="p-5" style={{ background: "var(--brand-cream-mid)", border: "1px solid var(--brand-border-subtle)" }}>
+                    <p className="text-xs uppercase font-semibold mb-3" style={{ fontFamily: fontBody, color: "#7C5F1E", letterSpacing: isAr ? 0 : "0.14em" }}>
+                      {t("Never Disclosed to Employers", "لا يُكشف لجهة العمل إطلاقاً")}
+                    </p>
+                    <ul className="flex flex-col gap-2" style={{ listStyle: "none", padding: 0, margin: 0 }}>
+                      {(isAr ? organizations.REPORTING_BOUNDARIES.neverAr : organizations.REPORTING_BOUNDARIES.neverEn).map((item, idx) => (
+                        <li key={idx} className="flex items-start gap-2" style={{ fontFamily: fontBody, fontSize: "0.86rem", color: "var(--brand-forest-mid)", lineHeight: 1.65 }}>
+                          <span style={{ color: "#7C5F1E", fontWeight: 700 }}>—</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               </div>
             </Reveal>
           </div>
         </section>
 
-        {/* CONFIDENTIALITY & PRIVACY BLOCK */}
-        <section style={{ background: "var(--brand-cream)", padding: "72px 24px", borderBottom: "1px solid var(--brand-cream-mid)" }}>
-          <div style={{ maxWidth: 780, margin: "0 auto", textAlign: "center" }}>
-            <Reveal>
-              <p
-                style={{
-                  fontFamily: fontBody,
-                  fontSize: isAr ? "0.82rem" : "0.65rem",
-                  letterSpacing: isAr ? 0 : "0.24em",
-                  textTransform: isAr ? "none" : "uppercase",
-                  color: "var(--brand-gold-dark)",
-                  marginBottom: 12,
-                }}
-              >
-                {t("Corporate & Individual Confidentiality", "سرية المؤسسات والأفراد")}
-              </p>
-              <h2
-                style={{
-                  fontFamily: fontHead,
-                  fontSize: isAr ? "clamp(1.5rem,3.5vw,2.1rem)" : "clamp(1.6rem,3.5vw,2.3rem)",
-                  color: "var(--brand-forest)",
-                  fontStyle: isAr ? "normal" : "italic",
-                  marginBottom: 16,
-                }}
-              >
-                {t(PRIVACY_STATEMENT.title.en, PRIVACY_STATEMENT.title.ar)}
-              </h2>
-              <p
-                style={{
-                  fontFamily: fontBody,
-                  fontSize: "0.94rem",
-                  color: "var(--brand-forest-mid)",
-                  lineHeight: 1.85,
-                  marginBottom: 18,
-                }}
-              >
-                {t(PRIVACY_STATEMENT.text.en, PRIVACY_STATEMENT.text.ar)}
-              </p>
-              <div
-                className="p-6 rounded text-start mb-6"
-                style={{
-                  background: "var(--brand-cream-warm)",
-                  border: "1px solid var(--brand-border-subtle)",
-                }}
-              >
-                <p
-                  style={{
-                    fontFamily: fontBody,
-                    fontSize: "0.94rem",
-                    color: "var(--brand-forest)",
-                    fontWeight: 600,
-                    margin: 0,
-                    lineHeight: 1.8,
-                  }}
-                >
-                  {t(CORPORATE_PRIVACY_BOUNDARY.en, CORPORATE_PRIVACY_BOUNDARY.ar)}
-                </p>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-start">
-                <div className="p-6" style={{ background: "var(--brand-cream-mid)", border: "1px solid var(--brand-border-subtle)" }}>
-                  <p className="text-xs uppercase font-semibold mb-3" style={{ fontFamily: fontBody, color: "#2E4A32", letterSpacing: isAr ? 0 : "0.14em" }}>
-                    {t("What Corporate Clients May Receive", "ما تتلقاه الجهة المتعاقدة")}
-                  </p>
-                  <ul className="flex flex-col gap-2" style={{ listStyle: "none", padding: 0, margin: 0 }}>
-                    {(isAr ? organizations.REPORTING_BOUNDARIES.receiveAr : organizations.REPORTING_BOUNDARIES.receiveEn).map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-2" style={{ fontFamily: fontBody, fontSize: "0.88rem", color: "var(--brand-forest-mid)", lineHeight: 1.65 }}>
-                        <span style={{ color: "#2E4A32", fontWeight: 700 }}>✓</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="p-6" style={{ background: "var(--brand-cream-mid)", border: "1px solid var(--brand-border-subtle)" }}>
-                  <p className="text-xs uppercase font-semibold mb-3" style={{ fontFamily: fontBody, color: "#7C5F1E", letterSpacing: isAr ? 0 : "0.14em" }}>
-                    {t("Never Automatically Disclosed to Employers", "لا يُكشف لجهة العمل تلقائياً")}
-                  </p>
-                  <ul className="flex flex-col gap-2" style={{ listStyle: "none", padding: 0, margin: 0 }}>
-                    {(isAr ? organizations.REPORTING_BOUNDARIES.neverAr : organizations.REPORTING_BOUNDARIES.neverEn).map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-2" style={{ fontFamily: fontBody, fontSize: "0.88rem", color: "var(--brand-forest-mid)", lineHeight: 1.65 }}>
-                        <span style={{ color: "#7C5F1E", fontWeight: 700 }}>—</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* FAQ (ALL ANSWERS RENDERED IN STATIC HTML) */}
-        <section style={{ background: "var(--brand-forest)", padding: "80px 24px" }}>
-          <div style={{ maxWidth: 760, margin: "0 auto" }}>
+        {/* SECTION 5 — REQUEST A CORPORATE PROPOSAL (COMMERCIAL PROCESS, FAQ & ENQUIRY FORM) */}
+        <section
+          id="corporate-proposal"
+          style={{
+            background: "var(--brand-forest)",
+            padding: "80px 24px 96px",
+            borderTop: "1px solid var(--brand-forest-mid)",
+            scrollMarginTop: 80,
+          }}
+        >
+          <div style={{ maxWidth: 900, margin: "0 auto" }}>
             <Reveal>
               <p
                 style={{
@@ -812,25 +654,62 @@ export function OrganizationsPage() {
                   textTransform: isAr ? "none" : "uppercase",
                   color: "var(--brand-gold)",
                   textAlign: "center",
-                  marginBottom: 16,
+                  marginBottom: 10,
                 }}
               >
-                {t("FAQ", "الأسئلة الشائعة")}
+                {t("Section 5 · Request a Corporate Proposal", "القسم ٥ · طلب عرض عمل مؤسسي")}
               </p>
               <h2
                 style={{
                   fontFamily: fontHead,
-                  fontSize: isAr ? "clamp(1.6rem,4vw,2.4rem)" : "clamp(1.8rem,4vw,2.6rem)",
+                  fontSize: isAr ? "clamp(1.6rem,3.5vw,2.2rem)" : "clamp(1.8rem,3.5vw,2.4rem)",
                   fontWeight: 400,
+                  fontStyle: isAr ? "normal" : "italic",
                   color: "var(--brand-cream)",
                   textAlign: "center",
-                  marginBottom: 48,
+                  marginBottom: 12,
                 }}
               >
-                {t("Questions About Corporate Wellbeing", "أسئلة حول الرفاهية المؤسسية")}
+                {t("Commercial Process & Corporate Enquiry", "مسار التعاقد المؤسسي ونموذج الاستفسار")}
               </h2>
+              <p
+                style={{
+                  fontFamily: fontBody,
+                  fontSize: "0.9rem",
+                  color: "var(--brand-sage-pale)",
+                  textAlign: "center",
+                  lineHeight: 1.75,
+                  maxWidth: 660,
+                  margin: "0 auto 28px",
+                }}
+              >
+                {t(
+                  "Initial enquiries and introductory scoping require no payment. Detailed programme structures and QAR quotations are prepared privately under an approved Proposal and Statement of Work.",
+                  "لا تتطلب الاستفسارات الأولية وتحديد النطاق أي دفع مسبق، وتُعد عروض الأسعار بالريال القطري بشكل خاص ضمن المقترح ووثيقة نطاق العمل.",
+                )}
+              </p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-12">
+                {organizations.COMMERCIAL_PROCESS.map((c) => (
+                  <div
+                    key={c.step}
+                    className="p-3.5 text-center"
+                    style={{
+                      background: "rgba(255,255,255,0.03)",
+                      border: "1px solid var(--brand-border-mid)",
+                    }}
+                  >
+                    <span className="block text-xs font-semibold mb-1" style={{ color: "var(--brand-gold)", fontFamily: fontBody }}>
+                      0{c.step}
+                    </span>
+                    <span className="text-xs leading-snug block" style={{ color: "var(--brand-cream)", fontFamily: fontBody }}>
+                      {t(c.en, c.ar)}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </Reveal>
-            <div style={{ display: "flex", flexDirection: "column" }}>
+
+            <div style={{ maxWidth: 700, margin: "0 auto 56px" }}>
               {organizations.FAQ.map((item, i) => {
                 const isOpen = openFaq === i;
                 const isLast = i === organizations.FAQ.length - 1;
@@ -852,7 +731,7 @@ export function OrganizationsPage() {
                         alignItems: "flex-start",
                         justifyContent: "space-between",
                         gap: 16,
-                        padding: "24px 0",
+                        padding: "18px 0",
                         background: "none",
                         border: "none",
                         cursor: "pointer",
@@ -863,7 +742,7 @@ export function OrganizationsPage() {
                       <span
                         style={{
                           fontFamily: fontHead,
-                          fontSize: isAr ? "clamp(1rem,2.5vw,1.15rem)" : "clamp(0.95rem,2vw,1.05rem)",
+                          fontSize: isAr ? "clamp(1rem,2.5vw,1.1rem)" : "clamp(0.95rem,2vw,1.02rem)",
                           fontWeight: 400,
                           fontStyle: isAr ? "normal" : "italic",
                           color: isOpen ? "var(--brand-gold)" : "var(--brand-cream)",
@@ -897,10 +776,10 @@ export function OrganizationsPage() {
                       <p
                         style={{
                           fontFamily: fontBody,
-                          fontSize: isAr ? "0.95rem" : "0.88rem",
+                          fontSize: isAr ? "0.92rem" : "0.86rem",
                           color: "var(--brand-sage-pale)",
                           lineHeight: isAr ? 2 : 1.8,
-                          paddingBottom: 24,
+                          paddingBottom: 18,
                           paddingInlineEnd: 32,
                           margin: 0,
                         }}
@@ -912,63 +791,8 @@ export function OrganizationsPage() {
                 );
               })}
             </div>
-          </div>
-        </section>
 
-        {/* CORPORATE PROPOSAL FORM */}
-        <section
-          id="corporate-proposal"
-          style={{
-            background: "var(--brand-forest)",
-            padding: "80px 24px 96px",
-            borderTop: "1px solid var(--brand-forest-mid)",
-            scrollMarginTop: 80,
-          }}
-        >
-          <div style={{ maxWidth: 680, margin: "0 auto" }}>
-            <Reveal>
-              <p
-                style={{
-                  fontFamily: fontBody,
-                  fontSize: "0.65rem",
-                  letterSpacing: isAr ? 0 : "0.22em",
-                  textTransform: isAr ? "none" : "uppercase",
-                  color: "var(--brand-gold)",
-                  textAlign: "center",
-                  marginBottom: 12,
-                }}
-              >
-                {t("Corporate Enquiry", "استفسار مؤسسي")}
-              </p>
-              <h2
-                style={{
-                  fontFamily: fontHead,
-                  fontSize: isAr ? "clamp(1.6rem,3.5vw,2.2rem)" : "clamp(1.8rem,3.5vw,2.4rem)",
-                  fontWeight: 400,
-                  fontStyle: isAr ? "normal" : "italic",
-                  color: "var(--brand-cream)",
-                  textAlign: "center",
-                  marginBottom: 12,
-                }}
-              >
-                {t("Request a Corporate Proposal", "طلب عرض عمل مؤسسي")}
-              </h2>
-              <p
-                style={{
-                  fontFamily: fontBody,
-                  fontSize: "0.9rem",
-                  color: "var(--brand-sage-pale)",
-                  textAlign: "center",
-                  lineHeight: 1.75,
-                  marginBottom: 36,
-                }}
-              >
-                {t(
-                  "Share your organisation's details and objectives. We prepare a scoped proposal prior to any commitment.",
-                  "شاركنا تفاصيل مؤسستك وأهدافها. سنُعد عرض عمل مخصصاً قبل أي التزام.",
-                )}
-              </p>
-            </Reveal>
+            <div style={{ maxWidth: 680, margin: "0 auto" }}>
 
             {submitted ? (
               <div
@@ -1285,6 +1109,7 @@ export function OrganizationsPage() {
                 </button>
               </form>
             )}
+            </div>
           </div>
         </section>
       </div>

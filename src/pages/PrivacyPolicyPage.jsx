@@ -161,8 +161,8 @@ export function PrivacyPolicyPage() {
                   <td style={tableCellStyle}><strong>{t("Website data", "بيانات الموقع")}</strong></td>
                   <td style={tableCellStyle}>
                     {t(
-                      "Device, pages visited, cookies (with Google Analytics and Meta Pixel only if you accept analytics and marketing cookies)",
-                      "الجهاز، الصفحات التي تمت زيارتها، ملفات تعريف الارتباط (عبر أدوات التحليلات فقط في حال قبول ملفات الارتباط غير الأساسية)"
+                      "Essential technical logs needed for security/routing; optional analytics or Pixel scripts (Google Analytics / Meta Pixel) are not currently active in the live deployment and are coded to load only if explicitly configured in the future and accepted by you.",
+                      "بيانات تقنية أساسية لتشغيل الموقع وأمانه؛ ولا تُفعَّل حالياً أدوات التحليلات الاختيارية (Google Analytics / Meta Pixel) في النشر الحالي، كما أنها مبرمجة لعدم التحميل إلا عند تفعيلها رسمياً وموافقتكم على ملفات تعريف الارتباط غير الأساسية."
                     )}
                   </td>
                   <td style={tableCellStyle}>{t("During browsing", "أثناء التصفح")}</td>
@@ -316,8 +316,8 @@ export function PrivacyPolicyPage() {
             <li style={{ marginBottom: 10 }}>
               <strong>{t("Service providers (processors): ", "مزوّدو الخدمات (معالجو البيانات): ")}</strong>
               {t(
-                "SkipCash (card payments; we never receive your card number); Microsoft (video meetings and email/files); Awakened Admin / HubSpot (enquiry and booking routing, where configured); Resend (transactional invoices & confirmations); and Google (Google Analytics) and Meta (Meta Pixel) only if configured and after you accept non-essential cookies.",
-                "سكيب كاش (SkipCash لمعالجة مدفوعات البطاقات دون استلام رقم بطاقتكم)؛ ومايكروسوفت (للاجتماعات والبريد الإلكتروني والملفات)؛ وأنظمة إدارة الاستفسارات والفواتير (مثل Awakened Admin وResend)؛ وأدوات التحليلات والقياس فقط عند التفعيل وموافقتكم على ملفات تعريف الارتباط غير الأساسية."
+                "Active configured providers: SkipCash (card payments; we never receive your card number), Awakened Admin on Vercel infrastructure (enquiry and booking routing), Resend (transactional invoices and enquiry confirmations), WhatsApp Business (where you initiate WhatsApp contact), and Microsoft 365 (operational business email and scheduled video meetings). Optional third-party tools referenced in code (HubSpot CRM, Google Analytics, and Meta Pixel) are not currently configured or active in the live deployment; if ever enabled, analytics and Pixel scripts load only with your explicit cookie consent and never on checkout, payment, or invoice pages.",
+                "المزوّدون المفعّلون حالياً: سكيب كاش (SkipCash لمعالجة مدفوعات البطاقات دون استلام رقم بطاقتكم)؛ ونظام Awakened Admin على بنية Vercel (إدارة الاستفسارات والحجوزات)؛ وResend (رسائل التأكيد والفواتير)؛ وWhatsApp Business (عند تواصلكم عبر واتساب)؛ وMicrosoft 365 (البريد المؤسسي والاجتماعات المجدولة). أما التكاملات الاختيارية المهيّأة برمجياً (HubSpot وGoogle Analytics وMeta Pixel) فليست مفعّلة حالياً في النشر الحي، وفي حال تفعيلها مستقبلاً فلن تعمل أدوات القياس إلا بموافقتكم الصريحة على الكوكيز وبعيداً عن صفحات الدفع والفواتير."
               )}
             </li>
             <li style={{ marginBottom: 10 }}>
@@ -335,10 +335,10 @@ export function PrivacyPolicyPage() {
           <p style={pStyle}>
             {t(
               <>
-                Microsoft, HubSpot, Resend, Google, and Meta may store or process data outside Qatar. We aim to transfer data only where a valid legal basis and appropriate safeguards apply (subject to ongoing Qatar legal review and processor verification). We keep personal data away from analytics and advertising tools: they are not loaded on checkout, payment, or invoice pages, and run only after you accept cookies.
+                Our active operational and technical service providers (including Microsoft 365, Vercel/Awakened Admin infrastructure, Resend, and payment/messaging gateways) may process or store data outside the State of Qatar. Cross-border transfer assessments, data-processing addenda (DPAs), and applicable statutory safeguards under Qatar Law No. 13 of 2016 remain subject to ongoing technical verification and Qatar legal review. We keep personal data away from analytics and advertising tools: analytics/Pixel integrations are not currently active in production and are blocked by code on checkout, payment, and invoice routes.
               </>,
               <>
-                قد تخزّن الجهات المزوّدة للخدمات السحابية والتحليلات البيانات أو تعالجها خارج قطر. ونسعى لنقل البيانات فقط عند توفر أساس قانوني وضمانات مناسبة (رهن التحقق المستمر والمراجعة القانونية في قطر). ونُبقي البيانات الشخصية بعيداً عن أدوات التحليلات والإعلانات: فلا تُحمَّل في صفحات الدفع أو الفواتير، ولا تعمل إلا بعد قبولكم ملفات تعريف الارتباط.
+                قد تعالج الجهات المزوّدة المفعّلة (مثل Microsoft 365 وبنية Vercel وResend وبوابات الدفع والرسائل) البيانات أو تخزّنها خارج دولة قطر. وتخضع تقييمات النقل عبر الحدود واتفاقيات معالجة البيانات والضمانات النظامية وفق القانون رقم 13 لسنة 2016 للتحقق الفني والمراجعة القانونية المستمرة في قطر. ونُبقي البيانات الشخصية بعيداً عن أدوات التحليلات والإعلانات التي لا تعمل حالياً في النشر الحي وتُحظر برمجياً في صفحات الدفع والفواتير.
               </>
             )}
           </p>

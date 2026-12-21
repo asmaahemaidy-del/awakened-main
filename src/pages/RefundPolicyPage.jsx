@@ -131,7 +131,13 @@ export function RefundPolicyPage() {
           </ul>
 
           {/* B2 */}
-          <h2 style={h2Style}>{t("B2. Subsequent Advisory Sessions", "ب2. الجلسات الاستشارية اللاحقة")}</h2>
+          <h2 style={h2Style}>{t("B2. Subsequent Advisory Sessions (Post-Assessment)", "ب2. الجلسات الاستشارية اللاحقة (بعد التقييم)")}</h2>
+          <p style={pStyle}>
+            {t(
+              "Applies solely to subsequent advisory sessions scheduled after your initial Coaching Needs Assessment and professional matching (for the initial QAR 1,250 assessment, see B1 above).",
+              "يسري هذا البند حصراً على الجلسات الاستشارية اللاحقة المجدولة بعد جلسة تقييم الاحتياجات والمواءمة (للتقييم الأولي بقيمة ١٬٢٥٠ ر.ق، يرجى مراجعة البند ب1 أعلاه)."
+            )}
+          </p>
           <ul style={{ ...pStyle, paddingLeft: isAr ? 0 : 20, paddingRight: isAr ? 20 : 0 }}>
             <li style={{ marginBottom: 10 }}>
               {t(
@@ -171,112 +177,78 @@ export function RefundPolicyPage() {
           <ul style={{ ...pStyle, paddingLeft: isAr ? 0 : 20, paddingRight: isAr ? 20 : 0 }}>
             <li style={{ marginBottom: 10 }}>
               {t(
-                "Structured 4-session and 8-session coaching plans are quoted in QAR after matching based on your chosen independent professional's agreed rate, with final total QAR pricing, validity terms, and cancellation rules confirmed in writing prior to payment.",
-                "تُسعَّر خطط التوجيه المكونة من ٤ جلسات أو ٨ جلسات بالريال القطري بعد المواءمة استناداً إلى رسوم المختص المستقل المختار، مع تأكيد السعر الإجمالي ومدة الصلاحية وشروط الإلغاء كتابياً قبل الدفع."
+                "Structured 4-session and 8-session coaching plans cover subsequent coaching sessions after matching and are quoted in QAR based on your chosen independent professional's agreed rate. The confirmed QAR plan total, validity period, single-session reference rate, and cancellation terms are disclosed in writing before purchase (the QAR 1,250 Needs Assessment remains a separate initial service under B1).",
+                "تغطي خطتا ٤ جلسات و٨ جلسات الجلسات اللاحقة بعد المواءمة وتُسعَّر بالريال القطري وفق رسوم المختص المستقل المختار. ويُفصح كتابياً قبل الدفع عن السعر الإجمالي للخطة ومدة الصلاحية والسعر المرجعي للجلسة الفردية وشروط الإلغاء (وتبقى جلسة التقييم بقيمة ١٬٢٥٠ ر.ق خدمة أولية مستقلة وفق ب1)."
               )}
             </li>
             <li style={{ marginBottom: 10 }}>
               {t(
-                <>Within 14 days of purchase, if no session has been used: full refund.</>,
-                <>خلال 14 يومًا من الشراء، إذا لم تُستخدم أي جلسة: استرداد كامل.</>
+                <>Proposed cooling-off and mid-plan refund structure (subject to formal Qatar legal confirmation): within 14 calendar days from written confirmation and payment where no session has taken place, a full refund applies; after a coaching session takes place, any requested refund for unused sessions is proposed to be calculated using the QAR plan total paid minus completed sessions at the single-session rate disclosed prior to purchase. Specific rules on how the 14-day window interacts with sessions booked within 14 days, plan validity and extensions, and mandatory statutory consumer protections remain subject to final confirmation by Qatar legal counsel under Law No. 8 of 2008.</>,
+                <>آلية التراجع والاسترداد المقترحة (خاضعة للاعتماد القانوني في قطر): يُمنح استرداد كامل خلال 14 يوماً تقويمياً من التأكيد الكتابي والدفع إذا لم تُعقد أي جلسة؛ وبعد انعقاد الجلسة الأولى، يُقترح احتساب الرصيد المتبقي بخصم الجلسات المنفذة بسعر الجلسة الفردية المُفصح عنه قبل الشراء. وتظل التفاصيل النهائية لبداية مهلة 14 يوماً عند بدء الجلسات خلالها، ومدد الصلاحية والتمديد، والحقوق الإلزامية لحماية المستهلك قيد المراجعة القانونية الرسمية في قطر وفق القانون رقم 8 لسنة 2008.</>
               )}
             </li>
             <li style={{ marginBottom: 10 }}>
               {t(
-                "After your first session: you may request a refund of unused sessions in your coaching plan; any refundable balance is calculated as the QAR plan total paid minus completed sessions at the confirmed single-session rate disclosed in your written confirmation (subject to applicable Qatar legal review).",
-                "بعد جلستكم الأولى: يمكنكم طلب استرداد الجلسات غير المستخدمة في خطة التوجيه؛ ويُحتسب الرصيد القابل للاسترداد بخصم الجلسات المنفذة بسعر الجلسة الفردية المؤكَّد في تأكيد الخطة من المبلغ المدفوع بالريال القطري (مع مراعاة المراجعة القانونية في قطر)."
+                "Where Awakened or your matched professional cancels a scheduled session or cannot complete remaining sessions before plan expiry, Awakened coordinates rescheduling, offers a suitable alternative professional match at no additional matching fee, extends plan validity, or refunds unused sessions in QAR.",
+                "إذا ألغت أوايكند أو المختص المطابَق جلسة مجدولة أو تعذّر إكمال الجلسات المتبقية قبل انتهاء الصلاحية، تنسّق أوايكند إعادة الجدولة أو توفير مختص بديل ملائم دون رسوم مواءمة إضافية، أو تمديد الصلاحية، أو استرداد قيمة الجلسات غير المستخدمة بالريال القطري."
               )}
             </li>
             <li style={{ marginBottom: 10 }}>
               {t(
-                "Expired sessions are not refundable. If Awakened or your matched professional cancels a session and cannot reschedule before expiry, the coaching plan is extended or unused sessions refunded.",
-                "الجلسات المنتهية الصلاحية غير قابلة للاسترداد. وإذا ألغينا جلسة ولم نتمكن من إعادة جدولتها قبل انتهاء الصلاحية، تُمدَّد خطة التوجيه أو يُسترد رصيد الجلسات المتبقية."
-              )}
-            </li>
-            <li style={{ marginBottom: 10 }}>
-              {t(
-                "You may switch advisor once at no charge, and keep your remaining sessions.",
-                "يمكنكم تغيير المستشار مرة واحدة دون رسوم، مع الاحتفاظ بجلساتكم المتبقية."
+                "You may request one advisor switch at no additional matching charge and carry forward your unused sessions.",
+                "يمكنكم طلب تغيير المستشار مرة واحدة دون رسوم مواءمة إضافية، مع الاحتفاظ بجلساتكم المتبقية."
               )}
             </li>
           </ul>
 
           {/* B5 */}
           <h2 style={h2Style}>{t("B5. Retreats and Events", "ب5. رحلات العافية والرفاهية والفعاليات")}</h2>
-          <div style={{ overflowX: "auto", marginBottom: 20 }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", border: "1px solid rgba(35, 62, 49, 0.12)", borderRadius: 4 }}>
-              <thead>
-                <tr>
-                  <th style={tableHeaderStyle}>{t("When You Cancel", "عند الإلغاء")}</th>
-                  <th style={tableHeaderStyle}>{t("Refund Amount", "الاسترداد")}</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td style={tableCellStyle}>
-                    {t(
-                      <>More than 60 days before the start</>,
-                      <>قبل بدء رحلة العافية والرفاهية بأكثر من 60 يومًا</>
-                    )}
-                  </td>
-                  <td style={tableCellStyle}>
-                    {t(
-                      <>For Awakened retreat coordination &amp; programme fees paid to Awakened: refundable less any specifically agreed and pre-disclosed non-recoverable third-party costs (any applicable booking deposit terms are confirmed in writing before payment and remain subject to formal Qatar legal review). Direct hotel accommodation payments remain subject to the hotel provider&rsquo;s own cancellation terms.</>,
-                      <>لرسوم التنسيق والبرنامج المدفوعة لأوايكند: تُسترد مخصوماً منها أي تكاليف غير مستردة لأطراف ثالثة متفق عليها ومُفصح عنها مسبقاً تحديداً (وتُؤكَّد أي شروط عربون حجز كتابياً قبل الدفع وتخضع للمراجعة القانونية في قطر). أما مدفوعات الإقامة الفندقية المباشرة فتخضع لشروط الإلغاء الخاصة بمزود الفندق.</>
-                    )}
-                  </td>
-                </tr>
-                <tr>
-                  <td style={tableCellStyle}>
-                    {t(
-                      <>Between 30–60 days before start</>,
-                      <>قبل موعد رحلة العافية والرفاهية بـ 30–60 يومًا</>
-                    )}
-                  </td>
-                  <td style={tableCellStyle}>
-                    {t(
-                      <>50% refund of Awakened programme fees paid (subject to any specifically disclosed non-recoverable third-party costs; direct hotel payments follow the hotel provider&rsquo;s policy).</>,
-                      <>استرداد 50% من رسوم برنامج أوايكند المدفوعة (مع مراعاة أي تكاليف غير مستردة لأطراف ثالثة مُفصح عنها، وتخضع دفعات الفندق المباشرة لسياسة الفندق).</>
-                    )}
-                  </td>
-                </tr>
-                <tr>
-                  <td style={tableCellStyle}>
-                    {t(
-                      <>Fewer than 30 days before start, or no-show</>,
-                      <>قبل أقل من 30 يومًا، أو عدم الحضور</>
-                    )}
-                  </td>
-                  <td style={tableCellStyle}>
-                    {t(
-                      <>Non-refundable; you may transfer your programme place to another eligible participant with 7 days&rsquo; prior written notice (subject to partner venue/facilitator confirmation).</>,
-                      <>غير مسترد؛ ويجوز لكم نقل مقعدكم في البرنامج إلى مشارك مؤهل آخر بإشعار كتابي قبل 7 أيام على الأقل (رهن تأكيد الموقع الشريك).</>
-                    )}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
           <p style={pStyle}>
             {t(
               <>
-                <strong>Payment recipient, accommodation settlement &amp; pre-booking disclosures:</strong> Awakened curates and coordinates retreat experiences with selected venues and independent service providers. Accommodation arrangements and payments are made directly with the relevant accommodation provider unless an alternative arrangement is expressly confirmed and legally authorised. Prior to any booking commitment, Awakened discloses in writing: (a) Awakened&rsquo;s QAR programme/coordination fees separated from hotel accommodation and third-party charges, (b) the exact payment recipient and refund processor for each charge, (c) any disclosed deposit terms and non-recoverable third-party costs (subject to Qatar legal review), and (d) separate cancellation deadlines for Awakened vs. external hospitality providers. For eligible refunds on sums paid directly to Awakened, Awakened processes refunds within 5–14 business days via SkipCash / original method. Leaving a retreat early does not entitle you to a refund.
+                <strong>General Framework &amp; Separate Hotel Payments:</strong> Awakened curates and coordinates retreat experiences with selected venues and independent service providers. Accommodation arrangements and payments are made directly with the relevant accommodation provider unless an alternative arrangement is expressly confirmed and legally authorised. Applicable payment, cancellation and refund terms will be provided in writing with your confirmed itinerary and quotation before any booking commitment.
               </>,
               <>
-                <strong>الجهة المستلمة للدفع وسداد الإقامة والإفصاح المسبق:</strong> تتولى أوايكند تصميم تجارب الرحلات وتنسيقها مع المواقع المختارة ومقدمي الخدمات المستقلين، وتُجرى ترتيبات وسداد الإقامة الفندقية مباشرة مع مزود الإقامة المعني ما لم يُؤكَّد ترتيب بديل صراحةً وبشكل مرخَّص قانونياً. وقبل أي التزام، تفصح أوايكند كتابياً عن: (أ) أتعاب برنامج أوايكند بالريال القطري منفصلةً عن رسوم الإقامة والأطراف الثالثة، (ب) الجهة المستلمة ومعالج الاسترداد لكل رسوم، (ج) أي شروط عربون أو تكاليف غير مستردة لأطراف ثالثة، و(د) مواعيد الإلغاء لكل طرف. وتعالج أوايكند المبالغ المستحقة للاسترداد مما دُفع لها خلال 5–14 يوم عمل عبر وسيلة الدفع الأصلية. ولا تمنح المغادرة المبكرة حقاً في الاسترداد.
+                <strong>الإطار العام وسداد الإقامة المباشر:</strong> تتولى أوايكند تصميم تجارب الرحلات وتنسيقها مع المواقع المختارة ومقدمي الخدمات المستقلين، وتُجرى ترتيبات وسداد الإقامة الفندقية مباشرة مع مزود الإقامة المعني ما لم يُؤكَّد ترتيب بديل صراحةً وبشكل مرخَّص قانونياً. وتُقدَّم شروط الدفع والإلغاء والاسترداد المطبقة كتابياً مع البرنامج المؤكد وعرض السعر قبل أي التزام بالحجز.
               </>
             )}
           </p>
+          <ul style={{ ...pStyle, paddingLeft: isAr ? 0 : 20, paddingRight: isAr ? 20 : 0 }}>
+            <li style={{ marginBottom: 10 }}>
+              {t(
+                "Pre-commitment disclosures: Every written retreat or event quotation separates Awakened's QAR programme and coordination fees from hotel accommodation and third-party provider charges, identifies the exact payment recipient for each fee, and sets out the applicable cancellation deadlines before any payment is taken.",
+                "الإفصاح المسبق قبل الالتزام: يفصل كل عرض سعر مكتوب بين أتعاب أوايكند بالريال القطري ورسوم الإقامة والأطراف الثالثة، ويحدد الجهة المستلمة ومواعيد الإلغاء لكل طرف قبل أي سداد."
+              )}
+            </li>
+            <li style={{ marginBottom: 10 }}>
+              {t(
+                "Hotel & independent provider terms: Direct hotel accommodation payments and other external provider services booked directly with a supplier remain subject to that provider's own disclosed booking and cancellation terms.",
+                "شروط الفنادق والمزودين المستقلين: تخضع دفعات الإقامة الفندقية المباشرة وأي خدمات متعاقد عليها مباشرة مع مزود خارجي لشروط الإلغاء المعتمدة لدى ذلك المزود."
+              )}
+            </li>
+            <li style={{ marginBottom: 10 }}>
+              {t(
+                "Deposits & third-party supplier commitments (Subject to Legal Review): Awakened does not apply an automatic fixed deposit percentage or automatically treat third-party costs as non-refundable. Where a specific deposit or pass-through deduction for committed external supplier charges applies to an itinerary, it is proposed in writing before commitment only where permitted under Qatar Consumer Protection Law (Law No. 8 of 2008) and approved by qualified Qatar legal counsel.",
+                "الودائع والتزامات الأطراف الثالثة (تخضع للمراجعة القانونية): لا تفرض أوايكند نسبة عربون ثابتة تلقائياً ولا تعتبر جميع تكاليف الأطراف الثالثة غير مستردة تلقائياً. ولا يُطبق أي شرط عربون أو خصم لالتزامات موردين خارجيين إلا عند النص عليه كتابياً ومسبقاً قبل الالتزام وبما يتوافق مع قانون حماية المستهلك القطري واعتماد المستشار القانوني."
+              )}
+            </li>
+            <li style={{ marginBottom: 10 }}>
+              {t(
+                "Processing & Awakened cancellations: For eligible refunds on sums paid directly to Awakened, refunds are issued via the original payment method within 5–14 business days. If Awakened cancels or reschedules an event or retreat coordination, you may choose a full refund of Awakened fees paid or transfer to an agreed new date.",
+                "المعالجة وإلغاء أوايكند: تُرد المبالغ المستحقة مما دُفع مباشرة لأوايكند عبر وسيلة الدفع الأصلية خلال 5–14 يوم عمل. وإذا ألغت أوايكند فعالية أو أعادت جدولتها، يمكنكم اختيار الاسترداد الكامل أو الانتقال إلى موعد بديل متفق عليه."
+              )}
+            </li>
+          </ul>
 
           {/* B6 */}
-          <h2 style={h2Style}>{t("B6. Community Memberships (Forthcoming — Waitlist / Enquiry Only)", "ب6. عضويات المجتمع (قريباً — قائمة انتظار / استفسار فقط)")}</h2>
+          <h2 style={h2Style}>{t("B6. Community Memberships & Curated Book Club (Coming Soon — Waitlist Only)", "ب6. عضويات المجتمع ونادي الكتاب المختار (قريباً — قائمة انتظار فقط)")}</h2>
           <p style={pStyle}>
             {t(
               <>
-                Community membership offerings are currently forthcoming and available by waitlist or enquiry only — no automated recurring membership billing is active on the website. Full membership pricing, billing frequency, and 7-day cancellation terms will be published and confirmed in writing prior to launching paid recurring memberships.
+                Community membership tiers and the Curated Book Club are currently marked as <strong>Coming Soon — Join the Waitlist</strong> and are not open for paid registration. No automated recurring membership billing or active QAR membership fee is currently offered on the website. Applicable QAR pricing, schedule, and cancellation/refund terms will be published and confirmed in writing prior to opening any paid registration.
               </>,
               <>
-                عضويات المجتمع قيد الإطلاق القادم ومتاحة حالياً لقائمة الانتظار أو الاستفسار فقط — ولا يوجد حالياً دفع متكرر آلي مفعّل عبر الموقع. سيتم نشر تفاصيل التسعير والفوترة وشروط الإلغاء بإشعار 7 أيام وتأكيدها كتابياً قبل تفعيل الاشتراكات المدفوعة.
+                تُصنَّف عضويات المجتمع ونادي الكتاب المختار حالياً كخدمات <strong>قريباً — انضم لقائمة الانتظار</strong> وليست مفتوحة للتسجيل المدفوع. ولا يوجد حالياً دفع متكرر آلي أو رسوم عضوية مفعّلة على الموقع، وسيتم نشر الأسعار بالريال القطري وشروط الإلغاء والاسترداد وتأكيدها كتابياً قبل فتح التسجيل المدفوع.
               </>
             )}
           </p>
@@ -285,8 +257,8 @@ export function RefundPolicyPage() {
           <h2 style={h2Style}>{t("B7. Corporate Programmes, Corporate Retreats & Signed SOW", "ب7. البرامج والرحلات المؤسسية وعلاقتها بوثيقة نطاق العمل (SOW)")}</h2>
           <p style={pStyle}>
             {t(
-              "Corporate programmes and corporate retreats are governed first by the executed Corporate Agreement / Statement of Work (SOW), which separates Awakened's programme/coordination fees from third-party hotel accommodation and direct venue charges, and defines milestone billing, 30-day rescheduling notice, and non-recoverable third-party venue costs. Only where an executed SOW is silent on a cancellation or refund point does this general Refund Policy apply (B5 for retreats and B3 for sessions).",
-              "تخضع البرامج والرحلات المؤسسية أولاً للاتفاقية المؤسسية المكتوبة / وثيقة نطاق العمل (SOW) الموقعة، التي تفصل أتعاب أوايكند عن رسوم الإقامة الفندقية والمواقع المباشرة، وتحدد مراحل الفوترة وإشعار إعادة الجدولة (30 يوماً) والتزامات الأطراف الثالثة. ولا تُطبق سياسة الاسترداد العامة هذه (ب5 للرحلات وب3 للجلسات) إلا في المسائل التي لم تنص عليها وثيقة نطاق العمل."
+              "Initial corporate enquiries and scoping discussions require no upfront payment or deposit. Executed Corporate Agreements / Statements of Work (SOW) govern first—separating Awakened's programme/coordination fees from third-party hotel accommodation and direct venue charges, and defining milestone billing, rescheduling notice, and any explicitly agreed deposit or third-party cost terms. Only where an executed SOW is silent on a point does this general Refund Policy apply (B5 for retreats and B2/B3 for sessions).",
+              "لا تتطلب الاستفسارات المؤسسية الأولية ومناقشات تحديد النطاق أي دفع مسبق أو وديعة. وتخضع الاتفاقيات المؤسسية ووثائق نطاق العمل (SOW) الموقعة أولاً لأحكامها—مع فصل أتعاب أوايكند عن رسوم الإقامة والمواقع المباشرة، وتحديد الفوترة ومواعيد إعادة الجدولة وأي شروط متفق عليها. ولا تُطبق سياسة الاسترداد العامة هذه (ب5 للرحلات وب2/ب3 للجلسات) إلا عند خلو الوثيقة من نص خاص."
             )}
           </p>
 

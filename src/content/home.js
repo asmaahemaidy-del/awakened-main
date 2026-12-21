@@ -23,13 +23,13 @@ export const home = {
       en: {
         label: "02 · Individuals",
         title: "Confidential Individual Coaching & Matching",
-        desc: "Start with a free 15-minute discovery call, followed by a 90-minute Coaching Needs Assessment & Top-3 advisor shortlist.",
+        desc: "Start with a free 15-minute discovery call, followed by a 90-minute Coaching Needs Assessment and up to 3 suitable professional recommendations.",
         cta: "Explore Coaching",
       },
       ar: {
         label: "٠٢ · الأفراد",
         title: "التوجيه الفردي السري والمواءمة المهنية",
-        desc: "ابدأ بمكالمة استكشافية مجانية (15 دقيقة)، تليها جلسة تقييم احتياجات التوجيه (90 دقيقة) وقائمة بأفضل 3 مستشارين.",
+        desc: "ابدأ بمكالمة استكشافية مجانية (15 دقيقة)، تليها جلسة تقييم احتياجات التوجيه (90 دقيقة) وما يصل إلى ٣ ترشيحات لمختصين مناسبين.",
         cta: "استكشف التوجيه الفردي",
       },
       href: "/individuals",

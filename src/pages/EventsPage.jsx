@@ -77,24 +77,24 @@ const events = [
   },
   {
     skuId: "019dce5f-300a-73da-9b2f-50ac3c32c546",
-    month: "Monthly",
-    monthAr: "شهرياً",
-    year: "2026–2027",
+    month: "Coming Soon",
+    monthAr: "قريباً",
+    year: "Waitlist",
     type: "Book Club",
     typeAr: "نادي الكتاب",
-    statusEn: "Status: Enquiry open",
-    statusAr: "الحالة: متاح للاستفسار",
+    statusEn: "Coming Soon — Join the Waitlist",
+    statusAr: "قريباً — انضم لقائمة الانتظار",
     en: "Curated Book Club",
     ar: "نادي الكتاب المختار",
     location: "Doha, Qatar",
     locationAr: "الدوحة، قطر",
-    price: 45000,
-    capacity: "Max 12 members per cohort",
-    capacityAr: "حد أقصى ١٢ عضواً في المجموعة",
+    waitlistOnly: true,
+    capacity: "Small-group reading circle · No active paid membership",
+    capacityAr: "حلقة قراءة محدودة · لا توجد عضوية مدفوعة مفعّلة حالياً",
     descEn:
-      "A monthly reading community exploring thoughtful books on personal development, leadership and wellbeing.",
+      "A monthly reading community exploring thoughtful books on personal development, leadership and wellbeing. Launching soon — join the waitlist for schedule and QAR fee updates once approved.",
     descAr:
-      "مجتمع قراءة شهري يستكشف كتباً مختارة حول التطور الشخصي والقيادة والعافية في حوار منظم.",
+      "مجتمع قراءة يستكشف كتباً مختارة حول التطور الشخصي والقيادة والعافية في حوار منظم. قيد الإطلاق قريباً — انضم لقائمة الانتظار لتصلك المواعيد والأسعار المعتمدة بالريال عند الإتاحة.",
   },
 ];
 
@@ -228,12 +228,25 @@ export function EventsPage() {
                     </div>
                     <div className="flex flex-col gap-2">
                       <div className="mb-1 text-center md:text-start">
-                        <p className="text-2xl font-light m-0" style={{ fontFamily: fontHead, color: dark ? "#F7F4EE" : "#1A2B1C" }}>
-                          QAR {(event.price / 100).toLocaleString("en-QA")}
-                        </p>
-                        <p className="text-xs m-0" style={{ fontFamily: fontBody, color: dark ? "#C8D8C4" : "#2E4A32" }}>
-                          {toUSDIndicative(event.price, isAr)}
-                        </p>
+                        {event.waitlistOnly ? (
+                          <>
+                            <p className="text-xl font-light m-0" style={{ fontFamily: fontHead, color: dark ? "#F7F4EE" : "#1A2B1C" }}>
+                              {t("Coming Soon", "قريباً")}
+                            </p>
+                            <p className="text-xs m-0" style={{ fontFamily: fontBody, color: dark ? "#C8D8C4" : "#2E4A32" }}>
+                              {t("Waitlist only — no active fee", "قائمة انتظار فقط — دون رسوم حالياً")}
+                            </p>
+                          </>
+                        ) : (
+                          <>
+                            <p className="text-2xl font-light m-0" style={{ fontFamily: fontHead, color: dark ? "#F7F4EE" : "#1A2B1C" }}>
+                              QAR {(event.price / 100).toLocaleString("en-QA")}
+                            </p>
+                            <p className="text-xs m-0" style={{ fontFamily: fontBody, color: dark ? "#C8D8C4" : "#2E4A32" }}>
+                              {toUSDIndicative(event.price, isAr)}
+                            </p>
+                          </>
+                        )}
                       </div>
                       <button
                         type="button"
@@ -245,7 +258,7 @@ export function EventsPage() {
                           color: dark ? "#1A2B1C" : "#FAF7F2",
                         }}
                       >
-                        {t("Enquire / Register Interest", "استفسر / سجّل اهتمامك")}
+                        {event.waitlistOnly ? t("Join Waitlist", "انضم لقائمة الانتظار") : t("Enquire / Register Interest", "استفسر / سجّل اهتمامك")}
                       </button>
                     </div>
                   </div>
@@ -265,8 +278,8 @@ export function EventsPage() {
             </p>
             <p className="text-xs leading-relaxed m-0" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
               {t(
-                "Currency & Cancellation: All prices and payments are denominated in Qatari Riyals (QAR); any USD equivalent is indicative only. Cancellations follow Refund Policy Section B5 (more than 60 days: Awakened programme fees refunded less disclosed non-recoverable third-party costs; 30–60 days: 50%; under 30 days: non-refundable, transferable with 7 days' notice; direct hotel stays follow the hotel's terms).",
-                "العملة والإلغاء: جميع الأسعار والمدفوعات بالريال القطري، وأي معادل بالدولار استرشادي فقط. وتخضع حالات الإلغاء للقسم ب5 من سياسة الاسترداد.",
+                "Currency & Terms: All prices and payments are denominated in Qatari Riyals (QAR); any USD equivalent is indicative only. Applicable payment, cancellation and refund terms will be provided in writing with your confirmed itinerary and quotation before any booking commitment.",
+                "العملة والشروط: جميع الأسعار والمدفوعات بالريال القطري، وأي معادل بالدولار استرشادي فقط. وتُقدَّم شروط الدفع والإلغاء والاسترداد المطبقة كتابياً مع البرنامج المؤكد وعرض السعر قبل أي التزام بالحجز.",
               )}{" "}
               <Link to="/refund-policy" className="underline font-semibold" style={{ color: "#1A2B1C" }}>
                 {t("Read full Refund Policy →", "عرض سياسة الاسترداد الكاملة ←")}

@@ -183,8 +183,8 @@ export function TermsPage() {
             <li style={liStyle}>
               <strong>{t("f. Corporate Rescheduling & Cancellation: ", "و. إعادة الجدولة والإلغاء المؤسسي: ")}</strong>
               {t(
-                "Corporate engagements and corporate retreats are governed first by the executed Statement of Work (SOW). Written notice of at least thirty (30) calendar days is required to reschedule a corporate workshop or retreat. Rescheduling requests received fewer than 30 days prior to the start date, or corporate cancellations, follow the signed SOW and may incur pass-through costs for disclosed non-recoverable third-party commitments (such as partner venue hire, specialised catering, or accommodation). Where an SOW is silent on a point, our general Refund Policy applies.",
-                "تخضع البرامج والرحلات المؤسسية أولاً لوثيقة نطاق العمل (SOW) الموقعة. ويلزم تقديم إشعار كتابي قبل ثلاثين (30) يوماً تقويمياً على الأقل لإعادة جدولة أي ورشة عمل أو رحلة مؤسسية. والطلبات المقدمة خلال أقل من 30 يوماً أو حالات الإلغاء المؤسسي تخضع لوثيقة نطاق العمل الموقعة وقد تشمل التكاليف غير المستردة المُفصح عنها للأطراف الثالثة. وإذا خلت وثيقة نطاق العمل من نص خاص، تسري سياسة الاسترداد العامة."
+                "Corporate engagements and corporate retreats are governed first by the executed Statement of Work (SOW), including agreed notice periods (such as 30 calendar days' written notice where specified) and any explicitly disclosed payment, cancellation, or external venue/catering settlement terms agreed prior to commitment (subject to applicable Qatari law and legal review). Where an executed SOW is silent on a point, our general Refund Policy applies.",
+                "تخضع البرامج والرحلات المؤسسية أولاً لوثيقة نطاق العمل (SOW) الموقعة، بما في ذلك مدد الإشعار المتفق عليها (مثل 30 يوماً تقويمياً حيثما يُنص عليها) وأي شروط دفع أو إلغاء أو تسوية التزامات خارجية مُفصح عنها ومتفق عليها كتابياً قبل الالتزام وفق القانون القطري والمراجعة القانونية. وإذا خلت وثيقة نطاق العمل من نص خاص، تسري سياسة الاسترداد العامة."
               )}
             </li>
             <li style={liStyle}>

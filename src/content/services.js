@@ -44,9 +44,9 @@ export const services = {
       en: "Confidential Coaching & Professional Matching",
       ar: "التوجيه الفردي السري والمواءمة المهنية",
       descEn:
-        "One-on-one coaching and structured professional matching designed around your stated priorities. Begin with a free 15-minute discovery call, followed by a paid 90-minute Coaching Needs Assessment & Matching Session (QAR 1,250) to receive a Top-3 advisor shortlist. Coaching topics include sleep and daily routines, sustainable performance, and leadership resilience — never clinical treatment.",
+        "One-on-one coaching and structured professional matching designed around your stated priorities. Begin with a free 15-minute discovery call, followed by a paid 90-minute Coaching Needs Assessment (QAR 1,250) to receive up to 3 suitable professional recommendations. Coaching topics include sleep and daily routines, sustainable performance, and leadership resilience — never clinical treatment.",
       descAr:
-        "توجيه فردي ومواءمة مهنية منظّمة مصممة حول أولوياتك المعلنة. تبدأ بمكالمة استكشافية مجانية (15 دقيقة)، تليها جلسة مدفوعة لتقييم احتياجات التوجيه والمواءمة لمدة 90 دقيقة (1,250 ر.ق) للحصول على قائمة بأفضل 3 مستشارين. تشمل الموضوعات: النوم والروتين اليومي، والأداء المستدام، ومرونة القيادة — وليست علاجاً سريرياً.",
+        "توجيه فردي ومواءمة مهنية منظّمة مصممة حول أولوياتك المعلنة. تبدأ بمكالمة استكشافية مجانية (15 دقيقة)، تليها جلسة مدفوعة لتقييم احتياجات التوجيه لمدة 90 دقيقة (1,250 ر.ق) للحصول على ما يصل إلى 3 ترشيحات لمختصين مناسبين. تشمل الموضوعات: النوم والروتين اليومي، والأداء المستدام، ومرونة القيادة — وليست علاجاً سريرياً.",
       features: [
         {
           en: "Sleep and daily routines, sustainable performance & leadership resilience",

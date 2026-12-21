@@ -66,7 +66,7 @@ export default async function handler(req, res) {
           {
             name: "Coaching Needs Assessment & Matching Session",
             nameAr: "جلسة تقييم احتياجات التوجيه والمواءمة (٩٠ دقيقة)",
-            description: "Structured 90-minute Coaching Needs Assessment & Top-3 Advisor Matching Session.",
+            description: "Structured 90-minute Coaching Needs Assessment (including up to 3 suitable professional recommendations).",
             quantity: 1,
             priceQar: totalQar,
             priceUsd: totalUsd,

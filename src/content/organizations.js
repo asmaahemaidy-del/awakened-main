@@ -225,8 +225,8 @@ export const organizations = {
       tagAr: "صيغة استرشادية",
       en: "Executive Coaching Allocation",
       ar: "مخصصات التوجيه التنفيذي للقيادات",
-      descEn: "Each nominated leader completes a 90-minute Coaching Needs Assessment, selects from a Top-3 vetted advisor shortlist and completes structured sessions with personal action plans.",
-      descAr: "يُجري كل قائد تقييم احتياجات (90 دقيقة)، ويختار من قائمة بأفضل 3 مستشارين، ويتابع جلساته مع خطط عمل شخصية سرية.",
+      descEn: "Each nominated leader completes a 90-minute Coaching Needs Assessment, receives up to 3 suitable professional recommendations and completes structured sessions with personal action plans.",
+      descAr: "يُجري كل قائد تقييم احتياجات (90 دقيقة)، ويتلقى ما يصل إلى 3 ترشيحات لمختصين مناسبين، ويتابع جلساته مع خطط عمل شخصية سرية.",
     },
     {
       id: "leadership-retreat",
@@ -250,7 +250,7 @@ export const organizations = {
       quarter: "Q2",
       en: "Workforce Habits & Leadership Matching",
       ar: "الربع الثاني · العادات اليومية ومواءمة القيادات",
-      descEn: "Employee workshops on sleep, stress management and sustainable pacing; confidential 90-minute assessment and Top-3 matching for participating leaders.",
+      descEn: "Employee workshops on sleep, stress management and sustainable pacing; confidential 90-minute assessment and up to 3 suitable professional recommendations for participating leaders.",
       descAr: "ورش عمل حول النوم وإدارة الضغوط والأداء المستدام، مع بدء التقييم الفردي والمواءمة السرية للقيادات المشاركة.",
     },
     {
@@ -376,6 +376,26 @@ export const organizations = {
           noteEn: "Sets workshop capacity, 1:1 coaching allocations, and variable delivery costs.",
           noteAr: "يحدّد الطاقة الاستيعابية والتكاليف المتغيرة للتنفيذ.",
         },
+        {
+          labelEn: "Actual Unique Participants",
+          labelAr: "المشاركون الفعليون الفريدون",
+          noteEn: "Tracks distinct employees who attend at least once—never inflating counts for repeat attendance.",
+          noteAr: "يقيس الموظفين الفريدين المشاركين دون تضخيم التكرار في الأنشطة.",
+        },
+        {
+          labelEn: "Completed Participants",
+          labelAr: "المتمّون للبرنامج",
+          noteEn: "Measures employees completing the agreed programme relative to registered participants.",
+          noteAr: "يقيس نسبة الموظفين الذين أكملوا البرنامج المتفق عليه مقارنة بالمسجلين.",
+        },
       ],
     },
+    COMMERCIAL_PROCESS: [
+      { step: "1", en: "Initial corporate enquiry", ar: "الاستفسار المؤسسي الأولي" },
+      { step: "2", en: "Introductory scoping conversation", ar: "محادثة استكشافية لتحديد النطاق" },
+      { step: "3", en: "Organisational needs assessment", ar: "تقييم احتياجات المؤسسة" },
+      { step: "4", en: "Tailored proposal and QAR quotation", ar: "إعداد مقترح مخصص وعرض سعر بالريال" },
+      { step: "5", en: "Written approval and SOW", ar: "الاعتماد الكتابي وتوقيع وثيقة نطاق العمل" },
+      { step: "6", en: "Programme delivery and reporting", ar: "تنفيذ البرنامج والتقارير المجمّعة" },
+    ],
 };

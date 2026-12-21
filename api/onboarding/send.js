@@ -196,13 +196,13 @@ export default async function handler(req, res) {
                   </td>
                   <td valign="top" style="padding-left: 12px;">
                     <div style="font-family: 'Georgia', serif; font-size: 15px; color: #141F15; font-weight: 600;">
-                      Top-3 Advisor Shortlist &amp; Matching Alignment
+                      Up to 3 Suitable Professional Recommendations
                     </div>
                     <div style="font-size: 13px; color: #3D6B44; margin-top: 2px; font-weight: 500;">
-                      إعداد قائمة الترشيح الثلاثية والمواءمة المهنية
+                      ترشيح ما يصل إلى ٣ مختصين مناسبين
                     </div>
                     <p style="margin: 6px 0 0; font-size: 13px; color: #555E57; line-height: 1.5;">
-                      Based on your needs assessment, Awakened prepares a Top-3 shortlist of vetted independent advisors matched across Focused or Integrated Expertise and verified standing tiers (never price alone) — leaving you free to confirm your preferred coach or Long-Term Mentor.
+                      Based on your needs assessment, Awakened provides up to 3 suitable professional recommendations matched to your objectives, experience requirements and preferences (never price or commission alone) — leaving you free to accept a match, request another suitable option, or decline without pressure.
                     </p>
                   </td>
                 </tr>

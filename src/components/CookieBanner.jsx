@@ -234,8 +234,8 @@ function CookieBanner() {
             </h3>
             <p id="cookie-banner-description" className="text-xs sm:text-sm leading-relaxed" style={{ color: "#D6E5D3" }}>
               {t(
-                "We use essential cookies to keep the site working and, only with your consent, Google Analytics (GA4) and Meta Pixel to measure engagement. Analytics and Meta Pixel never load on assessment, consent, or booking-confirmation pages. Read our ",
-                "نستخدم ملفات تعريف الارتباط الأساسية لتشغيل الموقع، وبموافقتك فقط نفعّل تحليلات جوجل (GA4) وMeta Pixel لقياس التفاعل. لا تُحمَّل أدوات القياس أبداً في صفحات التقييم أو الموافقة أو تأكيد الحجز. اطّلع على ",
+                "We use essential browser storage for site functionality and your consent choice. Where optional analytics tools are enabled, they activate only with your explicit consent and never load on checkout, payment, assessment, or invoice pages. Read our ",
+                "نستخدم التخزين الأساسي للمتصفح لوظائف الموقع وحفظ اختياركم. وعند تفعيل أدوات القياس الاختيارية، لا تعمل إلا بموافقتكم الصريحة ولا تُحمَّل أبداً في صفحات الدفع أو التقييم أو الفواتير. اطّلع على ",
               )}
               <Link to="/privacy" className="underline" style={{ color: "#F0D58A" }}>
                 {t("Privacy Policy", "سياسة الخصوصية")}
