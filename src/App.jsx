@@ -21,10 +21,8 @@ export function App() {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   return (
-    <>
-      <BrowserRouter>
-        <AppRoutes />
-      </BrowserRouter>
+    <BrowserRouter>
+      <AppRoutes />
       {mounted && (
         <CookieBannerErrorBoundary>
           <Suspense fallback={null}>
@@ -32,6 +30,6 @@ export function App() {
           </Suspense>
         </CookieBannerErrorBoundary>
       )}
-    </>
+    </BrowserRouter>
   );
 }
