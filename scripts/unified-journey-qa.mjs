@@ -171,11 +171,11 @@ const routesToCheck = [
     route: "/library",
     file: "library.html",
     mustInclude: [
-      "Official Bilingual Company Profile 2026",
-      "Bilingual English &amp; Arabic Edition",
+      "Official Company Profile 2026",
+      "Separate English &amp; Arabic Editions",
       "/documents/Awakened_Company_Profile.pdf",
+      "/documents/Awakened_Company_Profile_AR.pdf",
     ],
-    mustExclude: ["Awakened_Company_Profile_AR.pdf"],
   },
 ];
 

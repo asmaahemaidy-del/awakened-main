@@ -82,24 +82,36 @@ export function LibraryPage() {
         "أوايكند — العافية المؤسسية والتوجيه الفردي والتجارب المختارة"
       ),
       subtitle: t(
-        "Official Bilingual Company Profile 2026 • Qatar & Worldwide (CR: 241070)",
-        "الملف التعريفي الرسمي ثنائي اللغة ٢٠٢٦ • قطر وحول العالم (س.ت: 241070)"
+        "Official Company Profile 2026 • Qatar & Worldwide (CR: 241070)",
+        "الملف التعريفي الرسمي ٢٠٢٦ • قطر وحول العالم (س.ت: 241070)"
       ),
       badge: t("Official Corporate Profile", "الملف التعريفي الرسمي"),
       isPaid: false,
       price: t("Free Publication", "مطبوع مجاني"),
       priceFull: t("Free Download", "تحميل مجاني"),
       description: t(
-        "The updated 2026 bilingual company profile detailing Awakened's three divisions — Corporate Wellness & Employee Wellbeing (primary focus), Confidential Individual Coaching & Matching (including public QAR pricing & 4-step journey), and Curated Retreats & Experiences (with direct hotel settlement terms) — alongside our 5-step methodology and curated network standards.",
-        "الملف التعريفي الرسمي المحدّث ثنائي اللغة لعام ٢٠٢٦؛ يوضح أقسام أوايكند الثلاثة — العافية المؤسسية ورفاهية الموظفين، والتوجيه الفردي السري والمواءمة (مع الأسعار المعلنة بالريال القطري)، والرحلات والتجارب المختارة (مع سياسة السداد الفندقي المباشر) — إلى جانب منهجية العمل من ٥ خطوات ومعايير الشبكة المهنية.",
+        "The updated 2026 company profile detailing Awakened's three divisions — Corporate Wellness & Employee Wellbeing (primary focus), Confidential Individual Coaching & Matching (including public QAR pricing & 4-step journey), and Curated Retreats & Experiences (with direct hotel settlement terms) — alongside our 5-step methodology and curated network standards.",
+        "الملف التعريفي الرسمي المحدّث لعام ٢٠٢٦؛ يوضح أقسام أوايكند الثلاثة — العافية المؤسسية ورفاهية الموظفين، والتوجيه الفردي السري والمواءمة (مع الأسعار المعلنة بالريال القطري)، والرحلات والتجارب المختارة (مع سياسة السداد الفندقي المباشر) — إلى جانب منهجية العمل من ٥ خطوات ومعايير الشبكة المهنية.",
       ),
       format: t(
-        "Official 8-Page Publication • Bilingual English & Arabic Edition • Vector PDF",
-        "إصدار رسمي شامل من ٨ صفحات • نسخة موحّدة ثنائية اللغة (عربي وإنجليزي) • صيغة PDF متجهية"
+        "Official 10-Page Publication • Separate English & Arabic Editions • Vector PDF",
+        "إصدار رسمي من ١٠ صفحات • نسختان منفصلتان (العربية والإنجليزية) • صيغة PDF متجهية"
       ),
-      url: "/documents/Awakened_Company_Profile.pdf",
-      fileName: "Awakened_Company_Profile.pdf",
-      size: "1.1 MB",
+      url: isAr ? "/documents/Awakened_Company_Profile_AR.pdf" : "/documents/Awakened_Company_Profile.pdf",
+      fileName: isAr ? "Awakened_Company_Profile_AR.pdf" : "Awakened_Company_Profile.pdf",
+      size: isAr ? "960 KB" : "1.4 MB",
+      editions: [
+        {
+          label: t("English Edition (1.4 MB)", "النسخة الإنجليزية (1.4 MB)"),
+          url: "/documents/Awakened_Company_Profile.pdf",
+          fileName: "Awakened_Company_Profile.pdf",
+        },
+        {
+          label: t("Arabic Edition (960 KB)", "النسخة العربية (960 KB)"),
+          url: "/documents/Awakened_Company_Profile_AR.pdf",
+          fileName: "Awakened_Company_Profile_AR.pdf",
+        },
+      ],
     },
   ];
 
