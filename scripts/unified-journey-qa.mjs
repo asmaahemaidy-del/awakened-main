@@ -36,6 +36,15 @@ const routesToCheck = [
       "Coordinate &amp; Execute",
       "Review &amp; Follow Up",
       "Request a Corporate Proposal",
+      "Corporate enquiry",
+      "Introductory scoping conversation",
+      "Organisational needs assessment",
+      "Tailored proposal and QAR quotation",
+      "Written approval, SOW and programme commencement",
+      "how your organisation becomes a client",
+    ],
+    mustExclude: [
+      "Programme delivery and reporting",
     ],
   },
   {
@@ -50,11 +59,13 @@ const routesToCheck = [
       "Eight-session coaching plan",
       "Tailored quotation",
       "Frequently Asked Questions",
+      "href=\"/book#coaching\"",
     ],
     mustExclude: [
       "Why Start With Awakened?",
       "Completed Discovery? Book Needs Assessment",
       "Who conducts the assessment &amp; what you receive",
+      "/book#matching",
     ],
   },
   {
@@ -162,12 +173,14 @@ const routesToCheck = [
       "Personal Coaching Action Plan",
       "Confidential Coach Session Report",
       "Professional network credentials &amp; verification records",
+      "pending formal Qatar legal confirmation of exact statutory periods",
     ],
     mustExclude: [
       "session/mentoring",
       "standing tier",
       "classification records",
       "10-point verification",
+      "access-logged mapping",
     ],
   },
   {
@@ -178,6 +191,7 @@ const routesToCheck = [
       "B2. Subsequent Advisory Sessions (Post-Assessment)",
       "B3. Individual Coaching Sessions",
       "4-session and 8-session",
+      "proposed and pending formal Qatar legal confirmation",
       "Accommodation arrangements and payments are made directly with the relevant accommodation provider",
       "B6. Community Memberships &amp; Curated Book Club (Coming Soon — Waitlist Only)",
       "Qatar Consumer Protection Law",

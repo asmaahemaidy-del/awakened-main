@@ -495,7 +495,7 @@ export function OrganizationsPage() {
                   fontWeight: 400,
                   color: "var(--brand-forest)",
                   textAlign: "center",
-                  marginBottom: 36,
+                  marginBottom: 10,
                 }}
               >
                 {t(
@@ -503,6 +503,22 @@ export function OrganizationsPage() {
                   "التقييم ← المواءمة ← العرض ← التنسيق والتنفيذ ← المراجعة والمتابعة"
                 )}
               </h2>
+              <p
+                style={{
+                  fontFamily: fontBody,
+                  fontSize: "0.88rem",
+                  color: "var(--brand-forest-mid)",
+                  textAlign: "center",
+                  maxWidth: 660,
+                  margin: "0 auto 32px",
+                  lineHeight: 1.7,
+                }}
+              >
+                {t(
+                  "This unified five-step methodology governs how Awakened delivers every service division — from initial diagnosis through delivery and follow-up.",
+                  "تصف هذه المنهجية الموحّدة ذات الخطوات الخمس كيفية تقديم أوايكند لخدماتها عبر جميع القطاعات — من التشخيص الأولي حتى التنفيذ والمتابعة."
+                )}
+              </p>
             </Reveal>
             <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
               {organizations.DELIVERY_PROCESS.map((stage, i) => (
@@ -598,8 +614,7 @@ export function OrganizationsPage() {
                 }}
               >
                 <p className="text-sm font-semibold mb-4" style={{ fontFamily: fontBody, color: "var(--brand-forest)", lineHeight: 1.75 }}>
-                  {t(CORPORATE_PRIVACY_BOUNDARY.en, CORPORATE_PRIVACY_BOUNDARY.ar)}{" "}
-                  {t(PRIVACY_STATEMENT.text.en, PRIVACY_STATEMENT.text.ar)}
+                  {t(CORPORATE_PRIVACY_BOUNDARY.en, CORPORATE_PRIVACY_BOUNDARY.ar)}
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-start">
                   <div className="p-5" style={{ background: "var(--brand-cream-mid)", border: "1px solid var(--brand-border-subtle)" }}>
@@ -684,11 +699,11 @@ export function OrganizationsPage() {
                 }}
               >
                 {t(
-                  "Initial enquiries and introductory scoping require no payment. Detailed programme structures and QAR quotations are prepared privately under an approved Proposal and Statement of Work.",
-                  "لا تتطلب الاستفسارات الأولية وتحديد النطاق أي دفع مسبق، وتُعد عروض الأسعار بالريال القطري بشكل خاص ضمن المقترح ووثيقة نطاق العمل.",
+                  "This five-stage commercial onboarding sequence explains how your organisation becomes a client (distinct from our five-step service delivery methodology above). Initial enquiries require no payment; detailed scopes and QAR quotations are prepared privately under a Proposal and Statement of Work.",
+                  "يوضح هذا المسار التجاري من خمس مراحل كيفية تعاقد المؤسسة معنا كعميل (بشكل متمايز عن منهجية تقديم الخدمة ذات الخطوات الخمس أعلاه). لا تتطلب الاستفسارات الأولية أي دفع مسبق، وتُعد عروض الأسعار بالريال القطري بشكل خاص ضمن المقترح ووثيقة نطاق العمل.",
                 )}
               </p>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-12">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-12">
                 {organizations.COMMERCIAL_PROCESS.map((c) => (
                   <div
                     key={c.step}

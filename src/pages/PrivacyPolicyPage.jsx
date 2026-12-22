@@ -294,10 +294,10 @@ export function PrivacyPolicyPage() {
           <p style={pStyle}>
             {t(
               <>
-                Clients may be issued a coded email address hosted on Microsoft 365 as a practical confidentiality measure to keep session scheduling and neutral correspondence separate from your regular inbox, without sensitive health details in subject lines. A coded email address is a privacy safeguard — not complete anonymity — because Awakened maintains a restricted, access-logged mapping between your code and identity solely for coordination, billing, and safeguarding. For corporate programmes, employers receive aggregated participation and programme feedback only; individual coaching discussions, personal action plans, and confidential session notes are not disclosed to employers without an appropriate lawful basis and the individual’s explicit authorization.
+                Clients may be issued a coded email address hosted on Microsoft 365 as a practical confidentiality measure to keep session scheduling and neutral correspondence separate from your regular inbox, without sensitive health details in subject lines. A coded email address is a privacy safeguard — not complete anonymity — because Awakened maintains a restricted internal mapping between your code and identity solely for coordination, billing, and safeguarding (formal access-logging coverage remains subject to technical verification). For corporate programmes, employers receive aggregated participation and programme feedback only; individual coaching discussions, personal action plans, and confidential session notes are not disclosed to employers without an appropriate lawful basis and the individual’s explicit authorization.
               </>,
               <>
-                قد يُخصَّص للعميل عنوان بريد إلكتروني مرمّز مستضاف على Microsoft 365 كإجراء عملي لتعزيز الخصوصية وفصل مراسلات الجدولة المحايدة عن بريدكم اليومي دون ذكر أي تفاصيل صحية في العناوين. ويُعد البريد المرمّز تدبيراً للخصوصية وليس إخفاءً كاملاً للهوية، حيث تحتفظ أوايكند بربط مقيّد ومُسجَّل الدخول بين الرمز وهويتكم لأغراض التنسيق والفوترة والسلامة فقط. وفي البرامج المؤسسية، تتلقى جهة العمل تقارير مشاركة وتقييمات إجمالية فقط؛ ولا تُكشف مناقشات التوجيه الفردي أو خطط العمل الشخصية أو ملاحظات الجلسات السرية لجهة العمل دون أساس قانوني مناسب وتفويض صريح من الفرد.
+                قد يُخصَّص للعميل عنوان بريد إلكتروني مرمّز مستضاف على Microsoft 365 كإجراء عملي لتعزيز الخصوصية وفصل مراسلات الجدولة المحايدة عن بريدكم اليومي دون ذكر أي تفاصيل صحية في العناوين. ويُعد البريد المرمّز تدبيراً للخصوصية وليس إخفاءً كاملاً للهوية، حيث تحتفظ أوايكند بربط داخلي مقيّد بين الرمز وهويتكم لأغراض التنسيق والفوترة والسلامة فقط (ويخضع نطاق تسجيل الدخول الفني للتحقق التقني المستمر). وفي البرامج المؤسسية، تتلقى جهة العمل تقارير مشاركة وتقييمات إجمالية فقط؛ ولا تُكشف مناقشات التوجيه الفردي أو خطط العمل الشخصية أو ملاحظات الجلسات السرية لجهة العمل دون أساس قانوني مناسب وتفويض صريح من الفرد.
               </>
             )}
           </p>
@@ -347,8 +347,8 @@ export function PrivacyPolicyPage() {
           <h2 style={h2Style}>{t("A9. How Long We Keep Data", "أ9. مدة الاحتفاظ بالبيانات")}</h2>
           <p style={pStyle}>
             {t(
-              "Retention periods are governed by Awakened’s Personal Data Retention & Secure Disposal Schedule and remain subject to formal legal confirmation under applicable Qatari law. We do not keep personal data longer than necessary for the purpose collected or statutory requirements.",
-              "تخضع مدد الاحتفاظ لجدول أوايكند للاحتفاظ بالبيانات الشخصية والإتلاف الآمن، وتظل رهناً بالتأكيد القانوني الرسمي وفق القوانين القطرية المطبقة. ولا نحتفظ بالبيانات الشخصية مدة أطول مما يلزم لتحقيق الغرض أو المتطلبات النظامية."
+              "Retention periods are governed by Awakened’s internal Personal Data Retention & Secure Disposal framework and remain pending formal Qatar legal confirmation of exact statutory periods and engineering implementation of automated deletion schedules (currently managed via manual administrative review). We do not intend to keep personal data longer than necessary for the purpose collected or statutory requirements.",
+              "تخضع مدد الاحتفاظ لإطار أوايكند الداخلي للاحتفاظ بالبيانات الشخصية والإتلاف الآمن، وتظل بانتظار التأكيد القانوني الرسمي في قطر للمدد النظامية الدقيقة واستكمال أتمتة جداول الحذف برمجياً (تُدار حالياً عبر المراجعة الإدارية اليدوية). ولا نحتفظ بالبيانات الشخصية مدة أطول مما يلزم لتحقيق الغرض أو المتطلبات النظامية."
             )}
           </p>
           <div style={{ overflowX: "auto", marginBottom: 20 }}>
@@ -362,23 +362,23 @@ export function PrivacyPolicyPage() {
               <tbody>
                 <tr>
                   <td style={tableCellStyle}>{t("Unconverted enquiries", "الاستفسارات التي لم تتحول إلى عملاء")}</td>
-                  <td style={tableCellStyle}>{t("Pending Qatar legal confirmation (scheduled periodic review and deletion when no longer needed)", "بانتظار التأكيد القانوني في قطر (مراجعة دورية وحذف عند انتفاء الحاجة)")}</td>
+                  <td style={tableCellStyle}>{t("Pending Qatar legal confirmation & automated purge schedule (manual periodic review when no longer needed)", "بانتظار التأكيد القانوني في قطر وجدولة الحذف الآلي (مراجعة يدوية دورية عند انتفاء الحاجة)")}</td>
                 </tr>
                 <tr>
                   <td style={tableCellStyle}>{t("Client intake and consent records", "استمارات استلام العميل والموافقة")}</td>
-                  <td style={tableCellStyle}>{t("Pending Qatar legal confirmation (retained for service accountability & statutory review)", "بانتظار التأكيد القانوني في قطر (تُحفظ للتحقق من الموافقة والمتطلبات النظامية)")}</td>
+                  <td style={tableCellStyle}>{t("Pending Qatar legal confirmation of exact retention period (held for service accountability & statutory review)", "بانتظار التأكيد القانوني في قطر للمدة الدقيقة (تُحفظ للتحقق من الموافقة والمتطلبات النظامية)")}</td>
                 </tr>
                 <tr>
                   <td style={tableCellStyle}>{t("Personal Coaching Action Plans (client-facing)", "خطط العمل الشخصية للتوجيه (للعميل)")}</td>
-                  <td style={tableCellStyle}>{t("Pending Qatar legal confirmation (retained during active coaching continuity cycle, then securely disposed)", "بانتظار التأكيد القانوني في قطر (تُحفظ خلال فترة المتابعة النشطة ثم تُتلف بأمان)")}</td>
+                  <td style={tableCellStyle}>{t("Pending Qatar legal confirmation of exact retention period & disposal workflow", "بانتظار التأكيد القانوني في قطر للمدة الدقيقة وآلية الإتلاف")}</td>
                 </tr>
                 <tr>
                   <td style={tableCellStyle}>{t("Confidential Coach Session Reports (internal)", "تقارير جلسات التوجيه السرية (الداخلية)")}</td>
-                  <td style={tableCellStyle}>{t("Pending Qatar legal confirmation (held separately from action plans & excluded from employers)", "بانتظار التأكيد القانوني في قطر (تُحفظ منفصلة عن خطط العمل وممنوعة عن جهات العمل)")}</td>
+                  <td style={tableCellStyle}>{t("Pending Qatar legal confirmation of exact retention period (held separately from action plans & excluded from employers)", "بانتظار التأكيد القانوني في قطر للمدة الدقيقة (تُحفظ منفصلة عن خطط العمل وممنوعة عن جهات العمل)")}</td>
                 </tr>
                 <tr>
                   <td style={tableCellStyle}>{t("Incident, complaint & safeguarding reports", "تقارير الحوادث والشكاوى وسلامة المستفيدين")}</td>
-                  <td style={tableCellStyle}>{t("Restricted retention schedule — held in restricted access pending resolution and Qatar legal confirmation", "جدول حفظ مقيّد الوصول — يُحفظ في نطاق مقيّد لحين الإغلاق والتأكيد القانوني في قطر")}</td>
+                  <td style={tableCellStyle}>{t("Restricted-access storage pending resolution and Qatar legal confirmation of statutory retention", "تُحفظ في نطاق وصول مقيّد لحين الإغلاق والتأكيد القانوني للمدة النظامية في قطر")}</td>
                 </tr>
                 <tr>
                   <td style={tableCellStyle}>{t("Payment and accounting records", "سجلات الدفع والمحاسبة")}</td>
@@ -386,11 +386,11 @@ export function PrivacyPolicyPage() {
                 </tr>
                 <tr>
                   <td style={tableCellStyle}>{t("Exceptional recordings (only where separately consented)", "التسجيلات الاستثنائية (عند الموافقة الصريحة المنفصلة فقط)")}</td>
-                  <td style={tableCellStyle}>{t("Retained only per the specific written consent notice and deleted by the disclosed deletion date (routine sessions are never recorded)", "تُحفظ فقط وفق إشعار الموافقة المكتوب وتُحذف في التاريخ المحدد (لا توجد تسجيلات روتينية)")}</td>
+                  <td style={tableCellStyle}>{t("Retained only per the specific written consent notice and manually deleted by the disclosed deletion date (routine sessions are never recorded)", "تُحفظ فقط وفق إشعار الموافقة المكتوب وتُحذف يدوياً في التاريخ المحدد (لا توجد تسجيلات روتينية)")}</td>
                 </tr>
                 <tr>
                   <td style={tableCellStyle}>{t("Professional network credentials & verification records", "بيانات واعتمادات المختصين وسجلات التحقق في الشبكة المهنية")}</td>
-                  <td style={tableCellStyle}>{t("Active network credential and ethical compliance review schedule plus post-engagement period (Pending Qatar legal confirmation)", "جدول مراجعة دوري للاعتمادات والالتزام المهني طوال العضوية بالإضافة إلى مدة ما بعد التعاقد (بانتظار التأكيد القانوني في قطر)")}</td>
+                  <td style={tableCellStyle}>{t("Active network review schedule plus post-engagement period (Pending Qatar legal confirmation)", "جدول مراجعة دوري طوال العضوية بالإضافة إلى مدة ما بعد التعاقد (بانتظار التأكيد القانوني في قطر)")}</td>
                 </tr>
                 <tr>
                   <td style={tableCellStyle}>{t("Corporate programme contracts & aggregate records", "عقود وتقارير البرامج المؤسسية المجمّعة")}</td>
@@ -398,11 +398,11 @@ export function PrivacyPolicyPage() {
                 </tr>
                 <tr>
                   <td style={tableCellStyle}>{t("Retreat participant logistics & consent records", "سجلات وموافقات مشاركي الرحلات")}</td>
-                  <td style={tableCellStyle}>{t("Contractual & legal retention (Pending Qatar legal confirmation; non-essential dietary notes purged after close)", "المدة التعاقدية والقانونية (بانتظار التأكيد القانوني في قطر؛ وتُحذف التفضيلات الغذائية غير الضرورية بعد انتهاء الرحلة)")}</td>
+                  <td style={tableCellStyle}>{t("Contractual & legal retention (Pending Qatar legal confirmation & manual deletion of non-essential dietary notes after retreat close)", "المدة التعاقدية والقانونية (بانتظار التأكيد القانوني في قطر والحذف اليدوي للتفضيلات الغذائية غير الضرورية بعد انتهاء الرحلة)")}</td>
                 </tr>
                 <tr>
                   <td style={tableCellStyle}>{t("Marketing contact & de-identified research summaries", "بيانات التسويق وملخصات البحث مجهولة الهوية")}</td>
-                  <td style={tableCellStyle}>{t("Marketing kept until you unsubscribe; de-identified aggregate summaries cannot identify any individual", "بيانات التسويق حتى إلغاء الاشتراك؛ وتُحفظ الملخصات مجهولة الهوية لعدم إمكانية ربطها بأي فرد")}</td>
+                  <td style={tableCellStyle}>{t("Marketing kept until unsubscribe request is processed; de-identified aggregate summaries cannot identify any individual", "بيانات التسويق حتى معالجة طلب إلغاء الاشتراك؛ وتُحفظ الملخصات مجهولة الهوية لعدم إمكانية ربطها بأي فرد")}</td>
                 </tr>
               </tbody>
             </table>
@@ -412,8 +412,8 @@ export function PrivacyPolicyPage() {
           <h2 style={h2Style}>{t("A10. Technical & Organisational Safeguards", "أ10. الضوابط الأمنية والتنظيمية")}</h2>
           <p style={pStyle}>
             {t(
-              "Website connections use HTTPS/TLS transport security, card numbers are handled exclusively by our third-party payment gateway SkipCash (never seen or stored by Awakened), and analytics/advertising scripts do not load without consent or on checkout, payment, or invoice pages. Internal access controls, data-processor agreements, impact reviews, and retention/disposal procedures are governed by our Data Access & Confidentiality Procedure and remain subject to ongoing technical verification and Qatar legal review. If a personal data breach occurs that is likely to result in harm, we will follow applicable Qatari notification obligations as advised by legal counsel.",
-              "تُحمى اتصالات الموقع ببروتوكول التشفير أثناء النقل (HTTPS/TLS)، وتُعالج أرقام البطاقات حصرياً عبر بوابة الدفع المعتمدة SkipCash دون أن تطلع عليها أوايكند أو تحفظها، ولا تُحمَّل أدوات التحليل أو الإعلانات دون موافقة أو في صفحات الدفع والفواتير. وتخضع ضوابط الوصول الداخلية، واتفاقيات معالجي البيانات، ومراجعات الأثر، وإجراءات الحفظ والإتلاف لإجراء أوايكند للوصول للبيانات والسرية وتخضع للتحقق الفني المستمر والمراجعة القانونية في قطر. وفي حال وقوع خرق بيانات يحتمل أن يسبب ضرراً، نلتزم بإجراءات الإخطار وفق القانون القطري."
+              "Website connections use HTTPS/TLS transport security, card numbers are handled exclusively by SkipCash (never seen or stored by Awakened), administrative status changes write internal audit entries, and analytics/advertising scripts do not load without consent or on checkout, payment, or invoice pages. Automated retention purging, full view-access logging, formal data-processor addenda (DPAs), and breach-notification workflows remain pending technical verification and Qatar legal review.",
+              "تُحمى اتصالات الموقع ببروتوكول HTTPS/TLS، وتُعالج أرقام البطاقات حصرياً عبر SkipCash دون أن تطلع عليها أوايكند أو تحفظها، وتُسجَّل تعديلات الحالات الإدارية في سجل تدقيق داخلي، ولا تُحمَّل أدوات التحليل أو الإعلانات دون موافقة أو في صفحات الدفع والفواتير. وتبقى أتمتة الحذف الدوري، وتغطية سجلات الاطلاع الكاملة، واتفاقيات معالجي البيانات، وإجراءات الإخطار بالخرق قيد التحقق الفني والمراجعة القانونية في قطر."
             )}
           </p>
 

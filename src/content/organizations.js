@@ -391,11 +391,10 @@ export const organizations = {
       ],
     },
     COMMERCIAL_PROCESS: [
-      { step: "1", en: "Initial corporate enquiry", ar: "الاستفسار المؤسسي الأولي" },
+      { step: "1", en: "Corporate enquiry", ar: "الاستفسار المؤسسي" },
       { step: "2", en: "Introductory scoping conversation", ar: "محادثة استكشافية لتحديد النطاق" },
       { step: "3", en: "Organisational needs assessment", ar: "تقييم احتياجات المؤسسة" },
-      { step: "4", en: "Tailored proposal and QAR quotation", ar: "إعداد مقترح مخصص وعرض سعر بالريال" },
-      { step: "5", en: "Written approval and SOW", ar: "الاعتماد الكتابي وتوقيع وثيقة نطاق العمل" },
-      { step: "6", en: "Programme delivery and reporting", ar: "تنفيذ البرنامج والتقارير المجمّعة" },
+      { step: "4", en: "Tailored proposal and QAR quotation", ar: "مقترح مخصص وعرض سعر بالريال القطري" },
+      { step: "5", en: "Written approval, SOW and programme commencement", ar: "الاعتماد الكتابي ووثيقة نطاق العمل وبدء البرنامج" },
     ],
 };

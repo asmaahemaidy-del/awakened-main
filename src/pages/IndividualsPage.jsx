@@ -372,7 +372,7 @@ export function IndividualsPage() {
                   )}
                 </p>
                 <p className="text-xs mt-3 mb-0 text-center" style={{ fontFamily: fontBody }}>
-                  <Link to="/book#matching" className="underline font-semibold" style={{ color: "var(--brand-forest)" }}>
+                  <Link to="/book#coaching" className="underline font-semibold" style={{ color: "var(--brand-forest)" }}>
                     {t("Ready for assessment checkout? Go to Book Page →", "جاهز لحجز جلسة التقييم؟ الانتقال إلى صفحة الحجز ←")}
                   </Link>
                 </p>

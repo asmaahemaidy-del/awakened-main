@@ -2,7 +2,7 @@
 
 - **Classification:** Confidential Internal Governance Register (NOT published on the public website)
 - **Entity:** Awakened for Consultations and Reservations W.L.L. (CR `241070`, activity codes `702090` and `799019`, Doha, State of Qatar)
-- **Last Audit Date:** 21 December 2026
+- **Last Audit Date:** 22 December 2026
 - **Important Notice:** No item in this register may be represented on `gotawakened.com` as legally approved or permanently enforceable until formal written confirmation has been received from qualified Qatar legal counsel and/or the relevant Qatar regulatory authority.
 
 ---
