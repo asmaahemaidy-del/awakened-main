@@ -546,7 +546,7 @@ export function ContactPage() {
                         </div>
                       </div>
                       <div>
-                        <label style={fieldLabelStyle}>{t("What would you like support with?", "بمَ تود أن ندعمك؟")}</label>
+                        <label style={fieldLabelStyle}>{t("What would you like support with? (Do not share sensitive health or clinical details)", "بمَ تود أن ندعمك؟ (يرجى عدم مشاركة تفاصيل صحية أو طبية حساسة)")}</label>
                         <textarea rows={4} value={coachForm.message} onChange={(e) => setCoachForm((f) => ({ ...f, message: e.target.value }))} style={{ ...inputStyle, resize: "vertical" }} />
                       </div>
                     </>

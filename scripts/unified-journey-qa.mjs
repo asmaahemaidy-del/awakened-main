@@ -191,7 +191,7 @@ const routesToCheck = [
       "B2. Subsequent Advisory Sessions (Post-Assessment)",
       "B3. Individual Coaching Sessions",
       "4-session and 8-session",
-      "proposed and pending formal Qatar legal confirmation",
+      "Pending Legal Review — Not an Approved Statutory or Final Contractual Entitlement",
       "Accommodation arrangements and payments are made directly with the relevant accommodation provider",
       "B6. Community Memberships &amp; Curated Book Club (Coming Soon — Waitlist Only)",
       "Qatar Consumer Protection Law",

@@ -160,8 +160,14 @@ export function EventsPage() {
       <section id="events-list" className="py-20 px-6" style={{ background: "#F0EBE3", scrollMarginTop: "80px" }}>
         <div className="max-w-4xl mx-auto">
           <div className="mb-12 flex flex-col items-center text-center">
-            <p className="text-xs tracking-[0.3em] uppercase mb-4" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
-              {t("Chronological Schedule", "الجدول الزمني المرتب")}
+            <p className="text-xs tracking-[0.3em] uppercase mb-3" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
+              {t("Chronological Schedule · Subject to Written Confirmation", "الجدول الزمني المرتب · رهين بالتأكيد الكتابي")}
+            </p>
+            <p className="text-xs max-w-xl mb-4" style={{ fontFamily: fontBody, color: "#3D5C42", lineHeight: 1.7 }}>
+              {t(
+                "Published dates, indicative capacities, venues, facilitators, and final inclusions remain subject to written operational confirmation. An enquiry registers interest only and does not constitute a confirmed booking.",
+                "تبقى التواريخ والسعات والمواقع والميسّرون والمشمولات النهائية خاضعة للتأكيد التشغيلي الكتابي، ولا يُعد الاستفسار حجزاً مؤكداً."
+              )}
             </p>
             <div className="w-12 h-px" style={{ background: "#3D5C42" }} />
           </div>

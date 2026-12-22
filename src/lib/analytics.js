@@ -16,7 +16,7 @@ export const TRACKING_CONFIG = {
     "https://awakened-admin.vercel.app",
 };
 
-const SENSITIVE_PATHS = ["/checkout", "/payment", "/invoice"];
+const SENSITIVE_PATHS = ["/checkout", "/payment", "/invoice", "/book"];
 
 export function isSensitiveRoute(pathname) {
   const path = pathname || (typeof window !== "undefined" ? window.location.pathname : "/");

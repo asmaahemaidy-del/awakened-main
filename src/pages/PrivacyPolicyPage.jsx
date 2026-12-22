@@ -138,14 +138,14 @@ export function PrivacyPolicyPage() {
                   <td style={tableCellStyle}>{t("Booking", "عند الحجز")}</td>
                 </tr>
                 <tr>
-                  <td style={tableCellStyle}><strong>{t("Assessment answers", "إجابات التقييم")}</strong></td>
-                  <td style={tableCellStyle}>{t("Priorities, goals, preferences, wellbeing scales", "الأولويات، الأهداف، التفضيلات، مقاييس العافية")}</td>
-                  <td style={tableCellStyle}>{t("Needs assessment", "جلسة تقييم الاحتياجات")}</td>
+                  <td style={tableCellStyle}><strong>{t("Website enquiries & booking forms", "الاستفسارات ونماذج الحجز عبر الموقع")}</strong></td>
+                  <td style={tableCellStyle}>{t("Contact/company details, service category, high-level non-clinical goals, and explicit consent flags only (public forms filter out sensitive health fields)", "بيانات الاتصال/الشركة، وفئة الخدمة، والأهداف العامة غير الطبية، وخيارات الموافقة فقط (لا تجمع النماذج العامة بيانات صحية حساسة)")}</td>
+                  <td style={tableCellStyle}>{t("Enquiries & booking modal", "عند إرسال الاستفسار أو الحجز")}</td>
                 </tr>
                 <tr>
-                  <td style={tableCellStyle}><strong>{t("Health information (special nature)", "المعلومات الصحية (بيانات ذات طبيعة خاصة)")}</strong></td>
-                  <td style={tableCellStyle}>{t("Health conditions, treatments, medications you choose to share", "الحالات الصحية والعلاجات والأدوية التي تختارون مشاركتها")}</td>
-                  <td style={tableCellStyle}>{t("Assessment and sessions, only with your explicit consent", "التقييم والجلسات، وبموافقتكم الصريحة فقط")}</td>
+                  <td style={tableCellStyle}><strong>{t("Assessment & optional health information (special nature)", "تقييم الاحتياجات والمعلومات الصحية الاختيارية (بيانات ذات طبيعة خاصة)")}</strong></td>
+                  <td style={tableCellStyle}>{t("Goals, wellbeing priorities, and any health context you voluntarily discuss during your scheduled Needs Assessment or sessions — only with separate explicit consent", "الأهداف وأولويات العافية وأي سياق صحي تختارون مناقشته طوعاً أثناء جلسة التقييم أو التوجيه — بموافقتكم الصريحة المنفصلة فقط")}</td>
+                  <td style={tableCellStyle}>{t("During scheduled assessment/sessions with separate consent (not collected via public web forms)", "أثناء التقييم/الجلسات المجدولة بموافقة منفصلة (ولا تُجمع عبر نماذج الويب العامة)")}</td>
                 </tr>
                 <tr>
                   <td style={tableCellStyle}><strong>{t("Session documentation", "توثيق الجلسات")}</strong></td>
@@ -158,14 +158,14 @@ export function PrivacyPolicyPage() {
                   <td style={tableCellStyle}>{t("Payment", "عند الدفع")}</td>
                 </tr>
                 <tr>
-                  <td style={tableCellStyle}><strong>{t("Website data", "بيانات الموقع")}</strong></td>
+                  <td style={tableCellStyle}><strong>{t("Website data & analytics status", "بيانات الموقع وحالة التحليلات")}</strong></td>
                   <td style={tableCellStyle}>
                     {t(
-                      "Essential technical logs needed for security/routing; optional analytics or Pixel scripts (Google Analytics / Meta Pixel) are not currently active in the live deployment and are coded to load only if explicitly configured in the future and accepted by you.",
-                      "بيانات تقنية أساسية لتشغيل الموقع وأمانه؛ ولا تُفعَّل حالياً أدوات التحليلات الاختيارية (Google Analytics / Meta Pixel) في النشر الحالي، كما أنها مبرمجة لعدم التحميل إلا عند تفعيلها رسمياً وموافقتكم على ملفات تعريف الارتباط غير الأساسية."
+                      "Essential hosting/routing logs and local browser storage for language and cookie-banner preferences. Google Analytics (GA4), Meta Pixel, and HubSpot CRM integrations are currently inactive in the live deployment. If optional tracking is configured in the future, scripts are coded to load only after explicit cookie consent and outside /book, /checkout, /payment, and /invoice routes, subject to pre-launch technical verification.",
+                      "سجلات الاستضافة والتوجيه الأساسية وتخزين المتصفح المحلي لتفضيلات اللغة وإشعار الكوكيز. أما تكاملات Google Analytics وMeta Pixel وHubSpot CRM فليست مفعّلة حالياً في النشر الحي. وفي حال تفعيل أدوات قياس اختيارية مستقبلاً، فهي مهيّأة برمجياً للعمل فقط بعد موافقتكم الصريحة على الكوكيز وبعيداً عن صفحات الحجز والدفع والفواتير، مع إخضاع الحجب للتحقق الفني المسبق قبل التفعيل."
                     )}
                   </td>
-                  <td style={tableCellStyle}>{t("During browsing", "أثناء التصفح")}</td>
+                  <td style={tableCellStyle}>{t("During browsing (essential storage only currently active)", "أثناء التصفح (التخزين الأساسي فقط مفعّل حالياً)")}</td>
                 </tr>
                 <tr>
                   <td style={tableCellStyle}><strong>{t("Corporate workforce sizing & aggregated reporting", "مؤشرات حجم القوى العاملة وتقارير الشركات المجمّعة")}</strong></td>
@@ -182,8 +182,8 @@ export function PrivacyPolicyPage() {
           </div>
           <p style={{ ...pStyle, background: "rgba(35, 62, 49, 0.05)", padding: 12, borderRadius: 4, borderLeft: isAr ? "none" : "3px solid var(--brand-forest)", borderRight: isAr ? "3px solid var(--brand-forest)" : "none" }}>
             {t(
-              "⚠️ Please do not send health details in emails, social media messages, or comments. Share them only in the secure assessment form, after you have read and accepted the consent.",
-              "⚠️ يرجى عدم إرسال تفاصيل صحية عبر البريد الإلكتروني أو رسائل وسائل التواصل أو التعليقات. شاركوها فقط في نموذج التقييم الآمن، بعد قراءة الموافقة وقبولها."
+              "⚠️ Please do not submit sensitive medical, health, clinical, or diagnostic details through website enquiry, booking, contact, email, WhatsApp, or social-media forms. Website forms collect contact and coordination details only; relevant wellbeing context is discussed confidentially during your scheduled consultation or assessment once separate explicit consent is recorded.",
+              "⚠️ يرجى عدم إرسال تفاصيل طبية أو صحية أو تشخيصية حساسة عبر نماذج الاستفسار أو الحجز أو التواصل على الموقع أو البريد الإلكتروني أو واتساب أو وسائل التواصل الاجتماعي. تجمع نماذج الموقع بيانات الاتصال والتنسيق فقط، وتُناقش أي اعتبارات صحية ذات صلة بشكل سري خلال جلستكم المجدولة بعد تسجيل موافقتكم الصريحة المنفصلة."
             )}
           </p>
 
@@ -254,8 +254,8 @@ export function PrivacyPolicyPage() {
           </div>
           <p style={pStyle}>
             {t(
-              "We do not sell your data, coaching sessions are not routinely audio- or video-recorded, no automatic transcription is performed, and we never use session records for marketing or social media or share individual coaching notes or action plans with employers. Analytics tools run only if you accept non-essential cookies, and never on checkout, payment, or invoice confirmation pages.",
-              "لا نبيع بياناتكم، ولا تُسجَّل جلسات التوجيه صوتياً أو مرئياً بشكل روتيني، ولا يُجرى أي تفريغ نصي آلي، ولا نستخدم سجلات الجلسات إطلاقاً للتسويق أو وسائل التواصل الاجتماعي ولا نشارك ملاحظات التوجيه أو خطط العمل الفردية مع جهات العمل. ولا تعمل أدوات التحليلات إلا إذا قبلتم ملفات تعريف الارتباط غير الأساسية، ولا تعمل أبدًا في صفحات الدفع أو الفواتير."
+              "We do not sell your data, coaching sessions are not routinely audio- or video-recorded, no automatic transcription is performed, and we never use session records for marketing or social media or share individual coaching notes or action plans with employers. Google Analytics, Meta Pixel, and HubSpot tracking integrations are currently inactive in the live deployment; if any optional tracking is configured in the future, it will operate only in accordance with explicit cookie consent requirements (and subject to technical verification of blocking outside permitted routes).",
+              "لا نبيع بياناتكم، ولا تُسجَّل جلسات التوجيه صوتياً أو مرئياً بشكل روتيني، ولا يُجرى أي تفريغ نصي آلي، ولا نستخدم سجلات الجلسات إطلاقاً للتسويق أو وسائل التواصل الاجتماعي ولا نشارك ملاحظات التوجيه أو خطط العمل الفردية مع جهات العمل. كما أن أدوات القياس والتتبع الاختيارية (Google Analytics وMeta Pixel وHubSpot) غير مفعّلة حالياً في النشر الحي، وفي حال تفعيلها مستقبلاً فلن تعمل إلا وفق متطلبات الموافقة الصريحة وبعد التحقق الفني المسبق من آليات الحجب."
             )}
           </p>
 
@@ -335,10 +335,10 @@ export function PrivacyPolicyPage() {
           <p style={pStyle}>
             {t(
               <>
-                Our active operational and technical service providers (including Microsoft 365, Vercel/Awakened Admin infrastructure, Resend, and payment/messaging gateways) may process or store data outside the State of Qatar. Cross-border transfer assessments, data-processing addenda (DPAs), and applicable statutory safeguards under Qatar Law No. 13 of 2016 remain subject to ongoing technical verification and Qatar legal review. We keep personal data away from analytics and advertising tools: analytics/Pixel integrations are not currently active in production and are blocked by code on checkout, payment, and invoice routes.
+                Our active operational and technical service providers (including Microsoft 365, Vercel/Awakened Admin infrastructure, Resend, SkipCash, and WhatsApp Business) may process or store data outside the State of Qatar. Formal cross-border transfer assessments, data-processing addenda (DPAs), and applicable statutory safeguards under Qatar Law No. 13 of 2016 remain subject to ongoing technical verification and Qatar legal review. As noted in A2 and A3, optional third-party analytics/Pixel scripts are currently inactive in the live deployment and will not be enabled without prior consent controls and technical verification.
               </>,
               <>
-                قد تعالج الجهات المزوّدة المفعّلة (مثل Microsoft 365 وبنية Vercel وResend وبوابات الدفع والرسائل) البيانات أو تخزّنها خارج دولة قطر. وتخضع تقييمات النقل عبر الحدود واتفاقيات معالجة البيانات والضمانات النظامية وفق القانون رقم 13 لسنة 2016 للتحقق الفني والمراجعة القانونية المستمرة في قطر. ونُبقي البيانات الشخصية بعيداً عن أدوات التحليلات والإعلانات التي لا تعمل حالياً في النشر الحي وتُحظر برمجياً في صفحات الدفع والفواتير.
+                قد تعالج الجهات المزوّدة المفعّلة (مثل Microsoft 365 وبنية Vercel وResend وSkipCash وWhatsApp Business) البيانات أو تخزّنها خارج دولة قطر. وتخضع تقييمات النقل عبر الحدود واتفاقيات معالجة البيانات والضمانات النظامية وفق القانون رقم 13 لسنة 2016 للتحقق الفني والمراجعة القانونية المستمرة في قطر. وكما ورد في أ2 وأ3، فإن أدوات التحليل والتتبع الاختيارية غير مفعّلة حالياً في النشر الحي ولن تُفعَّل دون ضوابط موافقة وتحقق فني مسبق.
               </>
             )}
           </p>
@@ -434,8 +434,8 @@ export function PrivacyPolicyPage() {
           <h2 style={h2Style}>{t("A12. Cookies, Children, and Changes", "أ12. ملفات تعريف الارتباط والأطفال والتعديلات")}</h2>
           <p style={pStyle}>
             {t(
-              "Our website uses cookies for essential functions and, only if you accept them, analytics and advertising measurement. You can accept or refuse non-essential cookies in the cookie banner. Our services are for people aged 18 and over; we do not knowingly collect data from children. We will publish changes here and, if they are significant, ask for your consent again.",
-              "يستخدم موقعنا ملفات تعريف الارتباط للوظائف الأساسية، ولأدوات التحليلات وقياس الإعلانات فقط إذا قبلتموها. يمكنكم قبول ملفات تعريف الارتباط غير الأساسية أو رفضها في شريط الموافقة. خدماتنا مخصصة لمن بلغ 18 عامًا فأكثر، ولا نجمع عن قصد بيانات من الأطفال. سننشر أي تعديلات هنا، وإذا كانت جوهرية فسنطلب موافقتكم من جديد."
+              "Our website currently uses only essential browser storage for site functionality and recording your cookie-banner choice. Optional analytics and advertising measurement integrations (Google Analytics and Meta Pixel) are currently inactive in the live deployment; if configured in the future, they will operate only where permitted by explicit cookie consent and verified technical controls. You can accept or decline optional cookies in the cookie banner. Our services are for people aged 18 and over; we do not knowingly collect data from children. We will publish policy updates here and, where required, request renewed consent.",
+              "يستخدم موقعنا حالياً التخزين الأساسي للمتصفح لوظائف التشغيل وحفظ اختياركم في إشعار الكوكيز فقط. وتُعد تكاملات التحليلات وقياس الإعلانات الاختيارية (Google Analytics وMeta Pixel) غير مفعّلة حالياً في النشر الحي، وفي حال تفعيلها مستقبلاً فلن تعمل إلا وفق الموافقة الصريحة والضوابط الفنية المتحقَّق منها. يمكنكم قبول الكوكيز الاختيارية أو رفضها في شريط الموافقة. خدماتنا مخصصة لمن بلغ 18 عاماً فأكثر، ولا نجمع عن قصد بيانات من الأطفال."
             )}
           </p>
         </div>

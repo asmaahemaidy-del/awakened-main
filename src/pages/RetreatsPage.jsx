@@ -514,8 +514,8 @@ export function RetreatsPage() {
             </h2>
             <p className="text-center max-w-2xl mx-auto mb-12" style={{ fontFamily: fontBody, fontSize: "0.9rem", color: "#2E4A32", lineHeight: 1.8 }}>
               {t(
-                "Dates arranged chronologically. All prices are denominated in QAR (USD equivalents are indicative only).",
-                "التواريخ مرتبة زمنياً. تُحدَّد جميع الأسعار بالريال القطري (المبالغ بالدولار تقديرية فقط).",
+                "Dates arranged chronologically. All published dates, venues, facilitators, capacities, and final QAR programme inclusions remain subject to written confirmation — submitting an enquiry does not constitute a confirmed booking. All prices are denominated in QAR (USD equivalents are indicative only).",
+                "التواريخ مرتبة زمنياً، وتبقى المواعيد والمواقع والميسّرون والسعات والمشمولات النهائية بالريال القطري خاضعة للتأكيد الكتابي — ولا يُعد الاستفسار حجزاً مؤكداً. تُحدَّد جميع الأسعار بالريال القطري (المبالغ بالدولار تقديرية فقط).",
               )}
             </p>
           </Reveal>
