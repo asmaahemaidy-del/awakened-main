@@ -143,14 +143,14 @@ export function PrivacyPolicyPage() {
                   <td style={tableCellStyle}>{t("Enquiries & booking modal", "عند إرسال الاستفسار أو الحجز")}</td>
                 </tr>
                 <tr>
-                  <td style={tableCellStyle}><strong>{t("Assessment & goal preferences (non-clinical)", "تقييم الاحتياجات والأهداف (غير سريري)")}</strong></td>
-                  <td style={tableCellStyle}>{t("Wellbeing goals, personal priorities, coaching preferences, and schedule needs", "أهداف العافية، والأولويات الشخصية، وتفضيلات التوجيه، ومتطلبات الجدولة")}</td>
-                  <td style={tableCellStyle}>{t("During scheduled assessment/sessions", "أثناء جلسة التقييم أو التوجيه المجدولة")}</td>
+                  <td style={tableCellStyle}><strong>{t("Assessment & coaching scoring answers (non-clinical)", "تقييم الاحتياجات ونظام النقاط للتوجيه (غير سريري)")}</strong></td>
+                  <td style={tableCellStyle}>{t("Question-based coaching scores across wellbeing and lifestyle domains (lowest-scoring domains identify coaching priorities to match with suitable coaches, including health & wellness coaches — non-clinical only)", "إجابات استبيان بنظام نقاط عبر مجالات العافية ونمط الحياة (تحدد المجالات الأقل درجة أولويات المواءمة مع المدرب المناسب، بما في ذلك مدربي الصحة والعافية — غير سريري فقط)")}</td>
+                  <td style={tableCellStyle}>{t("During scheduled 90-min Coaching Needs Assessment", "أثناء جلسة تقييم احتياجات التوجيه المجدولة")}</td>
                 </tr>
                 <tr>
-                  <td style={tableCellStyle}><strong>{t("Health & medical data policy (not collected)", "البيانات الصحية والطبية (غير مطلوبة ولا تُجمع)")}</strong></td>
-                  <td style={tableCellStyle}>{t("Awakened does not solicit, collect, or store medical diagnoses, treatment records, medications, or Special Nature health data online or in coaching assessments (Qatar Law No. 13 of 2016 Art. 16 safeguard).", "لا تطلب أوايكند ولا تجمع أو تخزّن تشخيصات طبية أو سجلات علاجية أو أدوية أو بيانات صحية ذات طبيعة خاصة عبر الموقع أو تقييمات التوجيه (حمايةً وفق المادة ١٦ من القانون رقم ١٣ لسنة ٢٠١٦).")}</td>
-                  <td style={tableCellStyle}>{t("Excluded — keep medical disclosures solely with your licensed healthcare provider", "مستبعدة — تبقى أي إفصاحات طبية لدى طبيبكم المختص المرخّص فقط")}</td>
+                  <td style={tableCellStyle}><strong>{t("Medical, therapy & clinical records (not collected)", "السجلات الطبية والعلاجية (غير مطلوبة ولا تُجمع)")}</strong></td>
+                  <td style={tableCellStyle}>{t("Awakened's scoring assessment and coaching matching (including health & wellness coaching) are strictly coaching-only — no medical diagnoses, therapy, treatment records, medications, or Special Nature clinical data are requested or collected (Qatar Law No. 8 of 1991 & Law No. 13 of 2016 Art. 16 safeguard).", "يقتصر نظام النقاط والمواءمة (بما في ذلك مدربو الصحة والعافية) على التوجيه فقط — ولا تطلب أوايكند ولا تجمع تشخيصات طبية أو علاجاً نفسياً أو أدوية أو سجلات سريرية ذات طبيعة خاصة (القانون ٨ لسنة ١٩٩١ والمادة ١٦ من القانون ١٣ لسنة ٢٠١٦).")}</td>
+                  <td style={tableCellStyle}>{t("Excluded — keep medical/clinical care solely with your licensed healthcare provider", "مستبعدة — تبقى الرعاية الطبية لدى طبيبكم المختص المرخّص فقط")}</td>
                 </tr>
                 <tr>
                   <td style={tableCellStyle}><strong>{t("Session documentation", "توثيق الجلسات")}</strong></td>
@@ -280,11 +280,11 @@ export function PrivacyPolicyPage() {
           </p>
 
           {/* A5 */}
-          <h2 style={h2Style}>{t("A5. Non-Clinical Scope, Health Information Exclusion & Research", "أ5. النطاق غير السريري واستبعاد البيانات الصحية والبحث")}</h2>
+          <h2 style={h2Style}>{t("A5. Non-Clinical Coaching Scope, Clinical Data Exclusion & Research", "أ5. نطاق التوجيه غير السريري واستبعاد السجلات الطبية والبحث")}</h2>
           <p style={pStyle}>
             {t(
-              "Awakened provides non-clinical wellbeing advisory, coaching matching, and retreat coordination only. We do not solicit, collect, store, or process Special Nature medical diagnoses, clinical records, or prescription histories through our website or assessments. Please do not submit health or clinical information in any form, email, or message; share medical considerations solely with a licensed healthcare professional (MoPH). We never share client information with employers, family members, or insurers.",
-              "تقدم أوايكند خدمات استشارات العافية والمواءمة المهنية وتنسيق الرحلات ضمن نطاق غير سريري فقط. ولا نطلب أو نجمع أو نخزّن أو نعالج تشخيصات طبية أو سجلات سريرية أو تاريخ أدوية عبر موقعنا أو جلسات التقييم. يرجى عدم إرسال أي معلومات صحية أو طبية عبر النماذج أو البريد أو الرسائل؛ وتبقى الاستشارات الطبية لدى طبيبكم المرخّص فقط. ولا نشارك بياناتكم مع أصحاب العمل أو أفراد الأسرة أو شركات التأمين."
+              "Awakened uses a non-clinical, question-based coaching scoring assessment solely to identify your lowest-scoring priority domains and match you with an appropriate independent coach (including non-clinical health & wellness, lifestyle, career, leadership, or family coaches). Coaching only is provided — no medical treatment, clinical therapy, or psychological diagnosis is intended or delivered. We do not solicit, collect, store, or process Special Nature medical diagnoses, clinical records, or prescription histories through our website or scoring assessments; share medical considerations solely with a licensed healthcare professional (MoPH). We never share client information with employers, family members, or insurers.",
+              "تستخدم أوايكند تقييماً غير سريري يعتمد على أسئلة بنظام نقاط لتحديد المجالات الأقل درجة لديكم ومطابقتكم مع المدرب المستقل الأنسب (بما في ذلك مدربي الصحة والعافية غير السريريين أو مدربي نمط الحياة والمهنة والقيادة والأسرة). ويُقدَّم التوجيه فقط دون قصد أو تقديم أي علاج طبي أو نفسي أو تشخيص سريري. ولا نطلب أو نجمع أو نخزّن تشخيصات طبية أو سجلات سريرية أو تاريخ أدوية عبر الموقع أو استبيان النقاط؛ وتبقى الاعتبارات الطبية لدى طبيبكم المرخّص فقط. ولا نشارك بياناتكم مع أصحاب العمل أو أفراد الأسرة أو شركات التأمين."
             )}
           </p>
           <p style={pStyle}>

@@ -177,7 +177,8 @@ const routesToCheck = [
       "Confidential Coach Session Report",
       "Professional network credentials &amp; verification records",
       "pending formal Qatar legal confirmation of exact statutory periods",
-      "does not solicit, collect, or store medical diagnoses",
+      "Question-based coaching scores across wellbeing and lifestyle domains",
+      "no medical diagnoses, therapy, treatment records",
     ],
     mustExclude: [
       "session/mentoring",

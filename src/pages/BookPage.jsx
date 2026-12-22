@@ -329,8 +329,8 @@ export function BookPage() {
           </div>
           <p className="text-xs mb-6" style={{ fontFamily: fontBody, color: "#2E4A32", lineHeight: 1.7 }}>
             {t(
-              "The Coaching Needs Assessment (QAR 1,250) is an independent initial service, separate from subsequent coaching sessions and 4- or 8-session coaching plans. Up to 3 suitable professional recommendations are provided following your assessment.",
-              "تُعد جلسة تقييم الاحتياجات (١٬٢٥٠ ر.ق) خدمة أولية مستقلة ومنفصلة عن جلسات التوجيه اللاحقة وخطط ٤ أو ٨ جلسات، ويُقدَّم بعد التقييم ما يصل إلى ٣ ترشيحات لمختصين مناسبين.",
+              "The Coaching Needs Assessment (QAR 1,250) is an independent, non-clinical question-based scoring evaluation separate from subsequent coaching sessions and 4- or 8-session coaching plans. Lowest-scoring domains guide matching with up to 3 suitable independent coaches (including health & wellness, lifestyle, career, or leadership coaches) strictly for coaching — never diagnosis, therapy, or medical treatment.",
+              "تُعد جلسة تقييم الاحتياجات (١٬٢٥٠ ر.ق) تقييماً أولياً غير سريري يعتمد على نظام نقاط منظم لتحديد المجالات الأقل درجة ومنفصلاً عن الجلسات اللاحقة وخطط ٤ أو ٨ جلسات؛ حيث تساعد النتائج في ترشيح حتى ٣ مدربين مستقلين مناسبين (بما في ذلك مدربي الصحة والعافية أو المسار المهني أو القيادة) للتوجيه فقط دون علاج أو تشخيص.",
             )}
           </p>
 

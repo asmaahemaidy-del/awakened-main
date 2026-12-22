@@ -39,9 +39,9 @@ const COACHING_STEPS = [
     en: "Coaching Needs Assessment (QAR 1,250 · 90 Minutes)",
     ar: "تقييم احتياجات التوجيه (١٬٢٥٠ ر.ق · ٩٠ دقيقة)",
     enDesc:
-      "A dedicated 90-minute paid assessment conducted by Awakened to identify your objectives, preferences, boundaries and suitable professional support.",
+      "A non-clinical, question-based coaching scoring assessment conducted by Awakened to identify your lowest-scoring priority domains and objectives — matching you with the right coach (including health and wellness, lifestyle, career, leadership, or family coaches) strictly for coaching support, never therapy or medical treatment.",
     arDesc:
-      "جلسة تقييم مدفوعة مخصصة لمدة ٩٠ دقيقة تُجريها أوايكند لتحديد أهدافك وتفضيلاتك ونوع الدعم المهني الأنسب لك.",
+      "تقييم غير سريري يعتمد على أسئلة بنظام نقاط لتحديد المجالات الأقل درجة والأكثر أولوية لديك — لمطابقتك مع المدرب المستقل الأنسب (بما في ذلك مدربي الصحة والعافية ونمط الحياة أو المسار المهني أو الأسري) لأغراض التوجيه فقط دون أي علاج أو تدخل طبي.",
   },
   {
     step: "Step 3",
