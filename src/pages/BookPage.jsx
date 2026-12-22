@@ -79,7 +79,7 @@ const retreats = [
     priceNoteAr: "عرض سعر مخصص بالريال القطري — يُؤكَّد حسب البرنامج والتواريخ والموقع الشريك",
     features: [
       { en: "Coordinated with partner venues in Qatar and internationally", ar: "بالتنسيق مع مواقع شريكة في قطر وخارجها" },
-      { en: "Accommodation arranged & paid directly with the hotel provider", ar: "تُرتَّب الإقامة الفندقية وتُسدد مباشرة لمزود الإقامة" },
+      { en: "Reserve your experience spot; optional hotel/venue reservation support or book directly on your own", ar: "احجز مقعد التجربة؛ مع خدمة حجز فندقي/مكان اختيارية أو حرية الحجز بنفسك مباشرة" },
       { en: "Optional healthy food & meal-prep catering coordination", ar: "تنسيق اختياري لوجبات صحية مع شركات التجهيز الشريكة" },
     ],
     dark: true,
@@ -96,7 +96,7 @@ const retreats = [
     features: [
       { en: "Small-group experience (8–12 max)", ar: "تجربة جماعية محدودة العدد (٨–١٢ بحد أقصى)" },
       { en: "Facilitated workshops & personal consultancy touchpoints", ar: "ورش عمل ميسّرة ونقاط استشارة شخصية" },
-      { en: "Hotel accommodation arranged & paid directly with the provider", ar: "تُرتَّب الإقامة الفندقية وتُسدد مباشرة مع مزود الإقامة" },
+      { en: "Includes reserved retreat spots; full right to book accommodation independently on your own or via optional reservation support", ar: "يشمل حجز مقاعد التجربة، مع كامل الحق في حجز الإقامة بنفسك مباشرة أو عبر خدمة الحجز الاختيارية" },
     ],
     dark: false,
   },
@@ -111,7 +111,7 @@ const retreats = [
     priceNoteAr: "يُحدَّد السعر في عرض العمل المؤسسي المخصص",
     features: [
       { en: "Tailored for leadership or cross-functional teams", ar: "مصممة للقيادات أو فرق العمل" },
-      { en: "Quotations separate Awakened fees from direct hotel/venue charges", ar: "تفصل العروض أتعاب أوايكند عن رسوم الفنادق والمواقع المباشرة" },
+      { en: "Quotations separate Awakened reservation & programme fees from venue/hotel charges (optional venue reservation or direct client booking)", ar: "تفصل العروض رسوم الحجز والبرنامج من أوايكند عن رسوم الفندق والموقع (بحجز اختياري أو حجز مباشر من المؤسسة)" },
       { en: "Aggregated feedback summary — individual privacy protected", ar: "ملخص تغذية راجعة مجمّع — مع حماية الخصوصية الفردية" },
     ],
     dark: false,
@@ -441,8 +441,8 @@ export function BookPage() {
           </div>
           <p className="text-sm max-w-3xl leading-relaxed mb-8" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
             {t(
-              "Hotel accommodation arrangements and payments are made directly with accommodation providers; Awakened's coordination and programme fees are quoted separately in QAR prior to any commitment.",
-              "تُجرى ترتيبات وسداد الإقامة الفندقية مباشرة مع مزودي الإقامة، وتُعرض أتعاب التنسيق والبرنامج من أوايكند بشكل منفصل بالريال القطري قبل أي التزام.",
+              "Awakened reserves and coordinates curated retreat spots under its registered reservation activity (799019), and can facilitate venue or hotel reservations upon request while preserving every client's full right to book accommodation or venues independently on their own. Awakened coordination/programme fees are quoted separately in QAR prior to any commitment.",
+              "تنسّق أوايكند وتوفّر حجز مقاعد الرحلات والتجارب المختارة وفق نشاط الحجوزات المرخّص (٧٩٩٠١٩)، مع إمكانية تسهيل حجز الفندق أو الموقع عند الطلب واحتفاظ كل عميل بكامل حقه في حجز الإقامة أو الموقع بنفسه مباشرة. وتُعرض أتعاب التنسيق والبرنامج من أوايكند بشكل منفصل بالريال القطري قبل أي التزام.",
             )}
           </p>
 

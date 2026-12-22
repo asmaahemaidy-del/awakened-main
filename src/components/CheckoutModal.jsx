@@ -24,7 +24,6 @@ export function CheckoutModal({
 
   const [consents, setConsents] = useState({
     allRequired: false,
-    healthData: false,
     research: false,
     marketing: false,
   });
@@ -88,7 +87,6 @@ export function CheckoutModal({
           terms: consents.allRequired,
           nonMedical: consents.allRequired,
           privacy: consents.allRequired,
-          healthData: !(item.isBooklet || item.itemType === "publication") ? consents.healthData : undefined,
           corporateAuth: item.isCorporate ? consents.allRequired : false,
           research: consents.research,
           marketing: consents.marketing,
@@ -472,8 +470,8 @@ export function CheckoutModal({
                                 ? "تحميل فوري للمطبوع الرقمي بصيغة PDF وحقوق النشر محفوظة لشركة أوايكند للاستشارات والحجوزات"
                                 : "Instant digital PDF download access & copyright reserved by Awakened")
                             : (isAr
-                                ? "الإقرار بالطبيعة غير الطبية للخدمات (استشارات عافية وتطوير استراتيجي وليست علاجاً سريرياً)"
-                                : "Non-medical disclaimer (wellness consulting & personal advisory only)")}
+                                ? "الإقرار بالطبيعة غير الطبية للخدمات (استشارات عافية وتطوير شخصي غير سريرية؛ ولا تُجمع أو تُعالج بيانات طبية أو صحية حساسة)"
+                                : "Non-medical disclaimer (wellness advisory & coaching coordination only; no medical, clinical, or Special Nature health data collected)")}
                         </span>
                       </div>
                       <div className="flex items-baseline gap-1.5">
@@ -519,40 +517,6 @@ export function CheckoutModal({
                   </div>
                 )}
               </div>
-
-              {/* Explicit Health Information Consent (Separate & Optional for Service) */}
-              {!(item.isBooklet || item.itemType === "publication") && (
-                <div
-                  className="flex items-start gap-2.5 p-3 rounded-lg border border-[#E0D6C5]"
-                  style={{ background: "#FAF7F2" }}
-                >
-                  <input
-                    type="checkbox"
-                    id="modal-consent-health"
-                    checked={consents.healthData}
-                    onChange={(e) =>
-                      setConsents((c) => ({ ...c, healthData: e.target.checked }))
-                    }
-                    className="mt-0.5 w-4 h-4 cursor-pointer accent-[#18381D] shrink-0 rounded"
-                  />
-                  <label
-                    htmlFor="modal-consent-health"
-                    className="text-xs cursor-pointer select-none leading-relaxed"
-                    style={{ color: "#1E3B24" }}
-                  >
-                    <span className="font-semibold text-[#141F15]">
-                      {t(
-                        "Separate Consent — Optional Health Information (Qatar Law No. 13/2016): ",
-                        "موافقة منفصلة — المعلومات الصحية الاختيارية (قانون ١٣ لسنة ٢٠١٦): ",
-                      )}
-                    </span>
-                    {t(
-                      "If I choose to share relevant health or medication context during assessment/matching, I give explicit consent for Awakened and my matched advisor to use it solely for safe coordination (optional; you may skip health questions without affecting access).",
-                      "إذا اخترت مشاركة معلومات صحية أو دوائية أثناء التقييم والمواءمة، أمنح موافقة صريحة لاستخدامها في التنسيق والتدريب الآمن فقط (اختياري؛ يمكنك تخطي الأسئلة الصحية دون التأثير على الخدمة).",
-                    )}
-                  </label>
-                </div>
-              )}
 
               {/* Optional 1: Research Purpose (Clearly marked Optional) */}
               <div

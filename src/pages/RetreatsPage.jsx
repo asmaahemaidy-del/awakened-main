@@ -72,10 +72,10 @@ const RETREAT_LISTINGS = [
     groupSizeAr: "١–٤ ضيوف (خاصة)",
     inclusionsEn: "Bespoke itinerary, personal consultancy sessions, guided movement/rest practices, and pre-retreat coordination.",
     inclusionsAr: "برنامج مخصص بالكامل، وجلسات استشارة شخصية، وممارسات حركة وراحة موجَّهة، وتنسيق متكامل.",
-    accommodationEn: "Direct settlement with your selected accommodation provider, plus independent dining or healthy catering options coordinated on request.",
-    accommodationAr: "سداد الإقامة مباشرة مع مزود الإقامة المختار، مع خيارات وجبات صحية عبر مزودي تموين مستقلين عند الطلب.",
-    pricingEn: "Custom QAR quotation after scoping (Awakened fees to Awakened W.L.L.; hotel stays settled directly with the hotel).",
-    pricingAr: "عرض سعر مخصص بالريال القطري بعد تحديد النطاق (تُدفع رسوم أوايكند لشركة أوايكند ذ.م.م، وتسدد الإقامة مباشرة للفندق).",
+    accommodationEn: "Clients may use optional reservation facilitation or book & settle accommodation/venues directly on their own; optional dining/healthy catering coordinated on request.",
+    accommodationAr: "للعميل كامل الحق في حجز وسداد الإقامة أو الموقع بنفسه مباشرة أو الاستفادة من تسهيل الحجز الاختياري، مع خيارات وجبات صحية عبر مزودي تموين مستقلين عند الطلب.",
+    pricingEn: "Custom QAR quotation after scoping (Awakened reserved experience/coordination fees to Awakened W.L.L.; clients retain full choice to pay venues/hotels directly).",
+    pricingAr: "عرض سعر مخصص بالريال القطري بعد تحديد النطاق (تُدفع رسوم حجز التجربة والتنسيق لأوايكند ذ.م.م، مع احتفاظ العميل بحرية الحجز والسداد المباشر للفندق/الموقع).",
     roleEn: "Awakened coordinates discovery, matching and logistics; independent venues, facilitators and caterers deliver site hospitality and coaching.",
     roleAr: "تتولى أوايكند الاستكشاف والمواءمة والتنسيق؛ وتتولى المواقع والميسّرون والمزوّدون المستقلون الإقامة والضيافة والتنفيذ الميداني.",
     availabilityEn: "Status: Enquiry open (confirming dates & venue availability)",
@@ -93,10 +93,10 @@ const RETREAT_LISTINGS = [
     groupSizeAr: "٨–١٢ مشاركاً بحد أقصى",
     inclusionsEn: "Facilitated group workshops, personal consultancy sessions, mindful movement, and guided reflection.",
     inclusionsAr: "ورش عمل جماعية ميسّرة، وجلسات استشارة شخصية، وحركة واعية، وجلسات تأمل موجَّهة.",
-    accommodationEn: "Direct hotel booking and settlement with the accommodation provider (group guidance shared upon confirmation); curated dietary options arranged with external caterers.",
-    accommodationAr: "حجز وسداد الإقامة مباشرة مع مزود الفندق، مع خيارات غذائية منسقة عبر مطابخ المواقع أو مزودي التموين المستقلين.",
-    pricingEn: "Per-person QAR programme rate confirmed once cohort dates open (paid to Awakened W.L.L.; accommodation paid directly to the hotel).",
-    pricingAr: "سعر البرنامج بالريال القطري للشخص يُؤكَّد عند فتح التسجيل (يُدفع لأوايكند ذ.م.م، وتسدد الإقامة مباشرة للفندق).",
+    accommodationEn: "Reserved experience spots coordinated by Awakened; clients retain the full right to book and pay hotel accommodation directly on their own or request optional reservation facilitation; curated dietary options arranged with external caterers.",
+    accommodationAr: "مقاعد التجربة محجوزة ومنسقة عبر أوايكند؛ ويحتفظ المشارك بكامل حقه في حجز وسداد الإقامة الفندقية بنفسه مباشرة أو طلب تسهيل الحجز الاختياري، مع خيارات غذائية عبر مزودي تموين مستقلين.",
+    pricingEn: "Per-person QAR reserved-spot rate confirmed once cohort dates open (paid to Awakened W.L.L.; client retains full freedom to book accommodation directly with the hotel).",
+    pricingAr: "سعر مقعد البرنامج للشخص بالريال القطري يُؤكَّد عند فتح التواريخ (يُدفع لأوايكند ذ.م.م، مع احتفاظ العميل بكامل حقه في حجز الإقامة مباشرة مع الفندق).",
     roleEn: "Awakened curates the group and coordinates facilitators; selected independent venues and coaches deliver hospitality and sessions.",
     roleAr: "تتولى أوايكند تنسيق المجموعة والميسّرين؛ ويدير الموقع المستقل الضيافة والمرافق، بينما يقود المختصون المستقلون الجلسات.",
     availabilityEn: "Status: Enquiry open (Stillness in Motion · 22–23 Jan 2027)",
@@ -114,8 +114,8 @@ const RETREAT_LISTINGS = [
     groupSizeAr: "وفق حجم الفريق أو المجموعة القيادية",
     inclusionsEn: "Needs scoping, leadership/team wellbeing workshops, optional 1:1 coaching allocations, and aggregated feedback.",
     inclusionsAr: "تحديد الاحتياجات، وورش عمل لرفاهية الفرق والقيادة، ومخصصات استشارة فردية اختيارية، وتقرير تقييم مجمّع.",
-    accommodationEn: "Corporate quotations itemise Awakened fees separately from hotel and third-party charges; accommodation settles directly with the hotel provider unless expressly authorised otherwise.",
-    accommodationAr: "تفصل عروض الرحلات المؤسسية أتعاب أوايكند عن رسوم الفندق والأطراف الثالثة، وتسدد الإقامة مباشرة للمزود ما لم يُصرَّح بغير ذلك.",
+    accommodationEn: "Corporate quotations itemise Awakened reserved-programme & coordination fees separately from venue/hotel charges; client organisations retain full choice to contract and settle venues/hotels directly or use optional reservation facilitation.",
+    accommodationAr: "تفصل العروض المؤسسية أتعاب البرنامج والتنسيق من أوايكند عن رسوم الموقع والفندق؛ وتحتفظ المؤسسة بكامل حرية التعاقد والسداد المباشر مع الموقع/الفندق أو طلب تسهيل الحجز الاختياري.",
     pricingEn: "Proposal-first QAR quotation under an executed Corporate SOW (governing fees, schedule, and cancellation terms).",
     pricingAr: "عرض سعر مؤسسي بالريال القطري وفق وثيقة نطاق عمل (SOW) موقعة تحدد الأتعاب والجدول وشروط الإلغاء.",
     roleEn: "Awakened leads scoping, specialist matching, logistics and aggregate reporting; independent venues and facilitators deliver on-site.",
@@ -137,7 +137,7 @@ const SCHEDULED_EXPERIENCES = [
     typeAr: "رحلة نهاية الأسبوع · قطر",
     priceQAR: "QAR 1,620",
     priceUSD: "~$445 USD (indicative)",
-    spotsEn: "Max 8 participants · Direct hotel settlement separate if staying overnight",
+    spotsEn: "Max 8 participants · Reserved experience spot; clients may book hotel stay directly or request optional reservation assistance",
     spotsAr: "حد أقصى ٨ مشاركين · الإقامة الفندقية تُسدد مباشرة عند الطلب",
   },
   {
@@ -173,8 +173,8 @@ const SCHEDULED_EXPERIENCES = [
 const RETREAT_BOOKING_STEPS = [
   { step: "01", en: "Assess", ar: "التقييم وفهم الاحتياج", descEn: "Share your purpose (individual, private group or corporate), preferred destination, dates, participant count, budget and dietary/accessibility needs — no payment upfront.", descAr: "شاركنا هدف الرحلة (فردية أو مجموعة خاصة أو مؤسسية) والوجهة والتواريخ والعدد والميزانية والاحتياجات الغذائية دون أي دفع مسبق." },
   { step: "02", en: "Match", ar: "المواءمة واختيار الشركاء", descEn: "Awakened identifies suitable retreat facilitators, wellness venues, hotel partners, catering teams and activity providers based on fit and verified capacity.", descAr: "تحدد أوايكند الميسّرين ومواقع العافية والشركاء الفندقيين وشركات التموين الأنسب وفق الملاءمة والطاقة الاستيعابية." },
-  { step: "03", en: "Propose", ar: "تقديم العرض (الأوّلي / النهائي)", descEn: "Receive a Preliminary Concept Proposal where scoping is exploratory, or a Final Confirmed Itinerary & QAR Quotation detailing inclusions, exclusions, separate hotel settlement, independent supplier roles, payment recipients, and applicable written payment and cancellation terms.", descAr: "تستلم تصوراً أوّلياً عند استكشاف الخيارات، أو برنامجاً نهائياً معتمداً بالريال القطري يوضح المشمولات والمستثنيات وسداد الفندق المباشر والجهات المستلمة وشروط الدفع والإلغاء المكتوبة قبل الالتزام." },
-  { step: "04", en: "Coordinate & Execute", ar: "التنسيق والتنفيذ", descEn: "Confirm privacy and cancellation terms, execute permitted bookings (separating third-party hotel settlement where applicable), coordinate logistics and support on-site programme delivery by partners.", descAr: "تأكيد الموافقات والشروط، وإتمام الحجوزات المصرّح بها (مع فصل سداد الفندق مباشرة حيثما ينطبق)، وتنسيق اللوجستيات وتنفيذ الشركاء للبرنامج." },
+  { step: "03", en: "Propose", ar: "تقديم العرض (الأوّلي / النهائي)", descEn: "Receive a Preliminary Concept Proposal or Final Confirmed Itinerary & QAR Quotation detailing reserved-spot inclusions, optional venue/hotel reservation support, your full right to book venues directly on your own, payment recipients, and written cancellation terms.", descAr: "تستلم تصوراً أوّلياً أو برنامجاً نهائياً بالريال القطري يوضح مقاعد التجربة المشمولة، وخيار تسهيل حجز الموقع/الفندق أو حقك الكامل في الحجز بنفسك مباشرة، والجهات المستلمة وشروط الإلغاء المكتوبة." },
+  { step: "04", en: "Coordinate & Execute", ar: "التنسيق والتنفيذ", descEn: "Confirm terms, complete permitted spot reservations (and direct hotel bookings or optional reservation facilitation where selected), coordinate logistics and support on-site programme delivery by partners.", descAr: "تأكيد الشروط وإتمام حجوزات المقاعد المصرّح بها (مع حجز الفندق مباشرة من قبلك أو تسهيله عند الطلب)، وتنسيق اللوجستيات وتنفيذ الشركاء للبرنامج." },
   { step: "05", en: "Review & Follow Up", ar: "المراجعة والمتابعة", descEn: "Collect participant and organiser feedback, review itinerary and supplier performance, resolve any post-retreat items and plan future experiences.", descAr: "جمع تقييمات المشاركين والمنظمين، ومراجعة أداء الشركاء مقارنة بالبرنامج، وحسم أي متطلبات لاحقة، وتخطيط تجارب مستقبلية." },
 ];
 
@@ -490,8 +490,8 @@ export function RetreatsPage() {
             </p>
             <p className="text-sm leading-relaxed mb-0" style={{ fontFamily: fontBody, color: "#2E4A32" }}>
               {t(
-                "All prices are denominated in Qatari Riyals (QAR); any USD amount shown is indicative only. Awakened curates and coordinates retreat experiences, while hotel accommodation arrangements and payments are made directly with the relevant accommodation provider unless an alternative arrangement is expressly confirmed and legally authorised. Applicable payment, cancellation and refund terms will be provided in writing with your confirmed itinerary and quotation before any booking commitment. ",
-                "تُحدَّد جميع الأسعار بالريال القطري، وأي معادل بالدولار استرشادي فقط. تتولى أوايكند تصميم تجارب الرحلات وتنسيقها، وتُجرى ترتيبات وسداد الإقامة الفندقية مباشرة مع مزود الإقامة ما لم يُؤكَّد خلاف ذلك قانونياً. وتُقدَّم شروط الدفع والإلغاء والاسترداد المطبقة كتابياً مع البرنامج المؤكد وعرض السعر قبل أي التزام بالحجز. ",
+                "All prices are denominated in Qatari Riyals (QAR); any USD amount shown is indicative only. Awakened reserves and sells reserved experience spots and coordinates retreats (CR 241070 · activity 799019), while preserving every client's right to book and settle venue or hotel accommodation independently on their own rather than forcing bundled packages. Applicable payment, cancellation and refund terms will be provided in writing with your confirmed itinerary and quotation before any booking commitment. ",
+                "تُحدَّد جميع الأسعار بالريال القطري، وأي معادل بالدولار استرشادي فقط. توفّر أوايكند حجز مقاعد التجارب المختارة وتنسيق الرحلات (سجل ٢٤١٠٧٠ · نشاط ٧٩٩٠١٩)، مع احتفاظ كل عميل بكامل حقه في حجز وسداد الإقامة أو الموقع الفندقي بنفسه مباشرة دون فرض أي باقات سياحية مجمّعة. وتُقدَّم شروط الدفع والإلغاء والاسترداد المطبقة كتابياً مع البرنامج المؤكد وعرض السعر قبل أي التزام بالحجز. ",
               )}
               <Link to="/refund-policy" className="underline font-semibold" style={{ color: "#1A2B1C" }}>
                 {t("Read full Refund Policy →", "عرض سياسة الاسترداد الكاملة ←")}
@@ -590,12 +590,12 @@ export function RetreatsPage() {
           </p>
           <div className="mt-6 p-5 rounded" style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(201,168,76,0.35)" }}>
             <p className="text-xs font-semibold uppercase tracking-[0.16em] mb-1.5" style={{ fontFamily: fontBody, color: "#C9A84C" }}>
-              {t("Accommodation & Third-Party Partner Payment Notice", "إفصاح الحجز الفندقي والدفع للأطراف الثالثة")}
+              {t("Reservation Scope, Client Direct-Booking Right & Partner Notice", "نطاق الحجز وحق العميل في الحجز المباشر وإفصاح الشركاء")}
             </p>
             <p className="text-xs m-0" style={{ fontFamily: fontBody, color: "#E6EFE4", lineHeight: 1.75 }}>
               {t(
-                "Awakened curates and coordinates retreat experiences with selected venues and independent service providers. Accommodation arrangements and payments are made directly with the relevant accommodation provider unless an alternative arrangement is expressly confirmed and legally authorised. Awakened does not own hotels or operate direct accommodation facilities, and no combined accommodation checkout is offered. Every proposal and confirmation clearly identifies Awakened's coordination fees, third-party services, the exact payment recipient for each charge, and separate cancellation responsibilities prior to customer commitment.",
-                "تتولى أوايكند تصميم تجارب الرحلات وتنسيقها مع المواقع المختارة ومقدمي الخدمات المستقلين. وتُجرى ترتيبات وسداد الإقامة الفندقية مباشرة مع مزود الإقامة المعني ما لم يُؤكَّد ترتيب بديل صراحةً وبشكل مرخَّص قانونياً. ولا تمتلك أوايكند فنادق ولا تقدم إجراءات دفع مجمّعة تشمل الإقامة الفندقية، كما يحدد كل عرض وحجز الجهة المستلمة لكل رسوم وشروط الإلغاء لكل طرف بشكل منفصل قبل أي التزام.",
+                "Awakened curates retreats and reserves participant experience spots (and offers optional hotel/venue reservation facilitation under registered activity 799019), while strictly upholding every client's independent right to book accommodation or partner venues directly on their own. Awakened does not own hotels, operate as a licensed tour operator (7912), or require combined accommodation checkout: any hotel or venue stay arranged directly by you is contracted and paid with that accommodation provider, and every quotation specifies exact payment recipients and separate cancellation terms prior to commitment.",
+                "تصمّم أوايكند الرحلات وتبيع حجز مقاعد التجارب (وتوفّر خدمة تسهيل حجز الفندق/الموقع اختيارياً ضمن نشاط الحجوزات ٧٩٩٠١٩)، مع ضمان كامل حق العميل في حجز الإقامة أو الموقع بنفسه مباشرة دون إلزام. ولا تمتلك أوايكند فنادق ولا تعمل كمنظم باقات سياحية مرخّص (٧٩١٢) ولا تفرض دفعاً مجمّعاً للإقامة؛ وتخضع أي إقامة يحجزها العميل مباشرة لشروط مزود الإقامة، مع توضيح الجهة المستلمة وشروط الإلغاء لكل بند قبل أي التزام.",
               )}
             </p>
           </div>

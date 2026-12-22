@@ -143,9 +143,14 @@ export function PrivacyPolicyPage() {
                   <td style={tableCellStyle}>{t("Enquiries & booking modal", "عند إرسال الاستفسار أو الحجز")}</td>
                 </tr>
                 <tr>
-                  <td style={tableCellStyle}><strong>{t("Assessment & optional health information (special nature)", "تقييم الاحتياجات والمعلومات الصحية الاختيارية (بيانات ذات طبيعة خاصة)")}</strong></td>
-                  <td style={tableCellStyle}>{t("Goals, wellbeing priorities, and any health context you voluntarily discuss during your scheduled Needs Assessment or sessions — only with separate explicit consent", "الأهداف وأولويات العافية وأي سياق صحي تختارون مناقشته طوعاً أثناء جلسة التقييم أو التوجيه — بموافقتكم الصريحة المنفصلة فقط")}</td>
-                  <td style={tableCellStyle}>{t("During scheduled assessment/sessions with separate consent (not collected via public web forms)", "أثناء التقييم/الجلسات المجدولة بموافقة منفصلة (ولا تُجمع عبر نماذج الويب العامة)")}</td>
+                  <td style={tableCellStyle}><strong>{t("Assessment & goal preferences (non-clinical)", "تقييم الاحتياجات والأهداف (غير سريري)")}</strong></td>
+                  <td style={tableCellStyle}>{t("Wellbeing goals, personal priorities, coaching preferences, and schedule needs", "أهداف العافية، والأولويات الشخصية، وتفضيلات التوجيه، ومتطلبات الجدولة")}</td>
+                  <td style={tableCellStyle}>{t("During scheduled assessment/sessions", "أثناء جلسة التقييم أو التوجيه المجدولة")}</td>
+                </tr>
+                <tr>
+                  <td style={tableCellStyle}><strong>{t("Health & medical data policy (not collected)", "البيانات الصحية والطبية (غير مطلوبة ولا تُجمع)")}</strong></td>
+                  <td style={tableCellStyle}>{t("Awakened does not solicit, collect, or store medical diagnoses, treatment records, medications, or Special Nature health data online or in coaching assessments (Qatar Law No. 13 of 2016 Art. 16 safeguard).", "لا تطلب أوايكند ولا تجمع أو تخزّن تشخيصات طبية أو سجلات علاجية أو أدوية أو بيانات صحية ذات طبيعة خاصة عبر الموقع أو تقييمات التوجيه (حمايةً وفق المادة ١٦ من القانون رقم ١٣ لسنة ٢٠١٦).")}</td>
+                  <td style={tableCellStyle}>{t("Excluded — keep medical disclosures solely with your licensed healthcare provider", "مستبعدة — تبقى أي إفصاحات طبية لدى طبيبكم المختص المرخّص فقط")}</td>
                 </tr>
                 <tr>
                   <td style={tableCellStyle}><strong>{t("Session documentation", "توثيق الجلسات")}</strong></td>
@@ -225,12 +230,12 @@ export function PrivacyPolicyPage() {
                   <td style={tableCellStyle}>{t("Your separate, explicit opt-in consent", "موافقتكم الصريحة المنفصلة والاختيارية")}</td>
                 </tr>
                 <tr>
-                  <td style={tableCellStyle}>{t("Process health information so your advisor can coach you safely", "معالجة المعلومات الصحية ليتمكن مستشاركم من تدريبكم بأمان")}</td>
-                  <td style={tableCellStyle}>{t("Health information", "المعلومات الصحية")}</td>
+                  <td style={tableCellStyle}>{t("Non-clinical coaching coordination and suitability matching", "تنسيق التوجيه غير السريري والمواءمة وفق الملاءمة")}</td>
+                  <td style={tableCellStyle}>{t("Non-clinical goals, coaching preferences, and schedule compatibility (no Special Nature health records)", "الأهداف غير السريرية وتفضيلات التوجيه وملاءمة المواعيد (دون سجلات صحية ذات طبيعة خاصة)")}</td>
                   <td style={tableCellStyle}>
                     {t(
-                      <>Your explicit consent, in compliance with Law No. 13 of 2016</>,
-                      <>موافقتكم الصريحة، التزاماً بأحكام القانون رقم 13 لسنة 2016</>
+                      <>Contract and consent, within non-clinical boundaries (Law No. 8 of 1991 &amp; Law No. 13 of 2016)</>,
+                      <>العقد والموافقة ضمن الحدود غير السريرية (القانون ٨ لسنة ١٩٩١ والقانون ١٣ لسنة ٢٠١٦)</>
                     )}
                   </td>
                 </tr>
@@ -269,17 +274,17 @@ export function PrivacyPolicyPage() {
           </p>
           <p style={pStyle}>
             {t(
-              "Recording exceptions & distinct consents: Awakened clearly separates (a) service and general data-processing consent, (b) explicit consent for optional sensitive health information you choose to share, (c) optional research consent, (d) optional marketing consent, and (e) exceptional recording consent. Where recording is ever genuinely necessary for a specific legitimate purpose, separate, purpose-specific, optional opt-in consent is requested beforehand explaining who may access it and when it will be deleted, with a non-recorded alternative always offered. Routine recording is never a condition of receiving coaching.",
-              "الاستثناءات الخاصة بالتسجيل وفصل الموافقات: تفصل أوايكند بوضوح بين (أ) موافقة الخدمة ومعالجة البيانات العامة، و(ب) الموافقة الصريحة للمعلومات الصحية الاختيارية، و(ج) الموافقة الاختيارية للبحث، و(د) الموافقة الاختيارية للتسويق، و(هـ) الموافقة الاستثنائية للتسجيل. وفي الحالات النادرة التي تكون فيها الحاجة إلى التسجيل ضرورية لغرض مشروع محدد، تُطلب موافقة صريحة منفصلة واختيارية توضّح الغرض والوصول وتاريخ الحذف مع توفير بديل غير مسجَّل دائماً."
+              "Recording exceptions & distinct consents: Awakened clearly separates (a) service and general non-clinical data-processing consent, (b) optional research consent, (c) optional marketing consent, and (d) exceptional recording consent. Awakened does not request Special Nature health or clinical records (Law No. 13 of 2016 Art. 16). Where recording is ever genuinely necessary for a specific legitimate purpose, separate, purpose-specific, optional opt-in consent is requested beforehand explaining who may access it and when it will be deleted, with a non-recorded alternative always offered. Routine recording is never a condition of receiving coaching.",
+              "الاستثناءات الخاصة بالتسجيل وفصل الموافقات: تفصل أوايكند بوضوح بين (أ) موافقة الخدمة ومعالجة البيانات العامة غير السريرية، و(ب) الموافقة الاختيارية للبحث، و(ج) الموافقة الاختيارية للتسويق، و(د) الموافقة الاستثنائية للتسجيل. ولا تطلب أوايكند سجلات طبية أو بيانات صحية ذات طبيعة خاصة (المادة ١٦ من القانون ١٣ لسنة ٢٠١٦). وفي الحالات النادرة التي تكون فيها الحاجة إلى التسجيل ضرورية لغرض مشروع محدد، تُطلب موافقة صريحة منفصلة واختيارية توضّح الغرض والوصول وتاريخ الحذف مع توفير بديل غير مسجَّل دائماً."
             )}
           </p>
 
           {/* A5 */}
-          <h2 style={h2Style}>{t("A5. Health Information and Research", "أ5. المعلومات الصحية والبحث")}</h2>
+          <h2 style={h2Style}>{t("A5. Non-Clinical Scope, Health Information Exclusion & Research", "أ5. النطاق غير السريري واستبعاد البيانات الصحية والبحث")}</h2>
           <p style={pStyle}>
             {t(
-              "Health information is highly sensitive. You decide what to share, and you may skip any question. We use it only with your separate explicit consent to coach you safely and to match you with an appropriate advisor. We do not share it with employers, family members, or insurers, and we contact your healthcare providers only if you ask us in writing.",
-              "المعلومات الصحية شديدة الحساسية. أنتم من يقرر ما تشاركونه، ويمكنكم تخطي أي سؤال. لا نستخدمها إلا بموافقتكم الصريحة المنفصلة لتدريبكم بأمان ولمطابقتكم مع المستشار المناسب. ولا نشاركها مع أصحاب العمل أو أفراد الأسرة أو شركات التأمين، ولا نتواصل مع مقدمي الرعاية الصحية لديكم إلا إذا طلبتم ذلك كتابةً."
+              "Awakened provides non-clinical wellbeing advisory, coaching matching, and retreat coordination only. We do not solicit, collect, store, or process Special Nature medical diagnoses, clinical records, or prescription histories through our website or assessments. Please do not submit health or clinical information in any form, email, or message; share medical considerations solely with a licensed healthcare professional (MoPH). We never share client information with employers, family members, or insurers.",
+              "تقدم أوايكند خدمات استشارات العافية والمواءمة المهنية وتنسيق الرحلات ضمن نطاق غير سريري فقط. ولا نطلب أو نجمع أو نخزّن أو نعالج تشخيصات طبية أو سجلات سريرية أو تاريخ أدوية عبر موقعنا أو جلسات التقييم. يرجى عدم إرسال أي معلومات صحية أو طبية عبر النماذج أو البريد أو الرسائل؛ وتبقى الاستشارات الطبية لدى طبيبكم المرخّص فقط. ولا نشارك بياناتكم مع أصحاب العمل أو أفراد الأسرة أو شركات التأمين."
             )}
           </p>
           <p style={pStyle}>
@@ -422,10 +427,10 @@ export function PrivacyPolicyPage() {
           <p style={pStyle}>
             {t(
               <>
-                You may ask to access, correct, or delete your personal data, restrict or object to certain processing, and withdraw consent at any time where applicable. We reply within 30 days. Declining or withdrawing any optional recording request never affects your access to coaching (non-recorded sessions remain the standard default). If you withdraw consent for health-related information needed for safe matching, we will discuss non-health-based coaching options or respectful closure. To exercise rights or raise a privacy or safeguarding complaint, contact <a href="mailto:info@gotawakened.com" style={{ color: "var(--brand-forest)", fontWeight: "bold" }}>info@gotawakened.com</a>. You may also lodge a complaint with the National Cyber Governance and Assurance Affairs (NCGAA) / National Cyber Security Agency in Qatar.
+                You may ask to access, correct, or delete your personal data, restrict or object to certain processing, and withdraw consent at any time where applicable. We reply within 30 days. Declining or withdrawing any optional recording, research, or marketing request never affects your access to coaching (non-recorded sessions remain the standard default). Because Awakened operates strictly outside clinical care and does not collect Special Nature medical records, any clinical needs fall outside Awakened's scope. To exercise rights or raise a privacy or safeguarding complaint, contact <a href="mailto:info@gotawakened.com" style={{ color: "var(--brand-forest)", fontWeight: "bold" }}>info@gotawakened.com</a>. You may also lodge a complaint with the National Cyber Governance and Assurance Affairs (NCGAA) / National Cyber Security Agency in Qatar.
               </>,
               <>
-                يحق لكم طلب الاطلاع على بياناتكم وتصحيحها أو حذفها، وتقييد بعض الاستخدامات أو الاعتراض عليها، وسحب الموافقة في أي وقت متى كان ذلك منطبقاً. نرد خلال 30 يوماً. ولا يؤثر رفض أي تسجيل اختياري أو سحبه على استمرار جلسات التوجيه (فعدم التسجيل هو الأصل المعتمد). وإذا سحبتم موافقة معالجة المعلومات الصحية اللازمة للمواءمة الآمنة، نناقش معكم البدائل غير الصحية أو إنهاء الخدمة بشكل منظم. لممارسة حقوقكم أو تقديم شكوى تتعلق بالخصوصية أو السلامة، تواصلوا عبر: <a href="mailto:info@gotawakened.com" style={{ color: "var(--brand-forest)", fontWeight: "bold" }}>info@gotawakened.com</a>. كما يحق لكم التقدم بشكوى لدى الوكالة الوطنية للأمن السيبراني / الجهة المختصة بحماية البيانات في دولة قطر.
+                يحق لكم طلب الاطلاع على بياناتكم وتصحيحها أو حذفها، وتقييد بعض الاستخدامات أو الاعتراض عليها، وسحب الموافقة في أي وقت متى كان ذلك منطبقاً. نرد خلال 30 يوماً. ولا يؤثر رفض أي تسجيل اختياري أو بحث أو تسويق أو سحبه على استمرار جلسات التوجيه (فعدم التسجيل هو الأصل المعتمد). ونظراً لعمل أوايكند خارج النطاق السريري وعدم جمعها سجلات صحية ذات طبيعة خاصة، تظل أي احتياجات طبية خارج نطاق خدمات أوايكند. لممارسة حقوقكم أو تقديم شكوى تتعلق بالخصوصية أو السلامة، تواصلوا عبر: <a href="mailto:info@gotawakened.com" style={{ color: "var(--brand-forest)", fontWeight: "bold" }}>info@gotawakened.com</a>. كما يحق لكم التقدم بشكوى لدى الوكالة الوطنية للأمن السيبراني / الجهة المختصة بحماية البيانات في دولة قطر.
               </>
             )}
           </p>

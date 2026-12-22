@@ -428,10 +428,10 @@ export function IndividualsPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {[
                 {
-                  en: "Explicit Consent First",
-                  ar: "موافقة صريحة مسبقة",
-                  descEn: "Before assessment or sessions begin, you confirm consent terms for any health context you choose to share; optional research or marketing preferences stay separate.",
-                  descAr: "قبل بدء التقييم أو الجلسات، تؤكد موافقتك على معالجة أي معلومات صحية تختار مشاركتها؛ وتبقى خيارات البحث والتسويق منفصلة تماماً.",
+                  en: "Non-Clinical Boundaries First",
+                  ar: "نطاق غير سريري بضوابط واضحة",
+                  descEn: "Before assessment or sessions begin, you confirm consent terms and our non-clinical boundary (we do not collect medical records or diagnostic health data); optional research or marketing preferences stay separate.",
+                  descAr: "قبل بدء التقييم أو الجلسات، تؤكد موافقتك والنطاق غير السريري للخدمة (لا نجمع سجلات طبية أو بيانات صحية تشخيصية)؛ وتبقى خيارات البحث والتسويق منفصلة تماماً.",
                 },
                 {
                   en: "Personalised Coded Email",

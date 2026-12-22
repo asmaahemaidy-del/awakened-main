@@ -104,7 +104,7 @@ export async function syncCustomerToAdmin(checkoutData) {
     `• Service Terms & General Data Processing: ${consents.terms ? "ACCEPTED [Yes]" : "NOT ACCEPTED"}`,
     `• Non-Medical / Documentation Acknowledgment: ${consents.nonMedical ? "ACKNOWLEDGED [Yes]" : "NOT ACKNOWLEDGED"}`,
     `• Qatar Law No. 13/2016 Privacy Policy: ${consents.privacy ? "CONSENTED [Yes]" : "NOT CONSENTED"}`,
-    consents.healthData !== undefined ? `• Optional Health Information Explicit Consent: ${consents.healthData ? "CONSENTED [Yes]" : "NOT SHARED / DECLINED [No]"}` : null,
+    !(item.isBooklet || item.itemType === "publication") ? `• Non-Clinical / No Health Data Policy: ACKNOWLEDGED [Yes]` : null,
     item.isCorporate ? `• Corporate Authorization: ${consents.corporateAuth ? "CONFIRMED [Yes]" : "NO"}` : null,
     `• Wellbeing Research & Methodology Development (Optional): ${consents.research ? "OPTED IN [Yes]" : "DECLINED [No]"}`,
     `• Marketing & Executive Updates (Optional): ${consents.marketing ? "SUBSCRIBED [Yes]" : "DECLINED [No]"}`,
