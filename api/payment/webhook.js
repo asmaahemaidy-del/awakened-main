@@ -13,13 +13,25 @@ export default async function handler(req, res) {
     const rawBody = typeof req.body === "string" ? req.body : JSON.stringify(req.body);
     const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
 
-    // Webhook secret validation if configured
+    // Webhook secret validation if configured (SkipCash sends Authorization or signature header)
     const webhookSecret = process.env.SKIPCASH_WEBHOOK_SECRET || process.env.SKIPCASH_WEBHOOK_KEY;
-    const incomingSignature = req.headers["x-skipcash-signature"] || req.headers["signature"];
+    const incomingSignature = String(
+      req.headers["authorization"] || req.headers["x-skipcash-signature"] || req.headers["signature"] || ""
+    ).trim();
 
-    if (webhookSecret && incomingSignature) {
-      const computed = crypto.createHmac("sha256", webhookSecret).update(rawBody).digest("hex");
-      if (computed !== incomingSignature) {
+    if (webhookSecret) {
+      if (!incomingSignature) {
+        console.warn("[SkipCash Webhook] Missing signature header");
+        return res.status(401).json({ error: "Missing webhook signature" });
+      }
+      const computedHex = crypto.createHmac("sha256", webhookSecret).update(rawBody).digest("hex");
+      const computedB64 = crypto.createHmac("sha256", webhookSecret).update(rawBody).digest("base64");
+      const safeMatch = (candidate) => {
+        const a = Buffer.from(candidate, "utf8");
+        const b = Buffer.from(incomingSignature, "utf8");
+        return a.length === b.length && crypto.timingSafeEqual(a, b);
+      };
+      if (!safeMatch(computedHex) && !safeMatch(computedB64)) {
         console.warn("[SkipCash Webhook] Invalid signature match");
         return res.status(401).json({ error: "Invalid signature" });
       }

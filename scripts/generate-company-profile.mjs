@@ -550,7 +550,7 @@ ${FONTS_HEAD}
         <li><strong>Private Curated Retreats:</strong> Bespoke 2–7 night itineraries for 1–4 guests combining personal consultancy touchpoints and restorative programming.</li>
         <li><strong>Small-Group Curated Retreats:</strong> Facilitated cohorts (8–12 participants max) hosted at vetted partner venues in Qatar and regionally.</li>
         <li><strong>Corporate Off-Site Retreats:</strong> Custom leadership and cross-functional team off-sites scoped under a formal Corporate Statement of Work.</li>
-        <li><strong>Seasonal Workshops, Masterclasses &amp; Book Club:</strong> Structured learning experiences including <em>Stillness in Motion</em>, <em>Leadership &amp; Longevity</em>, <em>The Art of Rest</em> and our monthly curated book club.</li>
+        <li><strong>Seasonal Workshops, Masterclasses &amp; Book Club:</strong> Structured learning experiences including <em>Stillness in Motion</em>, <em>Leadership &amp; Longevity</em>, <em>The Art of Rest</em>, plus our upcoming Curated Book Club (coming soon — waitlist open).</li>
         <li><strong>Meal-Prep &amp; Catering Coordination:</strong> Where nutrition or meal plans are requested, Awakened coordinates with vetted external meal-prep and catering companies for healthy food and subscription options.</li>
       </ul>
 
@@ -958,7 +958,7 @@ ${FONTS_HEAD}
         <li><strong>الرحلات الخاصة المخصصة:</strong> برامج مخصصة من ٢ إلى ٧ ليالٍ لـ ١ إلى ٤ ضيوف تجمع بين الاستشارات الشخصية وممارسات التوازن.</li>
         <li><strong>الرحلات الجماعية المحدودة:</strong> مجموعات من ٨ إلى ١٢ مشاركاً بحد أقصى في مواقع شريكة منتقاة داخل قطر وإقليمياً.</li>
         <li><strong>الرحلات المؤسسية خارج المقر:</strong> برامج للقيادات والفرق تُصمَّم وتُسعَّر وفق وثيقة نطاق عمل مؤسسية معتمدة.</li>
-        <li><strong>ورش العمل والماستركلاس ونادي الكتاب:</strong> تجارب تعليمية موسمية مثل «السكون في الحركة» و«القيادة والاستدامة الشخصية» و«فن الراحة» ونادي الكتاب الشهري.</li>
+        <li><strong>ورش العمل والماستركلاس ونادي الكتاب:</strong> تجارب تعليمية موسمية مثل «السكون في الحركة» و«القيادة والاستدامة الشخصية» و«فن الراحة»، بالإضافة إلى نادي الكتاب المختار (قريباً — قائمة الانتظار متاحة).</li>
         <li><strong>شركاء الوجبات الصحية والتموين:</strong> عند طلب خيارات غذائية، تنسّق أوايكند مع شركات شريكة لتجهيز الوجبات والتموين لتوفير طعام صحي واشتراكات غذائية.</li>
       </ul>
 
