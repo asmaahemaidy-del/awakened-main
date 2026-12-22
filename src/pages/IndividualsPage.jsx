@@ -126,8 +126,8 @@ const COACHING_FAQS = [
   {
     qEn: "What is the cancellation and refund policy?",
     qAr: "ما شروط الإلغاء وإعادة الجدولة والاسترداد؟",
-    aEn: "Sessions rescheduled or cancelled 24+ hours ahead qualify for free rescheduling or full refund; 4–24 hours receives 50%; under 4 hours or no-show is non-refundable. Full contractual terms appear in our Refund Policy.",
-    aAr: "تُسترد بالكامل أو يُعاد جدولتها مجاناً قبل الموعد بـ ٢٤ ساعة فأكثر، ويُسترد ٥٠٪ قبل ٤–٢٤ ساعة، وأقل من ٤ ساعات غير مسترد. راجع سياسة الاسترداد للتفاصيل الكاملة.",
+    aEn: "Individual sessions and Needs Assessments cancelled 24+ hours ahead qualify for free rescheduling or a full refund; 4–24 hours receives 50%; under 4 hours or no-show is non-refundable (subject to Law No. 8 of 2008), while 4- and 8-session plans apply fair pro-rata unused-session rules. Full terms appear in our Refund Policy.",
+    aAr: "الجلسات الفردية وتقييم الاحتياجات الملغاة قبل ٢٤ ساعة فأكثر مؤهلة لإعادة جدولة مجانية أو استرداد كامل، و٤–٢٤ ساعة ٥٠٪، وأقل من ٤ ساعات غير مسترد (وفق القانون ٨ لسنة ٢٠٠٨)، وتخضع خطتا ٤ و٨ جلسات لقواعد الاسترداد النسبي العادل. راجع سياسة الاسترداد.",
   },
 ];
 

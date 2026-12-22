@@ -530,10 +530,10 @@ export function InvoicePage() {
               ) : (
                 <>
                   <p>
-                    &bull; <strong>{t("Non-Medical Disclaimer:", "إخلاء المسؤولية غير الطبي:")}</strong> {t("Awakened services are educational and wellbeing-focused consulting. They do not constitute clinical psychological or psychiatric diagnosis or healthcare.", "خدمات أوايكند هي استشارات رفاهية وعافية ووضوح، ولا تشكل علاجاً طبياً أو نفسياً سريرياً.")}
+                    &bull; <strong>{t("Non-Medical Disclaimer:", "إخلاء المسؤولية غير الطبي:")}</strong> {t("Awakened services cover non-clinical coaching, question-based coaching scoring assessments, and wellbeing coordination — coaching only, not clinical, psychological, or medical diagnosis or treatment.", "تقتصر خدمات أوايكند على التوجيه غير السريري، وتقييم الاحتياجات بنظام النقاط، وتنسيق العافية — للتوجيه فقط ولا تشكل علاجاً طبياً أو نفسياً أو تشخيصاً سريرياً.")}
                   </p>
                   <p>
-                    &bull; <strong>{t("Rescheduling Policy:", "سياسة إعادة الجدولة:")}</strong> {t("Private sessions require at least 72 hours prior notice to reschedule. Corporate programs are governed by the executed Statement of Work (SOW).", "تتطلب الجلسات الفردية إشعاراً مسبقاً قبل ٧٢ ساعة لإعادة الجدولة. البرامج المؤسسية تخضع لبيان العمل (SOW) الموقع.")}
+                    &bull; <strong>{t("Rescheduling & Refund Policy:", "سياسة إعادة الجدولة والاسترداد:")}</strong> {t("Individual sessions and Needs Assessments follow our Refund Policy: 24+ hours prior notice qualifies for free rescheduling or full refund (4–24 hours: 50% refund; under 4 hours / no-show: non-refundable, subject to Qatar Law No. 8 of 2008). Corporate programmes are governed by the executed Statement of Work (SOW).", "تخضع الجلسات الفردية وتقييم الاحتياجات لسياسة الاسترداد: إشعار ٢٤ ساعة فأكثر لإعادة جدولة مجانية أو استرداد كامل (٤–٢٤ ساعة: ٥٠٪؛ أقل من ٤ ساعات أو عدم الحضور: غير مسترد وفق القانون رقم ٨ لسنة ٢٠٠٨). وتخضع البرامج المؤسسية لوثيقة نطاق العمل (SOW) الموقعة.")}
                   </p>
                 </>
               )}

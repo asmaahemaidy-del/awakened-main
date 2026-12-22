@@ -159,6 +159,7 @@ const routesToCheck = [
       "Qatari Riyals (QAR)",
       "from QAR 600",
       "4-session or 8-session",
+      "activity codes 702090 and 799019",
       "Initial corporate enquiries and scoping discussions do not require an upfront payment or deposit",
       "reserves and sells reserved participant spots",
       "book and pay accommodation or venues independently on their own",

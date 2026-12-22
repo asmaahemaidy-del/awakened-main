@@ -106,8 +106,8 @@ export function RefundPolicyPage() {
             </li>
             <li style={{ marginBottom: 10 }}>
               {t(
-                <><strong>Less than 24 hours, or no-show:</strong> 50% refunded if you cancel more than 4 hours before the assessment; non-refundable if cancelled less than 4 hours before or for a no-show.</>,
-                <><strong>أقل من 24 ساعة، أو عدم الحضور:</strong> يُسترد 50% عند الإلغاء قبل الموعد بأكثر من 4 ساعات؛ ولا يُسترد عند الإلغاء بأقل من 4 ساعات أو عدم الحضور.</>
+                <><strong>Less than 24 hours, or no-show:</strong> 50% refunded if you cancel more than 4 hours before the assessment; non-refundable if cancelled less than 4 hours before or for a no-show (reflecting reserved scheduling time, subject to documented emergencies and mandatory rights under Law No. 8 of 2008).</>,
+                <><strong>أقل من 24 ساعة، أو عدم الحضور:</strong> يُسترد 50% عند الإلغاء قبل الموعد بأكثر من 4 ساعات؛ ولا يُسترد عند الإلغاء بأقل من 4 ساعات أو عدم الحضور (تغطيةً للوقت المحجوز، مع مراعاة الحالات الطارئة الموثقة والحقوق الإلزامية وفق القانون رقم 8 لسنة 2008).</>
               )}
             </li>
             <li style={{ marginBottom: 10 }}>
@@ -124,8 +124,8 @@ export function RefundPolicyPage() {
             </li>
             <li style={{ marginBottom: 10 }}>
               {t(
-                "After the assessment has taken place: the fee is not refundable, because the personalised needs evaluation and matching work has been delivered. If you are not satisfied with your recommended matches, we will re-match you once at no additional charge.",
-                "بعد إجراء التقييم: لا يُسترد المبلغ، نظراً لتقديم خدمة تقييم الاحتياجات والمواءمة الاستشارية المخصصة بالفعل. وإذا لم ترضوا عن الترشيحات المقترحة، فسنعيد مطابقتكم مرة واحدة دون أي رسوم إضافية."
+                "After the assessment has taken place: once the personalised scoring evaluation and matching recommendations have been delivered as agreed, the assessment fee is not refundable (subject always to statutory remedies under Qatar Law No. 8 of 2008 if the agreed service is not delivered as confirmed). If you are not satisfied with your recommended matches, we will re-match you once at no additional charge.",
+                "بعد إجراء التقييم: بمجرد تقديم خدمة التقييم بنظام النقاط وتوصيات المواءمة المتفق عليها، لا يُسترد رسم التقييم (مع عدم الإخلال دائماً بالحقوق النظامية وفق قانون حماية المستهلك القطري رقم ٨ لسنة ٢٠٠٨ إذا لم تُنفَّذ الخدمة المتفق عليها كما هو مؤكد). وإذا لم ترضوا عن الترشيحات المقترحة، فسنعيد مطابقتكم مرة واحدة دون أي رسوم إضافية."
               )}
             </li>
           </ul>
@@ -147,8 +147,8 @@ export function RefundPolicyPage() {
             </li>
             <li style={{ marginBottom: 10 }}>
               {t(
-                <><strong>Less than 24 hours, or no-show:</strong> 50% refunded if you cancel more than 4 hours before the session. If you cancel less than 4 hours before, or do not attend, the fee is not refunded.</>,
-                <><strong>أقل من 24 ساعة، أو عدم الحضور:</strong> يُسترد 50% إذا ألغيتم قبل موعد الجلسة بأكثر من 4 ساعات. وإذا ألغيتم قبل الموعد بأقل من 4 ساعات، أو لم تحضروا، فلا يُسترد الرسم.</>
+                <><strong>Less than 24 hours, or no-show:</strong> 50% refunded if you cancel more than 4 hours before the session. If you cancel less than 4 hours before, or do not attend, the fee is not refunded (subject to documented emergencies and mandatory rights under Law No. 8 of 2008).</>,
+                <><strong>أقل من 24 ساعة، أو عدم الحضور:</strong> يُسترد 50% إذا ألغيتم قبل موعد الجلسة بأكثر من 4 ساعات. وإذا ألغيتم قبل الموعد بأقل من 4 ساعات، أو لم تحضروا، فلا يُسترد الرسم (مع مراعاة الحالات الطارئة الموثقة والحقوق الإلزامية وفق القانون رقم 8 لسنة 2008).</>
               )}
             </li>
             <li style={{ marginBottom: 10 }}>
@@ -302,7 +302,7 @@ export function RefundPolicyPage() {
                 Please contact us first so we can resolve any issue amicably. If we cannot reach an agreement, you may contact the Ministry of Commerce and Industry’s Consumer Protection Department or the competent courts. Provisions relating to any agreed booking deposits, retreat cancellation deductions, third-party provider liabilities, and pro-rata refund adjustments remain subject to formal confirmation under Qatar Consumer Protection Law (Law No. 8 of 2008) by qualified Qatar legal counsel.
               </>,
               <>
-                يرجى التواصل معنا أولًا لنحل الأمر وديًا. وإذا تعذّر ذلك، يمكنكم التواصل مع إدارة حماية المستهلك في وزارة التجارة والصناعة أو مع المحاكم المختصة. وتخضع الأحكام المتعلقة بعرابين التخطيط غير المستردة، وخصومات إلغاء الرحلات، ومسؤوليات الأطراف الثالثة، وشروط الاسترداد للمراجعة والاعتماد الرسمي من قِبل مستشار قانوني مرخص في قطر وفق قانون حماية المستهلك (القانون رقم 8 لسنة 2008).
+                يرجى التواصل معنا أولًا لنحل الأمر وديًا. وإذا تعذّر ذلك، يمكنكم التواصل مع إدارة حماية المستهلك في وزارة التجارة والصناعة أو مع المحاكم المختصة. وتخضع الأحكام المتعلقة بأي عرابين حجز متفق عليها كتابياً، وخصومات إلغاء الرحلات، ومسؤوليات الأطراف الثالثة، وتسويات الاسترداد للمراجعة والاعتماد الرسمي من قِبل مستشار قانوني مرخص في قطر وفق قانون حماية المستهلك (القانون رقم 8 لسنة 2008).
               </>
             )}
           </p>
