@@ -90,24 +90,29 @@ export function LibraryPage() {
       price: t("Free Publication", "مطبوع مجاني"),
       priceFull: t("Free Download", "تحميل مجاني"),
       description: t(
-        "The updated 2026 company profile detailing Awakened's three divisions — Corporate Wellness & Employee Wellbeing (primary focus), Confidential Individual Coaching & Matching (including public QAR pricing & 4-step journey), and Curated Retreats & Experiences (with direct hotel settlement terms) — alongside our 5-step methodology and curated network standards.",
-        "الملف التعريفي الرسمي المحدّث لعام ٢٠٢٦؛ يوضح أقسام أوايكند الثلاثة — العافية المؤسسية ورفاهية الموظفين، والتوجيه الفردي السري والمواءمة (مع الأسعار المعلنة بالريال القطري)، والرحلات والتجارب المختارة (مع سياسة السداد الفندقي المباشر) — إلى جانب منهجية العمل من ٥ خطوات ومعايير الشبكة المهنية.",
+        "The updated 2026 company profile detailing Awakened's three divisions — Corporate Wellness & Employee Wellbeing (primary focus), Confidential Individual Coaching & Matching (question-based non-clinical scoring assessment, public QAR pricing & 4-step journey), and Curated Retreats & Experiences (799019 reserved participant spots while upholding every client's full right to book hotels/venues directly) — alongside our 5-step methodology and network standards.",
+        "الملف التعريفي الرسمي المحدّث لعام ٢٠٢٦؛ يوضح أقسام أوايكند الثلاثة — العافية المؤسسية ورفاهية الموظفين، والتوجيه الفردي السري والمواءمة (التقييم غير السريري بالأسئلة والدرجات والأسعار المعلنة بالريال القطري)، والرحلات والتجارب المختارة (بيع المقاعد المحجوزة وفق 799019 مع صون حق العميل الكامل في حجز الفندق أو الموقع مباشرة) — إلى جانب منهجية العمل من ٥ خطوات ومعايير الشبكة المهنية."
       ),
       format: t(
-        "Official 10-Page Publication • Separate English & Arabic Editions • Vector PDF",
-        "إصدار رسمي من ١٠ صفحات • نسختان منفصلتان (العربية والإنجليزية) • صيغة PDF متجهية"
+        "Official 10-Page Topic Structure • Unified Bilingual (EN & AR) + Separate EN / AR Editions • Vector PDF",
+        "هيكل رسمي من ١٠ موضوعات • نسخة ثنائية اللغة (عربي وإنجليزي) + نسختان منفصلتان • صيغة PDF متجهية"
       ),
-      url: isAr ? "/documents/Awakened_Company_Profile_AR.pdf" : "/documents/Awakened_Company_Profile.pdf",
-      fileName: isAr ? "Awakened_Company_Profile_AR.pdf" : "Awakened_Company_Profile.pdf",
-      size: isAr ? "960 KB" : "1.4 MB",
+      url: "/documents/Awakened_Company_Profile_Bilingual.pdf",
+      fileName: "Awakened_Company_Profile_Bilingual.pdf",
+      size: "5.4 MB (Bilingual) · 1.4 MB (EN) · 964 KB (AR)",
       editions: [
+        {
+          label: t("Bilingual Edition — EN & AR (5.4 MB)", "النسخة الموحدة ثنائية اللغة عربي/إنجليزي (5.4 MB)"),
+          url: "/documents/Awakened_Company_Profile_Bilingual.pdf",
+          fileName: "Awakened_Company_Profile_Bilingual.pdf",
+        },
         {
           label: t("English Edition (1.4 MB)", "النسخة الإنجليزية (1.4 MB)"),
           url: "/documents/Awakened_Company_Profile.pdf",
           fileName: "Awakened_Company_Profile.pdf",
         },
         {
-          label: t("Arabic Edition (960 KB)", "النسخة العربية (960 KB)"),
+          label: t("Arabic Edition (964 KB)", "النسخة العربية (964 KB)"),
           url: "/documents/Awakened_Company_Profile_AR.pdf",
           fileName: "Awakened_Company_Profile_AR.pdf",
         },

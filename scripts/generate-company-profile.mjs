@@ -5,12 +5,14 @@ import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
 const puppeteer = require("C:/Users/asmaa/.gemini/antigravity/scratch/awakened-doc-gen/node_modules/puppeteer-core");
+const { PDFDocument } = require("C:/Users/asmaa/.gemini/antigravity/scratch/awakened-doc-gen/node_modules/pdf-lib");
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const LOGO_PATH = path.join(ROOT, "public", "images", "awakened-gold-logo.png");
 const OUT_EN_PDF = path.join(ROOT, "public", "documents", "Awakened_Company_Profile.pdf");
 const OUT_AR_PDF = path.join(ROOT, "public", "documents", "Awakened_Company_Profile_AR.pdf");
+const OUT_BI_PDF = path.join(ROOT, "public", "documents", "Awakened_Company_Profile_Bilingual.pdf");
 
 const logoDataUri = `data:image/png;base64,${fs.readFileSync(LOGO_PATH).toString("base64")}`;
 
@@ -393,11 +395,11 @@ ${FONTS_HEAD}
           </tr>
           <tr>
             <td><span class="bold-forest">02 · Confidential Individual Coaching &amp; Matching</span></td>
-            <td>Complimentary 15-minute discovery call, paid 90-minute Coaching Needs Assessment (QAR 1,250), up to three curated independent matches, and coordinated coaching journeys.</td>
+            <td>Complimentary 15-minute discovery call, paid 90-minute question-based coaching scoring assessment (QAR 1,250, non-clinical), up to three curated independent matches, and coordinated coaching journeys.</td>
           </tr>
           <tr>
             <td><span class="bold-forest">03 · Curated Retreats &amp; Experiences</span></td>
-            <td>Private retreats, small-group retreats (8–12 participants max), corporate retreats, seasonal workshops, masterclasses and curated community gatherings.</td>
+            <td>Reserved participant spots in private retreats, small-group cohorts (8–12 participants max), corporate retreats, seasonal workshops, masterclasses and community gatherings, while upholding every client's right to book venues directly.</td>
           </tr>
         </tbody>
       </table>
@@ -504,7 +506,7 @@ ${FONTS_HEAD}
           <tr>
             <td><span class="bold-forest">2. Needs Assessment</span></td>
             <td><span class="bold-forest">QAR 1,250 · 90 minutes</span></td>
-            <td>Distinct paid assessment led by Awakened (separate from coaching plans) to map objectives, preferences and support fit.</td>
+            <td>Distinct non-clinical, question-based coaching scoring assessment led by Awakened (separate from coaching plans) where lower scores identify priority domains to match suitable coaches — including health &amp; wellness coaches strictly for coaching only, with no diagnosis or therapy intended.</td>
           </tr>
           <tr>
             <td><span class="bold-forest">3. Professional Matching</span></td>
@@ -555,9 +557,9 @@ ${FONTS_HEAD}
       </ul>
 
       <div class="callout-gold">
-        <h3>Accommodation &amp; Third-Party Payment Clarity</h3>
-        <p>Awakened curates and coordinates retreat experiences with selected venues and independent service providers. <strong>Accommodation arrangements and payments are made directly with the relevant accommodation provider unless an alternative arrangement is expressly confirmed and legally authorised.</strong></p>
-        <p style="margin-bottom:0">Awakened does not own hotels or operate direct lodging facilities, and does not offer combined accommodation checkouts. Every proposal itemises Awakened's coordination fees separately from external venue/accommodation charges and specifies the exact payment recipient and cancellation rules prior to booking.</p>
+        <h3>Reserved Spots &amp; Accommodation Payment Clarity (CR Activity 799019)</h3>
+        <p>Awakened curates retreat experiences and sells <strong>reserved participant spots</strong> with optional hotel/venue reservation facilitation where arranged, while <strong>preserving every client's full right to book and settle hotel accommodation or partner venues directly in their own right</strong>.</p>
+        <p style="margin-bottom:0">Awakened does not own hotels or offer bundled tour-operator packages or combined hotel checkouts. Every written quotation itemises Awakened's reserved-spot and coordination fees separately from third-party venue/accommodation arrangements and clearly states payment recipients and cancellation terms before commitment.</p>
       </div>
     </div>
   </div>
@@ -594,8 +596,8 @@ ${FONTS_HEAD}
         </div>
       </div>
 
-      <h3>Explicit Non-Clinical &amp; Non-Medical Boundary</h3>
-      <p>Awakened coaching, corporate wellbeing advisory and curated retreat experiences are designed solely to support personal development, leadership resilience and lifestyle wellbeing goals. They are not medical care, psychotherapy, psychological treatment, diagnosis or emergency healthcare.</p>
+      <h3>Explicit Non-Clinical Scope &amp; Medical-Data Exclusion</h3>
+      <p>Awakened's question-based coaching scoring assessment, coaching plans (including non-clinical health &amp; wellness coaching), corporate wellbeing advisory and curated retreats support personal development, leadership resilience and lifestyle goals solely. They do NOT constitute medical care, psychotherapy, psychological diagnosis, or clinical treatment, and Awakened does not solicit medical records, diagnoses, or clinical histories across its online forms or coaching assessments.</p>
       <p>Where clinical care is needed, clients are encouraged to consult appropriately licensed healthcare professionals alongside or instead of coaching. <strong>In any urgent health or safety emergency in Qatar, please call 999 or your local emergency service immediately.</strong></p>
     </div>
   </div>
@@ -801,11 +803,11 @@ ${FONTS_HEAD}
           </tr>
           <tr>
             <td><span class="bold-forest">٠٢ · التوجيه الفردي السري والمواءمة المهنية</span></td>
-            <td>مكالمة استكشافية مجانية لمدة ١٥ دقيقة، وجلسة تقييم احتياجات مدفوعة لمدة ٩٠ دقيقة (١٬٢٥٠ ر.ق)، وما يصل إلى ٣ ترشيحات من مختصين مستقلين معتمدين، وتنسيق رحلة التوجيه.</td>
+            <td>مكالمة استكشافية مجانية لمدة ١٥ دقيقة، وتقييم احتياجات غير سريري يعتمد على نظام الأسئلة والدرجات لمدة ٩٠ دقيقة (١٬٢٥٠ ر.ق)، وما يصل إلى ٣ ترشيحات لمختصين مستقلين مناسبين، وتنسيق رحلة التوجيه.</td>
           </tr>
           <tr>
             <td><span class="bold-forest">٠٣ · رحلات العافية والتجارب المختارة</span></td>
-            <td>رحلات خاصة، ورحلات جماعية محدودة (٨–١٢ مشاركاً بحد أقصى)، ورحلات مؤسسية، وورش عمل موسمية وماستركلاس ولقاءات مجتمعية مختارة.</td>
+            <td>مقاعد مشاركة محجوزة في رحلات خاصة، ومجموعات محدودة (٨–١٢ مشاركاً بحد أقصى)، ورحلات مؤسسية، وورش عمل موسمية وماستركلاس ولقاءات مجتمعية، مع صون حق العميل الكامل في حجز المواقع أو الفنادق مباشرة.</td>
           </tr>
         </tbody>
       </table>
@@ -912,7 +914,7 @@ ${FONTS_HEAD}
           <tr>
             <td><span class="bold-forest">٢. تقييم الاحتياجات</span></td>
             <td><span class="bold-forest">١٬٢٥٠ ر.ق · ٩٠ دقيقة</span></td>
-            <td>خدمة تقييم مدفوعة مستقلة تقودها أوايكند (منفصلة عن خطط التوجيه) لتحديد الأهداف والتفضيلات والدعم المناسب.</td>
+            <td>تقييم مستقل غير سريري يعتمد على نظام الأسئلة والدرجات (منفصل عن خطط التوجيه) لتحديد المجالات ذات الدرجات الأقل ومطابقة العميل مع المستشار الأنسب — بمن فيهم مستشارو الصحة والعافية لأغراض التوجيه فقط دون تشخيص أو علاج.</td>
           </tr>
           <tr>
             <td><span class="bold-forest">٣. المواءمة المهنية</span></td>
@@ -963,9 +965,9 @@ ${FONTS_HEAD}
       </ul>
 
       <div class="callout-gold">
-        <h3>وضوح الحجز الفندقي والمدفوعات المباشرة</h3>
-        <p>تتولى أوايكند تصميم تجارب الرحلات وتنسيقها مع المواقع المختارة ومقدمي الخدمات المستقلين. <strong>وتُجرى ترتيبات وسداد الإقامة الفندقية مباشرة مع مزود الإقامة المعني ما لم يُؤكَّد ترتيب بديل صراحةً وبشكل مرخَّص قانونياً.</strong></p>
-        <p style="margin-bottom:0">لا تمتلك أوايكند فنادق ولا تدير منشآت إيواء مباشرة، ولا تقدم إجراءات دفع إلكتروني مجمّعة تشمل الإقامة الفندقية. ويفصل كل عرض أتعاب التنسيق من أوايكند عن رسوم الفندق والأطراف الثالثة مع بيان الجهة المستلمة وشروط الإلغاء لكل طرف قبل أي التزام.</p>
+        <h3>المقاعد المحجوزة ووضوح الحجز الفندقي المباشر (نشاط السجل 799019)</h3>
+        <p>تتولى أوايكند تصميم تجارب الرحلات وبيع <strong>مقاعد مشاركة محجوزة</strong> مع إتاحة تسهيل اختياري لحجز الفندق أو الموقع عند الطلب، <strong>مع صون حق كل عميل الكامل في حجز وسداد الإقامة الفندقية أو المواقع الشريكة مباشرة بنفسه</strong>.</p>
+        <p style="margin-bottom:0">لا تمتلك أوايكند فنادق ولا تبيع باقات سياحية مدمجة ولا تفرض دفعاً إلكترونياً موحداً للإقامة. ويفصل كل عرض مكتوب رسوم المقعد والتنسيق من أوايكند عن ترتيبات الإقامة لدى الأطراف الثالثة مع بيان المستلم وشروط الإلغاء قبل أي التزام.</p>
       </div>
     </div>
   </div>
@@ -1002,8 +1004,8 @@ ${FONTS_HEAD}
         </div>
       </div>
 
-      <h3>النطاق غير الطبي وغير العلاجي</h3>
-      <p>تهدف خدمات التوجيه الفردي والعافية المؤسسية والرحلات من أوايكند إلى دعم التطوير الشخصي ومرونة القيادة وأهداف نمط الحياة فقط؛ وليست رعاية طبية أو علاجاً نفسياً أو تشخيصاً سريرياً أو خدمة طوارئ.</p>
+      <h3>النطاق غير الطبي واستبعاد السجلات الطبية</h3>
+      <p>تهدف خدمات التقييم بالدرجات، والتوجيه الفردي (بما فيه توجيه الصحة والعافية غير السريري)، والعافية المؤسسية، والرحلات من أوايكند إلى دعم التطوير الشخصي ومرونة القيادة وأهداف نمط الحياة فقط؛ وليست رعاية طبية أو علاجاً نفسياً أو تشخيصاً سريرياً، ولا تطلب أوايكند أي سجلات أو تشخيصات طبية عبر استمارات الموقع أو التقييم.</p>
       <p>وعند الحاجة إلى رعاية طبية متخصصة، يُنصح العميل بمراجعة مختص رعاية صحية مرخص. <strong>وفي حالات الطوارئ الصحية أو الأمنية في قطر، يُرجى الاتصال فوراً بالرقم <span class="ltr">999</span> أو رقم الطوارئ المحلي.</strong></p>
     </div>
   </div>
@@ -1137,6 +1139,25 @@ const browser = await puppeteer.launch({
 try {
   await renderProfilePdf(browser, buildEnglishHtml(), OUT_EN_PDF, "English Edition");
   await renderProfilePdf(browser, buildArabicHtml(), OUT_AR_PDF, "Arabic Edition");
+
+  // Combine into unified Bilingual EN + AR interleaved PDF (matching-page pairing)
+  const enDoc = await PDFDocument.load(fs.readFileSync(OUT_EN_PDF));
+  const arDoc = await PDFDocument.load(fs.readFileSync(OUT_AR_PDF));
+  const biDoc = await PDFDocument.create();
+  const maxPages = Math.max(enDoc.getPageCount(), arDoc.getPageCount());
+  for (let i = 0; i < maxPages; i++) {
+    if (i < enDoc.getPageCount()) {
+      const [pEn] = await biDoc.copyPages(enDoc, [i]);
+      biDoc.addPage(pEn);
+    }
+    if (i < arDoc.getPageCount()) {
+      const [pAr] = await biDoc.copyPages(arDoc, [i]);
+      biDoc.addPage(pAr);
+    }
+  }
+  fs.writeFileSync(OUT_BI_PDF, await biDoc.save());
+  const biKB = Math.round(fs.statSync(OUT_BI_PDF).size / 1024);
+  console.log(`Generated Bilingual Edition: ${OUT_BI_PDF} (${biKB} KB, ${biDoc.getPageCount()} pages)`);
 } finally {
   await browser.close();
 }

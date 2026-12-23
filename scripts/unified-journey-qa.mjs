@@ -221,7 +221,8 @@ const routesToCheck = [
     file: "library.html",
     mustInclude: [
       "Official Company Profile 2026",
-      "Separate English &amp; Arabic Editions",
+      "Unified Bilingual (EN &amp; AR)",
+      "/documents/Awakened_Company_Profile_Bilingual.pdf",
       "/documents/Awakened_Company_Profile.pdf",
       "/documents/Awakened_Company_Profile_AR.pdf",
     ],
